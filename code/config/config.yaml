@@ -1,0 +1,136 @@
+# Fast-XAI Framework — tüm ayarlanabilir parametrelerin TEK kaynağı.
+# Göreli yollar bu dosyanın bulunduğu dizine göre çözümlenir.
+# Spec ile çelişen yerlerde ILERLEME.md kararları (K1-K8) esas alınır.
+
+paths:
+  dataset: "../../dataset/application_train.csv"
+  artifacts_dir: "../artifacts"
+
+data:
+  id_column: "SK_ID_CURR"
+  target_column: "TARGET"           # 0 = ödedi, 1 = temerrüt
+
+split:                              # K2 — stratify=y
+  random_state: 42
+  temp_size: 0.4                    # X_train %60 / X_temp %40
+  test_size_of_temp: 0.5            # X_temp → X_centroid_pool %20 / X_test %20
+  val_size_of_train: 0.15           # X_train → X_fit %85 / X_val %15
+
+preprocessing:
+  # --- Deterministik temizlik (adım 1, istatistik gerektirmez) ---
+  days_employed_anomaly: 365243     # → NaN + DAYS_EMPLOYED_ANOM bayrağı
+  invalid_categories: ["XNA"]       # → "MISSING"
+  yes_no_columns: ["FLAG_OWN_CAR", "FLAG_OWN_REALTY"]   # Y → 1, N → 0
+  # --- İstatistik gerektiren önişleme (adım 3, yalnızca X_fit'ten) ---
+  # Sayısal NaN'lar X_model'de DOLDURULMAZ (ILERLEME.md K9)
+  categorical_fill: "MISSING"
+
+model:
+  max_depth: 6
+  n_estimators: 300
+  learning_rate: 0.1
+  tree_method: "hist"
+  subsample: 0.8
+  colsample_bytree: 0.8
+  random_state: 42
+  min_auc: 0.74                     # adım 4 bitti kriteri
+
+shap:
+  # "xgboost_native": XGBoost'un yerleşik C++ TreeSHAP'ı (pred_contribs) — referans (en hızlı)
+  # "shap": shap.TreeExplainer — çapraz doğrulama için (aynı değerler, daha fazla ek yük)
+  backend: "xgboost_native"
+  nthread: 1                        # worker başına iş parçacığı; ölçüm: paralellik CPU tasarrufu sağlamıyor
+  benchmark_single_reps: 300
+  benchmark_batch_sizes: [1, 10, 100, 1000, 5000]
+
+decision:                           # K4
+  threshold_method: "youden"        # "youden" | "fixed"
+  fixed_threshold: 0.5              # yalnızca threshold_method=fixed iken
+  # "Karar sınırına yakın" bandı — log-odds ölçeğinde: |logit(p) − logit(eşik)| < delta
+  band_method: "target_share"       # "target_share" | "fixed_delta"
+  band_target_share: 0.10           # target_share: delta, val'in bu oranını kapsayacak şekilde seçilir
+  band_fixed_delta: 0.25            # fixed_delta: doğrudan kullanılan delta
+
+feature_selection:
+  method: "information_gain"        # "information_gain" | "mean_abs_shap"
+  ig_n_bins: 10
+  vif_threshold: 10.0
+  vif_apply_to: "continuous_only"
+  required_information_ratio: 0.90
+  min_features: 5
+  max_features: 20
+
+normalization:
+  lower_percentile: 1
+  upper_percentile: 99
+  missing_sentinel: -1.0            # K9 — X_index'te NaN bu değeri alır
+  sentinel_gap: 1.0                 # eksik↔dolu asgari eksen mesafesi; threshold_real < bu olmalı
+  centroid_nan_majority: 0.5        # üyelerin bu oranından fazlası NaN → centroid'de NaN
+
+kdtree:
+  distance: "squared_euclidean"
+  epsilon: 0.0
+  leaf_size: 32
+  dtype: "float32"
+  dual_threshold: false
+  threshold_normalized: 0.15
+  threshold_normalized_accept: 0.15
+  threshold_normalized_reject: 0.15
+  dynamic_threshold: false
+
+threshold_optimizer:
+  search_radius: 0.10
+  tolerance: 0.001
+  max_iterations: 100
+  loss_w1: 1.0
+  loss_w2: 1.0
+  error_metric: "rmse"              # "rmse" | "cosine_distance" | "combined"
+
+clustering:
+  method: "sequential"
+  random_seed: 42
+  fixed_order: true
+
+routing:
+  dual_tree: true
+
+engine:
+  selected: "scipy"                 # "python_pure" | "scipy" | "cpp_custom" — adım 19'da sabitlenir
+
+cache:
+  static_index: true
+  store_model_version: true
+  buffer_enabled: false             # KAPSAM DIŞI — FAZ 1'de değiştirilmez
+
+verification:
+  verification_rate: 1.0
+  notify_on_top1_change: true
+
+queues:
+  urgent_name: "shap.urgent"
+  verify_name: "shap.verify"
+  urgent_workers: 4
+  verify_workers: 1
+  urgent_depth_threshold: 20
+  verify_batch_size: 500
+  dispatch_interval_seconds: 60
+  max_verification_delay_seconds: 86400
+
+redis:
+  broker_url: "redis://redis-broker:6379/0"
+  cache_url: "redis://redis-cache:6379/0"
+  broker_maxmemory_mb: 512
+  broker_maxmemory_policy: "noeviction"
+  cache_maxmemory_mb: 256
+  cache_maxmemory_policy: "allkeys-lru"
+  cache_dedup_ttl_seconds: 300
+
+serialization:
+  format: "msgpack"
+
+benchmark:
+  concurrent_users: [1, 10, 50, 100, 500]
+  warmup_records: 10000
+  latency_percentiles: [50, 95, 99]
+  index_sizes: [1000, 5000, 25000, 50000, 100000, 200000, 300000]
+  hypothesis_pairs: 5000

@@ -1,0 +1,21 @@
+# Veri seti — GitHub dosya sınırını (100 MB) aşar ve Kaggle lisanslıdır; README'deki adımlarla indirilir
+dataset/*
+!dataset/.gitkeep
+
+# Python ortamı ve önbellekler
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Üretilen çıktılar (model, bölmeler, raporlar) — betiklerle yeniden üretilir
+code/artifacts/
+
+# Derleme çıktıları (C++ / pybind11)
+build/
+*.so
+
+# İşletim sistemi / editör
+.DS_Store
+.vscode/
+.idea/
