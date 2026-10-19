@@ -124,7 +124,10 @@ cache:
   buffer_enabled: false             # KAPSAM DIŞI — FAZ 1'de değiştirilmez
 
 verification:
-  verification_rate: 1.0
+  verification_rate: 1.0          # 1.0 = önbellekten sunulan HER başvuru arka planda doğrulanır (VARSAYILAN)
+                                  # 0.0 = hiç doğrulama yok: ön açıklama doğru kabul edilir (YALNIZCA deney;
+                                  # "her başvuru kendi gerçek açıklamasını alır" yasal güvencesi kalkar)
+  verification_seed: 42           # hangi başvurunun doğrulanacağının örneklemesi (tekrarlanabilir)
   notify_on_top1_change: true
 
 queues:
@@ -172,6 +175,9 @@ benchmark:
   # Adım 13 kararı — sınıra-yakınlık kolu: true iken karar sınırına yakın (log-odds bandı, K4)
   # başvurulara önbellekten ön açıklama sunulmaz (spec güvenlik mekanizması).
   boundary_gate_arms: [false, true]
+  # Doğrulama oranı taraması (spec: [1.0, 0.5, 0.25, 0.1]; kullanıcı isteğiyle 0.0 eklendi):
+  # CPU kazancı ↔ hiç düzeltilmeden kalan kritik tutarsızlık (benchmark/verification_cost.py)
+  verification_rate_grid: [1.0, 0.5, 0.25, 0.1, 0.0]
   # K12 — B deney kolu: VIF'in elediği AMT_CREDIT bilgisini KD-Tree'ye geri kazandırma
   feature_arms: ["baseline", "force_amt_credit", "credit_goods_ratio"]
   hypothesis_pairs: 5000
