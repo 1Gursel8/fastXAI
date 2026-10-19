@@ -23,6 +23,7 @@ from scipy.stats import spearmanr
 
 from app.config import Config, load_config
 from benchmark.evaluate_metrics import all_metrics, cosine_similarity, summarize, top1_match
+from app.tasks.shap_engine import top1_margin_ratio  # noqa: F401 — kanonik tanım artık app'te (K12)
 
 log = logging.getLogger(__name__)
 
@@ -57,12 +58,6 @@ def correlation_block(dist, shap_a, shap_b, k) -> dict:
         "distance_median": round(float(np.median(dist)), 4),
         "summary": summarize(m),
     }
-
-
-def top1_margin_ratio(shap_values: np.ndarray) -> np.ndarray:
-    """|2. neden| / |1. neden|: 1'e yakınsa ilk iki neden neredeyse eşit (top-1 kırılgan)."""
-    s = np.sort(np.abs(shap_values), axis=1)
-    return np.divide(s[:, -2], s[:, -1], out=np.ones(len(s)), where=s[:, -1] > 0)
 
 
 def diagnose_top1(shap_cached: np.ndarray, shap_true: np.ndarray, feature_names: list[str],

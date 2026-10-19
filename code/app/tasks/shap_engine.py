@@ -97,6 +97,16 @@ class ShapEngine:
                             - self.margin(X)).max())
 
 
+def top1_margin_ratio(shap_values: np.ndarray) -> np.ndarray:
+    """Açıklama marjı (K12): |2. en büyük katkı| / |1. en büyük katkı| ∈ [0, 1].
+
+    0'a yakın → ilk neden açık ara önde (kararlı); 1'e yakın → ilk iki neden neredeyse eşit
+    (top-1 kırılgan). Sıfır vektör → 1 (kırılgan sayılır). (n, d) veya (d,) girdi.
+    """
+    s = np.sort(np.abs(np.atleast_2d(shap_values)), axis=1)
+    return np.divide(s[:, -2], s[:, -1], out=np.ones(len(s)), where=s[:, -1] > 0)
+
+
 def top_k(shap_vector: np.ndarray, feature_names: list[str], k: int = 3) -> list[dict]:
     """|katkı|'ya göre en belirleyici k neden — kullanıcıya gösterilecek biçim (spec §4)."""
     order = np.argsort(-np.abs(shap_vector))[:k]
