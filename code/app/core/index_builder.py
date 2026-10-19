@@ -20,16 +20,35 @@ from app.tasks.shap_engine import ShapEngine, top1_margin_ratio
 log = logging.getLogger(__name__)
 
 
-def build(config, matrices, model, threshold, scaler, X_index, shap_nthread: int = 8) -> tuple[dict, dict]:
+def pool_rejects(matrices, model, threshold, X_index):
+    """K5 — Merkez havuzu genişletme adayları: centroid_pool'da MODELİN REJECTED dediği kayıtlar.
+
+    Gerçek etiket kullanılmaz; model yeniden eğitilmez (yalnızca tahmin). Döner: (X_index, X_model).
+    """
+    _, X_pool, _ = matrices["centroid_pool"]
+    rejected = model.predict_proba(X_pool) >= threshold
+    return X_index["centroid_pool"][rejected], X_pool.to_numpy(np.float32)[rejected]
+
+
+def build(config, matrices, model, threshold, scaler, X_index, shap_nthread: int = 8,
+          expand_reject: bool | None = None) -> tuple[dict, dict]:
+    """expand_reject: None → config.centroid_pool.expand_reject; True/False → zorla."""
     d = scaler.d
     binary_mask = np.array([scaler.binary[f] for f in scaler.features])
     _, X_fit, _ = matrices["fit"]
     rejected = model.predict_proba(X_fit) >= threshold
     engine = ShapEngine(model, config.shap.backend, nthread=shap_nthread)
     trees, stats = {}, {}
+    if expand_reject is None:
+        expand_reject = config.centroid_pool.expand_reject
     for kind, mask in ((ACCEPT, ~rejected), (REJECT, rejected)):
         XI = X_index["fit"][mask]
         XM = X_fit.to_numpy(np.float32)[mask]
+        n_from_pool = 0
+        if kind == REJECT and expand_reject:
+            # spec §1.4: havuz kayıtları kümelemeye normal kayıt gibi, fit'ten SONRA (sabit sıra) girer
+            PI, PM = pool_rejects(matrices, model, threshold, X_index)
+            XI, XM, n_from_pool = np.concatenate([XI, PI]), np.concatenate([XM, PM]), len(PI)
         thr_sq = config.threshold_squared(kind, d)                       # sorgu eşiği (raporlama)
         cluster_thr_sq = thr_sq * config.clustering.threshold_scale ** 2  # kümeleme eşiği
 
@@ -58,6 +77,7 @@ def build(config, matrices, model, threshold, scaler, X_index, shap_nthread: int
         trees[kind] = TreeIndex(kind, centroids, centroid_shap, margin, n_members)
         stats[kind] = {
             "n_points": int(len(XI)),
+            "n_points_from_centroid_pool": int(n_from_pool),
             "n_centroids": int(C),
             "compression_ratio": round(len(XI) / C, 2),
             "n_partitions_used": int(len(np.unique(cpart))),
@@ -114,7 +134,8 @@ if __name__ == "__main__":
         "threshold_squared": {k: config.threshold_squared(k, scaler.d) for k in (ACCEPT, REJECT)},
         "clustering_threshold_scale": config.clustering.threshold_scale,
         "margin_gate": config.cache.margin_gate, "margin_gate_enabled": config.cache.margin_gate_enabled,
-        "engine": config.engine.selected, "source": "fit", "build_seconds": round(time.perf_counter() - t0, 1),
+        "engine": config.engine.selected, "build_seconds": round(time.perf_counter() - t0, 1),
+        "source": "fit" + (" + centroid_pool (red, model kararıyla)" if config.centroid_pool.expand_reject else ""),
         "trees": stats,
     }
 

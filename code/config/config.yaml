@@ -98,6 +98,9 @@ clustering:
   # varsayımı değiştirildi). 0,5: val'de served top-1 %63,8 → %74,1, served oranı %37,8 → %50,9.
   threshold_scale: 0.5
 
+centroid_pool:                     # K5 / spec §1.4 — red ağacını centroid_pool ile genişletme
+  expand_reject: false              # adım 12 kararı: genişletme YOK (val'de top-1 +0,3 puan, marjinal)
+
 routing:
   dual_tree: true
 
@@ -149,6 +152,10 @@ benchmark:
   d_grid: [5, 10, 15, 20, "ratio"]
   margin_gate_grid: [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]   # K12 — kapsam ↔ kritik tutarsızlık eğrisi
   cluster_scale_grid: [1.0, 0.75, 0.5, 0.35, 0.25]   # K14 — sıkıştırma ↔ doğruluk eğrisi
+  # Adım 12 kararı — havuz genişletme deney kolları: hangi ağaç(lar) centroid_pool'un (modelin kararına
+  # göre ayrılmış) kayıtlarıyla genişletilir. Her kolda doğruluk VE maliyet (sorgu gecikmesi, bellek,
+  # kurulum süresi, served oranı → acil kuyruğa giden istek) birlikte ölçülür.
+  pool_expansion_arms: ["none", "reject", "accept", "both"]
   # K12 — B deney kolu: VIF'in elediği AMT_CREDIT bilgisini KD-Tree'ye geri kazandırma
   feature_arms: ["baseline", "force_amt_credit", "credit_goods_ratio"]
   hypothesis_pairs: 5000
