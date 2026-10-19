@@ -15,6 +15,7 @@ oluşturur?*
 | [mdDosyalari/proje_amaci.md](mdDosyalari/proje_amaci.md) | Proje önerisi: amaç, literatür, yöntem, değerlendirme planı |
 | [mdDosyalari/TECHNICAL_SPEC.md](mdDosyalari/TECHNICAL_SPEC.md) | Teknik spesifikasyon |
 | [mdDosyalari/ILERLEME.md](mdDosyalari/ILERLEME.md) | Adım planı, tasarım kararları ve her adımın ayrıntılı raporu |
+| [mdDosyalari/step9_results.md](mdDosyalari/step9_results.md) | Temel hipotez testinin (adım 9) yöntem, sonuç ve yorumlarının ayrıntılı kaydı |
 | [ILERLEME.md](mdDosyalari/ILERLEME.md) | Spec'i revize eden netleştirilmiş kararlar (K1–K10) ve kod kuralları |
 
 ## Kurulum

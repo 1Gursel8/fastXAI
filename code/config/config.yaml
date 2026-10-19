@@ -102,6 +102,10 @@ engine:
   selected: "scipy"                 # "python_pure" | "scipy" | "cpp_custom" — adım 19'da sabitlenir
 
 cache:
+  # K12 — Açıklama-marjı kapısı: centroid_margin = |2. neden| / |1. neden| (centroid_shap'tan,
+  # kurulumda bir kez). Hit olsa da centroid_margin > margin_gate ise ön açıklama SUNULMAZ → miss.
+  margin_gate_enabled: true
+  margin_gate: 0.7                  # başlangıç değeri (adım 9: ~%52 kapsam, ~%22 kritik tutarsızlık); adım 22'de taranır
   static_index: true
   store_model_version: true
   buffer_enabled: false             # KAPSAM DIŞI — FAZ 1'de değiştirilmez
@@ -140,4 +144,22 @@ benchmark:
   # Adım 22 boyut taraması (K11). "ratio": spec'in required_information_ratio'su için gereken d
   # (veriden hesaplanır; şu an 52). Büyük d'de t_norm < sentinel_gap/√d olacak şekilde kırpılır (K9).
   d_grid: [5, 10, 15, 20, "ratio"]
+  margin_gate_grid: [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]   # K12 — kapsam ↔ kritik tutarsızlık eğrisi
+  # K12 — B deney kolu: VIF'in elediği AMT_CREDIT bilgisini KD-Tree'ye geri kazandırma
+  feature_arms: ["baseline", "force_amt_credit", "credit_goods_ratio"]
   hypothesis_pairs: 5000
+
+hypothesis:                         # Adım 9 — spec §7.2 (+ yerel en-yakın-komşu analizi)
+  random_seed: 42
+  pairs_per_group: 5000             # sınıra yakın / uzak gruplarının her biri için rastgele çift
+  nn_queries: 5000                  # yerel analiz: test sorgu sayısı
+  distance_bins_rel: [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0]   # mesafe / threshold_real bin sınırları
+  top_k: 3
+  margin_gates: [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]   # teşhis: önbellekteki açıklamanın |2.|/|1.| oranı kapısı
+  # D) Mesafeye göre katmanlı çiftler: büyük bir rastgele çift havuzundan her mesafe bin'ine
+  # eşit sayıda çift. Rastgele çiftlerin "yapılandırmadan bağımsız" olma avantajını korur,
+  # eşik içi bölgeden de yeterli örnek alır. Bin sınırları threshold_real birimindedir.
+  stratified_seed: 43               # A/B/C'nin rastgele dizisini değiştirmemek için ayrı tohum
+  stratified_pool_pairs: 20000000
+  stratified_per_bin: 1000
+  stratified_bins_rel: [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0]
