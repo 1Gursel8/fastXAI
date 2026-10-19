@@ -28,7 +28,8 @@ def pct(v) -> dict:
 
 def main(n: int = 1000) -> dict:
     from fastapi.testclient import TestClient
-    from app.api.main import app
+    from app.api.main import create_app
+    from app.api.service import build_service
     from app.pipeline.data_loading import load_raw
     from app.pipeline.splitting import load_splits
 
@@ -42,7 +43,8 @@ def main(n: int = 1000) -> dict:
              for k, v in row.drop(["SK_ID_CURR", "TARGET"]).items()}
         payloads.append({"features": f, "application_id": str(int(row["SK_ID_CURR"]))})
 
-    with TestClient(app) as client:
+    app = create_app(lambda: build_service(load_config(), explain_mode="sync", result_store="memory"))
+    with TestClient(app) as client:                               # adım 14 ölçümü: sync + bellek deposu
         svc = client.app.state.service
         for p in payloads[:20]:                                   # ısınma
             svc.predict_and_explain(p["features"])

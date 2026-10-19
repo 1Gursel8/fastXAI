@@ -1,4 +1,4 @@
-"""Adım 14 — FastAPI uç noktaları. Gerçek artifact'lar (model, indeks) gerektirir; yoksa atlanır."""
+"""Adım 14 — FastAPI uç noktaları (sync mod). Gerçek artifact'lar (model, indeks) gerektirir; yoksa atlanır."""
 import math
 
 import numpy as np
@@ -17,7 +17,10 @@ pytestmark = pytest.mark.skipif(
 @pytest.fixture(scope="module")
 def client():
     from fastapi.testclient import TestClient
-    from app.api.main import app
+    from app.api.main import create_app
+    from app.api.service import build_service
+    # Adım 14 davranışı (sync + bellek deposu): Redis gerektirmez. async mod: tests/test_async.py
+    app = create_app(lambda: build_service(load_config(), explain_mode="sync", result_store="memory"))
     with TestClient(app) as c:
         yield c
 

@@ -5,6 +5,8 @@
 paths:
   dataset: "../../dataset/application_train.csv"
   artifacts_dir: "../artifacts"
+  redis_dir: "../artifacts/redis"   # yerel redis-server veri/log dizinleri (adım 15)
+  workers_dir: "../artifacts/workers"  # yerel Celery worker pid/log dosyaları (adım 15)
 
 data:
   id_column: "SK_ID_CURR"
@@ -141,18 +143,46 @@ queues:
   max_verification_delay_seconds: 86400
 
 redis:
-  broker_url: "redis://redis-broker:6379/0"
-  cache_url: "redis://redis-cache:6379/0"
+  # Adım 15–20 YEREL çalışır: iki ayrı redis-server süreci (python -m app.tasks.redis_local start).
+  # Adım 21'de (Docker) adresler servis adlarına geçirilir: redis://redis-broker:6379/0,
+  # redis://redis-cache:6379/0. Ortam değişkeni önceliklidir: FASTXAI_BROKER_URL, FASTXAI_CACHE_URL.
+  broker_url: "redis://localhost:6380/0"   # Celery kuyrukları + sonuç deposu — noeviction
+  cache_url: "redis://localhost:6381/0"    # tekrarlayan istek önbelleği (dedup) — allkeys-lru
   broker_maxmemory_mb: 512
   broker_maxmemory_policy: "noeviction"
+  broker_appendonly: true                  # kuyruk kalıcılığı kritik (spec §4.1): AOF açık
   cache_maxmemory_mb: 256
   cache_maxmemory_policy: "allkeys-lru"
+  cache_appendonly: false                  # kayıp risksiz: yeniden hesaplanır
+  socket_timeout_seconds: 2.0
+  broker_memory_warn_ratio: 0.80           # /health uyarısı (spec §4.1)
+  # Sonuç deposu (adım 15 kararı): BROKER Redis'te, TTL ile. LRU örneğinde sessizce silinebilirdi.
+  result_key_prefix: "fastxai:result:"
+  result_ttl_seconds: 172800               # 48 saat = doğrulama süre sınırı (24 sa) + pay
+  # Tekrarlayan istek önbelleği (spec §4.1 dedup): anahtar = sha256(model_version + x_model baytları)
+  dedup_enabled: true                      # benchmark'larda kapatılabilir (ölçümü kirletmesin)
+  dedup_key_prefix: "fastxai:dedup:"
   cache_dedup_ttl_seconds: 300
+
+celery:                             # Adım 15 — K6: mesaj tam ham x_model'i taşır (float32, msgpack)
+  task_acks_late: true              # worker çökerse görev kaybolmaz (visibility_timeout sonra yeniden teslim)
+  worker_prefetch_multiplier: 1     # uzun kuyrukta işleri tek worker'da biriktirmez
+  visibility_timeout_seconds: 3600
+  publish_retry: false              # broker yoksa istek beklemeden 503 döner (sessiz bekleme yok)
+  # Havuz (adım 15 kararı): N ayrı tek-süreçli worker (-P solo), N = queues.urgent_workers.
+  # macOS'ta prefork çalışmıyor (billiard spawn kullanıyor, celery#9894); threads havuzu GIL ve kombu
+  # yoklaması nedeniyle yavaş. N ayrı süreç, Docker'daki "--scale celery-worker=N" ile aynı model.
+  worker_pool: "solo"
 
 api:                                # Adım 14 — FastAPI servisi
   top_k: 3                          # yanıttaki en belirleyici neden sayısı (spec §4 top_reasons)
   fast_path: true                   # tek başvuru için numpy önişleme (pandas yolu ~12 ms → bkz. adım 14)
-  result_store_max_items: 100000    # bellek içi sonuç deposu üst sınırı (adım 15'te Redis)
+  # Adım 15: "async" = sunulamayan istek acil kuyruğa gider, yanıt "pending" (spec mimarisi);
+  #          "sync"  = adım 14 davranışı, TreeSHAP aynı istekte (referans ölçüm; Redis gerekmez)
+  explain_mode: "async"
+  result_store: "redis"             # "redis" (broker Redis, TTL) | "memory" (yalnızca sync modda)
+  warm_up_connections: true        # async modda Redis/Celery bağlantılarını açılışta kur (ilk istek ~21 → ~1 ms)
+  result_store_max_items: 100000    # yalnızca "memory" deposu için üst sınır
   health_window_seconds: 3600       # /health hit_rate_1h penceresi
 
 serialization:

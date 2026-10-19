@@ -1,19 +1,22 @@
-"""Adım 14 — Tek bir başvurunun uçtan uca işlenmesi (servis katmanı, HTTP'den bağımsız).
+"""Adım 14–15 — Tek bir başvurunun uçtan uca işlenmesi (servis katmanı, HTTP'den bağımsız).
 
 Akış (spec §4, §8.7 FAZ 1 davranışı):
   ham alanlar → deterministik temizlik (adım 1) → one-hot (adım 3) → XGBoost kararı
   → X_index (adım 8) → DualTreeRouter (adım 11, K15 kapısı)
     • served → ön açıklama (centroid_shap), stage "preliminary", source "cache"  — TreeSHAP YOK
-    • miss / kapıdan geçmedi → ADIM 14'te SENKRON TreeSHAP, stage "final", source "computed"
-      (adım 15'te bu yol Celery acil kuyruğuna taşınacak; yanıt "pending" olacak)
+    • miss / kapıdan geçmedi:
+        api.explain_mode = "async" (adım 15, varsayılan): dedup önbelleğinde varsa "final" hemen;
+            yoksa kayıt sonuç deposuna yazılır, mesaj ACİL kuyruğa atılır, yanıt "pending" (anında)
+        api.explain_mode = "sync"  (adım 14, referans): TreeSHAP aynı istekte, stage "final"
 
-Sonuçlar şimdilik süreç belleğindeki bir ResultStore'da tutulur (adım 15'te Redis).
+Sonuç deposu: async modda broker Redis (TTL 48 sa), sync modda istenirse süreç belleği.
+Ön açıklamaların arka plan doğrulaması adım 16'da eklenecek.
 """
 import logging
 import threading
 import time
 import uuid
-from collections import OrderedDict, deque
+from collections import deque
 
 import numpy as np
 import pandas as pd
@@ -27,24 +30,8 @@ class InputError(ValueError):
     """İstemci hatası (HTTP 422)."""
 
 
-class ResultStore:
-    """Sınırlı boyutlu, iş parçacığı güvenli bellek içi sonuç deposu (adım 15'te Redis'e geçer)."""
-
-    def __init__(self, max_items: int):
-        self.max_items = max_items
-        self._data: OrderedDict[str, dict] = OrderedDict()
-        self._lock = threading.Lock()
-
-    def put(self, request_id: str, record: dict) -> None:
-        with self._lock:
-            self._data[request_id] = record
-            self._data.move_to_end(request_id)
-            while len(self._data) > self.max_items:
-                self._data.popitem(last=False)
-
-    def get(self, request_id: str) -> dict | None:
-        with self._lock:
-            return self._data.get(request_id)
+class BackendUnavailable(RuntimeError):
+    """Broker / sonuç deposu erişilemiyor (HTTP 503). İstek sessizce kaybolmaz; istemci yeniden dener."""
 
 
 class RollingStats:
@@ -103,12 +90,53 @@ class ExplainService:
         self.yes_no = set(config.preprocessing.yes_no_columns)
         from app.api.fast_path import FastRowTransformer
         self.fast = FastRowTransformer(config, self.pre, self.scaler) if config.api.fast_path else None
-        self.store = ResultStore(config.api.result_store_max_items)
+        from app.tasks.result_store import DedupCache, make_result_store
+        self.mode = config.api.explain_mode
+        if self.mode not in ("async", "sync"):
+            raise ValueError(f"Bilinmeyen api.explain_mode: {self.mode}")
+        self.store = make_result_store(config)
+        self.dedup = DedupCache.from_config(config) if self.mode == "async" else None
+        self.celery = None
+        if self.mode == "async":
+            from app.tasks.celery_app import make_celery
+            self.celery = make_celery(config)
+        self.warm_up_report = self.warm_up() if (self.mode == "async" and config.api.warm_up_connections) else None
         self.stats = RollingStats(config.api.health_window_seconds)
         self.started_at = time.time()
         self.load_seconds = round(time.perf_counter() - t0, 2)
         log.info("ExplainService hazır: model %s, %d centroid, %.2f s", self.model_version,
                  sum(len(t.centroids) for t in self.router.index.values()), self.load_seconds)
+
+    def warm_up(self) -> dict:
+        """Bağlantıları servis açılırken kur (adım 15 eki): ilk istek ~21 ms yerine normal sürede döner.
+
+        Ölçüm (step15_results.md §8): ilk send_task ~35 ms sürüyordu — broker bağlantısı, kuyruk tanımı
+        (SADD) ve Celery'nin sonuç arka ucunu (bizde devre dışı) tembel yüklemesi. Mesaj GÖNDERİLMEZ.
+        Broker erişilemezse servis yine açılır (istekler 503 alır); durum /health'te görünür.
+        """
+        t0 = time.perf_counter()
+        out = {"broker": False, "queue_declared": False, "celery_backend": False, "cache": None}
+        try:
+            self.store.r.ping()
+            out["broker"] = True
+            queue = self.celery.amqp.queues[self.config.queues.urgent_name]
+            with self.celery.producer_or_acquire() as producer:
+                producer.connection.ensure_connection(max_retries=1)
+                producer.maybe_declare(queue)
+            out["queue_declared"] = True
+            self.celery.backend                                   # tembel yüklemeyi şimdi yap
+            out["celery_backend"] = True
+        except Exception as e:
+            log.warning("bağlantı ısıtma başarısız (broker): %s", e)
+            out["error"] = str(e)
+        if self.dedup is not None:
+            try:
+                out["cache"] = bool(self.dedup.r.ping())
+            except Exception as e:                                # cache risksiz: yalnızca uyar
+                out["cache"] = False
+                log.warning("bağlantı ısıtma: cache Redis erişilemiyor (%s)", e)
+        out["seconds"] = round(time.perf_counter() - t0, 4)
+        return out
 
     # ------------------------------------------------------------------ girdi
     def _validate(self, features: dict) -> None:
@@ -175,48 +203,86 @@ class ExplainService:
         request_id = str(uuid.uuid4())
         explanation = {"tree_kind": res.tree_kind, "centroid_id": res.centroid_id if res.is_hit else None,
                        "centroid_margin": None if res.centroid_margin is None else round(res.centroid_margin, 4)}
+        not_served_reason = ("forced_baseline" if force_treeshap else
+                             "miss" if not res.is_hit else "gated_by_margin")
+        shap_vec, enqueue = None, False
         if res.is_served and not force_treeshap:
             shap_vec, stage, source, verified = res.shap, "preliminary", "cache", False
             explanation["served_reason"] = "hit_and_margin_gate"
-        else:
+        elif self.mode == "sync" or force_treeshap:
             t3 = time.perf_counter()
-            shap_vec = self.engine.explain(x)[0]                  # ADIM 14: senkron (adım 15'te kuyruk)
+            shap_vec = self.engine.explain(x)[0]                  # adım 14 yolu (referans)
             t["treeshap"] = time.perf_counter() - t3
             stage, source, verified = "final", "computed", True
-            explanation["served_reason"] = ("forced_baseline" if force_treeshap else
-                                            "miss" if not res.is_hit else "gated_by_margin")
-        explanation.update({"stage": stage, "source": source, "is_verified": verified,
-                            "top_reasons": self.top_reasons(shap_vec, x[0])})
-        t["total"] = time.perf_counter() - t0
-        self.stats.record(res.is_hit, res.is_served)
+            explanation["served_reason"] = not_served_reason
+        else:                                                     # ADIM 15: acil kuyruk
+            explanation["served_reason"] = not_served_reason
+            t3 = time.perf_counter()
+            dedup_key = self.dedup.key(x[0], self.model_version) if self.dedup is not None else None
+            cached = self.dedup.get(dedup_key) if dedup_key is not None else None
+            t["dedup"] = time.perf_counter() - t3
+            if cached is not None:                                # aynı vektör kısa süre önce hesaplandı
+                from app.tasks.serialization import unpack_vector
+                shap_vec, stage, source, verified = unpack_vector(cached["shap"]), "final", "computed", True
+                explanation["dedup"] = True
+            else:
+                stage, source, verified, enqueue = "pending", "computed", False, True
 
+        explanation.update({"stage": stage, "source": source, "is_verified": verified,
+                            "top_reasons": None if shap_vec is None else self.top_reasons(shap_vec, x[0])})
+        self.stats.record(res.is_hit, res.is_served)
         response = {
             "request_id": request_id, "application_id": application_id,
             "decision": decision, "probability": round(p, 6), "model_version": self.model_version,
             "explanation": explanation,
             "warnings": {"unseen_categories": unseen} if unseen else {},
-            "timings_ms": {k: round(v * 1e3, 3) for k, v in t.items()},
+            "timings_ms": {},
         }
-        self.store.put(request_id, {**response, "shap": shap_vec.astype(float).round(6).tolist(),
-                                    "created_at": time.time()})
+        from app.tasks.serialization import pack_vector
+        t4 = time.perf_counter()
+        try:
+            # Kayıt kuyruğa atmadan ÖNCE yazılır: worker sonucu hiçbir zaman eksik bir kayda yazmaz
+            self.store.put(request_id, {**response, "shap": pack_vector(shap_vec), "created_at": time.time()})
+            if enqueue:
+                self._enqueue_urgent(request_id, x[0], res.tree_kind)
+        except BackendUnavailable:
+            raise
+        except Exception as e:
+            log.error("istek %s kaydedilemedi / kuyruğa atılamadı: %s", request_id, e)
+            raise BackendUnavailable(f"sonuç deposu ya da kuyruk erişilemiyor: {e}") from e
+        t["store_enqueue"] = time.perf_counter() - t4
+        t["total"] = time.perf_counter() - t0
+        response["timings_ms"] = {k: round(v * 1e3, 3) for k, v in t.items()}
         return response
 
+    def _enqueue_urgent(self, request_id: str, x_model: np.ndarray, tree_kind: str) -> None:
+        from app.tasks.celery_app import URGENT_TASK
+        from app.tasks.serialization import shap_message
+        msg = shap_message(request_id, x_model, self.model_version, tree_kind, enqueued_at=time.time())
+        self.celery.send_task(URGENT_TASK, args=[msg], queue=self.config.queues.urgent_name,
+                              retry=self.config.celery.publish_retry)
+
     def top_reasons(self, shap_vec: np.ndarray, x_model: np.ndarray) -> list[dict]:
-        from app.tasks.shap_engine import top_k
-        reasons = top_k(shap_vec, self.feature_names, k=self.config.api.top_k)
-        for r in reasons:                                         # değer başvurunun KENDİ değeri
-            v = x_model[self.feature_names.index(r["feature"])]
-            r["value"] = None if np.isnan(v) else round(float(v), 6)
-        return reasons
+        from app.tasks.shap_engine import top_reasons
+        return top_reasons(shap_vec, x_model, self.feature_names, self.config.api.top_k)
 
     def get_explanation(self, request_id: str) -> dict | None:
         rec = self.store.get(request_id)
-        if rec is None:
+        if rec is None or rec["request"] is None:
             return None
-        e = rec["explanation"]
-        return {"request_id": request_id, "decision": rec["decision"], "stage": e["stage"],
-                "source": e["source"], "is_verified": e["is_verified"], "was_updated": False,
-                "discrepancy": None, "top_reasons": e["top_reasons"]}   # doğrulama adım 16'da
+        req, final = rec["request"], rec["final"]
+        e = req["explanation"]
+        out = {"request_id": request_id, "decision": req["decision"], "stage": e["stage"],
+               "source": e["source"], "is_verified": e["is_verified"], "was_updated": False,
+               "discrepancy": None, "top_reasons": e["top_reasons"]}      # doğrulama alanları adım 16'da
+        if final is not None and e["stage"] == "pending":
+            if final.get("status") == "done":
+                out.update({"stage": "final", "is_verified": True, "top_reasons": final["top_reasons"],
+                            "completed_in_ms": round((final["completed_at"] - req["created_at"]) * 1e3, 3),
+                            "timings_ms": final["timings_ms"]})
+            else:
+                out.update({"stage": "failed", "error": final.get("error")})
+        return out
 
     def health(self) -> dict:
         import psutil
@@ -229,9 +295,37 @@ class ExplainService:
             "margin_gate": {k: self.router.gate_for(k) for k in self.router.index},
             "uptime_seconds": round(time.time() - self.started_at, 1),
             "load_seconds": self.load_seconds,
+            "explain_mode": self.mode,
+            "warm_up": self.warm_up_report,
             **self.stats.snapshot(),
+            **self._queue_health(),
         }
 
+    def _queue_health(self) -> dict:
+        """Acil kuyruk derinliği ve broker belleği (spec §4.1: %80 üstünde uyarı)."""
+        if self.mode != "async":
+            return {}
+        try:
+            r = self.store.r
+            mem = r.info("memory")
+            used, cap = int(mem["used_memory"]), int(mem["maxmemory"])
+            ratio = used / cap if cap else None
+            warn = ratio is not None and ratio >= self.config.redis.broker_memory_warn_ratio
+            if warn:
+                log.warning("broker Redis belleği %%%.0f dolu", ratio * 100)
+            return {"broker": {"ok": True, "urgent_queue_depth": int(r.llen(self.config.queues.urgent_name)),
+                               "used_mb": round(used / 2**20, 2), "memory_ratio": None if ratio is None else round(ratio, 4),
+                               "memory_warning": warn}}
+        except Exception as e:
+            return {"broker": {"ok": False, "error": str(e)}}
 
-def build_service(config: Config | None = None) -> ExplainService:
-    return ExplainService(config or load_config())
+
+def build_service(config: Config | None = None, explain_mode: str | None = None,
+                  result_store: str | None = None) -> ExplainService:
+    """explain_mode / result_store verilirse config'in üzerine yazılır (ör. adım 14 ölçümleri: sync + memory)."""
+    config = config or load_config()
+    if explain_mode is not None:
+        config.api.explain_mode = explain_mode
+    if result_store is not None:
+        config.api.result_store = result_store
+    return ExplainService(config)

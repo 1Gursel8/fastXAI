@@ -16,7 +16,8 @@ oluşturur?*
 | [mdDosyalari/TECHNICAL_SPEC.md](mdDosyalari/TECHNICAL_SPEC.md) | Teknik spesifikasyon |
 | [mdDosyalari/ILERLEME.md](mdDosyalari/ILERLEME.md) | Adım planı, tasarım kararları ve her adımın ayrıntılı raporu |
 | [mdDosyalari/step9_results.md](mdDosyalari/step9_results.md) | Temel hipotez testinin (adım 9) yöntem, sonuç ve yorumlarının ayrıntılı kaydı |
-| [ILERLEME.md](mdDosyalari/ILERLEME.md) | Spec'i revize eden netleştirilmiş kararlar (K1–K10) ve kod kuralları |
+| [mdDosyalari/step15_results.md](mdDosyalari/step15_results.md) | Asenkron mimarinin (adım 15) bileşenleri, kararları, worker havuzu, ölçümleri ve gecikme incelemesi |
+| [ILERLEME.md](mdDosyalari/ILERLEME.md) | Spec'i revize eden netleştirilmiş kararlar (K1–K18) ve kod kuralları; yeni oturum için devam rehberi |
 
 ## Kurulum
 
@@ -25,6 +26,10 @@ cd code
 python3.11 -m venv .venv
 .venv/bin/pip install -r requirements.lock.txt
 ```
+
+**Redis (adım 15+):** yerel çalışma için `redis-server` kurulu olmalı (macOS: `brew install redis`).
+Redis olmadan servis adım 14 davranışıyla çalıştırılabilir: `config.yaml` → `api.explain_mode: sync`,
+`api.result_store: memory`.
 
 **Veri seti:** [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk/data)
 yarışmasından `application_train.csv` dosyası indirilip `dataset/` klasörüne konur. Veri seti
@@ -53,11 +58,17 @@ cd code
 .venv/bin/python -m benchmark.class_balance        # Adım 12: sınıf oranı ve havuz genişletme deneyi
 .venv/bin/python -m benchmark.gate_selection       # Adım 13: ağaç başına marj kapısı seçimi (val)
 .venv/bin/python -m benchmark.offline_eval         # Adım 13: çevrimdışı doğruluk (test)
-# Faz C — servis ve asenkron mimari
-.venv/bin/uvicorn app.api.main:app --port 8000      # Adım 14: FastAPI servisi (/docs: etkileşimli belge)
+# Faz C — servis ve asenkron mimari (yerel; Docker adım 21'de)
+.venv/bin/python -m app.tasks.redis_local start     # Adım 15: iki Redis (broker 6380, cache 6381)
+.venv/bin/python -m app.tasks.workers_local start   # Adım 15: 4 acil kuyruk worker'ı (Celery, solo)
+.venv/bin/uvicorn app.api.main:app --port 8000      # Adım 14–15: FastAPI servisi (/docs: etkileşimli belge)
 .venv/bin/python -m benchmark.api_latency           # Adım 14: aşama bazında gecikme
 .venv/bin/python -m benchmark.api_examples          # Adım 14: örneklerde KD-Tree ile TreeSHAP
 .venv/bin/python -m benchmark.verification_cost     # Doğrulama oranının CPU maliyeti (ön ölçüm)
+.venv/bin/python -m benchmark.async_check           # Adım 15: asenkron akış (yüksüz, patlama, parite)
+.venv/bin/python -m benchmark.latency_breakdown     # Adım 15: yanıt süresinin bileşenlere ayrılması
+.venv/bin/python -m app.tasks.workers_local stop    # kapatma
+.venv/bin/python -m app.tasks.redis_local stop
 
 .venv/bin/python -m pytest -q tests/               # testler
 ```
@@ -65,7 +76,9 @@ cd code
 ## Durum
 
 Faz A (veri, model, TreeSHAP) ve Faz B (hipotez testi, KD-Tree, indeks, çevrimdışı doğruluk)
-tamamlandı; Faz C'nin ilk adımı (FastAPI servisi, adım 14) bitti. Test kümesinde başvuruların
+tamamlandı. Faz C'den FastAPI servisi (adım 14) ve Celery + iki Redis ile asenkron akış (adım 15,
+yerel) bitti: ön açıklama sunulamayan istek anında `pending` döner, gerçek TreeSHAP acil kuyrukta
+hesaplanır. Test kümesinde başvuruların
 %45,5'ine ön açıklama anında sunuluyor; bunlarda en belirleyici neden %75,3 oranında doğru. Aynı
 başvuru için KD-Tree araması TreeSHAP'tan ~40 kat, uçtan uca önbellek yolu ~8,5 kat hızlı. Güncel
 durum ve bulgular için [ILERLEME.md](mdDosyalari/ILERLEME.md).

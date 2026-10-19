@@ -114,6 +114,18 @@ def top_k(shap_vector: np.ndarray, feature_names: list[str], k: int = 3) -> list
             for i in order]
 
 
+def top_reasons(shap_vector: np.ndarray, x_model: np.ndarray, feature_names: list[str], k: int) -> list[dict]:
+    """API yanıtındaki top_reasons: katkı açıklamadan, `value` başvurunun KENDİ değeri (K16).
+
+    API (ön açıklama, senkron yol) ve Celery worker'ı (acil kuyruk) aynı fonksiyonu kullanır.
+    """
+    reasons = top_k(shap_vector, feature_names, k=k)
+    for r in reasons:
+        v = x_model[feature_names.index(r["feature"])]
+        r["value"] = None if np.isnan(v) else round(float(v), 6)
+    return reasons
+
+
 # --------------------------------------------------------------------------- ölçüm
 def _bench_single(fn, X: np.ndarray, reps: int) -> dict:
     wall, cpu = [], []

@@ -35,7 +35,7 @@ def main(n: int = 5000) -> dict:
     from app.pipeline.data_loading import load_raw
 
     config = load_config()
-    svc = build_service(config)
+    svc = build_service(config, explain_mode="sync", result_store="memory")   # adım 14 ölçümü (Redis'siz)
     offline = pd.read_csv(config.path("artifacts_dir") / "reports" / "results_offline_test.csv").head(n)
     raw = load_raw(config).set_index("SK_ID_CURR")
     P = [{k: (None if isinstance(v, float) and math.isnan(v) else (v.item() if hasattr(v, "item") else v))
