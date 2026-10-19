@@ -146,6 +146,12 @@ redis:
   cache_maxmemory_policy: "allkeys-lru"
   cache_dedup_ttl_seconds: 300
 
+api:                                # Adım 14 — FastAPI servisi
+  top_k: 3                          # yanıttaki en belirleyici neden sayısı (spec §4 top_reasons)
+  fast_path: true                   # tek başvuru için numpy önişleme (pandas yolu ~12 ms → bkz. adım 14)
+  result_store_max_items: 100000    # bellek içi sonuç deposu üst sınırı (adım 15'te Redis)
+  health_window_seconds: 3600       # /health hit_rate_1h penceresi
+
 serialization:
   format: "msgpack"
 
