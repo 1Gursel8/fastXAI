@@ -178,6 +178,18 @@ benchmark:
   # Doğrulama oranı taraması (spec: [1.0, 0.5, 0.25, 0.1]; kullanıcı isteğiyle 0.0 eklendi):
   # CPU kazancı ↔ hiç düzeltilmeden kalan kritik tutarsızlık (benchmark/verification_cost.py)
   verification_rate_grid: [1.0, 0.5, 0.25, 0.1, 0.0]
+  # Doğrulama STRATEJİSİ kolları (kullanıcı isteği): bütçe = verification_rate × served sayısı;
+  # stratejiler bu bütçenin HANGİ ön açıklamalara harcanacağını belirler.
+  #   random   : her served başvuru aynı olasılıkla (yansız tutarsızlık tahmini — denetim)
+  #   priority : bütçenin tamamı en riskli ön açıklamalara (yansız tahmin kaybolur)
+  #   hybrid   : bütçenin hybrid_random_share kadarı rastgele (denetim), kalanı öncelikli
+  verification_strategy_arms: ["random", "priority", "hybrid"]
+  hybrid_random_share: 0.5
+  # Öncelik puanı (yüksek = önce doğrula). Adım 22'de karşılaştırılacak tanımlar:
+  #   margin_to_gate : centroid_margin / ağacın kapısı (kapıya yakın ön açıklama daha kırılgan; K12)
+  #   boundary       : karar sınırına log-odds uzaklığının tersi (adım 13: sınıra yakınlarda top-1 düşük)
+  #   combined       : ikisinin sıra ortalaması (+ red kararlarına eşitlikte öncelik — yasal öncelik)
+  verification_priority_scores: ["margin_to_gate", "boundary", "combined"]
   # K12 — B deney kolu: VIF'in elediği AMT_CREDIT bilgisini KD-Tree'ye geri kazandırma
   feature_arms: ["baseline", "force_amt_credit", "credit_goods_ratio"]
   hypothesis_pairs: 5000
