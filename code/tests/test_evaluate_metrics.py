@@ -108,3 +108,24 @@ def test_stratified_pairs_fill_bins_and_respect_edges():
         assert len(i) <= 200 and (i != j).all()
         assert ((dist >= lo * 0.5) & (dist <= (hi if np.isfinite(hi) else 99) * 0.5)).all()
     assert all(len(s[2]) == 200 for s in strata[:3])   # yakın bin'ler de doldu
+
+
+def test_ordered_topk_and_any_change():
+    from benchmark.offline_eval import ordered_topk
+    a = np.array([[0.1, -0.9, 0.5, 0.3]])
+    np.testing.assert_array_equal(ordered_topk(a, 3), [[1, 2, 3]])
+    b = np.array([[0.1, -0.9, 0.3, 0.5]])                 # aynı küme, 2. ve 3. yer değişti
+    assert (ordered_topk(a, 3) != ordered_topk(b, 3)).any()   # sıralı tanım → "değişim var"
+    assert topk_overlap(a, b, 3)[0] == 1.0                    # küme tanımı → "değişim yok"
+
+
+def test_summarize_rows_rates():
+    import pandas as pd
+    from benchmark.offline_eval import summarize_rows
+    df = pd.DataFrame({"top1_match": [1.0, 0.0, 1.0, np.nan], "any_top3_change": [0.0, 1.0, 1.0, np.nan],
+                       "top3_overlap": [1.0, 1 / 3, 2 / 3, np.nan], "kendall_tau": [1.0, 0.5, 0.0, np.nan],
+                       "cosine": [1.0, 0.0, 0.5, np.nan], "rmse": [0.0, 0.1, 0.2, np.nan]})
+    s = summarize_rows(df, np.array([True, True, True, False]))
+    assert s["n"] == 3 and s["top1_match"] == pytest.approx(0.6667, abs=1e-4)
+    assert s["critical_discrepancy_rate"] == pytest.approx(0.3333, abs=1e-4)
+    assert summarize_rows(df, np.zeros(4, bool)) == {"n": 0}

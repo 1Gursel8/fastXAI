@@ -95,7 +95,8 @@ clustering:
   random_seed: 42
   fixed_order: true
   # K14 — Kümeleme eşiği = sorgu eşiği · threshold_scale (K7'deki "kümeleme eşiği = sorgu eşiği"
-  # varsayımı değiştirildi). 0,5: val'de served top-1 %63,8 → %74,1, served oranı %37,8 → %50,9.
+  # varsayımı değiştirildi). 0,5 (val, ölçek başına kapı seçimiyle, K15): aynı doğrulukta served
+  # %14,1 (1,0) → %45,8 (0,5) → %58,8 (0,25). Nihai ölçek adım 22'de maliyetle birlikte seçilecek.
   threshold_scale: 0.5
 
 centroid_pool:                     # K5 / spec §1.4 — red ağacını centroid_pool ile genişletme
@@ -111,7 +112,13 @@ cache:
   # K12 — Açıklama-marjı kapısı: centroid_margin = |2. neden| / |1. neden| (centroid_shap'tan,
   # kurulumda bir kez). Hit olsa da centroid_margin > margin_gate ise ön açıklama SUNULMAZ → miss.
   margin_gate_enabled: true
-  margin_gate: 0.7                  # başlangıç değeri (adım 9: ~%52 kapsam, ~%22 kritik tutarsızlık); adım 22'de taranır
+  # K15 — Ağaç başına ayrı kapı. Değerler VAL üzerinde seçilir (benchmark/gate_selection.py):
+  # her ağaç için kritik tutarsızlığı margin_gate_target'ı aşmayan EN BÜYÜK g. Test seçimde kullanılmaz.
+  dual_gate: true
+  margin_gate_target: 0.25          # her ağaçta sunulan ön açıklamalarda kritik tutarsızlık üst sınırı
+  margin_gate_accept: 0.63          # val seçimi: served %36,2, kritik tutarsızlık %25,0 (gate_selection.json)
+  margin_gate_reject: 0.75          # val seçimi: served %65,4, kritik tutarsızlık %24,5
+  margin_gate: 0.7                  # dual_gate: false iken tek ortak kapı (eski K12 başlangıç değeri)
   static_index: true
   store_model_version: true
   buffer_enabled: false             # KAPSAM DIŞI — FAZ 1'de değiştirilmez
@@ -156,6 +163,9 @@ benchmark:
   # göre ayrılmış) kayıtlarıyla genişletilir. Her kolda doğruluk VE maliyet (sorgu gecikmesi, bellek,
   # kurulum süresi, served oranı → acil kuyruğa giden istek) birlikte ölçülür.
   pool_expansion_arms: ["none", "reject", "accept", "both"]
+  # Adım 13 kararı — sınıra-yakınlık kolu: true iken karar sınırına yakın (log-odds bandı, K4)
+  # başvurulara önbellekten ön açıklama sunulmaz (spec güvenlik mekanizması).
+  boundary_gate_arms: [false, true]
   # K12 — B deney kolu: VIF'in elediği AMT_CREDIT bilgisini KD-Tree'ye geri kazandırma
   feature_arms: ["baseline", "force_amt_credit", "credit_goods_ratio"]
   hypothesis_pairs: 5000

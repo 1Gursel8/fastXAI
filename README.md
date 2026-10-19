@@ -36,17 +36,30 @@ Adımlar sırayla çalıştırılır; her adım çıktısını `code/artifacts/`
 
 ```bash
 cd code
-.venv/bin/python -m app.pipeline.data_loading     # Adım 1: yükleme + deterministik temizlik
-.venv/bin/python -m app.pipeline.splitting        # Adım 2: fit / val / centroid_pool / test bölmesi
-.venv/bin/python -m app.pipeline.preprocessing    # Adım 3: one-hot
-.venv/bin/python -m app.models.xgboost_model      # Adım 4: XGBoost eğitimi
-.venv/bin/python -m app.models.decision           # Adım 5: karar eşiği
-.venv/bin/python -m app.tasks.shap_engine         # Adım 6: TreeSHAP motoru ve maliyet ölçümü
+# Faz A — veri ve model
+.venv/bin/python -m app.pipeline.data_loading      # Adım 1: yükleme + deterministik temizlik
+.venv/bin/python -m app.pipeline.splitting         # Adım 2: fit / val / centroid_pool / test bölmesi
+.venv/bin/python -m app.pipeline.preprocessing     # Adım 3: one-hot
+.venv/bin/python -m app.models.xgboost_model       # Adım 4: XGBoost eğitimi
+.venv/bin/python -m app.models.decision            # Adım 5: karar eşiği + log-odds sınır bandı
+.venv/bin/python -m app.tasks.shap_engine          # Adım 6: TreeSHAP motoru ve maliyet ölçümü
+# Faz B — hipotez ve indeks
+.venv/bin/python -m app.pipeline.feature_selection # Adım 7: öznitelik seçimi (IG → VIF → oran)
+.venv/bin/python -m app.pipeline.normalization     # Adım 8: X_index (Min-Max + kırpma + sentinel)
+.venv/bin/python -m benchmark.hypothesis_test      # Adım 9: temel hipotez testi (A/B/C/D)
+.venv/bin/python -m benchmark.kdtree_check         # Adım 10: KD-Tree motorları (parite, hız)
+.venv/bin/python -m app.core.index_builder         # Adım 11: statik indeks (centroid'ler, SHAP, marj)
+.venv/bin/python -m benchmark.cluster_scale_sweep  # Adım 11: kümeleme ölçeği taraması (val)
+.venv/bin/python -m benchmark.class_balance        # Adım 12: sınıf oranı ve havuz genişletme deneyi
+.venv/bin/python -m benchmark.gate_selection       # Adım 13: ağaç başına marj kapısı seçimi (val)
+.venv/bin/python -m benchmark.offline_eval         # Adım 13: çevrimdışı doğruluk (test)
 
-.venv/bin/python -m pytest -q tests/              # testler
+.venv/bin/python -m pytest -q tests/               # testler
 ```
 
 ## Durum
 
-Faz A (veri, model, TreeSHAP) tamamlandı. Güncel durum ve bulgular için
+Faz A (veri, model, TreeSHAP) ve Faz B (hipotez testi, KD-Tree, indeks, çevrimdışı doğruluk)
+tamamlandı. Test kümesinde: başvuruların %45,5'ine ön açıklama anında (TreeSHAP'tan ~38 kat hızlı)
+sunuluyor; bunlarda en belirleyici neden %75,3 oranında doğru. Güncel durum ve bulgular için
 [ILERLEME.md](mdDosyalari/ILERLEME.md).

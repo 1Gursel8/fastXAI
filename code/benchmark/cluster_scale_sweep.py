@@ -24,6 +24,7 @@ def run(config, scales):
     from app.pipeline.normalization import build_index_matrices
     from app.pipeline.preprocessing import build_model_matrices
     from app.tasks.shap_engine import ShapEngine
+    from benchmark.gate_selection import select_gates, tree_gate_curves
 
     matrices, _, _ = build_model_matrices(config)
     model = XGBModel.load(model_dir(config))
@@ -35,11 +36,17 @@ def run(config, scales):
     decisions = np.where(model.predict_proba(X_val) >= threshold, "REJECTED", "ACCEPTED")
     t_logit = float(logit(threshold))
 
+    gates_before = (config.cache.margin_gate_accept, config.cache.margin_gate_reject)
     rows_out = []
     for scale in scales:
         config.clustering.threshold_scale = scale
         trees, stats = build(config, matrices, model, threshold, scaler, X_index)
         router = DualTreeRouter(trees[ACCEPT], trees[REJECT], config, scaler.d)
+        # K15 — adil karşılaştırma: her ölçek için kapı yeniden seçilir (aynı doğruluk hedefi),
+        # sonra o ölçekte elde edilen KAPSAM karşılaştırılır. Ölçek marj dağılımını değiştirir.
+        sel = select_gates(tree_gate_curves(router, decisions, X_index["val"], shap_val),
+                           config.cache.margin_gate_target)
+        config.cache.margin_gate_accept, config.cache.margin_gate_reject = sel[ACCEPT]["gate"], sel[REJECT]["gate"]
         res = router.query_batch(decisions, X_index["val"])
         t1 = np.zeros(len(X_val), bool)
         cos = np.full(len(X_val), np.nan)
@@ -54,6 +61,7 @@ def run(config, scales):
         hit, served = res["is_hit"], res["is_served"]
         row = {
             "threshold_scale": scale,
+            "selected_gates": {k: sel[k]["gate"] for k in (ACCEPT, REJECT)},
             "n_centroids": {k: stats[k]["n_centroids"] for k in (ACCEPT, REJECT)},
             "compression_ratio": {k: stats[k]["compression_ratio"] for k in (ACCEPT, REJECT)},
             "hit_rate": round(float(hit.mean()), 4),
@@ -74,10 +82,12 @@ def run(config, scales):
             "memory_mb": round(sum(stats[k]["memory_mb"] for k in (ACCEPT, REJECT)), 1),
         }
         rows_out.append(row)
-        log.info("ölçek=%.2f  centroid=%d/%d  hit=%.3f  served=%.3f  top-1 served=%.3f  tutarlı=%.3f",
-                 scale, row["n_centroids"][ACCEPT], row["n_centroids"][REJECT], row["hit_rate"],
+        log.info("ölçek=%.2f  centroid=%d/%d  kapı=%s  hit=%.3f  served=%.3f  top-1 served=%.3f  tutarlı=%.3f",
+                 scale, row["n_centroids"][ACCEPT], row["n_centroids"][REJECT], row["selected_gates"], row["hit_rate"],
                  row["served_rate"], row["top1_served"], row["decision_consistent_share_of_hits"])
-    return {"model_version": model.version, "evaluated_on": "val", "margin_gate": config.cache.margin_gate,
+    config.cache.margin_gate_accept, config.cache.margin_gate_reject = gates_before
+    return {"model_version": model.version, "evaluated_on": "val",
+            "gate_rule": f"ölçek başına, her ağaçta kritik tutarsızlık ≤ {config.cache.margin_gate_target}",
             "results": rows_out}
 
 

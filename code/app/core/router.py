@@ -59,9 +59,15 @@ class DualTreeRouter:
             return REJECT
         raise ValueError(f"Geçersiz karar: {decision}")
 
-    def _gate(self, margin: float) -> bool:
+    def gate_for(self, kind: str) -> float:
+        """K15 — dual_gate açıksa ağaca özgü kapı, değilse ortak kapı (dual_threshold ile aynı desen)."""
         c = self.config.cache
-        return (not c.margin_gate_enabled) or margin <= c.margin_gate
+        if not c.margin_gate_enabled:
+            return np.inf
+        return getattr(c, f"margin_gate_{kind}") if c.dual_gate else c.margin_gate
+
+    def _gate(self, kind: str, margin: float) -> bool:
+        return margin <= self.gate_for(kind)
 
     def query(self, decision: str, vec: np.ndarray) -> CacheResult:
         kind = self.tree_kind_for(decision)
@@ -70,7 +76,7 @@ class DualTreeRouter:
             return CacheResult(kind, False, False, -1, dist_sq, None, None)
         tree = self.index[kind]
         margin = float(tree.centroid_margin[idx])
-        served = self._gate(margin)
+        served = self._gate(kind, margin)
         return CacheResult(kind, True, served, int(idx), float(dist_sq), margin,
                            tree.centroid_shap[idx] if served else None)
 
@@ -92,8 +98,7 @@ class DualTreeRouter:
             m = np.full(len(rows), np.nan)
             m[hit] = self.index[kind].centroid_margin[idx[hit]]
             out["centroid_margin"][rows] = m
-            c = self.config.cache
-            out["is_served"][rows] = hit & ((not c.margin_gate_enabled) | (np.nan_to_num(m, nan=np.inf) <= c.margin_gate))
+            out["is_served"][rows] = hit & (np.nan_to_num(m, nan=np.inf) <= self.gate_for(kind))
         return out
 
 

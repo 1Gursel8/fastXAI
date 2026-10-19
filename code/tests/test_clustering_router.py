@@ -192,3 +192,38 @@ def test_save_load_roundtrip_and_model_version(router, config):
     np.testing.assert_array_equal(loaded[REJECT].centroids, trees[REJECT].centroids)
     with pytest.raises(ValueError):
         load_index(config, "other")
+
+
+def test_dual_gate_per_tree(config):
+    # K15 — dual_gate açıkken her ağaç kendi kapısını kullanır; kapalıyken ortak kapı
+    acc = tiny_index(ACCEPT, [[0.1, 0.1]], [0.65], 0.0)
+    rej = tiny_index(REJECT, [[0.1, 0.1]], [0.65], 0.0)
+    q = np.array([0.1, 0.1], np.float32)
+    config.cache.margin_gate_enabled = True
+    config.cache.dual_gate = True
+    config.cache.margin_gate_accept, config.cache.margin_gate_reject = 0.60, 0.75
+    rt = DualTreeRouter(acc, rej, config, d=2)
+    assert not rt.query("ACCEPTED", q).is_served           # 0,65 > 0,60
+    assert rt.query("REJECTED", q).is_served                # 0,65 ≤ 0,75
+    b = rt.query_batch(np.array(["ACCEPTED", "REJECTED"]), np.vstack([q, q]))
+    assert b["is_served"].tolist() == [False, True]
+    config.cache.dual_gate = False
+    config.cache.margin_gate = 0.70
+    rt = DualTreeRouter(acc, rej, config, d=2)
+    assert rt.query("ACCEPTED", q).is_served and rt.query("REJECTED", q).is_served
+
+
+def test_select_gates_largest_gate_under_target():
+    from benchmark.gate_selection import select_gates
+    curves = {"accept": {"n_queries": 100, "points": [
+                  {"gate": 0.5, "served_rate": 0.2, "critical_discrepancy": 0.15},
+                  {"gate": 0.6, "served_rate": 0.3, "critical_discrepancy": 0.25},   # tam hedefte → kabul
+                  {"gate": 0.7, "served_rate": 0.4, "critical_discrepancy": 0.30}]},
+              "reject": {"n_queries": 50, "points": [
+                  {"gate": 0.5, "served_rate": 0.4, "critical_discrepancy": 0.10},
+                  {"gate": 0.8, "served_rate": 0.6, "critical_discrepancy": 0.20}]}}
+    sel = select_gates(curves, 0.25)
+    assert sel["accept"]["gate"] == 0.6 and sel["reject"]["gate"] == 0.8
+    assert sel["overall"]["served_rate"] == pytest.approx((0.3 * 100 + 0.6 * 50) / 150, abs=1e-4)
+    with pytest.raises(ValueError):
+        select_gates(curves, 0.05)

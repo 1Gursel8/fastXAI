@@ -75,6 +75,8 @@ def build(config, matrices, model, threshold, scaler, X_index, shap_nthread: int
         sizes = np.sort(n_members)[::-1]
 
         trees[kind] = TreeIndex(kind, centroids, centroid_shap, margin, n_members)
+        c = config.cache
+        gate = (getattr(c, f"margin_gate_{kind}") if c.dual_gate else c.margin_gate) if c.margin_gate_enabled else 1.0
         stats[kind] = {
             "n_points": int(len(XI)),
             "n_points_from_centroid_pool": int(n_from_pool),
@@ -97,8 +99,9 @@ def build(config, matrices, model, threshold, scaler, X_index, shap_nthread: int
             "members_in_inconsistent_centroids": round(float(n_members[~decision_consistent].sum() / len(XI)), 4),
             "centroid_margin": {
                 "p50": round(float(np.median(margin)), 4),
-                "share_le_gate": round(float((margin <= config.cache.margin_gate).mean()), 4),
-                "member_weighted_share_le_gate": round(float(n_members[margin <= config.cache.margin_gate].sum() / len(XI)), 4),
+                "gate": gate,
+                "share_le_gate": round(float((margin <= gate).mean()), 4),
+                "member_weighted_share_le_gate": round(float(n_members[margin <= gate].sum() / len(XI)), 4),
             },
             "model_space_nan_share": round(float(np.isnan(model_space).mean()), 4),
             "seconds": {"clustering": round(t_cluster, 2), "aggregate": round(t_agg, 2), "centroid_shap": round(t_shap, 2)},
@@ -133,7 +136,9 @@ if __name__ == "__main__":
         "model_version": model.version, "d": scaler.d, "features": scaler.features,
         "threshold_squared": {k: config.threshold_squared(k, scaler.d) for k in (ACCEPT, REJECT)},
         "clustering_threshold_scale": config.clustering.threshold_scale,
-        "margin_gate": config.cache.margin_gate, "margin_gate_enabled": config.cache.margin_gate_enabled,
+        "margin_gate_enabled": config.cache.margin_gate_enabled, "dual_gate": config.cache.dual_gate,
+        "margin_gate": ({k: getattr(config.cache, f"margin_gate_{k}") for k in (ACCEPT, REJECT)}
+                        if config.cache.dual_gate else config.cache.margin_gate),
         "engine": config.engine.selected, "build_seconds": round(time.perf_counter() - t0, 1),
         "source": "fit" + (" + centroid_pool (red, model kararıyla)" if config.centroid_pool.expand_reject else ""),
         "trees": stats,
