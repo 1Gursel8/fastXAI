@@ -48,7 +48,8 @@ def summarize_rows(df: pd.DataFrame, mask) -> dict:
     }
 
 
-def run(config) -> tuple[dict, pd.DataFrame]:
+def run(config, split: str = "test") -> tuple[dict, pd.DataFrame]:
+    """split: 'test' (nihai ölçüm) ya da 'centroid_pool' (ek bağımsız tekrar; genişletmesiz indeksle)."""
     from app.core.router import ACCEPT, REJECT, load_router
     from app.models.decision import is_near_boundary, load_record
     from app.models.xgboost_model import XGBModel, model_dir
@@ -77,9 +78,12 @@ def run(config) -> tuple[dict, pd.DataFrame]:
     # Sızıntı denetimi: indeks yalnızca fit'ten; test fit/havuz ile kesişmiyor
     splits = load_splits(config)
     assert meta["source"].startswith("fit") and "centroid_pool" not in meta["source"]
-    assert not set(splits["test"]) & set(splits["fit"])
+    assert split in ("test", "centroid_pool")
+    assert not set(splits[split]) & set(splits["fit"])
+    if split == "centroid_pool" and meta.get("trees", {}).get("reject", {}).get("n_points_from_centroid_pool", 0):
+        raise SystemExit("İndeks centroid_pool ile genişletilmiş; havuz sorgu olarak kullanılamaz")
 
-    ids, X_test, _ = matrices["test"]
+    ids, X_test, _ = matrices[split]
     p = model.predict_proba(X_test)
     rejected = p >= threshold
     decisions = np.where(rejected, "REJECTED", "ACCEPTED")
@@ -89,7 +93,7 @@ def run(config) -> tuple[dict, pd.DataFrame]:
     shap_true = engine.explain(X_test)
     log.info("Test SHAP (ground truth): %s, %.1f s", shap_true.shape, time.perf_counter() - t0)
 
-    res = router.query_batch(decisions, X_index["test"])
+    res = router.query_batch(decisions, X_index[split])
     n = len(X_test)
     shap_approx = np.full_like(shap_true, np.nan)
     for kind in (ACCEPT, REJECT):
@@ -121,7 +125,7 @@ def run(config) -> tuple[dict, pd.DataFrame]:
 
     served = df["is_served"].to_numpy()
     report = {
-        "model_version": model.version, "n_test": n, "d": scaler.d,
+        "model_version": model.version, "split": split, "n_queries": n, "d": scaler.d,
         "index": {"source": meta["source"], "n_centroids": {k_: int(len(router.index[k_].centroids)) for k_ in (ACCEPT, REJECT)},
                   "clustering_threshold_scale": meta.get("clustering_threshold_scale"),
                   "margin_gate": {k_: router.gate_for(k_) for k_ in (ACCEPT, REJECT)},
@@ -149,7 +153,7 @@ def run(config) -> tuple[dict, pd.DataFrame]:
     # Kapı eğrileri (test, ağaç başına): SEÇİM YAPILMAZ, yalnızca bilgi amaçlı
     from benchmark.gate_selection import tree_gate_curves
     grid = np.round(np.arange(0.30, 1.0001, 0.05), 2)
-    tc = tree_gate_curves(router, decisions, X_index["test"], shap_true, grid)
+    tc = tree_gate_curves(router, decisions, X_index[split], shap_true, grid)
     report["margin_gate_curves_test"] = tc
     report["val_selection"] = sel["selected"]
 
@@ -177,7 +181,7 @@ def run(config) -> tuple[dict, pd.DataFrame]:
 
     # Tekil sorgu gecikmesi (yönlendirici yolu, scipy motoru) — asıl hız ölçümü adım 19
     lat = []
-    q = X_index["test"]
+    q = X_index[split]
     for i in range(2000):
         t0 = time.perf_counter()
         router.query(decisions[i], q[i])
@@ -187,7 +191,7 @@ def run(config) -> tuple[dict, pd.DataFrame]:
     return report, df
 
 
-def save_figure(report: dict, out_dir):
+def save_figure(report: dict, out_dir, split: str = "test"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -205,12 +209,12 @@ def save_figure(report: dict, out_dir):
     ax.axhline(0.25, color="red", ls="--", lw=1, label="hedef %25 (val'de seçim ölçütü)")
     ax.set_xlabel("Ön açıklama sunulan sorgu oranı (ağaç içinde)")
     ax.set_ylabel("Kritik tutarsızlık (sunulanlarda)")
-    ax.set_title("Test kümesi: ağaç başına marj kapısı eğrileri (seçim val'de yapıldı)")
+    ax.set_title(f"{split}: ağaç başına marj kapısı eğrileri (seçim val'de yapıldı)")
     ax.grid(alpha=0.3)
     ax.legend(fontsize=8)
     fig.tight_layout()
     out_dir.mkdir(parents=True, exist_ok=True)
-    p = out_dir / "step13_gate_curve_test.png"
+    p = out_dir / f"step13_gate_curve_{split}.png"
     fig.savefig(p, dpi=120)
     plt.close(fig)
     return str(p)
@@ -219,11 +223,14 @@ def save_figure(report: dict, out_dir):
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     config = load_config()
-    report, df = run(config)
+    import sys
+    split = sys.argv[1] if len(sys.argv) > 1 else "test"
+    report, df = run(config, split)
     rdir = config.path("artifacts_dir") / "reports"
-    df.to_csv(rdir / "results_offline_test.csv", index=False)
-    report["figure"] = save_figure(report, rdir / "figures")
-    (rdir / "step13_offline_eval.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    suffix = "" if split == "test" else f"_{split}"
+    df.to_csv(rdir / f"results_offline_{split}.csv", index=False)
+    report["figure"] = save_figure(report, rdir / "figures", split)
+    (rdir / f"step13_offline_eval{suffix}.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     log.info("Oranlar: %s", report["rates"])
     log.info("Served: %s", report["served"])
     log.info("Ağaç bazında: %s", {t: (v["served_rate"], v["served"]["top1_match"]) for t, v in report["by_tree"].items()})
