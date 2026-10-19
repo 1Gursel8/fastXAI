@@ -53,12 +53,16 @@ decision:                           # K4
 
 feature_selection:
   method: "information_gain"        # "information_gain" | "mean_abs_shap"
-  ig_n_bins: 10
+  ig_target: "model_decision"       # K10 — IG modelin ACCEPTED/REJECTED kararına göre ("target" = TARGET)
+  ig_n_bins: 10                     # sürekli sütunlar quantile ile ayrıklaştırılır; NaN ayrı bin
   vif_threshold: 10.0
-  vif_apply_to: "continuous_only"
+  vif_apply_to: "continuous_only"   # ikili sütunlar VIF'ten muaf
+  vif_sample_rows: 50000            # VIF regresyonları için X_fit örneklemi
+  vif_nan_fill: "median"            # YALNIZCA VIF hesabı içinde; veriye kalıcı doldurma yok (K9)
+  binary_corr_threshold: 0.95       # ikili sütun, seçilmiş bir ikiliyle |ρ| ≥ bu ise elenir (ör. GENDER_M/F)
   required_information_ratio: 0.90
   min_features: 5
-  max_features: 20
+  max_features: 10                  # d=20'de 2^d > N → KD-Tree verimsiz; adım 22'de [5,10,15,20] taranır
 
 normalization:
   lower_percentile: 1
@@ -133,4 +137,7 @@ benchmark:
   warmup_records: 10000
   latency_percentiles: [50, 95, 99]
   index_sizes: [1000, 5000, 25000, 50000, 100000, 200000, 300000]
+  # Adım 22 boyut taraması (K11). "ratio": spec'in required_information_ratio'su için gereken d
+  # (veriden hesaplanır; şu an 52). Büyük d'de t_norm < sentinel_gap/√d olacak şekilde kırpılır (K9).
+  d_grid: [5, 10, 15, 20, "ratio"]
   hypothesis_pairs: 5000
