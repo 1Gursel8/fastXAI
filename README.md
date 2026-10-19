@@ -53,6 +53,11 @@ cd code
 .venv/bin/python -m benchmark.class_balance        # Adım 12: sınıf oranı ve havuz genişletme deneyi
 .venv/bin/python -m benchmark.gate_selection       # Adım 13: ağaç başına marj kapısı seçimi (val)
 .venv/bin/python -m benchmark.offline_eval         # Adım 13: çevrimdışı doğruluk (test)
+# Faz C — servis ve asenkron mimari
+.venv/bin/uvicorn app.api.main:app --port 8000      # Adım 14: FastAPI servisi (/docs: etkileşimli belge)
+.venv/bin/python -m benchmark.api_latency           # Adım 14: aşama bazında gecikme
+.venv/bin/python -m benchmark.api_examples          # Adım 14: örneklerde KD-Tree ile TreeSHAP
+.venv/bin/python -m benchmark.verification_cost     # Doğrulama oranının CPU maliyeti (ön ölçüm)
 
 .venv/bin/python -m pytest -q tests/               # testler
 ```
@@ -60,6 +65,7 @@ cd code
 ## Durum
 
 Faz A (veri, model, TreeSHAP) ve Faz B (hipotez testi, KD-Tree, indeks, çevrimdışı doğruluk)
-tamamlandı. Test kümesinde: başvuruların %45,5'ine ön açıklama anında (TreeSHAP'tan ~38 kat hızlı)
-sunuluyor; bunlarda en belirleyici neden %75,3 oranında doğru. Güncel durum ve bulgular için
-[ILERLEME.md](mdDosyalari/ILERLEME.md).
+tamamlandı; Faz C'nin ilk adımı (FastAPI servisi, adım 14) bitti. Test kümesinde başvuruların
+%45,5'ine ön açıklama anında sunuluyor; bunlarda en belirleyici neden %75,3 oranında doğru. Aynı
+başvuru için KD-Tree araması TreeSHAP'tan ~40 kat, uçtan uca önbellek yolu ~8,5 kat hızlı. Güncel
+durum ve bulgular için [ILERLEME.md](mdDosyalari/ILERLEME.md).
