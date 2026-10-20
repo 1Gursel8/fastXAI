@@ -1,0 +1,16 @@
+# Rapor çıktıları (`results/`)
+
+Raporda kullanılacak bütün görseller (grafik ve tablo PNG'leri), tabloların Markdown hâlleri ve bunların
+üretildiği veri. Kural (kullanıcı kararı, adım 16; ILERLEME.md K19): her karşılaştırma ve her bulgu bir
+PNG olarak görselleştirilir; görseller yalnızca `data/` altındaki kayıtlı veriden
+`benchmark/generate_reports.py` ile üretilir.
+
+| Klasör | Konu | Grafik | Tablo |
+|---|---|---|---|
+| [`step09_hipotez_testi/`](step09_hipotez_testi/README.md) | Adım 9 — Temel hipotez testi: rapor çıktıları | 7 | 5 |
+| [`step13_cevrimdisi_dogruluk/`](step13_cevrimdisi_dogruluk/README.md) | Adım 13 — Çevrimdışı doğruluk ölçümü (test kümesi): rapor çıktıları | 8 | 6 |
+| [`step15_asenkron_mimari/`](step15_asenkron_mimari/README.md) | Adım 15 — Celery, iki Redis ve msgpack: asenkron mimari, rapor çıktıları | 8 | 6 |
+| [`step16_iki_asamali_model/`](step16_iki_asamali_model/README.md) | Adım 16 — İki aşamalı açıklama modeli: rapor çıktıları | 9 | 7 |
+
+Her klasörde: `figures/` (grafikler), `tables/` (tablolar: PNG + Markdown), `data/` (veri + koşullar),
+`README.md` (her çıktının ne gösterdiği ve rapordaki önerilen yeri).

@@ -205,10 +205,21 @@ class ExplainService:
                        "centroid_margin": None if res.centroid_margin is None else round(res.centroid_margin, 4)}
         not_served_reason = ("forced_baseline" if force_treeshap else
                              "miss" if not res.is_hit else "gated_by_margin")
-        shap_vec, enqueue = None, False
+        shap_vec, enqueue, pending, verification_status = None, False, None, "not_applicable"
         if res.is_served and not force_treeshap:
             shap_vec, stage, source, verified = res.shap, "preliminary", "cache", False
             explanation["served_reason"] = "hit_and_margin_gate"
+            if self.mode == "async":                              # ADIM 16: iki aşamalı model
+                from app.tasks.serialization import packb, shap_message
+                from app.tasks.verification import is_sampled
+                if is_sampled(x[0], self.config):
+                    now = time.time()
+                    msg = shap_message(request_id, x[0], self.model_version, res.tree_kind,
+                                       enqueued_at=now, preliminary_shap=res.shap)
+                    pending = (self.config.verification.pending_key, packb(msg), now)
+                    verification_status = "queued"
+                else:
+                    verification_status = "not_sampled"           # verification_rate < 1 (K17)
         elif self.mode == "sync" or force_treeshap:
             t3 = time.perf_counter()
             shap_vec = self.engine.explain(x)[0]                  # adım 14 yolu (referans)
@@ -229,6 +240,7 @@ class ExplainService:
                 stage, source, verified, enqueue = "pending", "computed", False, True
 
         explanation.update({"stage": stage, "source": source, "is_verified": verified,
+                            "verification_status": verification_status,
                             "top_reasons": None if shap_vec is None else self.top_reasons(shap_vec, x[0])})
         self.stats.record(res.is_hit, res.is_served)
         response = {
@@ -241,8 +253,13 @@ class ExplainService:
         from app.tasks.serialization import pack_vector
         t4 = time.perf_counter()
         try:
-            # Kayıt kuyruğa atmadan ÖNCE yazılır: worker sonucu hiçbir zaman eksik bir kayda yazmaz
-            self.store.put(request_id, {**response, "shap": pack_vector(shap_vec), "created_at": time.time()})
+            # Kayıt kuyruğa atmadan ÖNCE yazılır: worker sonucu hiçbir zaman eksik bir kayda yazmaz.
+            # Doğrulama kaydı (adım 16) kayıtla AYNI gidiş-dönüşte bekleyen doğrulamalar kümesine eklenir.
+            record = {**response, "shap": pack_vector(shap_vec), "created_at": time.time()}
+            if pending is not None:
+                self.store.put(request_id, record, pending=pending)
+            else:
+                self.store.put(request_id, record)
             if enqueue:
                 self._enqueue_urgent(request_id, x[0], res.tree_kind)
         except BackendUnavailable:
@@ -267,14 +284,21 @@ class ExplainService:
         return top_reasons(shap_vec, x_model, self.feature_names, self.config.api.top_k)
 
     def get_explanation(self, request_id: str) -> dict | None:
+        """Kayıt + worker sonuçlarını birleştirir.
+
+        • sunulamayan istek: acil worker'ın "final" alanı gelince stage final (adım 15)
+        • ön açıklama sunulan istek: doğrulama worker'ının "verification" alanı gelince stage final;
+          top_reasons artık kullanıcının KENDİ gerçek açıklaması; was_updated = ana neden değişti (adım 16)
+        """
         rec = self.store.get(request_id)
         if rec is None or rec["request"] is None:
             return None
-        req, final = rec["request"], rec["final"]
+        req, final, ver = rec["request"], rec["final"], rec.get("verification")
         e = req["explanation"]
         out = {"request_id": request_id, "decision": req["decision"], "stage": e["stage"],
-               "source": e["source"], "is_verified": e["is_verified"], "was_updated": False,
-               "discrepancy": None, "top_reasons": e["top_reasons"]}      # doğrulama alanları adım 16'da
+               "source": e["source"], "is_verified": e["is_verified"],
+               "verification_status": e.get("verification_status", "not_applicable"),
+               "was_updated": False, "discrepancy": None, "top_reasons": e["top_reasons"]}
         if final is not None and e["stage"] == "pending":
             if final.get("status") == "done":
                 out.update({"stage": "final", "is_verified": True, "top_reasons": final["top_reasons"],
@@ -282,6 +306,14 @@ class ExplainService:
                             "timings_ms": final["timings_ms"]})
             else:
                 out.update({"stage": "failed", "error": final.get("error")})
+        if ver is not None and e["stage"] == "preliminary":
+            if ver.get("status") == "done":
+                out.update({"stage": "final", "is_verified": True, "verification_status": "verified",
+                            "was_updated": ver["was_updated"], "discrepancy": ver["discrepancy"],
+                            "preliminary_top_reasons": e["top_reasons"], "top_reasons": ver["top_reasons"],
+                            "verified_in_ms": round((ver["completed_at"] - req["created_at"]) * 1e3, 3)})
+            else:
+                out.update({"verification_status": "failed", "error": ver.get("error")})
         return out
 
     def health(self) -> dict:
@@ -313,7 +345,14 @@ class ExplainService:
             warn = ratio is not None and ratio >= self.config.redis.broker_memory_warn_ratio
             if warn:
                 log.warning("broker Redis belleği %%%.0f dolu", ratio * 100)
-            return {"broker": {"ok": True, "urgent_queue_depth": int(r.llen(self.config.queues.urgent_name)),
+            from app.tasks.verification import pending_count, read_metrics
+            verification = {"pending": pending_count(r, self.config),
+                            "verify_queue_depth": int(r.llen(self.config.queues.verify_name)),
+                            "notifications": int(r.xlen(self.config.verification.notification_stream)),
+                            "verification_rate": self.config.verification.verification_rate,
+                            "live": read_metrics(r, self.config)}
+            return {"verification": verification,
+                    "broker": {"ok": True, "urgent_queue_depth": int(r.llen(self.config.queues.urgent_name)),
                                "used_mb": round(used / 2**20, 2), "memory_ratio": None if ratio is None else round(ratio, 4),
                                "memory_warning": warn}}
         except Exception as e:

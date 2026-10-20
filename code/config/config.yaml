@@ -130,7 +130,14 @@ verification:
                                   # 0.0 = hiç doğrulama yok: ön açıklama doğru kabul edilir (YALNIZCA deney;
                                   # "her başvuru kendi gerçek açıklamasını alır" yasal güvencesi kalkar)
   verification_seed: 42           # hangi başvurunun doğrulanacağının örneklemesi (tekrarlanabilir)
-  notify_on_top1_change: true
+  # Adım 16 — örnekleme: u = sha256(tohum + x_model baytları) → [0,1); u < oran ise doğrulanır.
+  # Aynı başvuru her çalıştırmada aynı kararı alır; düşük oranın örneklemi yüksektekinin alt kümesi.
+  strategy: "random"              # adım 22 kolları: random | priority | hybrid (şimdilik yalnızca random)
+  notify_on_top1_change: true     # was_updated = ana neden değişti (kullanıcı kararı, adım 16)
+  pending_key: "fastxai:pending_verify"          # bekleyen doğrulamalar: Redis sıralı kümesi (skor = zaman)
+  notification_stream: "fastxai:notifications"   # "açıklamanız güncellendi" olayları (broker, aynı pipeline)
+  notification_maxlen: 100000                    # akış üst sınırı (~100 B/olay → ~10 MB)
+  metrics_key_prefix: "fastxai:metrics:verification:"   # ağaç başına tutarsızlık sayaçları
 
 queues:
   urgent_name: "shap.urgent"

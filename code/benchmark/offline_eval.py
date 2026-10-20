@@ -23,13 +23,9 @@ import pandas as pd
 from scipy.stats import kendalltau
 
 from app.config import load_config
-from benchmark.evaluate_metrics import cosine_similarity, rmse, top1_match, topk_overlap
+from benchmark.evaluate_metrics import cosine_similarity, ordered_topk, rmse, top1_match, topk_overlap
 
 log = logging.getLogger(__name__)
-
-
-def ordered_topk(shap: np.ndarray, k: int) -> np.ndarray:
-    return np.argsort(-np.abs(shap), axis=1)[:, :k]
 
 
 def summarize_rows(df: pd.DataFrame, mask) -> dict:

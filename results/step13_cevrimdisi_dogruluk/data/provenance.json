@@ -1,0 +1,32 @@
+{
+  "step13_results_offline_test.csv.gz": {
+    "source": "code/artifacts/reports/results_offline_test.csv",
+    "source_modified": "2026-10-19 19:35",
+    "sha256_source": "a85a7554f61f451b",
+    "exported": "2026-10-20 03:32"
+  },
+  "step13_offline_eval.json": {
+    "source": "code/artifacts/reports/step13_offline_eval.json",
+    "source_modified": "2026-10-19 19:35",
+    "sha256_source": "5ed75dd6525c6bef",
+    "exported": "2026-10-20 03:32"
+  },
+  "step13_offline_eval_centroid_pool.json": {
+    "source": "code/artifacts/reports/step13_offline_eval_centroid_pool.json",
+    "source_modified": "2026-10-19 19:36",
+    "sha256_source": "e17f6f0bf51951c4",
+    "exported": "2026-10-20 03:32"
+  },
+  "step13_gate_selection_val.json": {
+    "source": "code/artifacts/reports/gate_selection.json",
+    "source_modified": "2026-10-19 19:19",
+    "sha256_source": "78bb3dc9658d95e5",
+    "exported": "2026-10-20 03:32"
+  },
+  "step13_gate_single_vs_dual.json": {
+    "source": "code/artifacts/reports/gate_single_vs_dual.json",
+    "source_modified": "2026-10-19 19:20",
+    "sha256_source": "0e0aaa3c38b16b5a",
+    "exported": "2026-10-20 03:32"
+  }
+}

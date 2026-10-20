@@ -8,7 +8,11 @@ Worker süreci model ve TreeSHAP motorunu bir kez yükler (worker_process_init; 
 süreç fork'tan SONRA yükler — XGBoost/OpenMP durumu fork'la kopyalanmaz). İndeks, önişleyici ve
 pandas worker'da gerekmez: mesaj zaten modelin girdisini taşıyor (K6).
 
-Adım 16: preliminary_shap dolu mesajlar (doğrulama) ve tutarsızlık ölçümü bu dosyaya eklenecek.
+verify_batch_task(batch, dispatched_at) (adım 16): ön açıklama sunulan isteklerin TOPLU doğrulaması.
+Tek TreeSHAP çağrısıyla gerçek açıklamalar hesaplanır, gösterilen ön açıklamayla karşılaştırılır
+(app.core.explanation_metrics.discrepancy — adım 13 ile aynı tanım), sonuç kaydın "verification" alanına
+yazılır; ana neden değiştiyse bildirim akışına olay eklenir; ağaç başına sayaçlar artırılır. Bunların
+hepsi TEK Redis pipeline'ında (ek gidiş-dönüş yok; adım 16 ölçümü).
 """
 import logging
 import socket
@@ -16,7 +20,7 @@ import time
 
 from celery.signals import worker_process_init
 
-from app.tasks.celery_app import URGENT_TASK, app
+from app.tasks.celery_app import URGENT_TASK, VERIFY_TASK, app
 from app.tasks.serialization import pack_vector, parse_shap_message
 
 log = logging.getLogger(__name__)
@@ -93,3 +97,86 @@ def run_compute(message: dict, state: WorkerState) -> dict:
 @app.task(name=URGENT_TASK, ignore_result=True)
 def compute_shap_task(message: dict) -> None:
     run_compute(message, worker_state())
+
+
+def run_verify(batch: list[dict], state: WorkerState, dispatched_at: float | None = None) -> list[dict]:
+    """Toplu doğrulamanın gövdesi (Celery'den bağımsız; testler doğrudan çağırır). Döner: kayıtlar."""
+    import numpy as np
+
+    from app.tasks.shap_engine import top_reasons
+    from app.tasks.verification import metrics_key
+    from app.core.explanation_metrics import discrepancy
+
+    started = time.time()
+    cfg = state.config.verification
+    msgs = [parse_shap_message(m) for m in batch]
+    good = [m["model_version"] == state.model_version and m["preliminary_shap"] is not None for m in msgs]
+    ok = [m for m, g in zip(msgs, good) if g]
+    bad = [m for m, g in zip(msgs, good) if not g]
+    out = []
+    pipe = state.store.r.pipeline(transaction=True)              # kayıt + sayaç + bildirim birlikte
+    if ok:
+        X = np.vstack([m["x_model"] for m in ok])
+        P = np.vstack([m["preliminary_shap"] for m in ok])
+        t = time.perf_counter()
+        S = state.engine.explain(X)                               # TEK çağrı, bütün toplu iş (spec §4.1)
+        per_item_ms = (time.perf_counter() - t) * 1e3 / len(ok)
+        d = discrepancy(P, S, k=state.config.api.top_k)
+        done_at = time.time()
+        names = state.feature_names
+        for i, m in enumerate(ok):
+            top1_changed = bool(d["top1_changed"][i])
+            rec = {"status": "done", "shap": S[i].astype(np.float32).tobytes(),
+                   "top_reasons": top_reasons(S[i], m["x_model"], names, state.config.api.top_k),
+                   "was_updated": top1_changed and bool(cfg.notify_on_top1_change),
+                   "discrepancy": {"top1_changed": top1_changed,
+                                   "topk_set_changed": bool(d["topk_set_changed"][i]),
+                                   "topk_order_changed": bool(d["topk_order_changed"][i]),
+                                   "cosine": round(float(d["cosine"][i]), 6),
+                                   "kendall_tau": round(float(d["kendall_tau"][i]), 6),
+                                   "rmse": round(float(d["rmse"][i]), 6)},
+                   "preliminary_top1": names[int(np.abs(P[i]).argmax())],
+                   "final_top1": names[int(np.abs(S[i]).argmax())],
+                   "tree_kind": m["tree_kind"], "worker": state.hostname, "batch_size": len(ok),
+                   "enqueued_at": m["enqueued_at"], "dispatched_at": dispatched_at,
+                   "started_at": started, "completed_at": done_at,
+                   "timings_ms": {"verification_lag": round((done_at - m["enqueued_at"]) * 1e3, 3),
+                                  "treeshap_per_item": round(per_item_ms, 4)}}
+            key = state.store.key(m["request_id"])
+            pipe.hset(key, "verification", packb_record(rec))
+            pipe.expire(key, state.store.ttl)
+            mk = metrics_key(state.config, m["tree_kind"])
+            pipe.hincrby(mk, "n_verified", 1)
+            pipe.hincrbyfloat(mk, "sum_cosine", rec["discrepancy"]["cosine"])
+            for c in ("top1_changed", "topk_set_changed", "topk_order_changed"):
+                if rec["discrepancy"][c]:
+                    pipe.hincrby(mk, f"n_{c}", 1)
+            if rec["was_updated"]:                                  # "açıklamanız güncellendi"
+                pipe.xadd(cfg.notification_stream,
+                          {"request_id": m["request_id"], "tree_kind": m["tree_kind"],
+                           "preliminary_top1": rec["preliminary_top1"], "final_top1": rec["final_top1"],
+                           "ts": f"{done_at:.6f}"},
+                          maxlen=cfg.notification_maxlen, approximate=True)
+            out.append(rec)
+    for m in bad:                                                   # sürüm uyuşmazlığı (spec §8)
+        rec = {"status": "failed", "completed_at": time.time(),
+               "error": (f"model_version uyuşmazlığı: mesaj {m['model_version']}, worker {state.model_version}"
+                         if m["model_version"] != state.model_version else "ön açıklama yok")}
+        key = state.store.key(m["request_id"])
+        pipe.hset(key, "verification", packb_record(rec))
+        pipe.expire(key, state.store.ttl)
+        pipe.hincrby(metrics_key(state.config, m["tree_kind"]), "n_failed", 1)
+        out.append(rec)
+        log.error("doğrulama %s: %s", m["request_id"], rec["error"])
+    pipe.execute()
+    return out
+
+
+def packb_record(rec: dict) -> bytes:
+    from app.tasks.serialization import packb
+    return packb(rec)
+
+
+@app.task(name=VERIFY_TASK, ignore_result=True)
+def verify_batch_task(batch: list[dict], dispatched_at: float | None = None) -> None:
+    run_verify(batch, worker_state(), dispatched_at)

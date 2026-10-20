@@ -1,6 +1,10 @@
-"""Adım 15 — Yerel acil kuyruk worker'ları: N ayrı tek-süreçli Celery worker'ı (-P solo).
+"""Adım 15–16 — Yerel worker'lar: her havuz için ayrı tek-süreçli Celery worker'ları (-P solo).
 
-  .venv/bin/python -m app.tasks.workers_local start     # N = config.queues.urgent_workers
+  acil hat       (shap.urgent): config.queues.urgent_workers adet → urgent1..N
+  doğrulama hattı (shap.verify): config.queues.verify_workers adet → verify1..M   (adım 16)
+  Havuzlar ayrı süreçlerdir: doğrulama yükü acil hattın worker'larını işgal etmez (spec §4.1).
+
+  .venv/bin/python -m app.tasks.workers_local start [N_acil] [M_dogrulama]
   .venv/bin/python -m app.tasks.workers_local status
   .venv/bin/python -m app.tasks.workers_local stop
 
@@ -21,17 +25,18 @@ from app.config import Config, load_config
 CODE_DIR = Path(__file__).resolve().parents[2]
 
 
-def worker_command(config: Config, i: int) -> list[str]:
+def worker_command(config: Config, role: str, i: int) -> list[str]:
     celery = Path(sys.executable).with_name("celery")
+    queue = config.queues.urgent_name if role == "urgent" else config.queues.verify_name
     return [str(celery), "-A", "app.tasks.celery_app", "worker",
-            "-Q", config.queues.urgent_name, "-P", config.celery.worker_pool,
+            "-Q", queue, "-P", config.celery.worker_pool,
             "--prefetch-multiplier", str(config.celery.worker_prefetch_multiplier),
-            "-n", f"urgent{i}@%h", "--loglevel=INFO", "--without-gossip", "--without-mingle"]
+            "-n", f"{role}{i}@%h", "--loglevel=INFO", "--without-gossip", "--without-mingle"]
 
 
 def _pidfiles(config: Config) -> list[Path]:
     d = config.path("workers_dir")
-    return sorted(d.glob("urgent*.pid")) if d.exists() else []
+    return sorted(list(d.glob("urgent*.pid")) + list(d.glob("verify*.pid"))) if d.exists() else []
 
 
 def _alive(pid: int) -> bool:
@@ -50,24 +55,30 @@ def status(config: Config) -> list[dict]:
     return out
 
 
-def start(config: Config, n: int | None = None, wait_seconds: float = 30.0) -> list[dict]:
-    n = n or config.queues.urgent_workers
+def start(config: Config, n: int | None = None, m: int | None = None, wait_seconds: float = 30.0) -> list[dict]:
+    """n acil + m doğrulama worker'ı başlatır (varsayılan: config.queues). Çalışanlar yeniden açılmaz."""
+    n = config.queues.urgent_workers if n is None else n
+    m = config.queues.verify_workers if m is None else m
     d = config.path("workers_dir")
     d.mkdir(parents=True, exist_ok=True)
     running = {s["name"] for s in status(config) if s["alive"]}
-    for i in range(1, n + 1):
-        name = f"urgent{i}"
+    names = [("urgent", i) for i in range(1, n + 1)] + [("verify", i) for i in range(1, m + 1)]
+    offsets = {}                                   # log ekleme modunda: yalnızca YENİ satırlarda "ready" ara
+    for role, i in names:
+        name = f"{role}{i}"
         if name in running:
+            offsets[name] = 0
             continue
-        log = open(d / f"{name}.log", "ab")
-        p = subprocess.Popen(worker_command(config, i), cwd=CODE_DIR, stdout=log, stderr=subprocess.STDOUT,
-                             start_new_session=True)
+        logfile = d / f"{name}.log"
+        offsets[name] = logfile.stat().st_size if logfile.exists() else 0
+        log = open(logfile, "ab")
+        p = subprocess.Popen(worker_command(config, role, i), cwd=CODE_DIR, stdout=log,
+                             stderr=subprocess.STDOUT, start_new_session=True)
         (d / f"{name}.pid").write_text(str(p.pid))
     # hazır olana kadar bekle (her worker modeli yükleyip "ready" yazar)
     deadline = time.time() + wait_seconds
     while time.time() < deadline:
-        ready = [b"ready." in (d / f"urgent{i}.log").read_bytes() for i in range(1, n + 1)]
-        if all(ready):
+        if all(b"ready." in (d / f"{r}{i}.log").read_bytes()[offsets[f"{r}{i}"]:] for r, i in names):
             break
         time.sleep(0.3)
     return status(config)
@@ -91,7 +102,8 @@ if __name__ == "__main__":
     cfg = load_config()
     if cmd == "start":
         n = int(sys.argv[2]) if len(sys.argv) > 2 else None
-        for s in start(cfg, n):
+        m = int(sys.argv[3]) if len(sys.argv) > 3 else None
+        for s in start(cfg, n, m):
             print(s)
     elif cmd == "stop":
         stop(cfg)
@@ -100,4 +112,4 @@ if __name__ == "__main__":
         for s in status(cfg) or [{"durum": "çalışan worker yok"}]:
             print(s)
     else:
-        sys.exit("kullanım: python -m app.tasks.workers_local start [N]|status|stop")
+        sys.exit("kullanım: python -m app.tasks.workers_local start [N_acil] [M_dogrulama]|status|stop")

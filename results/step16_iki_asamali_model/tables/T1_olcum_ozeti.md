@@ -1,0 +1,15 @@
+<!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
+**Adım 16 — ölçüm özeti**
+
+| Ölçüm | Değer |
+|---|---|
+| Gelen istek | 3.000 |
+| Ön açıklama sunulan | 1.389 (%46,3) |
+| Doğrulama kaydı yazılan / sevk edilen / doğrulanan | 1.389 / 1.389 / 1.389 |
+| Toplu işler | 500, 500, 389 |
+| Sevkiyattan sonra hepsinin doğrulanması | 2,57 sn |
+| Adım 13 ile satır satır uyum (ana neden) | %100,0 (0 uyuşmazlık) |
+| Canlı kritik tutarsızlık | %24,8 |
+| Bildirim / ana nedeni değişen | 344 / 344 |
+
+*3.000 test başvurusu · 4 acil + 1 doğrulama worker'ı · toplu boyut 500 · Apple M1, 8 GB · model 5b67348379f3*

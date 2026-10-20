@@ -404,6 +404,20 @@ def save_figures(plot_data: dict, report: dict, out_dir) -> list[str]:
     return paths
 
 
+def export_results(plot_data: dict, report: dict) -> None:
+    """Rapor görselleri için ham veri (results/step09_hipotez_testi/data/; görseller generate_reports step09)."""
+    import pandas as pd
+    from benchmark.report_style import step_dirs
+    d = step_dirs("step09_hipotez_testi")["data"]
+    rows = [pd.DataFrame({"group": name, "distance": dist, "cosine": cos})
+            for name, (dist, cos) in plot_data["scatter"].items()]
+    pd.concat(rows).to_csv(d / "step09_random_pairs.csv.gz", index=False, float_format="%.6g")
+    rel, cos, top1, near = plot_data["nn"]
+    pd.DataFrame({"rel_distance": rel, "cosine": cos, "top1_match": top1, "near_boundary": near}).to_csv(
+        d / "step09_local_nn.csv", index=False, float_format="%.6g")
+    (d / "step09_hypothesis_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     config = load_config()
@@ -412,4 +426,5 @@ if __name__ == "__main__":
     report["figures"] = save_figures(plot_data, report, reports_dir / "figures")
     out = reports_dir / "step9_hypothesis_report.json"
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    export_results(plot_data, report)
     log.info("Rapor yazıldı: %s", out)

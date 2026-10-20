@@ -1,0 +1,127 @@
+"""Adım 16 — İki aşamalı açıklama modeli: örnekleme, bekleyen doğrulamalar, sevkiyat, bildirim, sayaçlar.
+
+Akış (spec §4.1, §8.7; K17; kullanıcı kararları adım 16):
+  1. API, ön açıklama SUNDUĞU istekte örnekleme kararını verir (sample_u < verification_rate).
+  2. Seçilen istek için mesaj (tam x_model + gösterilen ön açıklama, K6) bekleyen doğrulamalar
+     SIRALI KÜMESİNE yazılır (skor = zaman). Spec: doğrulama görevleri kuyruğa DOĞRUDAN atılmaz.
+  3. dispatch_once(): en eski kayıtlardan bir toplu iş alır, doğrulama kuyruğuna (shap.verify) tek görev
+     olarak atar, kayıtları kümeden siler. ADIM 16: basit ve KİLİTSİZ; adım 17'de Beat ile periyodik,
+     kilitli, geri basınçlı ve son tarihli sevkiyat bunun yerini alır.
+  4. Doğrulama worker'ı toplu TreeSHAP hesaplar, karşılaştırır, sonucu kayda yazar; ana neden değiştiyse
+     bildirim akışına bir olay ekler; ağaç başına sayaçları artırır — hepsi TEK pipeline'da.
+"""
+import hashlib
+import time
+
+import numpy as np
+
+from app.config import Config
+from app.tasks.serialization import packb, unpackb
+
+_U_DENOM = float(2 ** 64)
+
+
+# ------------------------------------------------------------------ örnekleme
+def sample_u(x_model: np.ndarray, seed: int) -> float:
+    """Başvuru içeriğinden [0, 1) aralığında deterministik bir sayı (kullanıcı kararı, adım 16).
+
+    Aynı başvuru her çalıştırmada aynı sayıyı alır → ölçümler tekrarlanabilir. u < oran kuralı
+    sayesinde düşük oranın örneklemi yüksektekinin alt kümesidir (K17). Süreçler arasında durum yok.
+    """
+    h = hashlib.sha256(int(seed).to_bytes(8, "little", signed=True))
+    h.update(np.ascontiguousarray(x_model, dtype=np.float32).tobytes())
+    return int.from_bytes(h.digest()[:8], "little") / _U_DENOM
+
+
+def is_sampled(x_model: np.ndarray, config: Config) -> bool:
+    v = config.verification
+    if v.strategy != "random":
+        raise NotImplementedError(f"verification.strategy={v.strategy}: adım 22 deney kolu, henüz yok")
+    return sample_u(x_model, v.verification_seed) < v.verification_rate
+
+
+# ------------------------------------------------------------------ sevkiyat (adım 16: basit)
+def pending_count(broker, config: Config) -> int:
+    return int(broker.zcard(config.verification.pending_key))
+
+
+def dispatch_once(broker, celery_app, config: Config, max_items: int | None = None) -> int:
+    """Bekleyen en eski en fazla max_items doğrulamayı tek bir toplu görev olarak sevk eder.
+
+    KİLİTSİZ (adım 16): aynı anda iki sevkiyat çalışırsa aynı kayıt iki kez sevk edilebilir — sonuç yanlış
+    olmaz, yalnızca bir TreeSHAP fazladan hesaplanır (spec §4.1). Adım 17: redis.lock + Beat.
+    Döner: sevk edilen kayıt sayısı.
+    """
+    from app.tasks.celery_app import VERIFY_TASK
+    key = config.verification.pending_key
+    n = max_items or config.queues.verify_batch_size
+    members = broker.zrange(key, 0, n - 1)
+    if not members:
+        return 0
+    batch = [unpackb(m) for m in members]
+    celery_app.send_task(VERIFY_TASK, args=[batch, time.time()], queue=config.queues.verify_name,
+                         retry=config.celery.publish_retry)
+    broker.zrem(key, *members)                       # gönderim başarılıysa sil (kayıp yok)
+    return len(batch)
+
+
+def drain(broker, celery_app, config: Config, max_batches: int = 10 ** 6) -> int:
+    """Küme boşalana kadar dispatch_once (ölçümler ve komut satırı için)."""
+    total = 0
+    for _ in range(max_batches):
+        n = dispatch_once(broker, celery_app, config)
+        if n == 0:
+            break
+        total += n
+    return total
+
+
+# ------------------------------------------------------------------ sayaçlar ve bildirimler
+COUNTERS = ("n_verified", "n_top1_changed", "n_topk_set_changed", "n_topk_order_changed", "n_failed")
+
+
+def metrics_key(config: Config, tree_kind: str) -> str:
+    return config.verification.metrics_key_prefix + tree_kind
+
+
+def read_metrics(broker, config: Config) -> dict:
+    """Ağaç başına canlı tutarsızlık sayaçları (/health ve ölçümler)."""
+    out = {}
+    for kind in ("accept", "reject"):
+        raw = {k.decode(): float(v) for k, v in broker.hgetall(metrics_key(config, kind)).items()}
+        n = raw.get("n_verified", 0.0)
+        out[kind] = {**{c: int(raw.get(c, 0)) for c in COUNTERS},
+                     "critical_discrepancy_rate": round(raw.get("n_top1_changed", 0) / n, 4) if n else None,
+                     "mean_cosine": round(raw.get("sum_cosine", 0) / n, 4) if n else None}
+    return out
+
+
+def read_notifications(broker, config: Config, count: int = 100) -> list[dict]:
+    """En yeni bildirimler (arayüz, adım 24). Olaylar: request_id, tree_kind, ana nedenin eski/yeni hâli."""
+    rows = broker.xrevrange(config.verification.notification_stream, count=count)
+    return [{"id": i.decode(), **{k.decode(): v.decode() for k, v in f.items()}} for i, f in rows]
+
+
+def reset_state(broker, config: Config) -> None:
+    """Ölçümler öncesi: bekleyen doğrulamalar, sayaçlar ve bildirimler temizlenir."""
+    broker.delete(config.verification.pending_key, config.verification.notification_stream,
+                  metrics_key(config, "accept"), metrics_key(config, "reject"))
+
+
+if __name__ == "__main__":
+    import sys
+    from app.config import load_config
+    from app.tasks.celery_app import make_celery
+    from app.tasks.result_store import broker_url, redis_client
+    cfg = load_config()
+    r = redis_client(broker_url(cfg), cfg)
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    if cmd == "once":
+        print("sevk edilen:", dispatch_once(r, make_celery(cfg), cfg))
+    elif cmd == "drain":
+        print("sevk edilen:", drain(r, make_celery(cfg), cfg))
+    elif cmd == "status":
+        print({"bekleyen": pending_count(r, cfg), "dogrulama_kuyrugu": r.llen(cfg.queues.verify_name),
+               "sayaclar": read_metrics(r, cfg), "bildirim": r.xlen(cfg.verification.notification_stream)})
+    else:
+        sys.exit("kullanım: python -m app.tasks.verification once|drain|status")

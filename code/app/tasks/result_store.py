@@ -5,8 +5,8 @@ silinmesi, kullanıcının "pending" açıklamasını hiç alamaması demek; LRU
 
 Kayıt bir Redis hash'idir; her yazar yalnızca KENDİ alanını yazar → oku-değiştir-yaz yarışı yok:
   "request" : API'nin ilk yanıtı (karar, ön açıklama ya da pending)   — API, kuyruğa atmadan ÖNCE yazar
-  "final"   : worker'ın hesapladığı gerçek TreeSHAP sonucu              — worker yazar
-  (adım 16: "verification" alanı)
+  "final"        : acil kuyruktaki worker'ın gerçek TreeSHAP sonucu (sunulamayan istek)  — worker yazar
+  "verification" : doğrulama worker'ının sonucu (ön açıklama sunulan istek, adım 16)    — worker yazar
 Değerler msgpack; SHAP vektörü float32 baytları (serialization.pack_vector).
 
 Dedup önbelleği CACHE Redis'te (allkeys-lru). Kayıp risksizdir; bu yüzden cache Redis'e erişilemezse
@@ -52,14 +52,14 @@ class MemoryResultStore:
 
     def put(self, request_id: str, record: dict) -> None:
         with self._lock:
-            self._data[request_id] = {"request": record, "final": None}
+            self._data[request_id] = {"request": record, "final": None, "verification": None}
             self._data.move_to_end(request_id)
             while len(self._data) > self.max_items:
                 self._data.popitem(last=False)
 
     def set_final(self, request_id: str, final: dict) -> None:
         with self._lock:
-            self._data.setdefault(request_id, {"request": None, "final": None})["final"] = final
+            self._data.setdefault(request_id, {"request": None, "final": None, "verification": None})["final"] = final
 
     def get(self, request_id: str) -> dict | None:
         with self._lock:
@@ -87,8 +87,16 @@ class RedisResultStore:
         pipe.expire(self.key(request_id), self.ttl)           # TTL son yazımdan itibaren
         pipe.execute()
 
-    def put(self, request_id: str, record: dict) -> None:
-        self._write(request_id, "request", record)
+    def put(self, request_id: str, record: dict, pending: tuple | None = None) -> None:
+        """pending=(anahtar, üye, skor): bekleyen doğrulama kaydı AYNI gidiş-dönüşte sıralı kümeye eklenir
+        (adım 16). Kayıt ve doğrulama isteği birlikte yazılır ya da birlikte yazılamaz."""
+        pipe = self.r.pipeline(transaction=True)
+        pipe.hset(self.key(request_id), "request", packb(record))
+        pipe.expire(self.key(request_id), self.ttl)
+        if pending is not None:
+            key, member, score = pending
+            pipe.zadd(key, {member: score})
+        pipe.execute()
 
     def set_final(self, request_id: str, final: dict) -> None:
         self._write(request_id, "final", final)
@@ -97,7 +105,7 @@ class RedisResultStore:
         raw = self.r.hgetall(self.key(request_id))
         if not raw:
             return None
-        out = {"request": None, "final": None}
+        out = {"request": None, "final": None, "verification": None}
         for k, v in raw.items():
             out[k.decode()] = unpackb(v)
         return out

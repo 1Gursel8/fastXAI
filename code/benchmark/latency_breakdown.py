@@ -270,7 +270,7 @@ def main(n: int = 300) -> dict:
 
     # 3–4) 4 worker açık (gerçek TreeSHAP işliyorlar)
     clean()
-    workers_local.start(config, 4)
+    workers_local.start(config, 4, 0)            # adım 15 koşulu: yalnızca acil hat
     time.sleep(1)
     out["scenarios"].append(run(svc, P, 0.0, "4 worker açık · arka arkaya"))
     time.sleep(1)

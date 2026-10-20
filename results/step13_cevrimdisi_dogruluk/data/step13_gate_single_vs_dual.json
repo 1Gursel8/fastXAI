@@ -1,0 +1,108 @@
+{
+  "target": 0.25,
+  "selected_on": "val",
+  "variants": {
+    "single_overall": {
+      "val": {
+        "gate": {
+          "accept": 0.68,
+          "reject": 0.68
+        },
+        "served_rate": 0.4785,
+        "critical_discrepancy": 0.2494,
+        "accept": {
+          "served_rate": 0.4363,
+          "critical_discrepancy": 0.2776
+        },
+        "reject": {
+          "served_rate": 0.5646,
+          "critical_discrepancy": 0.2048
+        }
+      },
+      "test": {
+        "gate": {
+          "accept": 0.68,
+          "reject": 0.68
+        },
+        "served_rate": 0.4796,
+        "critical_discrepancy": 0.2488,
+        "accept": {
+          "served_rate": 0.4409,
+          "critical_discrepancy": 0.2782
+        },
+        "reject": {
+          "served_rate": 0.5589,
+          "critical_discrepancy": 0.2014
+        }
+      }
+    },
+    "single_strict": {
+      "val": {
+        "gate": {
+          "accept": 0.63,
+          "reject": 0.63
+        },
+        "served_rate": 0.4056,
+        "critical_discrepancy": 0.2208,
+        "accept": {
+          "served_rate": 0.3615,
+          "critical_discrepancy": 0.25
+        },
+        "reject": {
+          "served_rate": 0.4957,
+          "critical_discrepancy": 0.1774
+        }
+      },
+      "test": {
+        "gate": {
+          "accept": 0.63,
+          "reject": 0.63
+        },
+        "served_rate": 0.4032,
+        "critical_discrepancy": 0.222,
+        "accept": {
+          "served_rate": 0.3595,
+          "critical_discrepancy": 0.2537
+        },
+        "reject": {
+          "served_rate": 0.4925,
+          "critical_discrepancy": 0.1746
+        }
+      }
+    },
+    "dual": {
+      "val": {
+        "gate": {
+          "accept": 0.63,
+          "reject": 0.75
+        },
+        "served_rate": 0.4576,
+        "critical_discrepancy": 0.2477,
+        "accept": {
+          "served_rate": 0.3615,
+          "critical_discrepancy": 0.25
+        },
+        "reject": {
+          "served_rate": 0.6539,
+          "critical_discrepancy": 0.245
+        }
+      },
+      "test": {
+        "gate": {
+          "accept": 0.63,
+          "reject": 0.75
+        },
+        "served_rate": 0.4547,
+        "critical_discrepancy": 0.2473,
+        "accept": {
+          "served_rate": 0.3595,
+          "critical_discrepancy": 0.2537
+        },
+        "reject": {
+          "served_rate": 0.6495,
+          "critical_discrepancy": 0.2401
+        }
+      }
+    }
+  }
+}

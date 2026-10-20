@@ -1,0 +1,45 @@
+"""Rapor görselleri: Türkçe sayı biçimi, tablo PNG'si ve adım 16 üreticisi (veri varsa)."""
+import pytest
+
+from benchmark import report_style as rs
+
+
+def test_turkish_number_format():
+    assert rs.tr(24.77) == "24,8" and rs.tr(0.718, 3) == "0,718"
+    assert rs.tr_int(1389) == "1.389" and rs.tr_int(3000) == "3.000"
+
+
+def test_axis_ticks_keep_needed_digits():
+    # F6'da bulunan kusur: sabit tek hane 0,25'i "0,2" gösteriyordu
+    assert rs._tick(0.25) == "0,25" and rs._tick(0.75) == "0,75"
+    assert rs._tick(1.0) == "1" and rs._tick(1500) == "1.500" and rs._tick(1.5) == "1,5"
+
+
+def test_table_png_and_md(tmp_path):
+    d = {"tables": tmp_path}
+    paths = rs.table([["Tümü", "1.389", "%24,8"], ["Satır\nikinci", "2", "%1,0"]], ["Grup", "n", "Oran"], d,
+                     "T_deneme", "Deneme tablosu", "not")
+    assert all(p.exists() and p.stat().st_size > 0 for p in paths)
+    md = paths[1].read_text(encoding="utf-8")
+    assert "| Grup | n | Oran |" in md and "Satır ikinci" in md
+
+
+def test_step16_report_regenerates_from_data():
+    data = rs.RESULTS_DIR / "step16_iki_asamali_model" / "data" / "step16_verification.json"
+    if not data.exists():
+        pytest.skip("adım 16 verisi yok (benchmark.verification_check çalıştırılmalı)")
+    from benchmark.generate_reports import step16
+    out = step16()
+    assert len([p for p in out if p.suffix == ".png"]) == 16          # 9 grafik + 7 tablo
+    assert all(p.exists() for p in out)
+
+
+@pytest.mark.parametrize("step,slug,n_png", [("step09", "step09_hipotez_testi", 12), ("step13", "step13_cevrimdisi_dogruluk", 14),
+                                             ("step15", "step15_asenkron_mimari", 14)])
+def test_early_step_reports_regenerate(step, slug, n_png):
+    if not (rs.RESULTS_DIR / slug / "data").exists():
+        pytest.skip(f"{slug} verisi yok")
+    from benchmark.generate_reports import REPORTS
+    out = REPORTS[step]()
+    assert len([p for p in out if p.suffix == ".png"]) == n_png and all(p.exists() for p in out)
+    assert (rs.RESULTS_DIR / slug / "README.md").exists()

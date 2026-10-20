@@ -1,0 +1,216 @@
+{
+  "off": [
+    {
+      "warm_up": false,
+      "service_build_s": 0.35,
+      "warm_up_report": null,
+      "first_requests": [
+        {
+          "wall_ms": 23.498,
+          "send_task_ms": 17.948,
+          "store_put_ms": 3.408
+        },
+        {
+          "wall_ms": 1.646,
+          "send_task_ms": 0.424,
+          "store_put_ms": 0.591
+        },
+        {
+          "wall_ms": 1.099,
+          "send_task_ms": 0.38,
+          "store_put_ms": 0.327
+        },
+        {
+          "wall_ms": 1.097,
+          "send_task_ms": 0.459,
+          "store_put_ms": 0.274
+        },
+        {
+          "wall_ms": 1.021,
+          "send_task_ms": 0.367,
+          "store_put_ms": 0.295
+        }
+      ]
+    },
+    {
+      "warm_up": false,
+      "service_build_s": 0.28,
+      "warm_up_report": null,
+      "first_requests": [
+        {
+          "wall_ms": 16.817,
+          "send_task_ms": 13.484,
+          "store_put_ms": 2.543
+        },
+        {
+          "wall_ms": 1.363,
+          "send_task_ms": 0.456,
+          "store_put_ms": 0.291
+        },
+        {
+          "wall_ms": 1.062,
+          "send_task_ms": 0.399,
+          "store_put_ms": 0.279
+        },
+        {
+          "wall_ms": 1.066,
+          "send_task_ms": 0.475,
+          "store_put_ms": 0.231
+        },
+        {
+          "wall_ms": 0.959,
+          "send_task_ms": 0.368,
+          "store_put_ms": 0.231
+        }
+      ]
+    },
+    {
+      "warm_up": false,
+      "service_build_s": 0.281,
+      "warm_up_report": null,
+      "first_requests": [
+        {
+          "wall_ms": 17.358,
+          "send_task_ms": 13.587,
+          "store_put_ms": 3.031
+        },
+        {
+          "wall_ms": 1.742,
+          "send_task_ms": 0.505,
+          "store_put_ms": 0.482
+        },
+        {
+          "wall_ms": 1.168,
+          "send_task_ms": 0.444,
+          "store_put_ms": 0.259
+        },
+        {
+          "wall_ms": 1.134,
+          "send_task_ms": 0.508,
+          "store_put_ms": 0.256
+        },
+        {
+          "wall_ms": 1.023,
+          "send_task_ms": 0.411,
+          "store_put_ms": 0.247
+        }
+      ]
+    }
+  ],
+  "on": [
+    {
+      "warm_up": true,
+      "service_build_s": 0.297,
+      "warm_up_report": {
+        "broker": true,
+        "queue_declared": true,
+        "celery_backend": true,
+        "cache": null,
+        "seconds": 0.0144
+      },
+      "first_requests": [
+        {
+          "wall_ms": 2.967,
+          "send_task_ms": 1.72,
+          "store_put_ms": 0.351
+        },
+        {
+          "wall_ms": 2.49,
+          "send_task_ms": 0.529,
+          "store_put_ms": 1.357
+        },
+        {
+          "wall_ms": 1.783,
+          "send_task_ms": 1.043,
+          "store_put_ms": 0.258
+        },
+        {
+          "wall_ms": 1.538,
+          "send_task_ms": 0.463,
+          "store_put_ms": 0.636
+        },
+        {
+          "wall_ms": 1.086,
+          "send_task_ms": 0.426,
+          "store_put_ms": 0.222
+        }
+      ]
+    },
+    {
+      "warm_up": true,
+      "service_build_s": 0.292,
+      "warm_up_report": {
+        "broker": true,
+        "queue_declared": true,
+        "celery_backend": true,
+        "cache": null,
+        "seconds": 0.0126
+      },
+      "first_requests": [
+        {
+          "wall_ms": 3.62,
+          "send_task_ms": 1.481,
+          "store_put_ms": 1.399
+        },
+        {
+          "wall_ms": 1.494,
+          "send_task_ms": 0.846,
+          "store_put_ms": 0.176
+        },
+        {
+          "wall_ms": 2.753,
+          "send_task_ms": 2.186,
+          "store_put_ms": 0.196
+        },
+        {
+          "wall_ms": 1.925,
+          "send_task_ms": 1.348,
+          "store_put_ms": 0.194
+        },
+        {
+          "wall_ms": 1.248,
+          "send_task_ms": 0.696,
+          "store_put_ms": 0.182
+        }
+      ]
+    },
+    {
+      "warm_up": true,
+      "service_build_s": 0.284,
+      "warm_up_report": {
+        "broker": true,
+        "queue_declared": true,
+        "celery_backend": true,
+        "cache": null,
+        "seconds": 0.0145
+      },
+      "first_requests": [
+        {
+          "wall_ms": 3.8,
+          "send_task_ms": 2.026,
+          "store_put_ms": 1.02
+        },
+        {
+          "wall_ms": 1.525,
+          "send_task_ms": 0.779,
+          "store_put_ms": 0.266
+        },
+        {
+          "wall_ms": 1.133,
+          "send_task_ms": 0.456,
+          "store_put_ms": 0.236
+        },
+        {
+          "wall_ms": 1.217,
+          "send_task_ms": 0.39,
+          "store_put_ms": 0.448
+        },
+        {
+          "wall_ms": 1.108,
+          "send_task_ms": 0.373,
+          "store_put_ms": 0.373
+        }
+      ]
+    }
+  ]
+}
