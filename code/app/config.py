@@ -57,6 +57,20 @@ class Config(Section):
         return threshold_real ** 2
 
 
+def write_variant(config: Config, path: str | os.PathLike) -> Path:
+    """config'in (bellekte değiştirilmiş) hâlini YAML olarak yazar; paths mutlak yapılır.
+
+    Alt süreçlere (worker, Beat) değiştirilmiş parametreler FASTXAI_CONFIG ile verilirken kullanılır
+    (ör. adım 17 ölçümünde kısaltılmış sevkiyat aralığı ve son tarih). Asıl config.yaml değişmez.
+    """
+    data = config.to_dict()
+    data.pop("config_dir", None)
+    data["paths"] = {k: str(config.path(k)) for k in data["paths"]}
+    path = Path(path)
+    path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    return path
+
+
 def load_config(path: str | os.PathLike | None = None) -> Config:
     path = Path(path or os.environ.get("FASTXAI_CONFIG", DEFAULT_CONFIG_PATH)).resolve()
     with open(path, encoding="utf-8") as f:

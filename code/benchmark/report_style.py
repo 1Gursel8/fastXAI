@@ -68,6 +68,21 @@ def tr_axis(ax, axis: str = "y", digits: int | None = None, suffix: str = "") ->
     (ax.yaxis if axis == "y" else ax.xaxis).set_major_formatter(fmt)
 
 
+def git_info() -> tuple:
+    """(kısa commit, code/ altında commit'lenmemiş değişiklik var mı) — ölçüm koşullarına yazılır.
+
+    git, depo kökünde (-C) çalıştırılır: betikler code/ içinden çağrıldığında "-- code" yolu code/code'u
+    arıyor ve değişiklik olsa da boş dönüyordu (adım 17'de bulunan hata; adım 16 betiğinde de vardı).
+    """
+    import subprocess
+    try:
+        run = lambda *a: subprocess.run(["git", "-C", str(REPO_ROOT), *a], capture_output=True,  # noqa: E731
+                                        text=True, check=True).stdout.strip()
+        return run("rev-parse", "--short", "HEAD"), bool(run("status", "--porcelain", "--", "code"))
+    except Exception:
+        return None, None
+
+
 def step_dirs(step_slug: str) -> dict:
     base = RESULTS_DIR / step_slug
     out = {"base": base, "figures": base / "figures", "tables": base / "tables", "data": base / "data"}
@@ -113,9 +128,12 @@ def table_png(rows: list[list], header: list[str], path: Path, title: str, note:
     fig_w = max(6.0, 1.15 * total_w)
     line_h = 0.36
     max_lines = [max(str(c).count("\n") + 1 for c in r) for r in rows]
-    fig_h = 0.9 + line_h * (1.3 + sum(max_lines)) + (0.35 if note else 0)
+    if note:                                            # uzun not sayfadan taşmasın (adım 17'de bulundu)
+        note = wrap(note, fig_w, 7.5)
+    note_h = (0.22 + 0.14 * (note.count("\n") + 1)) if note else 0
+    fig_h = 0.9 + line_h * (1.3 + sum(max_lines)) + note_h
     fig = plt.figure(figsize=(fig_w, fig_h))
-    ax = fig.add_axes([0.01, 0.02 + (0.35 / fig_h if note else 0), 0.98, 1 - (0.75 / fig_h) - (0.35 / fig_h if note else 0)])
+    ax = fig.add_axes([0.01, 0.02 + note_h / fig_h, 0.98, 1 - (0.75 / fig_h) - note_h / fig_h])
     ax.axis("off")
     align = align or (["left"] + ["right"] * (n_cols - 1))
     xs, x = [], 0.0
@@ -145,7 +163,7 @@ def table_png(rows: list[list], header: list[str], path: Path, title: str, note:
         ax.plot([0, 1], [y, y], color=GRID, lw=0.7, transform=ax.transAxes, clip_on=False)
     fig.text(0.01, 1 - 0.18 / fig_h, title, ha="left", va="top", fontsize=11.5, fontweight="bold", color=TEXT)
     if note:
-        fig.text(0.01, 0.02, note, ha="left", va="bottom", fontsize=7.5, color=TEXT_2, wrap=True)
+        fig.text(0.01, 0.06 / fig_h, note, ha="left", va="bottom", fontsize=7.5, color=TEXT_2, linespacing=1.3)
     fig.savefig(path, dpi=200)
     plt.close(fig)
     return path

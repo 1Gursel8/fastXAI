@@ -1,0 +1,703 @@
+{
+  "conditions": {
+    "machine": "arm64 / Darwin (Apple M1, 8 GB)",
+    "date": "2026-10-20 04:32",
+    "quick_profile": false,
+    "profile": [
+      {
+        "phase": "durgun",
+        "seconds": 15,
+        "rate_per_s": 100
+      },
+      {
+        "phase": "tepe",
+        "seconds": 20,
+        "rate_per_s": 700
+      },
+      {
+        "phase": "durgun",
+        "seconds": 15,
+        "rate_per_s": 100
+      },
+      {
+        "phase": "tepe",
+        "seconds": 20,
+        "rate_per_s": 700
+      },
+      {
+        "phase": "durgun",
+        "seconds": 20,
+        "rate_per_s": 100
+      }
+    ],
+    "n_requests_per_condition": 33000,
+    "arrival": "deterministik, dilim içinde eşit aralıklı; tek istemci, süreç içi servis (HTTP yok)",
+    "urgent_workers": 1,
+    "verify_workers": 1,
+    "dispatch_worker": 1,
+    "beat": 1,
+    "dispatch_interval_seconds_measured": 1,
+    "dispatch_interval_seconds_system": 5,
+    "max_verification_delay_seconds_measured": 15,
+    "max_verification_delay_seconds_system": 86400,
+    "urgent_depth_threshold_system": 20,
+    "verify_batch_size": 500,
+    "verify_queue_max_batches": 2,
+    "dedup": false,
+    "snapshot_seconds": 0.25,
+    "lock_experiment": {
+      "trials": 20,
+      "dispatchers": 4,
+      "pending": 2000,
+      "send": "gerçek Celery gönderimi, dinlenmeyen atılabilir kuyruğa"
+    },
+    "run_order": [
+      "dogrulama_kapali",
+      "geri_basinc_acik",
+      "geri_basinc_kapali",
+      "geri_basinc_kapali",
+      "geri_basinc_acik",
+      "dogrulama_kapali"
+    ],
+    "model_version": "5b67348379f3",
+    "git_commit": "1059546",
+    "git_uncommitted_changes": true,
+    "runs": [
+      {
+        "run": 0,
+        "condition": "dogrulama_kapali",
+        "verification_rate": 0.0,
+        "urgent_depth_threshold": 20,
+        "load_seconds": 89.99,
+        "all_finished": true,
+        "processes": [
+          "beat",
+          "dispatch1",
+          "urgent1",
+          "verify1"
+        ]
+      },
+      {
+        "run": 1,
+        "condition": "geri_basinc_acik",
+        "verification_rate": 1.0,
+        "urgent_depth_threshold": 20,
+        "load_seconds": 89.99,
+        "all_finished": true,
+        "processes": [
+          "beat",
+          "dispatch1",
+          "urgent1",
+          "verify1"
+        ]
+      },
+      {
+        "run": 2,
+        "condition": "geri_basinc_kapali",
+        "verification_rate": 1.0,
+        "urgent_depth_threshold": 1000000000,
+        "load_seconds": 89.99,
+        "all_finished": true,
+        "processes": [
+          "beat",
+          "dispatch1",
+          "urgent1",
+          "verify1"
+        ]
+      },
+      {
+        "run": 3,
+        "condition": "geri_basinc_kapali",
+        "verification_rate": 1.0,
+        "urgent_depth_threshold": 1000000000,
+        "load_seconds": 90.01,
+        "all_finished": true,
+        "processes": [
+          "beat",
+          "dispatch1",
+          "urgent1",
+          "verify1"
+        ]
+      },
+      {
+        "run": 4,
+        "condition": "geri_basinc_acik",
+        "verification_rate": 1.0,
+        "urgent_depth_threshold": 20,
+        "load_seconds": 89.99,
+        "all_finished": true,
+        "processes": [
+          "beat",
+          "dispatch1",
+          "urgent1",
+          "verify1"
+        ]
+      },
+      {
+        "run": 5,
+        "condition": "dogrulama_kapali",
+        "verification_rate": 0.0,
+        "urgent_depth_threshold": 20,
+        "load_seconds": 89.94,
+        "all_finished": true,
+        "processes": [
+          "beat",
+          "dispatch1",
+          "urgent1",
+          "verify1"
+        ]
+      }
+    ],
+    "summary_recomputed_at": "2026-10-20 08:30",
+    "git_note": "Düzeltildi (adım 17 incelemesi): ölçüm betiği bu alanı yanlışlıkla false yazmıştı (git, code/ içinden '-- code' yoluyla çağrılıyordu). Ölçüm, adım 17 kodu henüz commit'lenmemişken (commit 1059546 üzerine) yapıldı.",
+    "scenario": "aşırı yük senaryosu — ilk adım 17 ölçümü. Yalnızca son tarih güvencesinin kanıtı olarak raporlanır. Koşul karşılaştırmasında kullanılmaz: tepede acil hatta gelen iş (~382/sn) tek worker kapasitesini (~300/sn) aşıyor; ölçüm son tarihi (15 sn) aşırı yükten kısa; 3.–4. koşumlarda dış arka plan yükü ~%43 sistem CPU (ilk koşumlarda ~%10); istemci bazı koşumlarda takvimin ~1 sn gerisinde."
+  },
+  "by_condition": {
+    "dogrulama_kapali": {
+      "requests": 66000,
+      "served_share": 0.4552,
+      "first_response_ms": {
+        "all": {
+          "n": 66000,
+          "p50": 1.175,
+          "p95": 1.892,
+          "p99": 3.243,
+          "max": 91.752,
+          "mean": 1.24
+        },
+        "durgun": {
+          "n": 10000,
+          "p50": 1.463,
+          "p95": 2.269,
+          "p99": 6.517,
+          "max": 26.145,
+          "mean": 1.562
+        },
+        "tepe": {
+          "n": 56000,
+          "p50": 1.157,
+          "p95": 1.788,
+          "p99": 2.341,
+          "max": 91.752,
+          "mean": 1.182
+        }
+      },
+      "urgent_ready_ms": {
+        "all": {
+          "n": 35958,
+          "p50": 4579.958,
+          "p95": 11066.5,
+          "p99": 12045.262,
+          "max": 12449.196,
+          "mean": 4795.536
+        },
+        "durgun": {
+          "n": 5414,
+          "p50": 9.479,
+          "p95": 10118.515,
+          "p99": 11736.088,
+          "max": 12446.806,
+          "mean": 2547.802
+        },
+        "tepe": {
+          "n": 30544,
+          "p50": 5036.053,
+          "p95": 11124.553,
+          "p99": 12069.409,
+          "max": 12449.196,
+          "mean": 5193.953
+        }
+      },
+      "urgent_queue_wait_ms": {
+        "n": 35958,
+        "p50": 4577.129,
+        "p95": 11063.27,
+        "p99": 12041.945,
+        "max": 12446.227,
+        "mean": 4792.289
+      },
+      "urgent_treeshap_ms": {
+        "n": 35958,
+        "p50": 2.209,
+        "p95": 2.699,
+        "p99": 3.76,
+        "max": 19.808,
+        "mean": 2.328
+      },
+      "max_urgent_depth": 3128,
+      "max_pending": 0,
+      "achieved_rate": {
+        "durgun": 100.1,
+        "tepe": 699.7
+      },
+      "lateness_ms": {
+        "all": {
+          "n": 66000,
+          "p50": 0.225,
+          "p95": 25.62,
+          "p99": 55.252,
+          "max": 101.119,
+          "mean": 3.984
+        },
+        "tepe": {
+          "n": 56000,
+          "p50": 0.203,
+          "p95": 27.112,
+          "p99": 58.558,
+          "max": 101.119,
+          "mean": 4.571
+        }
+      },
+      "ticks": {
+        "n": 183,
+        "backpressure_ticks": 128,
+        "overdue_records": 0,
+        "overdue_tasks": 0,
+        "fresh_records": 0,
+        "fresh_tasks": 0,
+        "lock_skipped": 0,
+        "interval_s": {
+          "n": 181,
+          "p50": 1.0,
+          "p95": 1.001,
+          "p99": 1.007,
+          "max": 1.01,
+          "mean": 1.0
+        },
+        "duration_ms": {
+          "n": 183,
+          "p50": 1.491,
+          "p95": 2.051,
+          "p99": 2.467,
+          "max": 9.993,
+          "mean": 1.573
+        }
+      },
+      "cpu_mean_percent": {
+        "total": 30.2,
+        "beat": 0.6,
+        "dispatch1": 0.2,
+        "urgent1": 59.9,
+        "verify1": 0.0,
+        "api_istemci": 39.5
+      },
+      "cpu_other_mean_percent": 17.6
+    },
+    "geri_basinc_acik": {
+      "requests": 66000,
+      "served_share": 0.4552,
+      "first_response_ms": {
+        "all": {
+          "n": 66000,
+          "p50": 1.139,
+          "p95": 2.183,
+          "p99": 6.349,
+          "max": 134.909,
+          "mean": 1.349
+        },
+        "durgun": {
+          "n": 10000,
+          "p50": 1.487,
+          "p95": 4.069,
+          "p99": 11.349,
+          "max": 85.179,
+          "mean": 1.902
+        },
+        "tepe": {
+          "n": 56000,
+          "p50": 1.108,
+          "p95": 1.9,
+          "p99": 4.828,
+          "max": 134.909,
+          "mean": 1.25
+        }
+      },
+      "urgent_ready_ms": {
+        "all": {
+          "n": 35958,
+          "p50": 6275.862,
+          "p95": 19964.336,
+          "p99": 21268.898,
+          "max": 21701.104,
+          "mean": 7514.688
+        },
+        "durgun": {
+          "n": 5414,
+          "p50": 3190.471,
+          "p95": 18730.897,
+          "p99": 21669.171,
+          "max": 21701.104,
+          "mean": 5869.707
+        },
+        "tepe": {
+          "n": 30544,
+          "p50": 6445.028,
+          "p95": 19989.518,
+          "p99": 21240.337,
+          "max": 21651.076,
+          "mean": 7806.265
+        }
+      },
+      "urgent_queue_wait_ms": {
+        "n": 35958,
+        "p50": 6272.783,
+        "p95": 19960.504,
+        "p99": 21265.564,
+        "max": 21697.555,
+        "mean": 7511.163
+      },
+      "urgent_treeshap_ms": {
+        "n": 35958,
+        "p50": 2.372,
+        "p95": 3.045,
+        "p99": 6.608,
+        "max": 133.395,
+        "mean": 2.523
+      },
+      "max_urgent_depth": 4867,
+      "max_pending": 5755,
+      "achieved_rate": {
+        "durgun": 102.2,
+        "tepe": 681.0
+      },
+      "lateness_ms": {
+        "all": {
+          "n": 66000,
+          "p50": 0.827,
+          "p95": 2591.186,
+          "p99": 2878.759,
+          "max": 2912.979,
+          "mean": 475.43
+        },
+        "tepe": {
+          "n": 56000,
+          "p50": 0.775,
+          "p95": 2643.609,
+          "p99": 2883.785,
+          "max": 2912.979,
+          "mean": 557.837
+        }
+      },
+      "verification": {
+        "verified": 30042,
+        "not_verified": 0,
+        "lag_s": {
+          "n": 30042,
+          "p50": 16.02,
+          "p95": 16.645,
+          "p99": 16.776,
+          "max": 16.899,
+          "mean": 14.728
+        },
+        "dispatch_wait_s": {
+          "n": 30042,
+          "p50": 15.376,
+          "p95": 15.941,
+          "p99": 15.992,
+          "max": 16.101,
+          "mean": 13.977
+        },
+        "within_deadline_share": 0.155,
+        "overdue_dispatched_share": 0.8063,
+        "mean_batch_size": 312.6
+      },
+      "ticks": {
+        "n": 192,
+        "backpressure_ticks": 141,
+        "overdue_records": 24215,
+        "overdue_tasks": 99,
+        "fresh_records": 5827,
+        "fresh_tasks": 50,
+        "lock_skipped": 0,
+        "interval_s": {
+          "n": 190,
+          "p50": 1.0,
+          "p95": 1.008,
+          "p99": 1.021,
+          "max": 1.059,
+          "mean": 1.0
+        },
+        "duration_ms": {
+          "n": 192,
+          "p50": 5.626,
+          "p95": 23.915,
+          "p99": 48.334,
+          "max": 127.908,
+          "mean": 9.927
+        }
+      },
+      "cpu_mean_percent": {
+        "total": 44.4,
+        "beat": 0.6,
+        "dispatch1": 0.6,
+        "urgent1": 61.0,
+        "verify1": 31.2,
+        "api_istemci": 37.6
+      },
+      "cpu_other_mean_percent": 28.0
+    },
+    "geri_basinc_kapali": {
+      "requests": 66000,
+      "served_share": 0.4552,
+      "first_response_ms": {
+        "all": {
+          "n": 66000,
+          "p50": 1.429,
+          "p95": 2.875,
+          "p99": 7.884,
+          "max": 58.118,
+          "mean": 1.66
+        },
+        "durgun": {
+          "n": 10000,
+          "p50": 1.629,
+          "p95": 4.38,
+          "p99": 10.723,
+          "max": 58.118,
+          "mean": 1.991
+        },
+        "tepe": {
+          "n": 56000,
+          "p50": 1.404,
+          "p95": 2.729,
+          "p99": 6.705,
+          "max": 51.724,
+          "mean": 1.601
+        }
+      },
+      "urgent_ready_ms": {
+        "all": {
+          "n": 35958,
+          "p50": 9253.423,
+          "p95": 19713.46,
+          "p99": 22296.366,
+          "max": 22723.758,
+          "mean": 9284.939
+        },
+        "durgun": {
+          "n": 5414,
+          "p50": 8391.178,
+          "p95": 21517.272,
+          "p99": 22698.45,
+          "max": 22723.758,
+          "mean": 8051.187
+        },
+        "tepe": {
+          "n": 30544,
+          "p50": 9355.227,
+          "p95": 19442.213,
+          "p99": 22056.518,
+          "max": 22560.561,
+          "mean": 9503.625
+        }
+      },
+      "urgent_queue_wait_ms": {
+        "n": 35958,
+        "p50": 9248.464,
+        "p95": 19708.893,
+        "p99": 22293.113,
+        "max": 22720.914,
+        "mean": 9281.047
+      },
+      "urgent_treeshap_ms": {
+        "n": 35958,
+        "p50": 2.457,
+        "p95": 3.366,
+        "p99": 8.288,
+        "max": 49.79,
+        "mean": 2.659
+      },
+      "max_urgent_depth": 5249,
+      "max_pending": 351,
+      "achieved_rate": {
+        "durgun": 112.3,
+        "tepe": 617.4
+      },
+      "lateness_ms": {
+        "all": {
+          "n": 66000,
+          "p50": 1003.866,
+          "p95": 3345.574,
+          "p99": 3448.48,
+          "max": 3500.121,
+          "mean": 1274.67
+        },
+        "tepe": {
+          "n": 56000,
+          "p50": 1288.636,
+          "p95": 3364.356,
+          "p99": 3452.062,
+          "max": 3500.121,
+          "mean": 1471.571
+        }
+      },
+      "verification": {
+        "verified": 30042,
+        "not_verified": 0,
+        "lag_s": {
+          "n": 30042,
+          "p50": 1.047,
+          "p95": 1.599,
+          "p99": 1.734,
+          "max": 2.004,
+          "mean": 1.049
+        },
+        "dispatch_wait_s": {
+          "n": 30042,
+          "p50": 0.483,
+          "p95": 0.948,
+          "p99": 0.992,
+          "max": 1.053,
+          "mean": 0.49
+        },
+        "within_deadline_share": 1.0,
+        "overdue_dispatched_share": 0.0,
+        "mean_batch_size": 254.0
+      },
+      "ticks": {
+        "n": 194,
+        "backpressure_ticks": 0,
+        "overdue_records": 0,
+        "overdue_tasks": 0,
+        "fresh_records": 30042,
+        "fresh_tasks": 182,
+        "lock_skipped": 0,
+        "interval_s": {
+          "n": 192,
+          "p50": 1.0,
+          "p95": 1.005,
+          "p99": 1.039,
+          "max": 1.044,
+          "mean": 1.0
+        },
+        "duration_ms": {
+          "n": 194,
+          "p50": 9.137,
+          "p95": 23.903,
+          "p99": 55.344,
+          "max": 81.565,
+          "mean": 10.585
+        }
+      },
+      "cpu_mean_percent": {
+        "total": 53.1,
+        "beat": 0.6,
+        "dispatch1": 0.6,
+        "urgent1": 64.3,
+        "verify1": 32.9,
+        "api_istemci": 40.1
+      },
+      "cpu_other_mean_percent": 35.8
+    }
+  },
+  "by_run": [
+    {
+      "run": 0,
+      "condition": "dogrulama_kapali",
+      "first_response_p50": 1.111,
+      "first_response_p99": 2.18,
+      "urgent_ready_tepe_p50": 4049.79,
+      "urgent_ready_tepe_p95": 7045.117,
+      "urgent_treeshap_p50": 2.099,
+      "valid": null,
+      "other_cpu_mean": 10.2,
+      "max_urgent_depth": 2193,
+      "lateness_mean_ms": 1.2,
+      "lateness_p95_ms": 3.511,
+      "verification_lag_p50": null
+    },
+    {
+      "run": 1,
+      "condition": "geri_basinc_acik",
+      "first_response_p50": 1.069,
+      "first_response_p99": 4.046,
+      "urgent_ready_tepe_p50": 3676.641,
+      "urgent_ready_tepe_p95": 9305.774,
+      "urgent_treeshap_p50": 2.11,
+      "valid": null,
+      "other_cpu_mean": 11.8,
+      "max_urgent_depth": 2212,
+      "lateness_mean_ms": 18.3,
+      "lateness_p95_ms": 221.087,
+      "verification_lag_p50": 15.886
+    },
+    {
+      "run": 2,
+      "condition": "geri_basinc_kapali",
+      "first_response_p50": 1.491,
+      "first_response_p99": 6.561,
+      "urgent_ready_tepe_p50": 6609.968,
+      "urgent_ready_tepe_p95": 12301.506,
+      "urgent_treeshap_p50": 2.388,
+      "valid": null,
+      "other_cpu_mean": 27.9,
+      "max_urgent_depth": 3232,
+      "lateness_mean_ms": 1124.9,
+      "lateness_p95_ms": 2464.971,
+      "verification_lag_p50": 0.995
+    },
+    {
+      "run": 3,
+      "condition": "geri_basinc_kapali",
+      "first_response_p50": 1.388,
+      "first_response_p99": 8.683,
+      "urgent_ready_tepe_p50": 13203.516,
+      "urgent_ready_tepe_p95": 21134.88,
+      "urgent_treeshap_p50": 2.569,
+      "valid": null,
+      "other_cpu_mean": 42.9,
+      "max_urgent_depth": 5249,
+      "lateness_mean_ms": 1424.5,
+      "lateness_p95_ms": 3404.64,
+      "verification_lag_p50": 1.101
+    },
+    {
+      "run": 4,
+      "condition": "geri_basinc_acik",
+      "first_response_p50": 1.317,
+      "first_response_p99": 9.0,
+      "urgent_ready_tepe_p50": 11689.117,
+      "urgent_ready_tepe_p95": 20942.143,
+      "urgent_treeshap_p50": 2.58,
+      "valid": null,
+      "other_cpu_mean": 43.1,
+      "max_urgent_depth": 4867,
+      "lateness_mean_ms": 932.5,
+      "lateness_p95_ms": 2824.462,
+      "verification_lag_p50": 16.136
+    },
+    {
+      "run": 5,
+      "condition": "dogrulama_kapali",
+      "first_response_p50": 1.302,
+      "first_response_p99": 5.008,
+      "urgent_ready_tepe_p50": 6702.637,
+      "urgent_ready_tepe_p95": 11566.711,
+      "urgent_treeshap_p50": 2.394,
+      "valid": null,
+      "other_cpu_mean": 25.1,
+      "max_urgent_depth": 3128,
+      "lateness_mean_ms": 6.8,
+      "lateness_p95_ms": 29.838,
+      "verification_lag_p50": null
+    }
+  ],
+  "lock": {
+    "kilitsiz": {
+      "trials": 20,
+      "trials_with_duplicates": 20,
+      "duplicates_mean": 6000.0,
+      "duplicates_max": 6000,
+      "all_records_dispatched": true,
+      "exactly_once": false
+    },
+    "kilitli": {
+      "trials": 20,
+      "trials_with_duplicates": 0,
+      "duplicates_mean": 0.0,
+      "duplicates_max": 0,
+      "all_records_dispatched": true,
+      "exactly_once": true
+    }
+  }
+}

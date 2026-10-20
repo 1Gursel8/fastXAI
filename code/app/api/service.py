@@ -345,8 +345,13 @@ class ExplainService:
             warn = ratio is not None and ratio >= self.config.redis.broker_memory_warn_ratio
             if warn:
                 log.warning("broker Redis belleği %%%.0f dolu", ratio * 100)
-            from app.tasks.verification import pending_count, read_metrics
-            verification = {"pending": pending_count(r, self.config),
+            from app.tasks.verification import pending_count, read_metrics, read_ticks
+            last = read_ticks(r, self.config, count=1)
+            dispatch = None if not last else {           # adım 17: son sevkiyat turu (Beat çalışıyor mu?)
+                "last_tick_age_seconds": round(time.time() - last[0]["ts"], 2),
+                "interval_seconds": self.config.queues.dispatch_interval_seconds,
+                **{k: int(last[0][k]) for k in ("overdue", "fresh", "backpressure", "urgent_depth", "pending_after")}}
+            verification = {"pending": pending_count(r, self.config), "dispatch": dispatch,
                             "verify_queue_depth": int(r.llen(self.config.queues.verify_name)),
                             "notifications": int(r.xlen(self.config.verification.notification_stream)),
                             "verification_rate": self.config.verification.verification_rate,

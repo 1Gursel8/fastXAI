@@ -1,6 +1,7 @@
 """Adım 16 — İki aşamalı modelin uçtan uca ölçümü (gerçek Redis + gerçek worker'lar).
 
-Önce:  python -m app.tasks.redis_local start  ve  python -m app.tasks.workers_local start   (4 acil + 1 doğrulama)
+Önce:  python -m app.tasks.redis_local start  ve  python -m app.tasks.workers_local start --no-dispatch
+       (4 acil + 1 doğrulama; adım 16 koşulu: sevkiyat ELLE — adım 17'nin Beat'i açıksa betik durur)
 Çalıştırma: .venv/bin/python -m benchmark.verification_check
 
 Ölçülenler:
@@ -22,7 +23,6 @@ gecikmesi" burada sevkiyatın ne zaman yapıldığına bağlıdır ve sistemin b
 import json
 import logging
 import platform
-import subprocess
 import time
 
 import numpy as np
@@ -135,7 +135,9 @@ def main(n: int = 3000) -> dict:
         raise SystemExit("Redis çalışmıyor: python -m app.tasks.redis_local start")
     alive = [w["name"] for w in workers_local.status(config) if w["alive"]]
     if not any(a.startswith("verify") for a in alive) or not any(a.startswith("urgent") for a in alive):
-        raise SystemExit("acil ve doğrulama worker'ları gerekli: python -m app.tasks.workers_local start")
+        raise SystemExit("acil ve doğrulama worker'ları gerekli: python -m app.tasks.workers_local start --no-dispatch")
+    if any(a in ("beat", "dispatch1") for a in alive):
+        raise SystemExit("adım 16 ölçümü elle sevkiyatla yapılır; Beat açık: workers_local stop, sonra start --no-dispatch")
     config.redis.dedup_enabled = False
     svc = build_service(config)
     broker = svc.store.r
@@ -226,12 +228,8 @@ def main(n: int = 3000) -> dict:
                                "unverified_wrong_top1_share_of_served": round(float(R[R.sample_u >= rate].top1_changed.sum()) / len(R), 4)}
     live = read_metrics(broker, config)
     notifications = int(broker.xlen(config.verification.notification_stream))
-    try:
-        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-        dirty = bool(subprocess.run(["git", "status", "--porcelain", "--", "code"], capture_output=True,
-                                    text=True).stdout.strip())
-    except Exception:
-        commit, dirty = None, None
+    from benchmark.report_style import git_info
+    commit, dirty = git_info()
 
     report = {
         "conditions": {"machine": f"{platform.machine()} / {platform.system()} (Apple M1, 8 GB)",

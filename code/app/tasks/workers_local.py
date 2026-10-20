@@ -1,10 +1,14 @@
-"""Adım 15–16 — Yerel worker'lar: her havuz için ayrı tek-süreçli Celery worker'ları (-P solo).
+"""Adım 15–17 — Yerel worker'lar: her havuz için ayrı tek-süreçli Celery worker'ları (-P solo) ve Beat.
 
-  acil hat       (shap.urgent): config.queues.urgent_workers adet → urgent1..N
-  doğrulama hattı (shap.verify): config.queues.verify_workers adet → verify1..M   (adım 16)
-  Havuzlar ayrı süreçlerdir: doğrulama yükü acil hattın worker'larını işgal etmez (spec §4.1).
+  acil hat       (shap.urgent)  : config.queues.urgent_workers adet → urgent1..N
+  doğrulama hattı (shap.verify)  : config.queues.verify_workers adet → verify1..M   (adım 16)
+  sevkiyat       (shap.dispatch): 1 hafif worker → dispatch1, modeli yüklemez       (adım 17)
+  Beat                          : 1 süreç → beat; periyodik sevkiyat görevini atar (adım 17)
+  Havuzlar ayrı süreçlerdir: doğrulama yükü acil hattın worker'larını işgal etmez (spec §4.1). CPU ise
+  bu makinede ORTAK; geri basınç bu yüzden var.
 
-  .venv/bin/python -m app.tasks.workers_local start [N_acil] [M_dogrulama]
+  .venv/bin/python -m app.tasks.workers_local start [N_acil] [M_dogrulama] [--no-dispatch]
+      --no-dispatch: sevkiyat worker'ı ve Beat açılmaz (adım 16 ölçümü elle drain ile yeniden üretilirken)
   .venv/bin/python -m app.tasks.workers_local status
   .venv/bin/python -m app.tasks.workers_local stop
 
@@ -25,9 +29,16 @@ from app.config import Config, load_config
 CODE_DIR = Path(__file__).resolve().parents[2]
 
 
+ROLES = ("urgent", "verify", "dispatch", "beat")
+
+
 def worker_command(config: Config, role: str, i: int) -> list[str]:
     celery = Path(sys.executable).with_name("celery")
-    queue = config.queues.urgent_name if role == "urgent" else config.queues.verify_name
+    if role == "beat":
+        return [str(celery), "-A", "app.tasks.celery_app", "beat", "--loglevel=INFO",
+                "--schedule", str(config.path("workers_dir") / config.celery.beat_schedule_file), "--pidfile="]
+    queue = {"urgent": config.queues.urgent_name, "verify": config.queues.verify_name,
+             "dispatch": config.queues.dispatch_name}[role]
     return [str(celery), "-A", "app.tasks.celery_app", "worker",
             "-Q", queue, "-P", config.celery.worker_pool,
             "--prefetch-multiplier", str(config.celery.worker_prefetch_multiplier),
@@ -36,7 +47,7 @@ def worker_command(config: Config, role: str, i: int) -> list[str]:
 
 def _pidfiles(config: Config) -> list[Path]:
     d = config.path("workers_dir")
-    return sorted(list(d.glob("urgent*.pid")) + list(d.glob("verify*.pid"))) if d.exists() else []
+    return sorted(p for r in ROLES for p in d.glob(f"{r}*.pid")) if d.exists() else []
 
 
 def _alive(pid: int) -> bool:
@@ -55,30 +66,45 @@ def status(config: Config) -> list[dict]:
     return out
 
 
-def start(config: Config, n: int | None = None, m: int | None = None, wait_seconds: float = 30.0) -> list[dict]:
-    """n acil + m doğrulama worker'ı başlatır (varsayılan: config.queues). Çalışanlar yeniden açılmaz."""
+def _ready_marker(role: str) -> bytes:
+    return b"beat: Starting" if role == "beat" else b"ready."
+
+
+def start(config: Config, n: int | None = None, m: int | None = None, wait_seconds: float = 30.0,
+          dispatcher: bool = True, extra_env: dict | None = None) -> list[dict]:
+    """n acil + m doğrulama worker'ı (+ dispatcher ise sevkiyat worker'ı ve Beat) başlatır.
+
+    Varsayılan sayılar config.queues'tan. Çalışanlar yeniden açılmaz. extra_env: alt süreçlere ek ortam
+    değişkenleri (ör. ölçümde kısaltılmış süreli bir config için FASTXAI_CONFIG).
+    """
     n = config.queues.urgent_workers if n is None else n
     m = config.queues.verify_workers if m is None else m
     d = config.path("workers_dir")
     d.mkdir(parents=True, exist_ok=True)
     running = {s["name"] for s in status(config) if s["alive"]}
     names = [("urgent", i) for i in range(1, n + 1)] + [("verify", i) for i in range(1, m + 1)]
+    if dispatcher:
+        names += [("dispatch", 1), ("beat", 1)]
     offsets = {}                                   # log ekleme modunda: yalnızca YENİ satırlarda "ready" ara
     for role, i in names:
-        name = f"{role}{i}"
+        name = role if role == "beat" else f"{role}{i}"
         if name in running:
             offsets[name] = 0
             continue
         logfile = d / f"{name}.log"
         offsets[name] = logfile.stat().st_size if logfile.exists() else 0
         log = open(logfile, "ab")
+        env = {**os.environ, **(extra_env or {})}
+        if role == "dispatch":
+            env["FASTXAI_WORKER_ROLE"] = "dispatch"          # model yüklenmez (celery_tasks._preload)
         p = subprocess.Popen(worker_command(config, role, i), cwd=CODE_DIR, stdout=log,
-                             stderr=subprocess.STDOUT, start_new_session=True)
+                             stderr=subprocess.STDOUT, start_new_session=True, env=env)
         (d / f"{name}.pid").write_text(str(p.pid))
     # hazır olana kadar bekle (her worker modeli yükleyip "ready" yazar)
     deadline = time.time() + wait_seconds
+    files = {(r, i): (r if r == "beat" else f"{r}{i}") for r, i in names}
     while time.time() < deadline:
-        if all(b"ready." in (d / f"{r}{i}.log").read_bytes()[offsets[f"{r}{i}"]:] for r, i in names):
+        if all(_ready_marker(r) in (d / f"{files[r, i]}.log").read_bytes()[offsets[files[r, i]]:] for r, i in names):
             break
         time.sleep(0.3)
     return status(config)
@@ -101,9 +127,10 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
     cfg = load_config()
     if cmd == "start":
-        n = int(sys.argv[2]) if len(sys.argv) > 2 else None
-        m = int(sys.argv[3]) if len(sys.argv) > 3 else None
-        for s in start(cfg, n, m):
+        args = [a for a in sys.argv[2:] if not a.startswith("--")]
+        n = int(args[0]) if len(args) > 0 else None
+        m = int(args[1]) if len(args) > 1 else None
+        for s in start(cfg, n, m, dispatcher="--no-dispatch" not in sys.argv):
             print(s)
     elif cmd == "stop":
         stop(cfg)
@@ -112,4 +139,4 @@ if __name__ == "__main__":
         for s in status(cfg) or [{"durum": "çalışan worker yok"}]:
             print(s)
     else:
-        sys.exit("kullanım: python -m app.tasks.workers_local start [N_acil] [M_dogrulama]|status|stop")
+        sys.exit("kullanım: python -m app.tasks.workers_local start [N_acil] [M_dogrulama] [--no-dispatch]|status|stop")

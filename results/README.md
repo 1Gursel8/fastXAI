@@ -11,6 +11,7 @@ PNG olarak görselleştirilir; görseller yalnızca `data/` altındaki kayıtlı
 | [`step13_cevrimdisi_dogruluk/`](step13_cevrimdisi_dogruluk/README.md) | Adım 13 — Çevrimdışı doğruluk ölçümü (test kümesi): rapor çıktıları | 8 | 6 |
 | [`step15_asenkron_mimari/`](step15_asenkron_mimari/README.md) | Adım 15 — Celery, iki Redis ve msgpack: asenkron mimari, rapor çıktıları | 8 | 6 |
 | [`step16_iki_asamali_model/`](step16_iki_asamali_model/README.md) | Adım 16 — İki aşamalı açıklama modeli: rapor çıktıları | 9 | 7 |
+| [`step17_beat_sevkiyat/`](step17_beat_sevkiyat/README.md) | Adım 17 — Kilitli periyodik doğrulama sevkiyatı (Beat, geri basınç, son tarih): rapor çıktıları | 10 | 8 |
 
 Her klasörde: `figures/` (grafikler), `tables/` (tablolar: PNG + Markdown), `data/` (veri + koşullar),
 `README.md` (her çıktının ne gösterdiği ve rapordaki önerilen yeri).

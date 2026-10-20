@@ -1,4 +1,4 @@
-"""Rapor görselleri: Türkçe sayı biçimi, tablo PNG'si ve adım 16 üreticisi (veri varsa)."""
+"""Rapor görselleri: Türkçe sayı biçimi, tablo PNG'si, adım üreticileri (veri varsa) ve ölçüm koşulu kaydı."""
 import pytest
 
 from benchmark import report_style as rs
@@ -43,3 +43,26 @@ def test_early_step_reports_regenerate(step, slug, n_png):
     out = REPORTS[step]()
     assert len([p for p in out if p.suffix == ".png"]) == n_png and all(p.exists() for p in out)
     assert (rs.RESULTS_DIR / slug / "README.md").exists()
+
+
+def test_step17_report_regenerates_from_data():
+    data = rs.RESULTS_DIR / "step17_beat_sevkiyat" / "data"
+    if not (data / "step17_dispatch.json").exists() or not (data / "step17_overload.json").exists():
+        pytest.skip("adım 17 verisi yok (benchmark.dispatch_check çalıştırılmalı)")
+    from benchmark.generate_reports import REPORTS
+    out = REPORTS["step17"]()
+    assert len([p for p in out if p.suffix == ".png"]) == 18          # 10 grafik + 8 tablo
+    assert all(p.exists() for p in out)
+    assert (rs.RESULTS_DIR / "step17_beat_sevkiyat" / "README.md").exists()
+
+
+def test_git_info_sees_uncommitted_changes_from_code_dir(monkeypatch):
+    # adım 17'de bulunan hata: code/ içinden "git status -- code" boş dönüyordu
+    import subprocess
+    monkeypatch.chdir(rs.REPO_ROOT / "code")
+    commit, dirty = rs.git_info()
+    if commit is None:
+        pytest.skip("git yok")
+    expected = bool(subprocess.run(["git", "status", "--porcelain", "--", "."], cwd=rs.REPO_ROOT / "code",
+                                   capture_output=True, text=True).stdout.strip())   # code/ için bağımsız yol
+    assert dirty == expected

@@ -13,14 +13,19 @@ Tek TreeSHAP çağrısıyla gerçek açıklamalar hesaplanır, gösterilen ön a
 (app.core.explanation_metrics.discrepancy — adım 13 ile aynı tanım), sonuç kaydın "verification" alanına
 yazılır; ana neden değiştiyse bildirim akışına olay eklenir; ağaç başına sayaçlar artırılır. Bunların
 hepsi TEK Redis pipeline'ında (ek gidiş-dönüş yok; adım 16 ölçümü).
+
+dispatch_verifications_task() (adım 17): Beat'in periyodik tetiklediği kilitli sevkiyat turu
+(app.tasks.verification.dispatch_verifications). Ayrı kuyrukta (shap.dispatch), modeli YÜKLEMEYEN hafif bir
+worker'da çalışır: o worker FASTXAI_WORKER_ROLE=dispatch ile açılır ve ön yükleme atlanır.
 """
 import logging
+import os
 import socket
 import time
 
 from celery.signals import worker_process_init
 
-from app.tasks.celery_app import URGENT_TASK, VERIFY_TASK, app
+from app.tasks.celery_app import DISPATCH_TASK, URGENT_TASK, VERIFY_TASK, app
 from app.tasks.serialization import pack_vector, parse_shap_message
 
 log = logging.getLogger(__name__)
@@ -57,8 +62,13 @@ def worker_state() -> WorkerState:
     return _state
 
 
+ROLE_ENV = "FASTXAI_WORKER_ROLE"
+
+
 @worker_process_init.connect
 def _preload(**_):
+    if os.environ.get(ROLE_ENV) == "dispatch":
+        return              # sevkiyat worker'ı model/TreeSHAP kullanmaz (adım 17)
     worker_state()          # ilk görev yükleme süresini ödemesin
 
 
@@ -180,3 +190,28 @@ def packb_record(rec: dict) -> bytes:
 @app.task(name=VERIFY_TASK, ignore_result=True)
 def verify_batch_task(batch: list[dict], dispatched_at: float | None = None) -> None:
     run_verify(batch, worker_state(), dispatched_at)
+
+
+# ------------------------------------------------------------------ sevkiyat (adım 17)
+_dispatch_broker = None
+
+
+def dispatch_broker():
+    """Sevkiyat worker'ının broker bağlantısı (bir kez kurulur; model yüklenmez)."""
+    global _dispatch_broker
+    if _dispatch_broker is None:
+        from app.config import load_config
+        from app.tasks.result_store import broker_url, redis_client
+        cfg = load_config()
+        _dispatch_broker = (redis_client(broker_url(cfg), cfg), cfg)
+    return _dispatch_broker
+
+
+@app.task(name=DISPATCH_TASK, ignore_result=True)
+def dispatch_verifications_task() -> dict:
+    from app.tasks.verification import dispatch_verifications
+    broker, cfg = dispatch_broker()
+    tick = dispatch_verifications(broker, app, cfg)
+    if tick["overdue"]:
+        log.warning("sevkiyat: son tarihi geçen %d kayıt koşulsuz sevk edildi", tick["overdue"])
+    return tick

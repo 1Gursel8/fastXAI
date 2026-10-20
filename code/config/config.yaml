@@ -144,10 +144,23 @@ queues:
   verify_name: "shap.verify"
   urgent_workers: 4
   verify_workers: 1
-  urgent_depth_threshold: 20
-  verify_batch_size: 500
-  dispatch_interval_seconds: 60
-  max_verification_delay_seconds: 86400
+  # Adım 17 — kilitli periyodik sevkiyat (spec §4.1; kullanıcı kararları adım 17):
+  #   Beat her dispatch_interval_seconds'ta sevkiyat görevini AYRI kuyruğa (dispatch_name) atar; görevi
+  #   modeli yüklemeyen tek hafif worker çalıştırır (acil/doğrulama birikimi sevkiyatı geciktirmez).
+  #   Her tur: (1) son tarihi geçenler KOŞULSUZ, verify_batch_size'lık parçalar hâlinde, en eski önce;
+  #   (2) acil kuyruk derinliği ≤ urgent_depth_threshold ise doğrulama kuyruğunda en fazla
+  #   verify_queue_max_batches toplu iş bekleyecek kadar taze parti; derinlik eşiği aşarsa taze parti yok.
+  dispatch_name: "shap.dispatch"
+  urgent_depth_threshold: 20        # bu derinliğin üstünde taze doğrulama sevkiyatı durur (geri basınç)
+  verify_batch_size: 500            # toplu iş başına azami kayıt
+  verify_queue_max_batches: 2       # doğrulama kuyruğunda bekleyen azami toplu iş (broker'da yığılmayı önler)
+  dispatch_interval_seconds: 5      # Beat aralığı (spec 60 sn → ~8 doğrulama/sn tavanı; adım 17 kararı)
+  max_verification_delay_seconds: 86400   # 24 saat — aşılırsa koşulsuz sevk
+  dispatch_lock_key: "fastxai:dispatch:lock"
+  dispatch_lock_timeout_seconds: 120      # spec §4.1 (redis-py lock)
+  dispatch_lock_blocking_seconds: 5       # kilit bu sürede alınamazsa tur atlanır
+  dispatch_tick_stream: "fastxai:dispatch:ticks"   # her turun özeti (ölçüm, /health, arayüz)
+  dispatch_tick_maxlen: 10000
 
 redis:
   # Adım 15–20 YEREL çalışır: iki ayrı redis-server süreci (python -m app.tasks.redis_local start).
@@ -180,6 +193,7 @@ celery:                             # Adım 15 — K6: mesaj tam ham x_model'i t
   # macOS'ta prefork çalışmıyor (billiard spawn kullanıyor, celery#9894); threads havuzu GIL ve kombu
   # yoklaması nedeniyle yavaş. N ayrı süreç, Docker'daki "--scale celery-worker=N" ile aynı model.
   worker_pool: "solo"
+  beat_schedule_file: "celerybeat-schedule"   # Beat'in durum dosyası (workers_dir altında; adım 17)
 
 api:                                # Adım 14 — FastAPI servisi
   top_k: 3                          # yanıttaki en belirleyici neden sayısı (spec §4 top_reasons)

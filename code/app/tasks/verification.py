@@ -1,12 +1,18 @@
-"""Adım 16 — İki aşamalı açıklama modeli: örnekleme, bekleyen doğrulamalar, sevkiyat, bildirim, sayaçlar.
+"""Adım 16–17 — İki aşamalı açıklama modeli: örnekleme, bekleyen doğrulamalar, sevkiyat, bildirim, sayaçlar.
 
 Akış (spec §4.1, §8.7; K17; kullanıcı kararları adım 16):
   1. API, ön açıklama SUNDUĞU istekte örnekleme kararını verir (sample_u < verification_rate).
   2. Seçilen istek için mesaj (tam x_model + gösterilen ön açıklama, K6) bekleyen doğrulamalar
      SIRALI KÜMESİNE yazılır (skor = zaman). Spec: doğrulama görevleri kuyruğa DOĞRUDAN atılmaz.
-  3. dispatch_once(): en eski kayıtlardan bir toplu iş alır, doğrulama kuyruğuna (shap.verify) tek görev
-     olarak atar, kayıtları kümeden siler. ADIM 16: basit ve KİLİTSİZ; adım 17'de Beat ile periyodik,
-     kilitli, geri basınçlı ve son tarihli sevkiyat bunun yerini alır.
+  3. ADIM 17: dispatch_verifications() — Beat her dispatch_interval_seconds'ta sevkiyat görevini ayrı bir
+     kuyruğa (shap.dispatch) atar; görev KİLİT altında (redis-py lock) bir sevkiyat turu yapar:
+       a) son tarihi (max_verification_delay_seconds) geçenler KOŞULSUZ, verify_batch_size'lık parçalar
+          hâlinde, en eski önce sevk edilir (starvation koruması);
+       b) acil kuyruk derinliği ≤ urgent_depth_threshold ise doğrulama kuyruğunda en fazla
+          verify_queue_max_batches toplu iş bekleyecek kadar taze parti sevk edilir; eşik aşılırsa taze
+          parti yok (geri basınç). Kayıtlar kuyruğa girene kadar son tarih denetimi kümede kalır.
+     Her turun özeti bir Redis akışına yazılır (ölçüm, /health, arayüz).
+     dispatch_once()/drain() (adım 16, kilitsiz) elle kullanım ve adım 16 ölçümünün yeniden üretimi için durur.
   4. Doğrulama worker'ı toplu TreeSHAP hesaplar, karşılaştırır, sonucu kayda yazar; ana neden değiştiyse
      bildirim akışına bir olay ekler; ağaç başına sayaçları artırır — hepsi TEK pipeline'da.
 """
@@ -76,6 +82,85 @@ def drain(broker, celery_app, config: Config, max_batches: int = 10 ** 6) -> int
     return total
 
 
+# ------------------------------------------------------------------ sevkiyat (adım 17: kilitli, periyodik)
+def _send_in_batches(broker, celery_app, config: Config, members: list) -> int:
+    """members'ı verify_batch_size'lık görevler hâlinde sevk eder; her gönderimden SONRA kümeden siler
+    (gönderim hata verirse kayıt kümede kalır, kaybolmaz). Döner: gönderilen görev sayısı."""
+    from app.tasks.celery_app import VERIFY_TASK
+    key, size = config.verification.pending_key, config.queues.verify_batch_size
+    n_tasks = 0
+    for i in range(0, len(members), size):
+        chunk = members[i:i + size]
+        celery_app.send_task(VERIFY_TASK, args=[[unpackb(m) for m in chunk], time.time()],
+                             queue=config.queues.verify_name, retry=config.celery.publish_retry)
+        broker.zrem(key, *chunk)
+        n_tasks += 1
+    return n_tasks
+
+
+def dispatch_verifications(broker, celery_app, config: Config, now: float | None = None,
+                           use_lock: bool = True) -> dict:
+    """Bir sevkiyat turu (spec §4.1; adım 17 kararları). Döner ve tur akışına yazar: turun özeti.
+
+    use_lock=False yalnızca kilit deneyi içindir (aynı mantık, kilitsiz) — çalışan sistem her zaman kilitli.
+    now: son tarih hesabındaki "şimdi" (testlerde zamanı ilerletmek için); verilmezse time.time().
+    """
+    q, key = config.queues, config.verification.pending_key
+    started = time.time()
+    tick = {"ts": started, "lock_acquired": 1, "overdue": 0, "overdue_tasks": 0, "fresh": 0, "fresh_tasks": 0,
+            "urgent_depth": -1, "verify_depth": -1, "backpressure": 0, "slots": 0, "pending_after": -1}
+    lock = None
+    if use_lock:
+        lock = broker.lock(q.dispatch_lock_key, timeout=q.dispatch_lock_timeout_seconds,
+                           blocking_timeout=q.dispatch_lock_blocking_seconds)
+        if not lock.acquire(blocking=True):
+            tick["lock_acquired"] = 0                  # önceki sevkiyat hâlâ sürüyor: bu turu atla
+            _record_tick(broker, config, tick)
+            return tick
+    try:
+        deadline_ts = (now if now is not None else started) - q.max_verification_delay_seconds
+        # 1) son tarihi geçenler: KOŞULSUZ (geri basınç ve kuyruk sınırı uygulanmaz)
+        overdue = broker.zrangebyscore(key, "-inf", deadline_ts)
+        tick["overdue"] = len(overdue)
+        tick["overdue_tasks"] = _send_in_batches(broker, celery_app, config, overdue)
+        # 2) taze parti: acil kuyruk eşiğin altındaysa (geri basınç yok) ve doğrulama kuyruğunda yer varsa
+        tick["urgent_depth"] = int(broker.llen(q.urgent_name))
+        tick["verify_depth"] = int(broker.llen(q.verify_name))
+        if tick["urgent_depth"] > q.urgent_depth_threshold:
+            tick["backpressure"] = 1
+        else:
+            tick["slots"] = max(0, q.verify_queue_max_batches - tick["verify_depth"])
+        if tick["slots"]:
+            fresh = broker.zrangebyscore(key, f"({deadline_ts}", "+inf", start=0,
+                                         num=tick["slots"] * q.verify_batch_size)
+            tick["fresh"] = len(fresh)
+            tick["fresh_tasks"] = _send_in_batches(broker, celery_app, config, fresh)
+        tick["pending_after"] = int(broker.zcard(key))
+    finally:
+        if lock is not None:
+            try:
+                lock.release()
+            except Exception:                          # kilit süresi dolmuşsa (tur > timeout) — logla, devam
+                import logging
+                logging.getLogger(__name__).warning("sevkiyat kilidi bırakılamadı (süresi dolmuş olabilir)")
+    tick["duration_ms"] = round((time.time() - started) * 1e3, 3)
+    _record_tick(broker, config, tick)
+    return tick
+
+
+def _record_tick(broker, config: Config, tick: dict) -> None:
+    q = config.queues
+    broker.xadd(q.dispatch_tick_stream, {k: f"{v:.6f}" if isinstance(v, float) else str(v) for k, v in tick.items()},
+                maxlen=q.dispatch_tick_maxlen, approximate=True)
+
+
+def read_ticks(broker, config: Config, count: int | None = None) -> list[dict]:
+    """Sevkiyat turları, eskiden yeniye (ölçüm ve /health)."""
+    rows = broker.xrange(config.queues.dispatch_tick_stream, count=count) if count is None else \
+        list(reversed(broker.xrevrange(config.queues.dispatch_tick_stream, count=count)))
+    return [{k.decode(): float(v) for k, v in f.items()} for _, f in rows]
+
+
 # ------------------------------------------------------------------ sayaçlar ve bildirimler
 COUNTERS = ("n_verified", "n_top1_changed", "n_topk_set_changed", "n_topk_order_changed", "n_failed")
 
@@ -105,7 +190,7 @@ def read_notifications(broker, config: Config, count: int = 100) -> list[dict]:
 def reset_state(broker, config: Config) -> None:
     """Ölçümler öncesi: bekleyen doğrulamalar, sayaçlar ve bildirimler temizlenir."""
     broker.delete(config.verification.pending_key, config.verification.notification_stream,
-                  metrics_key(config, "accept"), metrics_key(config, "reject"))
+                  metrics_key(config, "accept"), metrics_key(config, "reject"), config.queues.dispatch_tick_stream)
 
 
 if __name__ == "__main__":
@@ -120,8 +205,12 @@ if __name__ == "__main__":
         print("sevk edilen:", dispatch_once(r, make_celery(cfg), cfg))
     elif cmd == "drain":
         print("sevk edilen:", drain(r, make_celery(cfg), cfg))
+    elif cmd == "tick":                                  # adım 17: tek bir kilitli sevkiyat turu (elle)
+        print(dispatch_verifications(r, make_celery(cfg), cfg))
     elif cmd == "status":
+        last = read_ticks(r, cfg, count=1)
         print({"bekleyen": pending_count(r, cfg), "dogrulama_kuyrugu": r.llen(cfg.queues.verify_name),
+               "acil_kuyruk": r.llen(cfg.queues.urgent_name), "son_sevkiyat_turu": last[0] if last else None,
                "sayaclar": read_metrics(r, cfg), "bildirim": r.xlen(cfg.verification.notification_stream)})
     else:
-        sys.exit("kullanım: python -m app.tasks.verification once|drain|status")
+        sys.exit("kullanım: python -m app.tasks.verification once|drain|tick|status")

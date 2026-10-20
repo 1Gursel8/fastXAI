@@ -1,6 +1,6 @@
 """Adım 15 — Asenkron akışın uçtan uca ölçümü (gerçek Redis + gerçek Celery worker'ları).
 
-Önce:  python -m app.tasks.redis_local start  ve  python -m app.tasks.workers_local start
+Önce:  python -m app.tasks.redis_local start  ve  python -m app.tasks.workers_local start --no-dispatch (adım 15 koşulu: Beat yok)
 Çalıştırma: .venv/bin/python -m benchmark.async_check
 
 Ölçülenler (servis düzeyi, HTTP hariç; tek istemci; istemci + API + worker'lar AYNI makinede):
@@ -107,7 +107,7 @@ def main(n_paced: int = 300, n_burst: int = 2000, tag: str | None = None) -> dic
         raise SystemExit("Redis çalışmıyor: python -m app.tasks.redis_local start")
     workers = [w for w in workers_local.status(config) if w["alive"]]
     if not workers:
-        raise SystemExit("worker yok: python -m app.tasks.workers_local start")
+        raise SystemExit("worker yok: python -m app.tasks.workers_local start --no-dispatch")
     svc = build_service(config)
     offline = pd.read_csv(config.path("artifacts_dir") / "reports" / "results_offline_test.csv").set_index("SK_ID_CURR")
     P = payloads_from_test(config, n_paced + n_burst + 50)
