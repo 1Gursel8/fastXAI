@@ -125,7 +125,9 @@ def run(config, split: str = "test") -> tuple[dict, pd.DataFrame]:
         "index": {"source": meta["source"], "n_centroids": {k_: int(len(router.index[k_].centroids)) for k_ in (ACCEPT, REJECT)},
                   "clustering_threshold_scale": meta.get("clustering_threshold_scale"),
                   "margin_gate": {k_: router.gate_for(k_) for k_ in (ACCEPT, REJECT)},
-                  "margin_gate_selected_on": "val", "engine": meta["engine"]},
+                  "margin_gate_selected_on": "val",
+                  # aramayı yapan motor (indeks kurulurken config'teki motor meta["engine"]'de; adım 19'dan sonra farklı olabilir)
+                  "engine": router.trees[ACCEPT].name, "engine_at_index_build": meta["engine"]},
         "rates": {
             "hit_rate": round(float(hit.mean()), 4),
             "served_rate": round(float(served.mean()), 4),
