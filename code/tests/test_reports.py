@@ -75,3 +75,23 @@ def test_step18_report_regenerates_from_data():
     out = REPORTS["step18"]()
     assert len([p for p in out if p.suffix == ".png"]) == 15          # 7 grafik + 8 tablo
     assert all(p.exists() for p in out)
+
+
+def test_step19_report_regenerates_from_data():
+    if not (rs.RESULTS_DIR / "step19_motor_karsilastirma" / "data" / "step19_engines.json").exists():
+        pytest.skip("adım 19 verisi yok (benchmark.engine_compare çalıştırılmalı)")
+    from benchmark.generate_reports import REPORTS
+    out = REPORTS["step19"]()
+    assert len([p for p in out if p.suffix == ".png"]) == 16          # 8 grafik + 8 tablo
+    assert all(p.exists() for p in out)
+
+
+def test_config_engine_matches_step19_selection():
+    """config.yaml'daki motor ve leaf_size, adım 19'un val seçimiyle aynı (kapı seçimindeki denetimin karşılığı)."""
+    import json
+    p = rs.RESULTS_DIR / "step19_motor_karsilastirma" / "data" / "step19_engines.json"
+    if not p.exists():
+        pytest.skip("adım 19 verisi yok")
+    from app.config import load_config
+    sel, cfg = json.loads(p.read_text())["selection"], load_config()
+    assert cfg.engine.selected == sel["winner"] and cfg.kdtree.leaf_size == sel["leaf_size"]

@@ -18,9 +18,9 @@ oluşturur?*
 | [mdDosyalari/step9_results.md](mdDosyalari/step9_results.md) | Temel hipotez testinin (adım 9) yöntem, sonuç ve yorumlarının ayrıntılı kaydı |
 | [mdDosyalari/step15_results.md](mdDosyalari/step15_results.md) | Asenkron mimarinin (adım 15) bileşenleri, kararları, worker havuzu, ölçümleri ve gecikme incelemesi |
 | [mdDosyalari/step17_results.md](mdDosyalari/step17_results.md) | Kilitli periyodik doğrulama sevkiyatı (adım 17): geri basınç kavramı, örnek senaryo, ölçüm yöntemi ve sonuçların yorumu |
-| [results/](results/README.md) | **Rapor çıktıları:** adım 9, 13, 15, 16, 17 ve 18'in grafik ve tablo PNG'leri, Markdown tabloları ve verisi; sonraki adımlar da buraya eklenir |
+| [results/](results/README.md) | **Rapor çıktıları:** adım 9, 13, 15–19'un grafik ve tablo PNG'leri, Markdown tabloları ve verisi; sonraki adımlar da buraya eklenir |
 | [mdDosyalari/verilenKararlar.md](mdDosyalari/verilenKararlar.md) | Kullanıcı yokken önerilen hâliyle uygulanan kararlar: neden gerekti, seçenekler, gerekçe, geri alma |
-| [ILERLEME.md](mdDosyalari/ILERLEME.md) | Spec'i revize eden netleştirilmiş kararlar (K1–K22) ve kod kuralları; yeni oturum için devam rehberi |
+| [ILERLEME.md](mdDosyalari/ILERLEME.md) | Spec'i revize eden netleştirilmiş kararlar (K1–K24) ve kod kuralları; yeni oturum için devam rehberi |
 
 ## Kurulum
 
@@ -82,6 +82,7 @@ FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.dispatch_ch
 # Faz D — performans
 .venv/bin/python -m app.core.build_cpp              # Adım 18: C++ KD-Tree modülünü derle (CMake + pybind11)
 FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.cpp_check   # Adım 18: parite + ilk hız ölçümü
+FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.engine_compare   # Adım 19: üç yönlü motor karşılaştırması ve seçim
 # Rapor görselleri ve kapatma
 .venv/bin/python -m benchmark.export_results step13 step15  # eski adımların kayıtlı ölçümlerini results/'a aktar
 .venv/bin/python -m benchmark.generate_reports       # results/ altındaki bütün görselleri kayıtlı veriden yeniden üret
@@ -99,13 +100,13 @@ yerel), iki aşamalı model (adım 16) ve Beat ile kilitli periyodik doğrulama 
 son tarih). Ön açıklama sunulamayan istek anında `pending` döner, gerçek
 TreeSHAP acil kuyrukta hesaplanır; ön açıklama alan kullanıcının açıklaması arka planda doğrulanır ve ana
 neden değiştiyse güncellenir (canlı kritik tutarsızlık %24,8, çevrimdışı ölçümle birebir aynı); doğrulamalar
-acil kuyruk derinken bekletilip yük düşünce sevk edilir. Faz D'den C++ KD-Tree motoru (adım 18) hazır: Python
-motorlarıyla bit düzeyinde aynı sonucu veriyor, ilk ölçümde tekil sorguda scipy'den ~6–8× hızlı (seçim adım 19'da).
+acil kuyruk derinken bekletilip yük düşünce sevk edilir. Faz D'den C++ KD-Tree motoru (adım 18) Python motorlarıyla bit düzeyinde aynı sonucu veriyor; üç yönlü
+karşılaştırmada (adım 19) seçildi: tekil sorgu p50 6,4 µs (scipy 45,9, saf Python 390 µs); sistem motoru `cpp_custom`.
 
 Test kümesinde başvuruların %45,5'ine ön açıklama anında sunuluyor; bunlarda en belirleyici neden %75,3 oranında
-doğru. KD-Tree araması TreeSHAP'tan scipy ile ~40 kat, C++ ile ~240–370 kat hızlı; uçtan uca önbellek yolu
+doğru. KD-Tree araması TreeSHAP'tan scipy ile ~40 kat, C++ ile ~290–360 kat hızlı; uçtan uca önbellek yolu
 ~8,5 kat hızlı (adım 14).
 
-**Sıradaki:** adım 19 (üç yönlü motor karşılaştırması). Sonraki adımların planı: adım 21'de bütün ölçümler Docker'da
+**Sıradaki:** adım 20 (golden-section eşik optimizasyonu). Sonraki adımların planı: adım 21'de bütün ölçümler Docker'da
 tekrarlanır; adım 22'de bütün karşılaştırmalar yapılıp ideal Fast-XAI yapılandırması seçilir; adım 23–24 bu
 sistemle (K23). Güncel durum ve bulgular için [ILERLEME.md](mdDosyalari/ILERLEME.md).

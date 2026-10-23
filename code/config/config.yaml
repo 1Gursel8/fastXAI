@@ -76,7 +76,7 @@ normalization:
 kdtree:
   distance: "squared_euclidean"
   epsilon: 0.0
-  leaf_size: 32
+  leaf_size: 32                     # adım 19: C++ için en iyi (val; 16–64 neredeyse eşit, eşitlikte küçük p99)
   dtype: "float32"
   dual_threshold: false
   threshold_normalized: 0.15
@@ -108,7 +108,9 @@ routing:
   dual_tree: true
 
 engine:
-  selected: "scipy"                 # "python_pure" | "scipy" | "cpp_custom" — adım 19'da sabitlenir
+  # Adım 19 seçimi (K24; val, tekil sorgu p50 + p99 kısıtı): C++ p50 6,4 µs / p99 31,5 µs; scipy 45,9 / 82,7.
+  # C++ modülü yoksa ya da FASTXAI_USE_CPP=0 ise make_engine uyarıyla scipy'ye düşer (spec §3.3).
+  selected: "cpp_custom"            # "python_pure" | "scipy" | "cpp_custom"
 
 cache:
   # K12 — Açıklama-marjı kapısı: centroid_margin = |2. neden| / |1. neden| (centroid_shap'tan,
