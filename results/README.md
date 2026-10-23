@@ -12,6 +12,7 @@ PNG olarak görselleştirilir; görseller yalnızca `data/` altındaki kayıtlı
 | [`step15_asenkron_mimari/`](step15_asenkron_mimari/README.md) | Adım 15 — Celery, iki Redis ve msgpack: asenkron mimari, rapor çıktıları | 8 | 6 |
 | [`step16_iki_asamali_model/`](step16_iki_asamali_model/README.md) | Adım 16 — İki aşamalı açıklama modeli: rapor çıktıları | 9 | 7 |
 | [`step17_beat_sevkiyat/`](step17_beat_sevkiyat/README.md) | Adım 17 — Kilitli periyodik doğrulama sevkiyatı (Beat, geri basınç, son tarih): rapor çıktıları | 10 | 8 |
+| [`step18_cpp_kdtree/`](step18_cpp_kdtree/README.md) | Adım 18 — C++ KD-Tree motoru ve pybind11: rapor çıktıları | 7 | 8 |
 
 Her klasörde: `figures/` (grafikler), `tables/` (tablolar: PNG + Markdown), `data/` (veri + koşullar),
 `README.md` (her çıktının ne gösterdiği ve rapordaki önerilen yeri).

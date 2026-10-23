@@ -18,9 +18,9 @@ oluşturur?*
 | [mdDosyalari/step9_results.md](mdDosyalari/step9_results.md) | Temel hipotez testinin (adım 9) yöntem, sonuç ve yorumlarının ayrıntılı kaydı |
 | [mdDosyalari/step15_results.md](mdDosyalari/step15_results.md) | Asenkron mimarinin (adım 15) bileşenleri, kararları, worker havuzu, ölçümleri ve gecikme incelemesi |
 | [mdDosyalari/step17_results.md](mdDosyalari/step17_results.md) | Kilitli periyodik doğrulama sevkiyatı (adım 17): geri basınç kavramı, örnek senaryo, ölçüm yöntemi ve sonuçların yorumu |
-| [results/](results/README.md) | **Rapor çıktıları:** adım 9, 13, 15, 16 ve 17'nin grafik ve tablo PNG'leri, Markdown tabloları ve verisi; sonraki adımlar da buraya eklenir |
+| [results/](results/README.md) | **Rapor çıktıları:** adım 9, 13, 15, 16, 17 ve 18'in grafik ve tablo PNG'leri, Markdown tabloları ve verisi; sonraki adımlar da buraya eklenir |
 | [mdDosyalari/verilenKararlar.md](mdDosyalari/verilenKararlar.md) | Kullanıcı yokken önerilen hâliyle uygulanan kararlar: neden gerekti, seçenekler, gerekçe, geri alma |
-| [ILERLEME.md](mdDosyalari/ILERLEME.md) | Spec'i revize eden netleştirilmiş kararlar (K1–K21) ve kod kuralları; yeni oturum için devam rehberi |
+| [ILERLEME.md](mdDosyalari/ILERLEME.md) | Spec'i revize eden netleştirilmiş kararlar (K1–K22) ve kod kuralları; yeni oturum için devam rehberi |
 
 ## Kurulum
 
@@ -28,7 +28,11 @@ oluşturur?*
 cd code
 python3.11 -m venv .venv
 .venv/bin/pip install -r requirements.lock.txt
+.venv/bin/python -m app.core.build_cpp      # C++ KD-Tree modülü (adım 18; CMake ve bir C++17 derleyicisi gerekir)
 ```
+
+C++ modülü için `cmake` gerekir (macOS: `brew install cmake`; derleyici Xcode Command Line Tools ile gelir).
+Modül derlenemezse sistem `scipy` motoruyla çalışır (`FASTXAI_USE_CPP=0`); testler bu durumda C++ testlerini atlar.
 
 **Redis (adım 15+):** yerel çalışma için `redis-server` kurulu olmalı (macOS: `brew install redis`).
 Redis olmadan servis adım 14 davranışıyla çalıştırılabilir: `config.yaml` → `api.explain_mode: sync`,
@@ -70,11 +74,15 @@ cd code
 .venv/bin/python -m benchmark.verification_cost     # Doğrulama oranının CPU maliyeti (ön ölçüm)
 .venv/bin/python -m benchmark.async_check           # Adım 15: asenkron akış (önce: workers_local start --no-dispatch)
 .venv/bin/python -m benchmark.latency_breakdown     # Adım 15: yanıt süresinin bileşenlere ayrılması
+.venv/bin/python -m benchmark.worker_pool_check     # Adım 15: worker havuzu karşılaştırması (worker'lar kapalıyken)
 .venv/bin/python -m app.tasks.verification status    # Adım 16–17: bekleyen doğrulamalar, kuyruklar, son sevkiyat turu (sevkiyat Beat ile otomatik)
 .venv/bin/python -m benchmark.verification_check    # Adım 16: iki aşamalı model (önce: workers_local start --no-dispatch)
 # Adım 17: kilitli periyodik sevkiyat ölçümü (worker'ları kendisi açar; ~30 dk; uyku engellenmeli)
 FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.dispatch_check
-.venv/bin/python -m benchmark.worker_pool_check     # Adım 15: worker havuzu karşılaştırması (worker'lar kapalıyken)
+# Faz D — performans
+.venv/bin/python -m app.core.build_cpp              # Adım 18: C++ KD-Tree modülünü derle (CMake + pybind11)
+FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.cpp_check   # Adım 18: parite + ilk hız ölçümü
+# Rapor görselleri ve kapatma
 .venv/bin/python -m benchmark.export_results step13 step15  # eski adımların kayıtlı ölçümlerini results/'a aktar
 .venv/bin/python -m benchmark.generate_reports       # results/ altındaki bütün görselleri kayıtlı veriden yeniden üret
 .venv/bin/python -m app.tasks.workers_local stop    # kapatma
@@ -91,7 +99,13 @@ yerel), iki aşamalı model (adım 16) ve Beat ile kilitli periyodik doğrulama 
 son tarih). Ön açıklama sunulamayan istek anında `pending` döner, gerçek
 TreeSHAP acil kuyrukta hesaplanır; ön açıklama alan kullanıcının açıklaması arka planda doğrulanır ve ana
 neden değiştiyse güncellenir (canlı kritik tutarsızlık %24,8, çevrimdışı ölçümle birebir aynı); doğrulamalar
-acil kuyruk derinken bekletilip yük düşünce sevk edilir. Sıradaki: adım 18 (C++ KD-Tree). Test kümesinde başvuruların
-%45,5'ine ön açıklama anında sunuluyor; bunlarda en belirleyici neden %75,3 oranında doğru. Aynı
-başvuru için KD-Tree araması TreeSHAP'tan ~40 kat, uçtan uca önbellek yolu ~8,5 kat hızlı. Güncel
-durum ve bulgular için [ILERLEME.md](mdDosyalari/ILERLEME.md).
+acil kuyruk derinken bekletilip yük düşünce sevk edilir. Faz D'den C++ KD-Tree motoru (adım 18) hazır: Python
+motorlarıyla bit düzeyinde aynı sonucu veriyor, ilk ölçümde tekil sorguda scipy'den ~6–8× hızlı (seçim adım 19'da).
+
+Test kümesinde başvuruların %45,5'ine ön açıklama anında sunuluyor; bunlarda en belirleyici neden %75,3 oranında
+doğru. KD-Tree araması TreeSHAP'tan scipy ile ~40 kat, C++ ile ~240–370 kat hızlı; uçtan uca önbellek yolu
+~8,5 kat hızlı (adım 14).
+
+**Sıradaki:** adım 19 (üç yönlü motor karşılaştırması). Sonraki adımların planı: adım 21'de bütün ölçümler Docker'da
+tekrarlanır; adım 22'de bütün karşılaştırmalar yapılıp ideal Fast-XAI yapılandırması seçilir; adım 23–24 bu
+sistemle (K23). Güncel durum ve bulgular için [ILERLEME.md](mdDosyalari/ILERLEME.md).

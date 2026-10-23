@@ -66,3 +66,12 @@ def test_git_info_sees_uncommitted_changes_from_code_dir(monkeypatch):
     expected = bool(subprocess.run(["git", "status", "--porcelain", "--", "."], cwd=rs.REPO_ROOT / "code",
                                    capture_output=True, text=True).stdout.strip())   # code/ için bağımsız yol
     assert dirty == expected
+
+
+def test_step18_report_regenerates_from_data():
+    if not (rs.RESULTS_DIR / "step18_cpp_kdtree" / "data" / "step18_cpp.json").exists():
+        pytest.skip("adım 18 verisi yok (benchmark.cpp_check çalıştırılmalı)")
+    from benchmark.generate_reports import REPORTS
+    out = REPORTS["step18"]()
+    assert len([p for p in out if p.suffix == ".png"]) == 15          # 7 grafik + 8 tablo
+    assert all(p.exists() for p in out)

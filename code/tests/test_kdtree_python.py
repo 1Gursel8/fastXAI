@@ -1,4 +1,5 @@
 import math
+import os
 
 import numpy as np
 import pytest
@@ -12,6 +13,10 @@ from app.core.kdtree_python import (
 )
 
 TREE_ENGINES = [PurePythonKDTree, ScipyKDTree]
+# Adım 18: C++ motoru da AYNI sözleşme testlerinden geçer (K13). FASTXAI_USE_CPP=0 iken atlanır.
+if os.environ.get("FASTXAI_USE_CPP", "1") != "0":
+    from app.core.kdtree_cpp import CppKDTreeEngine
+    TREE_ENGINES.append(CppKDTreeEngine)
 
 
 def random_points(n, d, seed=0, missing=0.0, binary_cols=0):
@@ -108,9 +113,10 @@ def test_empty_and_wrong_dimension(Engine):
         e.nearest([0.0, 0.0], 1.0)
 
 
-def test_all_identical_points_become_single_leaf():
+@pytest.mark.parametrize("Engine", TREE_ENGINES)
+def test_all_identical_points_become_single_leaf(Engine):
     pts = np.full((100, 4), 0.3, dtype=np.float32)
-    e = PurePythonKDTree(pts, leaf_size=2)
+    e = Engine(pts, leaf_size=2)
     assert e.nearest([0.3] * 4, 0.01) == (0, 0.0)
 
 
@@ -129,8 +135,13 @@ def test_make_engine_and_cpp_fallback(monkeypatch):
     pts = random_points(50, 3)
     assert make_engine("python_pure", pts).name == "python_pure"
     assert make_engine("scipy", pts).name == "scipy"
-    # C++ modülü henüz yok (adım 18) → scipy'ye düşülür; FASTXAI_USE_CPP=0 da aynı yolu zorlar
+    # adım 18: modül derliyse C++ motoru; FASTXAI_USE_CPP=0 ya da modül yoksa scipy'ye düşülür (spec §3.3)
+    if os.environ.get("FASTXAI_USE_CPP", "1") != "0":
+        assert make_engine("cpp_custom", pts).name == "cpp_custom"
+    import sys
+    monkeypatch.setitem(sys.modules, "app.core.kdtree_cpp", None)          # modül yokmuş gibi
     assert make_engine("cpp_custom", pts).name == "scipy"
+    monkeypatch.delitem(sys.modules, "app.core.kdtree_cpp")
     monkeypatch.setenv("FASTXAI_USE_CPP", "0")
     assert make_engine("cpp_custom", pts).name == "scipy"
     with pytest.raises(ValueError):
