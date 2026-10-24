@@ -3,6 +3,9 @@
 Çalıştırma (Redis/worker gerekmez; ~10–15 dk; makine kullanılmamalı, arka plan uygulamaları kapalı):
     FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.engine_compare
     .venv/bin/python -m benchmark.engine_compare quick      # kısa deneme (rapor verisine yazmaz)
+    FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.engine_compare step20
+        # adım 20 sonrası K24 tekrarı: aynı ölçüm YENİ indeksle; çıktılar results/step20_esik_optimizasyonu/motor_tekrari/
+        # (adım 19'un kayıtlı verisine dokunulmaz)
 
 Deneyler (kullanıcı kararları, adım 19):
   E1  Motor × leaf_size: python_pure, scipy (K13 sözleşme sarmalayıcısı), cpp_custom ve referans olarak yalın
@@ -318,7 +321,10 @@ def e4_eps(config, trees, meta, Q, prm, leaf: int) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------ ana akış
-def main(quick: bool = False) -> dict:
+RECHECK_DIR = ("step20_esik_optimizasyonu", "motor_tekrari")   # adım 20 sonrası tekrar (K24)
+
+
+def main(quick: bool = False, recheck: bool = False) -> dict:
     import platform
     import scipy
     from app.core.kdtree_cpp import build_info
@@ -341,7 +347,7 @@ def main(quick: bool = False) -> dict:
     report = {
         "conditions": {
             "machine": f"{platform.machine()} / {platform.system()} (Apple M1, 8 GB)", "date": time.strftime("%Y-%m-%d %H:%M"),
-            "quick": quick, "params": prm, "model_version": version, "d": meta["d"],
+            "quick": quick, "recheck_after_step20": recheck, "params": prm, "model_version": version, "d": meta["d"],
             "n_centroids": {k: int(len(trees[k].centroids)) for k in ("accept", "reject")},
             "threshold_squared": {k: config.threshold_squared(k, meta["d"]) for k in ("accept", "reject")},
             "epsilon_system": config.kdtree.epsilon, "leaf_grid": LEAF_GRID, "leaf_grid_pure": LEAF_GRID_PURE,
@@ -355,9 +361,17 @@ def main(quick: bool = False) -> dict:
         "single_val": summarize_single(S, "val"), "single_test": summarize_single(S, "test"),
         "selection": sel,
     }
+    dirs = None
     if quick:
         d = config.path("artifacts_dir") / "reports" / "step19_quick"
         d.mkdir(parents=True, exist_ok=True)
+    elif recheck:
+        from benchmark.report_style import RESULTS_DIR
+        base = RESULTS_DIR.joinpath(*RECHECK_DIR)
+        dirs = {"base": base, "figures": base / "figures", "tables": base / "tables", "data": base / "data"}
+        for p_ in dirs.values():
+            p_.mkdir(parents=True, exist_ok=True)
+        d = dirs["data"]
     else:
         d = step_dirs(STEP_SLUG)["data"]
     S.to_csv(d / "step19_single.csv.gz", index=False)
@@ -370,7 +384,7 @@ def main(quick: bool = False) -> dict:
     print(json.dumps(sel, indent=1, ensure_ascii=False))
     if not quick:
         from benchmark.generate_reports import step19
-        step19()
+        step19(dirs)
     return report
 
 
@@ -393,4 +407,4 @@ if __name__ == "__main__":
     if arg == "resummarize":
         print(resummarize())
     else:
-        main(quick=arg == "quick")
+        main(quick=arg == "quick", recheck=arg == "step20")

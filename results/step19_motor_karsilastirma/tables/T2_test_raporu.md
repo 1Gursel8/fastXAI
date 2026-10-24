@@ -1,9 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Test sorgularında motorlar (her biri val'de seçilen leaf_size'ında)**
 
-| Ağaç | Motor | leaf_size | p50 (µs) | p95 (µs) | p99 (µs) | scipy /
-bu (p50) | TreeSHAP /
-bu (p50) |
+| Ağaç | Motor | leaf_size | p50 (µs) | p95 (µs) | p99 (µs) | scipy / bu (p50) | TreeSHAP / bu (p50) |
 |---|---|---|---|---|---|---|---|
 | Onay ağacı | C++ | 32 | 7,3 | 23,8 | 35,8 | 6,70× | 285× |
 | Onay ağacı | scipy | 64 | 49,1 | 71,2 | 85,6 | 1,00× | 43× |

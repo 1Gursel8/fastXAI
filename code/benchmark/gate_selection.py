@@ -13,11 +13,12 @@ import logging
 import numpy as np
 
 from app.config import load_config
+from app.core.gate_rule import GATE_GRID, gate_curve, select_gate
 from benchmark.evaluate_metrics import top1_match
 
 log = logging.getLogger(__name__)
 
-GRID = np.round(np.arange(0.20, 1.0001, 0.01), 2)
+GRID = GATE_GRID          # K15 kuralı app/core/gate_rule.py'de (adım 20'de taşındı; sayılar aynı)
 
 
 def tree_gate_curves(router, decisions, X_index_q, shap_true, grid=GRID) -> dict:
@@ -31,14 +32,7 @@ def tree_gate_curves(router, decisions, X_index_q, shap_true, grid=GRID) -> dict
         cid = res["centroid_id"][rows]
         t1 = np.zeros(len(rows), bool)
         t1[hit] = top1_match(router.index[kind].centroid_shap[cid[hit]], shap_true[rows[hit]])
-        margin = np.nan_to_num(res["centroid_margin"][rows], nan=np.inf)
-        pts = []
-        for g in grid:
-            s = hit & (margin <= g)
-            pts.append({"gate": float(g), "served_rate": round(float(s.mean()), 4),
-                        "critical_discrepancy": round(float(1 - t1[s].mean()), 4) if s.any() else None,
-                        "n_served": int(s.sum())})
-        curves[kind] = {"n_queries": int(len(rows)), "points": pts}
+        curves[kind] = {"n_queries": int(len(rows)), "points": gate_curve(hit, res["centroid_margin"][rows], t1, grid)}
     return curves
 
 
@@ -46,10 +40,9 @@ def select_gates(curves: dict, target: float) -> dict:
     """Her ağaç için kritik tutarsızlığı hedefi aşmayan en büyük g."""
     out = {}
     for kind, c in curves.items():
-        ok = [p for p in c["points"] if p["critical_discrepancy"] is not None and p["critical_discrepancy"] <= target]
-        if not ok:
+        best = select_gate(c["points"], target)
+        if best is None:
             raise ValueError(f"{kind}: hedef {target} hiçbir g ile sağlanamıyor")
-        best = max(ok, key=lambda p: p["gate"])
         out[kind] = {"gate": best["gate"], "served_rate": best["served_rate"],
                      "critical_discrepancy": best["critical_discrepancy"], "n_queries": c["n_queries"]}
     total = sum(v["n_queries"] for v in out.values())

@@ -1,4 +1,4 @@
-# Adım 18 — C++ KD-Tree modülü (pybind11). Derleme: .venv/bin/python -m app.core.build_cpp
+# Adım 18 — C++ KD-Tree modülü (pybind11); adım 20'de golden-section eklendi. Derleme: .venv/bin/python -m app.core.build_cpp
 # (komut bu dosyayla core_cpp/build/ altında derler ve modülü app/core/ altına kopyalar).
 cmake_minimum_required(VERSION 3.18)
 project(fastxai_kdtree LANGUAGES CXX)
@@ -29,7 +29,8 @@ else()
 endif()
 string(REPLACE ";" " " FASTXAI_FLAGS_STR "${FASTXAI_FLAGS}")
 
-pybind11_add_module(_kdtree_cpp bindings.cpp src/kd_tree.cpp)
+# Adım 20: golden-section eşik optimizasyonu aynı modülde (src/threshold_optimizer.cpp)
+pybind11_add_module(_kdtree_cpp bindings.cpp src/kd_tree.cpp src/threshold_optimizer.cpp)
 target_include_directories(_kdtree_cpp PRIVATE include)
 target_compile_options(_kdtree_cpp PRIVATE ${FASTXAI_FLAGS})
 target_compile_definitions(_kdtree_cpp PRIVATE FASTXAI_BUILD_FLAGS="${FASTXAI_FLAGS_STR}")

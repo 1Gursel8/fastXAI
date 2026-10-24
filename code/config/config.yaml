@@ -78,13 +78,19 @@ kdtree:
   epsilon: 0.0
   leaf_size: 32                     # adım 19: C++ için en iyi (val; 16–64 neredeyse eşit, eşitlikte küçük p99)
   dtype: "float32"
-  dual_threshold: false
+  # Adım 20 seçimi (K25; val, golden-section, kayıp = hedef tutarsızlıkta en çok kapsam, her T'de indeks + kapı yeniden):
+  # onay 0,0793 (kapsam %36,1 → %50,3), red 0,0923 (%65,4 → %73,3); toplam val %45,8 → %57,9, test %45,5 → %57,9.
+  # Önceki değer 0,15 (adım 1–19, hiç ayarlanmamıştı). threshold_normalized yalnızca dual_threshold: false iken kullanılır.
+  dual_threshold: true
   threshold_normalized: 0.15
-  threshold_normalized_accept: 0.15
-  threshold_normalized_reject: 0.15
+  threshold_normalized_accept: 0.0793
+  threshold_normalized_reject: 0.0923
   dynamic_threshold: false
 
 threshold_optimizer:
+  # Adım 20 — golden-section (C++, spec §2.2). Kayıp (kullanıcı kararı): −served_rate; denenen her eşikte ağaç
+  # yeniden kurulur ve kapı val'de yeniden seçilir (kritik tutarsızlık ≤ cache.margin_gate_target). loss_w1/w2 ve
+  # error_metric spec'in kaybıdır: seçimde KULLANILMAZ, raporda karşılaştırma olarak hesaplanır.
   search_radius: 0.10
   tolerance: 0.001
   max_iterations: 100
@@ -120,8 +126,9 @@ cache:
   # her ağaç için kritik tutarsızlığı margin_gate_target'ı aşmayan EN BÜYÜK g. Test seçimde kullanılmaz.
   dual_gate: true
   margin_gate_target: 0.25          # her ağaçta sunulan ön açıklamalarda kritik tutarsızlık üst sınırı
-  margin_gate_accept: 0.63          # val seçimi: served %36,2, kritik tutarsızlık %25,0 (gate_selection.json)
-  margin_gate_reject: 0.75          # val seçimi: served %65,4, kritik tutarsızlık %24,5
+  # Adım 20: eşik değişti → kapılar yeni indeksle val'de yeniden seçildi (K15). Önceki (T = 0,15): 0,63 / 0,75.
+  margin_gate_accept: 0.74          # val seçimi: served %50,3, kritik tutarsızlık %25,0 (gate_selection.json)
+  margin_gate_reject: 0.85          # val seçimi: served %73,3, kritik tutarsızlık %24,9
   margin_gate: 0.7                  # dual_gate: false iken tek ortak kapı (eski K12 başlangıç değeri)
   static_index: true
   store_model_version: true
@@ -221,6 +228,11 @@ benchmark:
   d_grid: [5, 10, 15, 20, "ratio"]
   margin_gate_grid: [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]   # K12 — kapsam ↔ kritik tutarsızlık eğrisi
   cluster_scale_grid: [1.0, 0.75, 0.5, 0.35, 0.25]   # K14 — sıkıştırma ↔ doğruluk eğrisi
+  # Adım 20 — eşik ızgarası (golden-section'ın sağlaması ve tek-modluluk denetimi; K9: d=10'da t_norm < 0,316)
+  threshold_grid: {start: 0.02, stop: 0.31, step: 0.01}
+  # Adım 20 ölçümünün başlangıç eşiği (o anki config değeri). Seçim config'e işlendikten sonra da ölçüm aynı
+  # aralıkla ([0,05, 0,25]) yeniden üretilebilsin diye ayrı tutulur.
+  threshold_search_start: 0.15
   # Adım 12 kararı — havuz genişletme deney kolları: hangi ağaç(lar) centroid_pool'un (modelin kararına
   # göre ayrılmış) kayıtlarıyla genişletilir. Her kolda doğruluk VE maliyet (sorgu gecikmesi, bellek,
   # kurulum süresi, served oranı → acil kuyruğa giden istek) birlikte ölçülür.

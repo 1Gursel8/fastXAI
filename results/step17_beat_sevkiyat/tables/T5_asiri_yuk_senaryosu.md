@@ -1,15 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Aşırı yük senaryosu (ilk ölçüm; son tarih 15 sn)**
 
-| Koşul | Acil, tepe
-p50 | En büyük
-acil kuyruk | Doğrulama gecikmesi
-p50 / en büyük (sn) | Son tarih
-içinde | Son tarihte
-koşulsuz | Doğrulanan /
-sunulan | İstemci gecikmesi
-ort. (ms) | Dış CPU
-(%) |
+| Koşul | Acil, tepe p50 | En büyük acil kuyruk | Doğrulama gecikmesi p50 / en büyük (sn) | Son tarih içinde | Son tarihte koşulsuz | Doğrulanan / sunulan | İstemci gecikmesi ort. (ms) | Dış CPU (%) |
 |---|---|---|---|---|---|---|---|---|
 | Doğrulama kapalı | 5,04 sn | 3.128 | — | — | — | — | 4 | 17,6 |
 | Geri basınç açık (sistem) | 6,45 sn | 4.867 | 16,0 / 16,9 | %15,5 | %80,6 | 30.042 / 30.042 | 475 | 28,0 |

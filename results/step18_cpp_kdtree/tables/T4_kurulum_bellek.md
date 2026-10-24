@@ -1,10 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Kurulum süresi, bellek ve ağaç yapısı**
 
-| Ağaç | Motor | Kurulum
-(ms) | Bellek, RSS
-(MB) | Bellek, ağacın
-saydığı (MB) | Düğüm | Derinlik |
+| Ağaç | Motor | Kurulum (ms) | Bellek, RSS (MB) | Bellek, ağacın saydığı (MB) | Düğüm | Derinlik |
 |---|---|---|---|---|---|---|
 | Onay ağacı | C++ (bu adım) | 26,3 | 1,81 | 1,89 | 4.095 | 12 |
 | Onay ağacı | scipy cKDTree | 8,5 | 3,46 | — | — | — |

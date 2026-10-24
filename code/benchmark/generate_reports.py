@@ -1,7 +1,7 @@
 """Rapor görselleri ve tabloları — YALNIZCA kayıtlı veriden üretir, ölçüm yapmaz (K19).
 
   .venv/bin/python -m benchmark.generate_reports                # bütün adımlar
-  .venv/bin/python -m benchmark.generate_reports step09 step13 step15 step16 step17 step18 step19
+  .venv/bin/python -m benchmark.generate_reports step09 step13 step15 step16 step17 step18 step19 step20
 
 Her adım bir fonksiyon. Girdi: results/<adım>/data/*. Çıktı: results/<adım>/{figures,tables}/ ve
 results/<adım>/README.md (her çıktının ne gösterdiği). Stil: benchmark/report_style.py.
@@ -443,9 +443,10 @@ from benchmark.reports_early import step09, step13, step15  # noqa: E402
 from benchmark.reports_step17 import step17  # noqa: E402
 from benchmark.reports_step18 import step18  # noqa: E402
 from benchmark.reports_step19 import step19  # noqa: E402
+from benchmark.reports_step20 import step20  # noqa: E402
 
 REPORTS = {"step09": step09, "step13": step13, "step15": step15, "step16": step16, "step17": step17, "step18": step18,
-           "step19": step19}
+           "step19": step19, "step20": step20}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(REPORTS)

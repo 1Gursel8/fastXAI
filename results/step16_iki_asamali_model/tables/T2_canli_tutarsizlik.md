@@ -1,11 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Canlı doğrulama sonuçları — gruplara göre**
 
-| Grup | Doğrulanan | Canlı kritik
-tutarsızlık | Adım 13
-(aynı başvurular) | İlk-3 kümesi
-değişti | Ortalama
-kosinüs |
+| Grup | Doğrulanan | Canlı kritik tutarsızlık | Adım 13 (aynı başvurular) | İlk-3 kümesi değişti | Ortalama kosinüs |
 |---|---|---|---|---|---|
 | Tümü | 1.389 | %24,8 | %24,8 | %87,4 | 0,718 |
 | Onay ağacı | 748 | %25,8 | %25,8 | %87,0 | 0,707 |

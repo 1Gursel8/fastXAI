@@ -1,13 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Adım 17 — koşul özeti (geçerli koşumlar birlikte)**
 
-| Koşul | İlk yanıt
-p50 / p99 (ms) | Acil hat, tepe: hazır olma
-p50 / p95 / p99 | En büyük acil
-kuyruk | Acil TreeSHAP
-p50 (ms) | Ulaşılan tepe
-hızı (istek/sn) | Dış CPU
-(sistem %) |
+| Koşul | İlk yanıt p50 / p99 (ms) | Acil hat, tepe: hazır olma p50 / p95 / p99 | En büyük acil kuyruk | Acil TreeSHAP p50 (ms) | Ulaşılan tepe hızı (istek/sn) | Dış CPU (sistem %) |
 |---|---|---|---|---|---|---|
 | Doğrulama kapalı | 1,08 / 2,16 | 1,03 sn / 2,03 sn / 2,23 sn | 695 | 2,09 | 601 | 2,1 |
 | Geri basınç açık (sistem) | 1,06 / 2,04 | 1,01 sn / 1,88 sn / 2,04 sn | 644 | 2,08 | 600 | 1,4 |

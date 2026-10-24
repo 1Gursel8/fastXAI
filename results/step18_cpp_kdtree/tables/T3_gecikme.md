@@ -1,9 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Sorgu başına süre (tekil: Python'dan tek tek çağrı; toplu: tek çağrıda bütün sorgular)**
 
-| Ağaç | Motor | Yol | p50 (µs) | p95 (µs) | p99 (µs) | scipy tekil /
-bu (p50) | TreeSHAP /
-bu (p50) |
+| Ağaç | Motor | Yol | p50 (µs) | p95 (µs) | p99 (µs) | scipy tekil / bu (p50) | TreeSHAP / bu (p50) |
 |---|---|---|---|---|---|---|---|
 | Onay ağacı | C++ (bu adım) | tekil | 8,9 | 34,1 | 59,5 | 5,90× | 236× |
 | Onay ağacı | scipy cKDTree | tekil | 52,4 | 99,8 | 270,8 | 1,00× | 40× |

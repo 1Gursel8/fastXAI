@@ -1,10 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Çevrimdışı değerlendirme (adım 13, test) C++ ile: sunulan %45,5**
 
-| Sütun | C++ = scipy
-(aynı süreç) | C++ = adım 13
-dosyası | Dosyayla en
-büyük fark |
+| Sütun | C++ = scipy (aynı süreç) | C++ = adım 13 dosyası | Dosyayla en büyük fark |
 |---|---|---|---|
 | SK_ID_CURR | 61.503 / 61.503 | 61.503 / 61.503 | — |
 | decision | 61.503 / 61.503 | 61.503 / 61.503 | — |

@@ -131,4 +131,8 @@ def load_index(config: Config, model_version: str) -> tuple[dict[str, TreeIndex]
 
 def load_router(config: Config, model_version: str) -> DualTreeRouter:
     trees, meta = load_index(config, model_version)
+    if meta.get("dynamic_threshold"):
+        # adım 20: indeks dynamic_threshold ile kurulduysa eşik ve kapı kurulumda seçildi → config'e bellekte işlenir
+        from app.core.threshold_optimizer import apply_selection
+        apply_selection(config, meta["dynamic_threshold"]["selection"])
     return DualTreeRouter(trees[ACCEPT], trees[REJECT], config, meta["d"])

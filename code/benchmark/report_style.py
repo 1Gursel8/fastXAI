@@ -171,7 +171,8 @@ def table_png(rows: list[list], header: list[str], path: Path, title: str, note:
 
 def table_md(rows: list[list], header: list[str], path: Path, title: str, note: str | None = None) -> Path:
     lines = ["<!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->", f"**{title}**", "",
-             "| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
+             "| " + " | ".join(str(h).replace("\n", " ") for h in header) + " |", "|" + "---|" * len(header)]
+    # başlıktaki satır sonu Markdown tablosunu bozuyordu (adım 20'de bulundu; adım 9–19'un 21 tablosunda da vardı)
     lines += ["| " + " | ".join(str(c).replace("\n", " ") for c in r) + " |" for r in rows]
     if note:
         lines += ["", f"*{note}*"]

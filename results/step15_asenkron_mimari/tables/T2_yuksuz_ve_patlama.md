@@ -1,10 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Yüksüz ve patlama koşumları**
 
-| Koşul | İlk yanıt p50 / p99 (ms) | Sonucun gelmesi
-p50 / p99 (ms) | Kuyrukta
-bekleme p50 | TreeSHAP
-p50 (ms) |
+| Koşul | İlk yanıt p50 / p99 (ms) | Sonucun gelmesi p50 / p99 (ms) | Kuyrukta bekleme p50 | TreeSHAP p50 (ms) |
 |---|---|---|---|---|
 | Yüksüz · 4 worker | 1,53 / 3,00 | 3,8 / 5,3 | 1,2 | 2,11 |
 | Patlama · 4 worker | 1,47 / 2,65 | 3,9 / 5,1 | 1,1 | 2,24 |

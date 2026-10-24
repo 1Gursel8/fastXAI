@@ -1,8 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Uçtan uca: ilk yanıt (servis içi, sync); iki motor aynı centroid: %100,0**
 
-| Yol | Motor | İstek | p50 (ms) | p95 (ms) | p99 (ms) | Önbellek aşaması
-medyan (µs) |
+| Yol | Motor | İstek | p50 (ms) | p95 (ms) | p99 (ms) | Önbellek aşaması medyan (µs) |
 |---|---|---|---|---|---|---|
 | Önbellekten sunulan (ön açıklama) | scipy | 1.870 | 0,319 | 0,439 | 0,587 | 81,0 |
 | Önbellekten sunulan (ön açıklama) | C++ | 1.870 | 0,253 | 0,345 | 0,456 | 14,0 |

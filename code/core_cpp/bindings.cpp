@@ -4,12 +4,14 @@
 // ise kopya YAPILMAZ (bellek doğrudan okunur); değilse pybind11 bir kez dönüştürür. Python sarmalayıcısı
 // (app/core/kdtree_cpp.py) diziyi önceden float32 + bitişik yapar.
 // Toplu sorguda Python'un GIL kilidi bırakılır: hesap sırasında diğer Python iş parçacıkları çalışabilir.
+#include <pybind11/functional.h>
 #include <pybind11/numpy.h>
 #include <pybind11/pybind11.h>
 
 #include <stdexcept>
 
 #include "kd_tree.h"
+#include "threshold_optimizer.h"
 
 namespace py = pybind11;
 using fastxai::KDTree;
@@ -24,7 +26,7 @@ static KDTree* make_tree(const FloatArray& points, std::size_t leaf_size) {
 }
 
 PYBIND11_MODULE(_kdtree_cpp, m) {
-    m.doc() = "Fast-XAI C++ KD-Tree (adım 18; K13 motor sözleşmesi)";
+    m.doc() = "Fast-XAI C++ KD-Tree (adım 18; K13 motor sözleşmesi) + golden-section (adım 20)";
 
     py::class_<KDTree>(m, "KDTree")
         .def(py::init(&make_tree), py::arg("points"), py::arg("leaf_size") = 32)
@@ -60,6 +62,34 @@ PYBIND11_MODULE(_kdtree_cpp, m) {
         .def_property_readonly("node_count", &KDTree::node_count)
         .def_property_readonly("max_depth", &KDTree::max_depth)
         .def_property_readonly("memory_bytes", &KDTree::memory_bytes);
+
+    // Adım 20 — golden-section (spec §2.2). loss_fn bir Python çağrılabiliridir (pybind11/functional.h onu
+    // std::function'a sarar; çağrı sırasında GIL tutulur). Python'da oluşan hata olduğu gibi yükselir.
+    m.def(
+        "golden_section_search",
+        [](const std::function<double(double)>& loss_fn, double lo, double hi, double tol, int max_iter) {
+            const fastxai::GoldenResult r = fastxai::golden_section_search(loss_fn, lo, hi, tol, max_iter);
+            py::list evals;
+            for (const auto& e : r.evaluations) {
+                py::dict row;
+                row["eval_index"] = e.eval_index;
+                row["iteration"] = e.iteration;
+                row["x"] = e.x;
+                row["f"] = e.f;
+                row["a"] = e.a;
+                row["b"] = e.b;
+                evals.append(row);
+            }
+            py::dict out;
+            out["x"] = r.x;
+            out["a"] = r.a;
+            out["b"] = r.b;
+            out["n_iterations"] = r.n_iterations;
+            out["converged"] = r.converged;
+            out["evaluations"] = evals;
+            return out;
+        },
+        py::arg("loss_fn"), py::arg("lo"), py::arg("hi"), py::arg("tol"), py::arg("max_iter"));
 
     // derleme bilgisi (ölçüm koşullarına yazılır)
     m.attr("compiler") = py::str(

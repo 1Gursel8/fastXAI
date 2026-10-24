@@ -1,11 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **ε-yaklaşık arama: hız ve kesin aramadan sapma (test)**
 
-| Motor | Ağaç | ε | p50 (µs) | Centroid
-değişti | Sunulma
-değişti | Gösterilen ana
-neden değişti | En büyük mesafe
-oranı (≤ (1+ε)²) |
+| Motor | Ağaç | ε | p50 (µs) | Centroid değişti | Sunulma değişti | Gösterilen ana neden değişti | En büyük mesafe oranı (≤ (1+ε)²) |
 |---|---|---|---|---|---|---|---|
 | C++ | Onay ağacı | 0,00 | 7,3 | %0,0 | %0,0 | 0 | 1,00 |
 | C++ | Onay ağacı | 0,10 | 6,5 | %0,0 | %0,0 | 0 | 1,00 |

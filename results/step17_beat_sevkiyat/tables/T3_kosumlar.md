@@ -1,14 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Koşum başına sonuçlar (sıra etkisi ve tekrarlanabilirlik)**
 
-| # | Koşul | Geçerli | Dış CPU
-(%) | İlk yanıt
-p50 (ms) | Acil, tepe
-p50 | Acil, tepe
-p95 | En büyük
-acil kuyruk | İstemci gecikmesi
-ort. (ms) | Doğrulama
-p50 (sn) |
+| # | Koşul | Geçerli | Dış CPU (%) | İlk yanıt p50 (ms) | Acil, tepe p50 | Acil, tepe p95 | En büyük acil kuyruk | İstemci gecikmesi ort. (ms) | Doğrulama p50 (sn) |
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Doğrulama kapalı | evet | 2,6 | 1,13 | 1,18 sn | 2,17 sn | 695 | 0,9 | — |
 | 1 | Geri basınç açık (sistem) | evet | 1,7 | 1,06 | 969 ms | 1,82 sn | 589 | 1,1 | 12,4 |

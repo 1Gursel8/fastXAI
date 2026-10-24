@@ -1,8 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Parite: oracle (kaba kuvvet) ile karşılaştırma, bit düzeyinde**
 
-| Küme | Ağaç | Sorgu | Hit | C++: aynı indeks /
-aynı mesafe / n | scipy | Saf Python |
+| Küme | Ağaç | Sorgu | Hit | C++: aynı indeks / aynı mesafe / n | scipy | Saf Python |
 |---|---|---|---|---|---|---|
 | val | Onay ağacı | 18.577 | %99,8 | 18.577 / 18.577 / 18.577 | 18.577 / 18.577 / 18.577 | 18.577 / 18.577 / 18.577 |
 | val | Red ağacı | 9.099 | %99,5 | 9.099 / 9.099 / 9.099 | 9.099 / 9.099 / 9.099 | 9.099 / 9.099 / 9.099 |

@@ -63,13 +63,15 @@ def _group(rel):
     return "0-0.25" if rel < 0.25 else "0.25-0.5" if rel < 0.5 else "0.5-0.75" if rel < 0.75 else "0.75-1"
 
 
-def step19() -> list:
+def step19(dirs: dict | None = None) -> list:
+    """dirs: None → results/step19_…; verilirse (adım 20 sonrası K24 tekrarı) o klasöre üretir."""
     apply_style()
-    d = step_dirs(STEP19)
+    d = dirs or step_dirs(STEP19)
     rep, S, B, I, BM, A, E = load19(d)
     c, sel = rep["conditions"], rep["selection"]
     cond = cond19(rep)
-    src = "Kaynak: results/step19_motor_karsilastirma/data/"
+    from benchmark.report_style import RESULTS_DIR
+    src = f"Kaynak: results/{d['data'].relative_to(RESULTS_DIR).as_posix()}/"
     win, wleaf = sel["winner"], sel["leaf_size"]
     best_leaf = {e: v["leaf_size"] for e, v in sel["best_leaf_per_engine"].items()}
     raw_best = min((k for k in rep["single_val"] if k.startswith("scipy_raw/")),
@@ -346,15 +348,22 @@ def step19() -> list:
     if STEP19_BUGS:
         out += table(STEP19_BUGS, ["Hata / sorun", "Nasıl bulundu", "Etkisi", "Düzeltme"], d, "T9_hata_kaydi",
                      "Adım 19'da bulunan ve düzeltilen sorunlar", col_widths=[2.8, 2.0, 2.0, 2.4], align=["left"] * 4)
-    _readme19(d, rep)
-    from benchmark.generate_reports import _results_index
-    _results_index()
+    _readme19(d, rep, recheck=dirs is not None)
+    if dirs is None:
+        from benchmark.generate_reports import _results_index
+        _results_index()
     return out
 
 
-def _readme19(d, rep):
+def _readme19(d, rep, recheck: bool = False):
     sel = rep["selection"]
-    txt = f"""# Adım 19 — Üç yönlü KD-Tree motor karşılaştırması ve motor seçimi: rapor çıktıları
+    head = ("# Adım 20 sonrası — Motor karşılaştırmasının yeni indeksle tekrarı (K24): rapor çıktıları\n\n"
+            "Adım 19'un ölçümü aynen, adım 20'de seçilen eşiklerle kurulan indeksle (centroid onay "
+            f"{tr_int(rep['conditions']['n_centroids']['accept'])}, red {tr_int(rep['conditions']['n_centroids']['reject'])}). "
+            "Adım 19'un kendi çıktıları: [`results/step19_motor_karsilastirma/`](../../step19_motor_karsilastirma/README.md). "
+            "Üretim: `FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.engine_compare step20`. "
+            "Aşağıdaki açıklamalar adım 19 şablonundandır.\n\n---\n\n") if recheck else ""
+    txt = head + f"""# Adım 19 — Üç yönlü KD-Tree motor karşılaştırması ve motor seçimi: rapor çıktıları
 
 Üretim: `FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.engine_compare` (ölçüm + bu çıktılar) ya da
 yalnızca görseller için `.venv/bin/python -m benchmark.generate_reports step19`. Koşullar: {cond19(rep)}.

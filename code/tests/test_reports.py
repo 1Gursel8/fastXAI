@@ -22,6 +22,9 @@ def test_table_png_and_md(tmp_path):
     assert all(p.exists() and p.stat().st_size > 0 for p in paths)
     md = paths[1].read_text(encoding="utf-8")
     assert "| Grup | n | Oran |" in md and "Satır ikinci" in md
+    # çok satırlı başlık tek satıra iner (adım 20'de bulunan hata: başlıktaki "\n" tabloyu bozuyordu)
+    paths = rs.table([["a", "1"]], ["Uzun\nbaşlık", "n"], d, "T_deneme2", "Başlık testi")
+    assert "| Uzun başlık | n |" in paths[1].read_text(encoding="utf-8")
 
 
 def test_step16_report_regenerates_from_data():
@@ -95,3 +98,30 @@ def test_config_engine_matches_step19_selection():
     from app.config import load_config
     sel, cfg = json.loads(p.read_text())["selection"], load_config()
     assert cfg.engine.selected == sel["winner"] and cfg.kdtree.leaf_size == sel["leaf_size"]
+
+
+def test_step20_report_regenerates_from_data():
+    if not (rs.RESULTS_DIR / "step20_esik_optimizasyonu" / "data" / "step20_threshold.json").exists():
+        pytest.skip("adım 20 verisi yok (benchmark.threshold_search çalıştırılmalı)")
+    from benchmark.generate_reports import REPORTS
+    out = REPORTS["step20"]()
+    d = rs.RESULTS_DIR / "step20_esik_optimizasyonu"
+    extra = 1 + ((d / "data" / "step20_dynamic_check.json").exists()) \
+        + 2 * ((d / "motor_tekrari" / "data" / "step19_engines.json").exists())
+    assert len([p for p in out if p.suffix == ".png"]) == 17 + extra  # 9 grafik + 9 tablo (+ dinamik yol, motor tekrarı)
+    assert all(p.exists() for p in out)
+
+
+def test_config_thresholds_match_step20_selection():
+    """config.yaml'daki eşikler ve kapılar adım 20'nin val seçimiyle aynı (K15/K24 denetiminin karşılığı)."""
+    import json
+
+    from app.config import load_config
+    p = rs.RESULTS_DIR / "step20_esik_optimizasyonu" / "data" / "step20_threshold.json"
+    if not p.exists():
+        pytest.skip("adım 20 verisi yok")
+    want = json.loads(p.read_text())["config_values"]
+    cfg = load_config()
+    for key, v in want.items():
+        sec, name = key.split(".")
+        assert getattr(getattr(cfg, sec), name) == v, key

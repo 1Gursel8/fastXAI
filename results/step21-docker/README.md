@@ -15,7 +15,7 @@ results/step21-docker/
 │   │   ├── data/                  # Docker ölçümünün verisi + koşulları (imaj, cpus/mem sınırları, derleyici, motor)
 │   │   ├── figures/
 │   │   └── tables/
-│   └── motor_cpp_custom/          # şimdiki ideal motor (adım 19 seçimi)
+│   └── motor_cpp_custom/          # adım 19'da seçilen motor (ideal S3 değil; diğer ayarlar o anki config)
 │       ├── data/
 │       ├── figures/
 │       └── tables/

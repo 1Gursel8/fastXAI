@@ -1,11 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Derleme bayrağının parite üzerindeki etkisi (test sorguları, oracle'a göre)**
 
-| Derleme | Ağaç | Sorgu | İndeks
-farkı | Mesafe
-farkı | Hit/miss
-farkı | En büyük
-mesafe farkı |
+| Derleme | Ağaç | Sorgu | İndeks farkı | Mesafe farkı | Hit/miss farkı | En büyük mesafe farkı |
 |---|---|---|---|---|---|---|
 | -ffp-contract=off (sistem) | Onay ağacı | 41.313 | 0 | 0 | 0 | 0 |
 | bayrak yok (derleyici varsayılanı) | Onay ağacı | 41.313 | 0 | 33 | 0 | 2,8e-17 |

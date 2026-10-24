@@ -1,9 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Sunulamayan isteğin ilk yanıtı: koşullara göre (ms)**
 
-| Koşul | p50 | p99 | > 3 ms | XGBoost
-kararı p50 | Redis
-istemci p50 |
+| Koşul | p50 | p99 | > 3 ms | XGBoost kararı p50 | Redis istemci p50 |
 |---|---|---|---|---|---|
 | Worker kapalı · arka arkaya | 0,98 | 1,59 | %0,0 | 0,166 | 0,446 |
 | Worker kapalı · 5 ms aralık (meşgul bekleme) | 1,03 | 1,85 | %0,0 | 0,176 | 0,463 |

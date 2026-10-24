@@ -1,9 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Motor seçimi (val, iki ağaç birlikte, tekil sorgu)**
 
-| Motor | En iyi
-leaf_size | p50 (µs) | p95 (µs) | p99 (µs) | p99 diğerlerinden
-kötü değil | Sonuç |
+| Motor | En iyi leaf_size | p50 (µs) | p95 (µs) | p99 (µs) | p99 diğerlerinden kötü değil | Sonuç |
 |---|---|---|---|---|---|---|
 | C++ | 32 | 6,4 | 20,8 | 31,5 | evet | SEÇİLDİ |
 | scipy (sözleşme sarmalayıcısı) | 64 | 45,9 | 67,5 | 82,7 | hayır |  |

@@ -1,9 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **D — Mesafeye göre katmanlı çiftler**
 
-| Mesafe / eşik | Çift | Kosinüs | Top-1 | Aynı kararda
-top-1 | Aynı karar
-payı |
+| Mesafe / eşik | Çift | Kosinüs | Top-1 | Aynı kararda top-1 | Aynı karar payı |
 |---|---|---|---|---|---|
 | 0–0,25 | 251 | 0,739 | %70,5 | %72,5 | %82,5 |
 | 0,25–0,5 | 1000 | 0,645 | %57,0 | %59,6 | %80,6 |

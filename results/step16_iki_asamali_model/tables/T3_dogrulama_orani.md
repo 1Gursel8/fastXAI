@@ -1,9 +1,7 @@
 <!-- benchmark/generate_reports.py tarafından üretildi; elle düzenlemeyin -->
 **Doğrulama oranı: yansız tahmin, bedel ve maliyet**
 
-| Oran | Doğrulanan | Tahmin (%95 GA) | Gerçek | Düzeltilmeden
-kalan | 1.000 sunulan
-başına iş |
+| Oran | Doğrulanan | Tahmin (%95 GA) | Gerçek | Düzeltilmeden kalan | 1.000 sunulan başına iş |
 |---|---|---|---|---|---|
 | 1,00 | 1.389 | %24,8 (%22,5–%27,0) | %24,8 | %0,0 | 1,49 sn |
 | 0,50 | 660 | %25,0 (%21,7–%28,3) | %24,8 | %12,9 | 0,74 sn |

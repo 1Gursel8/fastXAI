@@ -83,6 +83,8 @@ FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.dispatch_ch
 .venv/bin/python -m app.core.build_cpp              # Adım 18: C++ KD-Tree modülünü derle (CMake + pybind11)
 FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.cpp_check   # Adım 18: parite + ilk hız ölçümü
 FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.engine_compare   # Adım 19: üç yönlü motor karşılaştırması ve seçim
+FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.threshold_search # Adım 20: golden-section eşik seçimi (~33 dk)
+.venv/bin/python -m benchmark.gate_selection        # Adım 20 sonrası: eşik değişince kapılar val'de yeniden (önce index_builder)
 # Rapor görselleri ve kapatma
 .venv/bin/python -m benchmark.export_results step13 step15  # eski adımların kayıtlı ölçümlerini results/'a aktar
 .venv/bin/python -m benchmark.generate_reports       # results/ altındaki bütün görselleri kayıtlı veriden yeniden üret
@@ -101,12 +103,13 @@ son tarih). Ön açıklama sunulamayan istek anında `pending` döner, gerçek
 TreeSHAP acil kuyrukta hesaplanır; ön açıklama alan kullanıcının açıklaması arka planda doğrulanır ve ana
 neden değiştiyse güncellenir (canlı kritik tutarsızlık %24,8, çevrimdışı ölçümle birebir aynı); doğrulamalar
 acil kuyruk derinken bekletilip yük düşünce sevk edilir. Faz D'den C++ KD-Tree motoru (adım 18) Python motorlarıyla bit düzeyinde aynı sonucu veriyor; üç yönlü
-karşılaştırmada (adım 19) seçildi: tekil sorgu p50 6,4 µs (scipy 45,9, saf Python 390 µs); sistem motoru `cpp_custom`.
+karşılaştırmada (adım 19) seçildi: tekil sorgu p50 6,4 µs (scipy 45,9, saf Python 390 µs); sistem motoru `cpp_custom`. Benzerlik eşiği golden-section (C++) ile ağaç başına seçildi (adım 20): onay 0,0793,
+red 0,0923 (önceki 0,15).
 
-Test kümesinde başvuruların %45,5'ine ön açıklama anında sunuluyor; bunlarda en belirleyici neden %75,3 oranında
-doğru. KD-Tree araması TreeSHAP'tan scipy ile ~40 kat, C++ ile ~290–360 kat hızlı; uçtan uca önbellek yolu
+Test kümesinde başvuruların %57,9'una ön açıklama anında sunuluyor (adım 20'den önce %45,5); bunlarda en belirleyici
+neden %74,3 oranında doğru. KD-Tree araması TreeSHAP'tan scipy ile ~40 kat, C++ ile ~290–360 kat hızlı; uçtan uca önbellek yolu
 ~8,5 kat hızlı (adım 14).
 
-**Sıradaki:** adım 20 (golden-section eşik optimizasyonu). Sonraki adımların planı: adım 21'de bütün ölçümler Docker'da
+**Sıradaki:** adım 21 (Docker Compose). Sonraki adımların planı: adım 21'de bütün ölçümler Docker'da
 tekrarlanır; adım 22'de bütün karşılaştırmalar yapılıp ideal Fast-XAI yapılandırması seçilir; adım 23–24 bu
 sistemle (K23). Güncel durum ve bulgular için [ILERLEME.md](mdDosyalari/ILERLEME.md).
