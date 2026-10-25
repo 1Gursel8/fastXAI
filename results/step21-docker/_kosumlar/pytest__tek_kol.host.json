@@ -1,0 +1,39 @@
+{
+  "id": "pytest__tek_kol",
+  "plan": {
+    "job": "pytest",
+    "engine": "cpp_custom",
+    "index": "adim20",
+    "arm": "tek_kol",
+    "cpus": null,
+    "id": "pytest__tek_kol"
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "start": "2026-10-25 21:48:21",
+      "seconds": 70.1,
+      "returncode": 0,
+      "gate": {
+        "waited_s": 60.2,
+        "idle": true
+      },
+      "host_external_cpu_mean": 7.16,
+      "host_external_cpu_max": 26.16,
+      "host_docker_cpu_mean": 14.17,
+      "max_sample_gap_s": 1.02,
+      "valid": true
+    }
+  ],
+  "final_valid": true,
+  "final_returncode": 0,
+  "protocol": {
+    "cooldown_seconds": 30,
+    "bg_idle_max": 15.0,
+    "bg_idle_seconds": 5,
+    "bg_wait_max": 180,
+    "bg_run_max": 18.0,
+    "max_retries": 1,
+    "host_sample_seconds": 1.0
+  }
+}

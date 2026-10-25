@@ -1,0 +1,11 @@
+
+$ /usr/local/bin/python -m benchmark.verification_cost
+2026-10-25 13:06:01,522 INFO ExplainService hazır: model 5b67348379f3, 120833 centroid, 0.63 s
+2026-10-25 13:06:03,510 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 13:06:32,591 INFO oran=1.00  doğrulanan= 2856  CPU/baseline: tekil 0.973, toplu 0.849  |  düzeltilmeden kalan kritik tutarsızlık: 0 (isteklerin %0.00)  |  kendi gerçek açıklamasını alan %100.0
+2026-10-25 13:06:37,287 INFO oran=0.50  doğrulanan= 1439  CPU/baseline: tekil 0.741, toplu 0.678  |  düzeltilmeden kalan kritik tutarsızlık: 345 (isteklerin %6.90)  |  kendi gerçek açıklamasını alan %71.7
+2026-10-25 13:06:39,705 INFO oran=0.25  doğrulanan=  726  CPU/baseline: tekil 0.629, toplu 0.594  |  düzeltilmeden kalan kritik tutarsızlık: 519 (isteklerin %10.38)  |  kendi gerçek açıklamasını alan %57.4
+2026-10-25 13:06:40,649 INFO oran=0.10  doğrulanan=  277  CPU/baseline: tekil 0.553, toplu 0.543  |  düzeltilmeden kalan kritik tutarsızlık: 641 (isteklerin %12.82)  |  kendi gerçek açıklamasını alan %48.4
+2026-10-25 13:06:40,649 INFO oran=0.00  doğrulanan=    0  CPU/baseline: tekil 0.507, toplu 0.507  |  düzeltilmeden kalan kritik tutarsızlık: 706 (isteklerin %14.12)  |  kendi gerçek açıklamasını alan %42.9
+2026-10-25 13:06:40,681 INFO baseline CPU 11.58 s, istek yolu CPU 5.87 s, served %57.1
+2026-10-25 13:06:40,690 INFO Rapor yazıldı: /work/code/artifacts/reports/verification_cost.json

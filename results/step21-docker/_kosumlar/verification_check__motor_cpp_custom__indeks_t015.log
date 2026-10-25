@@ -1,0 +1,202 @@
+
+$ /usr/local/bin/python -m app.tasks.redis_local start
+broker: başlatıldı redis://localhost:6380/0 · maxmemory 512 MB · noeviction · AOF açık
+cache: başlatıldı redis://localhost:6381/0 · maxmemory 256 MB · allkeys-lru · AOF kapalı
+
+$ /usr/local/bin/python -m app.tasks.workers_local start 4 1 --no-dispatch
+{'name': 'urgent1', 'pid': 70, 'alive': True, 'log': '/work/code/artifacts_variants/t015/workers/urgent1.log'}
+{'name': 'urgent2', 'pid': 71, 'alive': True, 'log': '/work/code/artifacts_variants/t015/workers/urgent2.log'}
+{'name': 'urgent3', 'pid': 72, 'alive': True, 'log': '/work/code/artifacts_variants/t015/workers/urgent3.log'}
+{'name': 'urgent4', 'pid': 73, 'alive': True, 'log': '/work/code/artifacts_variants/t015/workers/urgent4.log'}
+{'name': 'verify1', 'pid': 74, 'alive': True, 'log': '/work/code/artifacts_variants/t015/workers/verify1.log'}
+
+$ /usr/local/bin/python -m benchmark.verification_check
+INFO ExplainService hazır: model 5b67348379f3, 54095 centroid, 0.41 s
+INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+INFO yazıldı: /work/results/step21-docker/step16_iki_asamali_model/motor_cpp_custom/indeks_t015/data
+{
+ "counts": {
+  "requests": 3000,
+  "served": 1389,
+  "pending_verifications_written": 1389,
+  "dispatched": 1389,
+  "verified": 1389,
+  "send_seconds": 2.49,
+  "verify_seconds_after_dispatch": 2.4
+ },
+ "parity_with_step13": {
+  "top1_changed_agreement": 1.0,
+  "n_disagree": 0,
+  "cosine_max_abs_diff": 0.0
+ },
+ "live_discrepancy": {
+  "all": {
+   "n": 1389,
+   "critical_discrepancy": 0.2477,
+   "offline_critical_discrepancy": 0.2477,
+   "topk_set_changed": 0.874,
+   "topk_order_changed": 0.9359,
+   "mean_cosine": 0.7176
+  },
+  "accept": {
+   "n": 748,
+   "critical_discrepancy": 0.258,
+   "offline_critical_discrepancy": 0.258,
+   "topk_set_changed": 0.8703,
+   "topk_order_changed": 0.9358,
+   "mean_cosine": 0.7065
+  },
+  "reject": {
+   "n": 641,
+   "critical_discrepancy": 0.2356,
+   "offline_critical_discrepancy": 0.2356,
+   "topk_set_changed": 0.8783,
+   "topk_order_changed": 0.936,
+   "mean_cosine": 0.7306
+  },
+  "near_boundary": {
+   "n": 150,
+   "critical_discrepancy": 0.3067,
+   "offline_critical_discrepancy": 0.3067,
+   "topk_set_changed": 0.9067,
+   "topk_order_changed": 0.9467,
+   "mean_cosine": 0.6577
+  },
+  "far": {
+   "n": 1239,
+   "critical_discrepancy": 0.2405,
+   "offline_critical_discrepancy": 0.2405,
+   "topk_set_changed": 0.8701,
+   "topk_order_changed": 0.9346,
+   "mean_cosine": 0.7249
+  }
+ },
+ "notifications": {
+  "stream_events": 344,
+  "top1_changed": 344,
+  "was_updated": 344,
+  "latest": [
+   {
+    "id": "1792935969407-96",
+    "request_id": "5dde67ff-2cae-4267-a3cc-48323fd60cc2",
+    "tree_kind": "accept",
+    "preliminary_top1": "AMT_CREDIT",
+    "final_top1": "EXT_SOURCE_2",
+    "ts": "1792935969.392066"
+   },
+   {
+    "id": "1792935969407-95",
+    "request_id": "b84422d7-7edb-4bea-9d50-a670fb7bd046",
+    "tree_kind": "accept",
+    "preliminary_top1": "EXT_SOURCE_2",
+    "final_top1": "AMT_GOODS_PRICE",
+    "ts": "1792935969.392066"
+   },
+   {
+    "id": "1792935969407-94",
+    "request_id": "7d7b5b21-5d4a-47f4-ac95-7497407c15a0",
+    "tree_kind": "reject",
+    "preliminary_top1": "DEF_30_CNT_SOCIAL_CIRCLE",
+    "final_top1": "EXT_SOURCE_1",
+    "ts": "1792935969.392066"
+   }
+  ]
+ },
+ "cost": {
+  "verify_treeshap_per_item_ms": {
+   "n": 3,
+   "p50": 1.414,
+   "p95": 1.429,
+   "p99": 1.43,
+   "mean": 1.41
+  },
+  "verify_batch_sizes": [
+   389,
+   500
+  ],
+  "urgent_single_treeshap_ms": {
+   "n": 1611,
+   "p50": 2.259,
+   "p95": 2.396,
+   "p99": 3.1,
+   "mean": 2.301
+  },
+  "batch_speedup_vs_single_p50": 1.597,
+  "processing_after_dispatch_ms": {
+   "n": 1389,
+   "p50": 1665.699,
+   "p95": 2294.82,
+   "p99": 2294.82,
+   "mean": 1547.538
+  }
+ },
+ "served_response_overhead_ms": {
+  "0.0": {
+   "n": 600,
+   "p50": 0.374,
+   "p95": 0.43,
+   "p99": 0.504,
+   "mean": 0.384
+  },
+  "1.0": {
+   "n": 600,
+   "p50": 0.39,
+   "p95": 0.425,
+   "p99": 0.506,
+   "mean": 0.394
+  }
+ },
+ "sampling": {
+  "1.0": {
+   "n_verified": 1389,
+   "share": 1.0,
+   "estimated_critical": 0.2477,
+   "ci95": [
+    0.225,
+    0.2704
+   ],
+   "true_critical": 0.2477,
+   "unverified_wrong_top1_share_of_served": 0.0
+  },
+  "0.5": {
+   "n_verified": 660,
+   "share": 0.4752,
+   "estimated_critical": 0.25,
+   "ci95": [
+    0.217,
+    0.283
+   ],
+   "true_critical": 0.2477,
+   "unverified_wrong_top1_share_of_served": 0.1289
+  },
+  "0.25": {
+   "n_verified": 321,
+   "share": 0.2311,
+   "estimated_critical": 0.2368,
+   "ci95": [
+    0.1903,
+    0.2833
+   ],
+   "true_critical": 0.2477,
+   "unverified_wrong_top1_share_of_served": 0.1929
+  },
+  "0.1": {
+   "n_verified": 118,
+   "share": 0.085,
+   "estimated_critical": 0.2288,
+   "ci95": [
+    0.153,
+    0.3046
+   ],
+   "true_critical": 0.2477,
+   "unverified_wrong_top1_share_of_served": 0.2282
+  }
+ }
+}
+
+$ /usr/local/bin/python -m app.tasks.workers_local stop
+worker'lar durduruldu
+
+$ /usr/local/bin/python -m app.tasks.redis_local stop
+broker: durduruldu
+cache: durduruldu

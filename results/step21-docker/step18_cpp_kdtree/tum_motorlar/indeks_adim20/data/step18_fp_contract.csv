@@ -1,0 +1,7 @@
+variant,flags,tree,n,idx_mismatch,sq_mismatch,hit_mismatch,max_abs_diff
+off,-O3 -ffp-contract=off -fno-fast-math,accept,41313,0,0,0,0.0
+default,-O3 -fno-fast-math,accept,41313,0,21,0,6.938893903907228e-18
+fast,-O3 -ffp-contract=fast -fno-fast-math,accept,41313,0,21,0,6.938893903907228e-18
+off,-O3 -ffp-contract=off -fno-fast-math,reject,20190,0,0,0,0.0
+default,-O3 -fno-fast-math,reject,20190,0,14,0,1.3877787807814457e-17
+fast,-O3 -ffp-contract=fast -fno-fast-math,reject,20190,0,14,0,1.3877787807814457e-17

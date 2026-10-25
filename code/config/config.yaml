@@ -259,6 +259,41 @@ benchmark:
   feature_arms: ["baseline", "force_amt_credit", "credit_goods_ratio"]
   hypothesis_pairs: 5000
 
+  protocol:                         # yük ölçümlerinin ek geçerlilik ölçütleri (adım 21, kullanıcı kararı; benchmark/measure_protocol.py)
+    lateness_max_ms: 10.0           # tepe döneminde istemcinin zaman çizelgesinden ortalama gecikmesi üst sınırı
+    treeshap_max_drift: 0.05        # tepe dönemindeki acil TreeSHAP ortalaması, işin ilk geçerli koşumuna göre en çok %5 yavaş
+
+docker:                             # Adım 21 — Docker'da tekrar ölçüm (K23; kullanıcı kararları adım 21 başı, K26)
+  image: "fastxai:step21"
+  # Motor × indeks kolları (K23 #5, #8). Eksen anlamlıysa 2×2; ekseni kendi içinde karşılaştıran ölçümlerde azaltılır.
+  engines: ["scipy", "cpp_custom"]
+  # İndeks varyantları: config'in üzerine yazılacak ayarlar. "adim20" = config'in kendisi (boş).
+  # "t015" = adım 13–19'un yerel ölçümlerinin indeksi (ortak t_norm 0,15, kapılar 0,63 / 0,75; adım 20'den önce).
+  index_variants:
+    t015: {dual_threshold: false, threshold_normalized: 0.15, margin_gate_accept: 0.63, margin_gate_reject: 0.75}
+    adim20: {}
+  # Adım 17 ölçümünün Docker'a göre ayarlı ek kolu (kullanıcı kararı, adım 21): yereldeki tepe 600/sn, acil hatta
+  # ~327 iş/sn ≈ 1,10 × yerel tek worker kapasitesi (~298/sn) üretiyordu. Linux'ta tek worker ~329/sn → aynı oran için
+  # acil iş ≈ 362/sn → tepe ≈ 362 / (1 − 0,454 sunulan) ≈ 660/sn. Kollar: iki motor × T = 0,15 indeksi.
+  dispatch_calibrated_peak: 660
+  limited_cpus: 4                   # ek koşum: async_check bir kez bu CPU sınırıyla (K19 §4: "ayrılmış CPU ile ve ayrılmadan")
+  # Host tarafı ölçüm protokolü (adım 17 deseni): Docker VM'nin dışındaki CPU (macOS uygulamaları) host'ta ölçülür;
+  # konteyner içinden görünmez. Değerler dispatch_check ile aynı.
+  vm_process_names: ["com.apple.Virtualization.VirtualMachine"]
+  cooldown_seconds: 30
+  bg_idle_max: 15.0                 # koşum öncesi: VM dışındaki host CPU'su (%) art arda bg_idle_seconds boyunca bunun altında
+  bg_idle_seconds: 5
+  bg_wait_max: 180
+  bg_run_max: 18.0                  # koşum sırasında VM dışındaki host CPU ortalaması (%) üst sınırı; aşılırsa koşum tekrarlanır
+  max_retries: 1
+  host_sample_seconds: 1.0
+  compose_check:                    # Compose yığınının uçtan uca doğrulaması (benchmark/compose_check.py)
+    n_paced: 300                    # yüksüz: her pending istek bitmeden sonrakine geçilmez (adım 15 ile aynı sayı)
+    n_burst: 2000                   # patlama: arka arkaya (adım 15 ile aynı sayı)
+    poll_seconds: 0.02
+    final_timeout_seconds: 300
+    verify_timeout_seconds: 300     # Beat aralığı 5 sn; doğrulamaların bu süre içinde gelmesi beklenir
+
 hypothesis:                         # Adım 9 — spec §7.2 (+ yerel en-yakın-komşu analizi)
   random_seed: 42
   pairs_per_group: 5000             # sınıra yakın / uzak gruplarının her biri için rastgele çift

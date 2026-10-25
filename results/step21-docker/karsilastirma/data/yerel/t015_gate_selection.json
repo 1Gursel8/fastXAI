@@ -1,0 +1,1007 @@
+{
+  "model_version": "5b67348379f3",
+  "selected_on": "val",
+  "target": 0.25,
+  "selected": {
+    "accept": {
+      "gate": 0.63,
+      "served_rate": 0.3615,
+      "critical_discrepancy": 0.25,
+      "n_queries": 18577
+    },
+    "reject": {
+      "gate": 0.75,
+      "served_rate": 0.6539,
+      "critical_discrepancy": 0.245,
+      "n_queries": 9099
+    },
+    "overall": {
+      "served_rate": 0.4576,
+      "critical_discrepancy": 0.2477
+    }
+  },
+  "curves": {
+    "accept": {
+      "n_queries": 18577,
+      "points": [
+        {
+          "gate": 0.2,
+          "served_rate": 0.0029,
+          "critical_discrepancy": 0.0556,
+          "n_served": 54
+        },
+        {
+          "gate": 0.21,
+          "served_rate": 0.0033,
+          "critical_discrepancy": 0.0492,
+          "n_served": 61
+        },
+        {
+          "gate": 0.22,
+          "served_rate": 0.0037,
+          "critical_discrepancy": 0.0435,
+          "n_served": 69
+        },
+        {
+          "gate": 0.23,
+          "served_rate": 0.0055,
+          "critical_discrepancy": 0.049,
+          "n_served": 102
+        },
+        {
+          "gate": 0.24,
+          "served_rate": 0.0067,
+          "critical_discrepancy": 0.0484,
+          "n_served": 124
+        },
+        {
+          "gate": 0.25,
+          "served_rate": 0.0078,
+          "critical_discrepancy": 0.0417,
+          "n_served": 144
+        },
+        {
+          "gate": 0.26,
+          "served_rate": 0.01,
+          "critical_discrepancy": 0.0486,
+          "n_served": 185
+        },
+        {
+          "gate": 0.27,
+          "served_rate": 0.0129,
+          "critical_discrepancy": 0.0708,
+          "n_served": 240
+        },
+        {
+          "gate": 0.28,
+          "served_rate": 0.0151,
+          "critical_discrepancy": 0.0643,
+          "n_served": 280
+        },
+        {
+          "gate": 0.29,
+          "served_rate": 0.0188,
+          "critical_discrepancy": 0.0657,
+          "n_served": 350
+        },
+        {
+          "gate": 0.3,
+          "served_rate": 0.0222,
+          "critical_discrepancy": 0.0777,
+          "n_served": 412
+        },
+        {
+          "gate": 0.31,
+          "served_rate": 0.025,
+          "critical_discrepancy": 0.0862,
+          "n_served": 464
+        },
+        {
+          "gate": 0.32,
+          "served_rate": 0.0284,
+          "critical_discrepancy": 0.0892,
+          "n_served": 527
+        },
+        {
+          "gate": 0.33,
+          "served_rate": 0.0334,
+          "critical_discrepancy": 0.095,
+          "n_served": 621
+        },
+        {
+          "gate": 0.34,
+          "served_rate": 0.0385,
+          "critical_discrepancy": 0.1061,
+          "n_served": 716
+        },
+        {
+          "gate": 0.35,
+          "served_rate": 0.0427,
+          "critical_discrepancy": 0.1047,
+          "n_served": 793
+        },
+        {
+          "gate": 0.36,
+          "served_rate": 0.0496,
+          "critical_discrepancy": 0.1162,
+          "n_served": 921
+        },
+        {
+          "gate": 0.37,
+          "served_rate": 0.0568,
+          "critical_discrepancy": 0.1193,
+          "n_served": 1056
+        },
+        {
+          "gate": 0.38,
+          "served_rate": 0.0633,
+          "critical_discrepancy": 0.1241,
+          "n_served": 1176
+        },
+        {
+          "gate": 0.39,
+          "served_rate": 0.0695,
+          "critical_discrepancy": 0.1286,
+          "n_served": 1291
+        },
+        {
+          "gate": 0.4,
+          "served_rate": 0.0771,
+          "critical_discrepancy": 0.1326,
+          "n_served": 1433
+        },
+        {
+          "gate": 0.41,
+          "served_rate": 0.0863,
+          "critical_discrepancy": 0.1409,
+          "n_served": 1604
+        },
+        {
+          "gate": 0.42,
+          "served_rate": 0.0934,
+          "critical_discrepancy": 0.1475,
+          "n_served": 1736
+        },
+        {
+          "gate": 0.43,
+          "served_rate": 0.1015,
+          "critical_discrepancy": 0.149,
+          "n_served": 1886
+        },
+        {
+          "gate": 0.44,
+          "served_rate": 0.1114,
+          "critical_discrepancy": 0.1518,
+          "n_served": 2069
+        },
+        {
+          "gate": 0.45,
+          "served_rate": 0.1214,
+          "critical_discrepancy": 0.1565,
+          "n_served": 2255
+        },
+        {
+          "gate": 0.46,
+          "served_rate": 0.1327,
+          "critical_discrepancy": 0.1655,
+          "n_served": 2465
+        },
+        {
+          "gate": 0.47,
+          "served_rate": 0.1419,
+          "critical_discrepancy": 0.1707,
+          "n_served": 2636
+        },
+        {
+          "gate": 0.48,
+          "served_rate": 0.154,
+          "critical_discrepancy": 0.1783,
+          "n_served": 2861
+        },
+        {
+          "gate": 0.49,
+          "served_rate": 0.1657,
+          "critical_discrepancy": 0.1819,
+          "n_served": 3078
+        },
+        {
+          "gate": 0.5,
+          "served_rate": 0.1775,
+          "critical_discrepancy": 0.188,
+          "n_served": 3297
+        },
+        {
+          "gate": 0.51,
+          "served_rate": 0.1919,
+          "critical_discrepancy": 0.1933,
+          "n_served": 3564
+        },
+        {
+          "gate": 0.52,
+          "served_rate": 0.2047,
+          "critical_discrepancy": 0.1998,
+          "n_served": 3803
+        },
+        {
+          "gate": 0.53,
+          "served_rate": 0.2168,
+          "critical_discrepancy": 0.2054,
+          "n_served": 4027
+        },
+        {
+          "gate": 0.54,
+          "served_rate": 0.2285,
+          "critical_discrepancy": 0.2107,
+          "n_served": 4244
+        },
+        {
+          "gate": 0.55,
+          "served_rate": 0.2417,
+          "critical_discrepancy": 0.2147,
+          "n_served": 4490
+        },
+        {
+          "gate": 0.56,
+          "served_rate": 0.2552,
+          "critical_discrepancy": 0.2177,
+          "n_served": 4741
+        },
+        {
+          "gate": 0.57,
+          "served_rate": 0.27,
+          "critical_discrepancy": 0.2227,
+          "n_served": 5015
+        },
+        {
+          "gate": 0.58,
+          "served_rate": 0.2858,
+          "critical_discrepancy": 0.2273,
+          "n_served": 5310
+        },
+        {
+          "gate": 0.59,
+          "served_rate": 0.2962,
+          "critical_discrepancy": 0.2312,
+          "n_served": 5502
+        },
+        {
+          "gate": 0.6,
+          "served_rate": 0.3123,
+          "critical_discrepancy": 0.2366,
+          "n_served": 5802
+        },
+        {
+          "gate": 0.61,
+          "served_rate": 0.3287,
+          "critical_discrepancy": 0.2422,
+          "n_served": 6107
+        },
+        {
+          "gate": 0.62,
+          "served_rate": 0.3458,
+          "critical_discrepancy": 0.2453,
+          "n_served": 6424
+        },
+        {
+          "gate": 0.63,
+          "served_rate": 0.3615,
+          "critical_discrepancy": 0.25,
+          "n_served": 6715
+        },
+        {
+          "gate": 0.64,
+          "served_rate": 0.375,
+          "critical_discrepancy": 0.2527,
+          "n_served": 6966
+        },
+        {
+          "gate": 0.65,
+          "served_rate": 0.3887,
+          "critical_discrepancy": 0.2583,
+          "n_served": 7220
+        },
+        {
+          "gate": 0.66,
+          "served_rate": 0.4031,
+          "critical_discrepancy": 0.2642,
+          "n_served": 7488
+        },
+        {
+          "gate": 0.67,
+          "served_rate": 0.42,
+          "critical_discrepancy": 0.2712,
+          "n_served": 7802
+        },
+        {
+          "gate": 0.68,
+          "served_rate": 0.4363,
+          "critical_discrepancy": 0.2776,
+          "n_served": 8105
+        },
+        {
+          "gate": 0.69,
+          "served_rate": 0.452,
+          "critical_discrepancy": 0.2803,
+          "n_served": 8396
+        },
+        {
+          "gate": 0.7,
+          "served_rate": 0.4677,
+          "critical_discrepancy": 0.2853,
+          "n_served": 8689
+        },
+        {
+          "gate": 0.71,
+          "served_rate": 0.4857,
+          "critical_discrepancy": 0.2915,
+          "n_served": 9023
+        },
+        {
+          "gate": 0.72,
+          "served_rate": 0.5037,
+          "critical_discrepancy": 0.2943,
+          "n_served": 9357
+        },
+        {
+          "gate": 0.73,
+          "served_rate": 0.5202,
+          "critical_discrepancy": 0.2973,
+          "n_served": 9664
+        },
+        {
+          "gate": 0.74,
+          "served_rate": 0.5365,
+          "critical_discrepancy": 0.3029,
+          "n_served": 9966
+        },
+        {
+          "gate": 0.75,
+          "served_rate": 0.5514,
+          "critical_discrepancy": 0.3082,
+          "n_served": 10244
+        },
+        {
+          "gate": 0.76,
+          "served_rate": 0.5681,
+          "critical_discrepancy": 0.3129,
+          "n_served": 10553
+        },
+        {
+          "gate": 0.77,
+          "served_rate": 0.5837,
+          "critical_discrepancy": 0.3185,
+          "n_served": 10843
+        },
+        {
+          "gate": 0.78,
+          "served_rate": 0.5995,
+          "critical_discrepancy": 0.3239,
+          "n_served": 11136
+        },
+        {
+          "gate": 0.79,
+          "served_rate": 0.6189,
+          "critical_discrepancy": 0.3289,
+          "n_served": 11497
+        },
+        {
+          "gate": 0.8,
+          "served_rate": 0.6371,
+          "critical_discrepancy": 0.3349,
+          "n_served": 11835
+        },
+        {
+          "gate": 0.81,
+          "served_rate": 0.6551,
+          "critical_discrepancy": 0.3405,
+          "n_served": 12169
+        },
+        {
+          "gate": 0.82,
+          "served_rate": 0.6721,
+          "critical_discrepancy": 0.3454,
+          "n_served": 12485
+        },
+        {
+          "gate": 0.83,
+          "served_rate": 0.69,
+          "critical_discrepancy": 0.3495,
+          "n_served": 12818
+        },
+        {
+          "gate": 0.84,
+          "served_rate": 0.7062,
+          "critical_discrepancy": 0.354,
+          "n_served": 13119
+        },
+        {
+          "gate": 0.85,
+          "served_rate": 0.7289,
+          "critical_discrepancy": 0.3608,
+          "n_served": 13540
+        },
+        {
+          "gate": 0.86,
+          "served_rate": 0.744,
+          "critical_discrepancy": 0.3638,
+          "n_served": 13822
+        },
+        {
+          "gate": 0.87,
+          "served_rate": 0.764,
+          "critical_discrepancy": 0.3686,
+          "n_served": 14192
+        },
+        {
+          "gate": 0.88,
+          "served_rate": 0.7819,
+          "critical_discrepancy": 0.3729,
+          "n_served": 14525
+        },
+        {
+          "gate": 0.89,
+          "served_rate": 0.7993,
+          "critical_discrepancy": 0.3782,
+          "n_served": 14849
+        },
+        {
+          "gate": 0.9,
+          "served_rate": 0.8148,
+          "critical_discrepancy": 0.3824,
+          "n_served": 15137
+        },
+        {
+          "gate": 0.91,
+          "served_rate": 0.8362,
+          "critical_discrepancy": 0.3874,
+          "n_served": 15535
+        },
+        {
+          "gate": 0.92,
+          "served_rate": 0.8538,
+          "critical_discrepancy": 0.3912,
+          "n_served": 15861
+        },
+        {
+          "gate": 0.93,
+          "served_rate": 0.8714,
+          "critical_discrepancy": 0.3962,
+          "n_served": 16188
+        },
+        {
+          "gate": 0.94,
+          "served_rate": 0.8911,
+          "critical_discrepancy": 0.4009,
+          "n_served": 16554
+        },
+        {
+          "gate": 0.95,
+          "served_rate": 0.9099,
+          "critical_discrepancy": 0.4067,
+          "n_served": 16903
+        },
+        {
+          "gate": 0.96,
+          "served_rate": 0.9271,
+          "critical_discrepancy": 0.4118,
+          "n_served": 17222
+        },
+        {
+          "gate": 0.97,
+          "served_rate": 0.944,
+          "critical_discrepancy": 0.4152,
+          "n_served": 17537
+        },
+        {
+          "gate": 0.98,
+          "served_rate": 0.9602,
+          "critical_discrepancy": 0.4194,
+          "n_served": 17837
+        },
+        {
+          "gate": 0.99,
+          "served_rate": 0.9789,
+          "critical_discrepancy": 0.4239,
+          "n_served": 18185
+        },
+        {
+          "gate": 1.0,
+          "served_rate": 0.9978,
+          "critical_discrepancy": 0.4285,
+          "n_served": 18537
+        }
+      ]
+    },
+    "reject": {
+      "n_queries": 9099,
+      "points": [
+        {
+          "gate": 0.2,
+          "served_rate": 0.027,
+          "critical_discrepancy": 0.0122,
+          "n_served": 246
+        },
+        {
+          "gate": 0.21,
+          "served_rate": 0.0319,
+          "critical_discrepancy": 0.0138,
+          "n_served": 290
+        },
+        {
+          "gate": 0.22,
+          "served_rate": 0.0407,
+          "critical_discrepancy": 0.0162,
+          "n_served": 370
+        },
+        {
+          "gate": 0.23,
+          "served_rate": 0.0489,
+          "critical_discrepancy": 0.0135,
+          "n_served": 445
+        },
+        {
+          "gate": 0.24,
+          "served_rate": 0.0562,
+          "critical_discrepancy": 0.0137,
+          "n_served": 511
+        },
+        {
+          "gate": 0.25,
+          "served_rate": 0.0609,
+          "critical_discrepancy": 0.0144,
+          "n_served": 554
+        },
+        {
+          "gate": 0.26,
+          "served_rate": 0.0665,
+          "critical_discrepancy": 0.0132,
+          "n_served": 605
+        },
+        {
+          "gate": 0.27,
+          "served_rate": 0.0773,
+          "critical_discrepancy": 0.0114,
+          "n_served": 703
+        },
+        {
+          "gate": 0.28,
+          "served_rate": 0.085,
+          "critical_discrepancy": 0.0194,
+          "n_served": 773
+        },
+        {
+          "gate": 0.29,
+          "served_rate": 0.1021,
+          "critical_discrepancy": 0.0258,
+          "n_served": 929
+        },
+        {
+          "gate": 0.3,
+          "served_rate": 0.1128,
+          "critical_discrepancy": 0.0351,
+          "n_served": 1026
+        },
+        {
+          "gate": 0.31,
+          "served_rate": 0.1219,
+          "critical_discrepancy": 0.0415,
+          "n_served": 1109
+        },
+        {
+          "gate": 0.32,
+          "served_rate": 0.1296,
+          "critical_discrepancy": 0.0433,
+          "n_served": 1179
+        },
+        {
+          "gate": 0.33,
+          "served_rate": 0.137,
+          "critical_discrepancy": 0.0433,
+          "n_served": 1247
+        },
+        {
+          "gate": 0.34,
+          "served_rate": 0.1484,
+          "critical_discrepancy": 0.0452,
+          "n_served": 1350
+        },
+        {
+          "gate": 0.35,
+          "served_rate": 0.1616,
+          "critical_discrepancy": 0.0469,
+          "n_served": 1470
+        },
+        {
+          "gate": 0.36,
+          "served_rate": 0.1754,
+          "critical_discrepancy": 0.0551,
+          "n_served": 1596
+        },
+        {
+          "gate": 0.37,
+          "served_rate": 0.1888,
+          "critical_discrepancy": 0.057,
+          "n_served": 1718
+        },
+        {
+          "gate": 0.38,
+          "served_rate": 0.2009,
+          "critical_discrepancy": 0.0607,
+          "n_served": 1828
+        },
+        {
+          "gate": 0.39,
+          "served_rate": 0.2132,
+          "critical_discrepancy": 0.0624,
+          "n_served": 1940
+        },
+        {
+          "gate": 0.4,
+          "served_rate": 0.2242,
+          "critical_discrepancy": 0.0642,
+          "n_served": 2040
+        },
+        {
+          "gate": 0.41,
+          "served_rate": 0.2366,
+          "critical_discrepancy": 0.0673,
+          "n_served": 2153
+        },
+        {
+          "gate": 0.42,
+          "served_rate": 0.2474,
+          "critical_discrepancy": 0.0693,
+          "n_served": 2251
+        },
+        {
+          "gate": 0.43,
+          "served_rate": 0.2582,
+          "critical_discrepancy": 0.0711,
+          "n_served": 2349
+        },
+        {
+          "gate": 0.44,
+          "served_rate": 0.2692,
+          "critical_discrepancy": 0.0751,
+          "n_served": 2449
+        },
+        {
+          "gate": 0.45,
+          "served_rate": 0.2772,
+          "critical_discrepancy": 0.0785,
+          "n_served": 2522
+        },
+        {
+          "gate": 0.46,
+          "served_rate": 0.2876,
+          "critical_discrepancy": 0.0829,
+          "n_served": 2617
+        },
+        {
+          "gate": 0.47,
+          "served_rate": 0.3017,
+          "critical_discrepancy": 0.0929,
+          "n_served": 2745
+        },
+        {
+          "gate": 0.48,
+          "served_rate": 0.3139,
+          "critical_discrepancy": 0.098,
+          "n_served": 2856
+        },
+        {
+          "gate": 0.49,
+          "served_rate": 0.3268,
+          "critical_discrepancy": 0.1005,
+          "n_served": 2974
+        },
+        {
+          "gate": 0.5,
+          "served_rate": 0.3398,
+          "critical_discrepancy": 0.1071,
+          "n_served": 3092
+        },
+        {
+          "gate": 0.51,
+          "served_rate": 0.3509,
+          "critical_discrepancy": 0.1102,
+          "n_served": 3193
+        },
+        {
+          "gate": 0.52,
+          "served_rate": 0.3643,
+          "critical_discrepancy": 0.1158,
+          "n_served": 3315
+        },
+        {
+          "gate": 0.53,
+          "served_rate": 0.3759,
+          "critical_discrepancy": 0.1211,
+          "n_served": 3420
+        },
+        {
+          "gate": 0.54,
+          "served_rate": 0.3889,
+          "critical_discrepancy": 0.126,
+          "n_served": 3539
+        },
+        {
+          "gate": 0.55,
+          "served_rate": 0.3999,
+          "critical_discrepancy": 0.1325,
+          "n_served": 3639
+        },
+        {
+          "gate": 0.56,
+          "served_rate": 0.4109,
+          "critical_discrepancy": 0.138,
+          "n_served": 3739
+        },
+        {
+          "gate": 0.57,
+          "served_rate": 0.4228,
+          "critical_discrepancy": 0.143,
+          "n_served": 3847
+        },
+        {
+          "gate": 0.58,
+          "served_rate": 0.4363,
+          "critical_discrepancy": 0.1499,
+          "n_served": 3970
+        },
+        {
+          "gate": 0.59,
+          "served_rate": 0.4485,
+          "critical_discrepancy": 0.1571,
+          "n_served": 4081
+        },
+        {
+          "gate": 0.6,
+          "served_rate": 0.4614,
+          "critical_discrepancy": 0.1648,
+          "n_served": 4198
+        },
+        {
+          "gate": 0.61,
+          "served_rate": 0.4715,
+          "critical_discrepancy": 0.1676,
+          "n_served": 4290
+        },
+        {
+          "gate": 0.62,
+          "served_rate": 0.4833,
+          "critical_discrepancy": 0.1724,
+          "n_served": 4398
+        },
+        {
+          "gate": 0.63,
+          "served_rate": 0.4957,
+          "critical_discrepancy": 0.1774,
+          "n_served": 4510
+        },
+        {
+          "gate": 0.64,
+          "served_rate": 0.5123,
+          "critical_discrepancy": 0.1856,
+          "n_served": 4661
+        },
+        {
+          "gate": 0.65,
+          "served_rate": 0.5291,
+          "critical_discrepancy": 0.1911,
+          "n_served": 4814
+        },
+        {
+          "gate": 0.66,
+          "served_rate": 0.5397,
+          "critical_discrepancy": 0.1953,
+          "n_served": 4911
+        },
+        {
+          "gate": 0.67,
+          "served_rate": 0.5532,
+          "critical_discrepancy": 0.2006,
+          "n_served": 5034
+        },
+        {
+          "gate": 0.68,
+          "served_rate": 0.5646,
+          "critical_discrepancy": 0.2048,
+          "n_served": 5137
+        },
+        {
+          "gate": 0.69,
+          "served_rate": 0.5765,
+          "critical_discrepancy": 0.208,
+          "n_served": 5246
+        },
+        {
+          "gate": 0.7,
+          "served_rate": 0.5922,
+          "critical_discrepancy": 0.2177,
+          "n_served": 5388
+        },
+        {
+          "gate": 0.71,
+          "served_rate": 0.6038,
+          "critical_discrepancy": 0.2224,
+          "n_served": 5494
+        },
+        {
+          "gate": 0.72,
+          "served_rate": 0.6173,
+          "critical_discrepancy": 0.2298,
+          "n_served": 5617
+        },
+        {
+          "gate": 0.73,
+          "served_rate": 0.6289,
+          "critical_discrepancy": 0.2331,
+          "n_served": 5722
+        },
+        {
+          "gate": 0.74,
+          "served_rate": 0.6426,
+          "critical_discrepancy": 0.2393,
+          "n_served": 5847
+        },
+        {
+          "gate": 0.75,
+          "served_rate": 0.6539,
+          "critical_discrepancy": 0.245,
+          "n_served": 5950
+        },
+        {
+          "gate": 0.76,
+          "served_rate": 0.6677,
+          "critical_discrepancy": 0.2509,
+          "n_served": 6075
+        },
+        {
+          "gate": 0.77,
+          "served_rate": 0.683,
+          "critical_discrepancy": 0.2562,
+          "n_served": 6215
+        },
+        {
+          "gate": 0.78,
+          "served_rate": 0.6979,
+          "critical_discrepancy": 0.2611,
+          "n_served": 6350
+        },
+        {
+          "gate": 0.79,
+          "served_rate": 0.7132,
+          "critical_discrepancy": 0.2654,
+          "n_served": 6489
+        },
+        {
+          "gate": 0.8,
+          "served_rate": 0.7267,
+          "critical_discrepancy": 0.27,
+          "n_served": 6612
+        },
+        {
+          "gate": 0.81,
+          "served_rate": 0.7411,
+          "critical_discrepancy": 0.2764,
+          "n_served": 6743
+        },
+        {
+          "gate": 0.82,
+          "served_rate": 0.7544,
+          "critical_discrepancy": 0.2826,
+          "n_served": 6864
+        },
+        {
+          "gate": 0.83,
+          "served_rate": 0.7729,
+          "critical_discrepancy": 0.2889,
+          "n_served": 7033
+        },
+        {
+          "gate": 0.84,
+          "served_rate": 0.7845,
+          "critical_discrepancy": 0.2936,
+          "n_served": 7138
+        },
+        {
+          "gate": 0.85,
+          "served_rate": 0.8024,
+          "critical_discrepancy": 0.3002,
+          "n_served": 7301
+        },
+        {
+          "gate": 0.86,
+          "served_rate": 0.814,
+          "critical_discrepancy": 0.3048,
+          "n_served": 7407
+        },
+        {
+          "gate": 0.87,
+          "served_rate": 0.826,
+          "critical_discrepancy": 0.3096,
+          "n_served": 7516
+        },
+        {
+          "gate": 0.88,
+          "served_rate": 0.8398,
+          "critical_discrepancy": 0.3145,
+          "n_served": 7641
+        },
+        {
+          "gate": 0.89,
+          "served_rate": 0.8521,
+          "critical_discrepancy": 0.3187,
+          "n_served": 7753
+        },
+        {
+          "gate": 0.9,
+          "served_rate": 0.8661,
+          "critical_discrepancy": 0.325,
+          "n_served": 7881
+        },
+        {
+          "gate": 0.91,
+          "served_rate": 0.8742,
+          "critical_discrepancy": 0.3285,
+          "n_served": 7954
+        },
+        {
+          "gate": 0.92,
+          "served_rate": 0.8855,
+          "critical_discrepancy": 0.3323,
+          "n_served": 8057
+        },
+        {
+          "gate": 0.93,
+          "served_rate": 0.9012,
+          "critical_discrepancy": 0.3379,
+          "n_served": 8200
+        },
+        {
+          "gate": 0.94,
+          "served_rate": 0.9165,
+          "critical_discrepancy": 0.3432,
+          "n_served": 8339
+        },
+        {
+          "gate": 0.95,
+          "served_rate": 0.929,
+          "critical_discrepancy": 0.3482,
+          "n_served": 8453
+        },
+        {
+          "gate": 0.96,
+          "served_rate": 0.9445,
+          "critical_discrepancy": 0.3523,
+          "n_served": 8594
+        },
+        {
+          "gate": 0.97,
+          "served_rate": 0.9591,
+          "critical_discrepancy": 0.3572,
+          "n_served": 8727
+        },
+        {
+          "gate": 0.98,
+          "served_rate": 0.9703,
+          "critical_discrepancy": 0.3614,
+          "n_served": 8829
+        },
+        {
+          "gate": 0.99,
+          "served_rate": 0.9835,
+          "critical_discrepancy": 0.365,
+          "n_served": 8949
+        },
+        {
+          "gate": 1.0,
+          "served_rate": 0.9949,
+          "critical_discrepancy": 0.3687,
+          "n_served": 9053
+        }
+      ]
+    }
+  }
+}

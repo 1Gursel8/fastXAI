@@ -1,0 +1,77 @@
+# Adım 21 — Fast-XAI'nin Docker Compose ile tamamı (spec §4.1 ve §5; K18, K21, K23).
+#
+#   docker compose build                         # imaj (C++ modülü imajda derlenir)
+#   docker compose up -d                         # sistem: iki Redis + API + worker'lar + Beat
+#   curl localhost:8000/health
+#   docker compose down
+#
+#   docker compose --profile bench run --rm bench python -m benchmark.docker_suite ...   # ölçüm konteyneri (K26)
+#
+# Veri seti ve artifact'lar host'tan SALT OKUNUR bağlanır (kullanıcı kararı: aynı model ve indeks); konteyner açılışta
+# gereken kısmı kendi yazılabilir artifacts/ klasörüne kopyalar (docker/entrypoint.sh). Host'a yalnızca bench
+# servisi, yalnızca results/step21-docker/ altına yazar.
+# Kaynak sınırı yok (kullanıcı kararı): servisler Docker VM'nin bütün çekirdeklerini paylaşır (yereldeki gibi).
+
+x-app: &app
+  image: fastxai:step21
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  volumes:
+    - ../dataset:/work/dataset:ro
+    - ./artifacts:/host_artifacts:ro
+  environment: &app-env
+    FASTXAI_BROKER_URL: redis://redis-broker:6379/0
+    FASTXAI_CACHE_URL: redis://redis-cache:6379/0
+  depends_on:
+    redis-broker: {condition: service_healthy}
+    redis-cache: {condition: service_healthy}
+  restart: unless-stopped
+
+services:
+  # İki ayrı Redis süreci (spec §4.1): tahliye politikası sunucu genelidir
+  redis-broker:                     # Celery kuyrukları + sonuç deposu + bekleyen doğrulamalar — kayıp kabul edilemez
+    image: redis:7.2.8-bookworm
+    command: redis-server --maxmemory 512mb --maxmemory-policy noeviction --appendonly yes --save ""
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 2s, timeout: 2s, retries: 15}
+  redis-cache:                      # tekrarlayan istek önbelleği (dedup) — kayıp risksiz
+    image: redis:7.2.8-bookworm
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --save "" --appendonly no
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 2s, timeout: 2s, retries: 15}
+
+  api:
+    <<: *app
+    command: ["uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  worker-urgent:                    # acil hat: N ayrı tek süreçli worker (-P solo, K18); N = queues.urgent_workers
+    <<: *app
+    command: ["python", "-m", "app.tasks.workers_local", "run", "urgent"]
+    deploy: {replicas: 4}
+  worker-verify:                    # doğrulama hattı (adım 16)
+    <<: *app
+    command: ["python", "-m", "app.tasks.workers_local", "run", "verify"]
+  worker-dispatch:                  # sevkiyat görevi; modeli yüklemez (adım 17)
+    <<: *app
+    command: ["python", "-m", "app.tasks.workers_local", "run", "dispatch"]
+  beat:                             # periyodik, kilitli doğrulama sevkiyatı (K21)
+    <<: *app
+    command: ["python", "-m", "app.tasks.workers_local", "run", "beat"]
+
+  # Ölçüm konteyneri (K26): adım 14–20 betikleri yereldeki süreç düzeniyle (kendi redis-server ve worker süreçleri)
+  # çalışır; Compose'un Redis'lerini KULLANMAZ. Çıktılar results/step21-docker/ altına.
+  bench:
+    image: fastxai:step21
+    profiles: ["bench"]
+    volumes:
+      - ../dataset:/work/dataset:ro
+      - ./artifacts:/host_artifacts:ro
+      - ../results/step21-docker:/work/results/step21-docker
+    environment:
+      FASTXAI_RESULTS_DIR: /work/results/step21-docker
+    command: ["sleep", "infinity"]

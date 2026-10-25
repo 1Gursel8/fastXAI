@@ -189,7 +189,8 @@ def step17() -> list:
     c = rep["conditions"]
     cond = cond17(rep)
     deadline = c["max_verification_delay_seconds_measured"]
-    src = "Kaynak: results/step17_beat_sevkiyat/data/step17_requests.csv.gz, step17_snapshots.csv, step17_dispatch_ticks.csv"
+    from benchmark.report_style import src_note
+    src = src_note(STEP17, "step17_requests.csv.gz, step17_snapshots.csv, step17_dispatch_ticks.csv")
     B = rep["by_condition"]
     out = []
 
@@ -358,77 +359,79 @@ def step17() -> list:
            "gerçek Celery gönderimi (dinlenmeyen kuyruğa) · spec testi: test_dispatch_lock_prevents_double_processing", "Kaynak: data/step17_lock_check.csv")
     out.append(p)
 
-    # F8 — aşırı yük senaryosu (ilk ölçüm): son tarih güvencesi
-    orep, oR, oS, oT, _ = load17(d, overload=True)
-    oc = orep["conditions"]
-    odl = oc["max_verification_delay_seconds_measured"]
-    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4))
-    run1 = next(m["run"] for m in oc["runs"] if m["condition"] == "geri_basinc_acik")
-    sn = oS[(oS.condition == "geri_basinc_acik") & (oS.run == run1)]
-    ax = axes[0]
-    ax.plot(sn.t, sn.urgent_depth, color=SERIES[1], lw=1.5, label="Acil kuyruk derinliği")
-    ax.plot(sn.t, sn.pending, color=SERIES[0], lw=1.5, label="Bekleyen doğrulama")
-    _shade_peaks(ax, oc["profile"])
-    ax.set_xlabel("Zaman (sn)")
-    ax.set_ylabel("Kayıt / görev")
-    ax.set_ylim(0, max(sn.urgent_depth.max(), sn.pending.max()) * 1.3)
-    ax.legend(loc="upper center", ncol=2)
-    ax.set_title("Geri basınç açık, ilk koşum", loc="left", fontsize=10)
-    tr_axis(ax)
-    ax = axes[1]
-    v = oR[(oR.condition == "geri_basinc_acik") & oR.served]
-    ov = orep["by_condition"]["geri_basinc_acik"]["verification"]
-    ax.hist(v.verification_lag_s.dropna(), bins=40, color=SERIES[0], edgecolor="white")
-    ax.axvline(odl, color=NEUTRAL, ls="--", lw=1.2)
-    ax.text(odl, ax.get_ylim()[1] * 0.92, f" son tarih {odl} sn", fontsize=8, color=TEXT_2)
-    ax.set_xlabel("Doğrulama gecikmesi (sn)")
-    ax.set_ylabel("Başvuru")
-    ax.set_title(f"%{tr(100 * ov['overdue_dispatched_share'])} son tarihte koşulsuz sevk edildi;\n"
-                 f"hepsi doğrulandı, en uzun {tr(ov['lag_s']['max'], 1)} sn", loc="left", fontsize=10)
-    tr_axis(ax)
-    tr_axis(ax, "x")
-    oprof = " → ".join(f"{q['seconds']} sn × {q['rate_per_s']}/sn" for q in oc["profile"])
-    p = d["figures"] / "F8_asiri_yuk_son_tarih.png"
-    finish(fig, p, "Aşırı yükte son tarih güvencesi: hiçbir doğrulama kaybolmuyor, en geç son tarih + bir tur",
-           f"İlk ölçüm (aşırı yük senaryosu): profil {oprof}; tepede acil hatta gelen iş ~382/sn, tek worker "
-           f"kapasitesi ~300/sn · son tarih {odl} sn · yalnızca son tarih güvencesi için; koşul karşılaştırmasında "
-           "kullanılmaz (dış arka plan yükü koşumlar arasında farklı)",
-           "Kaynak: data/step17_overload_snapshots.csv, step17_overload_requests.csv.gz")
-    out.append(p)
+    # F8–F9 yalnızca aşırı yük senaryosunun verisi varsa (yerel ilk ölçüm; Docker'da koşulmadı, adım 21)
+    if (d["data"] / "step17_overload.json").exists():
+        # F8 — aşırı yük senaryosu (ilk ölçüm): son tarih güvencesi
+        orep, oR, oS, oT, _ = load17(d, overload=True)
+        oc = orep["conditions"]
+        odl = oc["max_verification_delay_seconds_measured"]
+        fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4))
+        run1 = next(m["run"] for m in oc["runs"] if m["condition"] == "geri_basinc_acik")
+        sn = oS[(oS.condition == "geri_basinc_acik") & (oS.run == run1)]
+        ax = axes[0]
+        ax.plot(sn.t, sn.urgent_depth, color=SERIES[1], lw=1.5, label="Acil kuyruk derinliği")
+        ax.plot(sn.t, sn.pending, color=SERIES[0], lw=1.5, label="Bekleyen doğrulama")
+        _shade_peaks(ax, oc["profile"])
+        ax.set_xlabel("Zaman (sn)")
+        ax.set_ylabel("Kayıt / görev")
+        ax.set_ylim(0, max(sn.urgent_depth.max(), sn.pending.max()) * 1.3)
+        ax.legend(loc="upper center", ncol=2)
+        ax.set_title("Geri basınç açık, ilk koşum", loc="left", fontsize=10)
+        tr_axis(ax)
+        ax = axes[1]
+        v = oR[(oR.condition == "geri_basinc_acik") & oR.served]
+        ov = orep["by_condition"]["geri_basinc_acik"]["verification"]
+        ax.hist(v.verification_lag_s.dropna(), bins=40, color=SERIES[0], edgecolor="white")
+        ax.axvline(odl, color=NEUTRAL, ls="--", lw=1.2)
+        ax.text(odl, ax.get_ylim()[1] * 0.92, f" son tarih {odl} sn", fontsize=8, color=TEXT_2)
+        ax.set_xlabel("Doğrulama gecikmesi (sn)")
+        ax.set_ylabel("Başvuru")
+        ax.set_title(f"%{tr(100 * ov['overdue_dispatched_share'])} son tarihte koşulsuz sevk edildi;\n"
+                     f"hepsi doğrulandı, en uzun {tr(ov['lag_s']['max'], 1)} sn", loc="left", fontsize=10)
+        tr_axis(ax)
+        tr_axis(ax, "x")
+        oprof = " → ".join(f"{q['seconds']} sn × {q['rate_per_s']}/sn" for q in oc["profile"])
+        p = d["figures"] / "F8_asiri_yuk_son_tarih.png"
+        finish(fig, p, "Aşırı yükte son tarih güvencesi: hiçbir doğrulama kaybolmuyor, en geç son tarih + bir tur",
+               f"İlk ölçüm (aşırı yük senaryosu): profil {oprof}; tepede acil hatta gelen iş ~382/sn, tek worker "
+               f"kapasitesi ~300/sn · son tarih {odl} sn · yalnızca son tarih güvencesi için; koşul karşılaştırmasında "
+               "kullanılmaz (dış arka plan yükü koşumlar arasında farklı)",
+               "Kaynak: data/step17_overload_snapshots.csv, step17_overload_requests.csv.gz")
+        out.append(p)
 
-    # F9 — arka plan yükü: ilk ölçüm ↔ yeni ölçüm (neden tekrarlandı?)
-    fig, ax = plt.subplots(figsize=(10, 4.2))
-    old = orep["by_run"]
-    new = rep["by_run"]
-    xo = np.arange(len(old))
-    xn = np.arange(len(new)) + len(old) + 1
-    ax.bar(xo, [b["other_cpu_mean"] for b in old], 0.6, color=NEUTRAL, label="İlk ölçüm (aşırı yük senaryosu)")
-    ax.bar(xn, [b["other_cpu_mean"] for b in new], 0.6,
-           color=[SERIES[0] if b.get("valid", True) else SERIES[1] for b in new], label="Yeni ölçüm")
-    ax.axhline(c["background_control"]["run_other_cpu_max_percent"], color=TEXT_2, ls="--", lw=1)
-    ax.text(xn[-1] + 0.4, c["background_control"]["run_other_cpu_max_percent"], " geçerlilik sınırı",
-            va="bottom", ha="right", fontsize=8, color=TEXT_2)
-    short = {"dogrulama_kapali": "kapalı", "geri_basinc_acik": "GB açık", "geri_basinc_kapali": "GB kapalı"}
-    ax.set_xticks(list(xo) + list(xn), [short[b["condition"]] + f"\n#{b['run']}" for b in old + new], fontsize=7.5)
-    for xx, b in zip(list(xo) + list(xn), old + new):
-        ax.text(xx, b["other_cpu_mean"] + 0.8, tr(b["other_cpu_mean"]), ha="center", fontsize=7.5)
-    ax.set_ylabel("Bizim dışımızdaki CPU\n(sistemin %'si, ortalama)")
-    ax.grid(axis="x", visible=False)
-    tr_axis(ax)
-    from matplotlib.patches import Patch
-    handles = [Patch(color=NEUTRAL, label="İlk ölçüm (Redis CPU'su ayrı izlenmedi → içinde)"),
-               Patch(color=SERIES[0], label="Yeni ölçüm, geçerli")]
-    if any(not b.get("valid", True) for b in new):
-        handles.append(Patch(color=SERIES[1], label="Yeni ölçüm, geçersiz (tekrarlandı)"))
-    ax.set_ylim(0, max(b["other_cpu_mean"] for b in old + new) * 1.25)
-    ax.legend(handles=handles, loc="upper right")
-    p = d["figures"] / "F9_arka_plan_yuku.png"
-    finish(fig, p, "Ölçüm neden tekrarlandı? Koşumlar aynı arka plan yüküyle ölçülmeliydi",
-           "GB = geri basınç. Sistem CPU'su − (worker'lar, Beat, API+istemci, Redis) / çekirdek sayısı. Yeni ölçümde "
-           f"her koşumdan önce {c['background_control']['cooldown_s']} sn soğuma ve boşta CPU ≤ "
-           f"%{tr(c['background_control']['idle_max_percent'], 0)} beklendi",
-           "Kaynak: data/step17_overload.json, step17_dispatch.json (by_run)")
-    out.append(p)
+        # F9 — arka plan yükü: ilk ölçüm ↔ yeni ölçüm (neden tekrarlandı?)
+        fig, ax = plt.subplots(figsize=(10, 4.2))
+        old = orep["by_run"]
+        new = rep["by_run"]
+        xo = np.arange(len(old))
+        xn = np.arange(len(new)) + len(old) + 1
+        ax.bar(xo, [b["other_cpu_mean"] for b in old], 0.6, color=NEUTRAL, label="İlk ölçüm (aşırı yük senaryosu)")
+        ax.bar(xn, [b["other_cpu_mean"] for b in new], 0.6,
+               color=[SERIES[0] if b.get("valid", True) else SERIES[1] for b in new], label="Yeni ölçüm")
+        ax.axhline(c["background_control"]["run_other_cpu_max_percent"], color=TEXT_2, ls="--", lw=1)
+        ax.text(xn[-1] + 0.4, c["background_control"]["run_other_cpu_max_percent"], " geçerlilik sınırı",
+                va="bottom", ha="right", fontsize=8, color=TEXT_2)
+        short = {"dogrulama_kapali": "kapalı", "geri_basinc_acik": "GB açık", "geri_basinc_kapali": "GB kapalı"}
+        ax.set_xticks(list(xo) + list(xn), [short[b["condition"]] + f"\n#{b['run']}" for b in old + new], fontsize=7.5)
+        for xx, b in zip(list(xo) + list(xn), old + new):
+            ax.text(xx, b["other_cpu_mean"] + 0.8, tr(b["other_cpu_mean"]), ha="center", fontsize=7.5)
+        ax.set_ylabel("Bizim dışımızdaki CPU\n(sistemin %'si, ortalama)")
+        ax.grid(axis="x", visible=False)
+        tr_axis(ax)
+        from matplotlib.patches import Patch
+        handles = [Patch(color=NEUTRAL, label="İlk ölçüm (Redis CPU'su ayrı izlenmedi → içinde)"),
+                   Patch(color=SERIES[0], label="Yeni ölçüm, geçerli")]
+        if any(not b.get("valid", True) for b in new):
+            handles.append(Patch(color=SERIES[1], label="Yeni ölçüm, geçersiz (tekrarlandı)"))
+        ax.set_ylim(0, max(b["other_cpu_mean"] for b in old + new) * 1.25)
+        ax.legend(handles=handles, loc="upper right")
+        p = d["figures"] / "F9_arka_plan_yuku.png"
+        finish(fig, p, "Ölçüm neden tekrarlandı? Koşumlar aynı arka plan yüküyle ölçülmeliydi",
+               "GB = geri basınç. Sistem CPU'su − (worker'lar, Beat, API+istemci, Redis) / çekirdek sayısı. Yeni ölçümde "
+               f"her koşumdan önce {c['background_control']['cooldown_s']} sn soğuma ve boşta CPU ≤ "
+               f"%{tr(c['background_control']['idle_max_percent'], 0)} beklendi",
+               "Kaynak: data/step17_overload.json, step17_dispatch.json (by_run)")
+        out.append(p)
 
     # F10 — yük kaydırma: tepe ↔ durgun dönemde CPU (rol başına, yığılmış)
     ph = _phase_cpu(S, c["profile"])
@@ -513,24 +516,25 @@ def step17() -> list:
                  "Kilit deneyi: 4 eşzamanlı sevkiyatçı, 2.000 kayıt",
                  "Gerçek Celery gönderimi, dinlenmeyen bir kuyruğa; kayıt kaybı yok, kilitsizde aynı kayıt birden çok kez gidiyor",
                  col_widths=[2.0, 0.8, 1.1, 1.0, 1.0, 1.1, 1.0], align=["left"] + ["right"] * 6)
-    ob = orep["by_condition"]
-    rows = []
-    for k in COND_ORDER:
-        b = ob[k]
-        v = b.get("verification")
-        rows.append([COND_SHORT[k], _ms(b["urgent_ready_ms"]["tepe"]["p50"]), tr_int(b["max_urgent_depth"]),
-                     "—" if v is None else f"{tr(v['lag_s']['p50'], 1)} / {tr(v['lag_s']['max'], 1)}",
-                     "—" if v is None else f"%{tr(100 * v['within_deadline_share'])}",
-                     "—" if v is None else f"%{tr(100 * v['overdue_dispatched_share'])}",
-                     "—" if v is None else f"{tr_int(v['verified'])} / {tr_int(v['verified'] + v['not_verified'])}",
-                     tr_int(int(round(b['lateness_ms']['all']['mean']))), tr(b["cpu_other_mean_percent"])])
-    out += table(rows, ["Koşul", "Acil, tepe\np50", "En büyük\nacil kuyruk", "Doğrulama gecikmesi\np50 / en büyük (sn)",
-                        "Son tarih\niçinde", "Son tarihte\nkoşulsuz", "Doğrulanan /\nsunulan", "İstemci gecikmesi\nort. (ms)",
-                        "Dış CPU\n(%)"], d, "T5_asiri_yuk_senaryosu",
-                 f"Aşırı yük senaryosu (ilk ölçüm; son tarih {odl} sn)",
-                 "Yalnızca son tarih güvencesinin kanıtı. Koşullar arası fark yorumlanmaz: dış arka plan yükü koşumlar "
-                 "arasında %10–43, istemci bazı koşumlarda takvimin ~1 sn gerisinde.",
-                 col_widths=[2.2, 1.0, 1.0, 1.7, 0.9, 1.0, 1.2, 1.3, 0.8])
+    if (d["data"] / "step17_overload.json").exists():     # T5 yalnızca aşırı yük verisi varsa (adım 21)
+        ob = orep["by_condition"]
+        rows = []
+        for k in COND_ORDER:
+            b = ob[k]
+            v = b.get("verification")
+            rows.append([COND_SHORT[k], _ms(b["urgent_ready_ms"]["tepe"]["p50"]), tr_int(b["max_urgent_depth"]),
+                         "—" if v is None else f"{tr(v['lag_s']['p50'], 1)} / {tr(v['lag_s']['max'], 1)}",
+                         "—" if v is None else f"%{tr(100 * v['within_deadline_share'])}",
+                         "—" if v is None else f"%{tr(100 * v['overdue_dispatched_share'])}",
+                         "—" if v is None else f"{tr_int(v['verified'])} / {tr_int(v['verified'] + v['not_verified'])}",
+                         tr_int(int(round(b['lateness_ms']['all']['mean']))), tr(b["cpu_other_mean_percent"])])
+        out += table(rows, ["Koşul", "Acil, tepe\np50", "En büyük\nacil kuyruk", "Doğrulama gecikmesi\np50 / en büyük (sn)",
+                            "Son tarih\niçinde", "Son tarihte\nkoşulsuz", "Doğrulanan /\nsunulan", "İstemci gecikmesi\nort. (ms)",
+                            "Dış CPU\n(%)"], d, "T5_asiri_yuk_senaryosu",
+                     f"Aşırı yük senaryosu (ilk ölçüm; son tarih {odl} sn)",
+                     "Yalnızca son tarih güvencesinin kanıtı. Koşullar arası fark yorumlanmaz: dış arka plan yükü koşumlar "
+                     "arasında %10–43, istemci bazı koşumlarda takvimin ~1 sn gerisinde.",
+                     col_widths=[2.2, 1.0, 1.0, 1.7, 0.9, 1.0, 1.2, 1.3, 0.8])
     out += table(STEP17_DECISIONS, ["Soru", "Karar (kullanıcı)", "Gerekçe"], d, "T6_kararlar",
                  "Adım 17 kararları (ILERLEME.md → K21)", col_widths=[2.3, 2.6, 3.6], align=["left"] * 3)
     out += table(STEP17_BUGS, ["Hata", "Nasıl bulundu", "Etkisi", "Düzeltme"], d, "T7_hata_kaydi",
@@ -546,8 +550,9 @@ def step17() -> list:
          f"(ölçüm son tarihi {deadline} sn)"],
         ["% verified within SLA", "~%100", f"%{tr(100 * a['verification']['within_deadline_share'])}"],
         ["overdue_dispatch_count", "Yüksekse kapasite yetersiz",
-         f"{tr_int(a['ticks']['overdue_records'])} (aşırı yük senaryosunda "
-         f"%{tr(100 * ob['geri_basinc_acik']['verification']['overdue_dispatched_share'])})"],
+         f"{tr_int(a['ticks']['overdue_records'])}" + (
+             f" (aşırı yük senaryosunda %{tr(100 * ob['geri_basinc_acik']['verification']['overdue_dispatched_share'])})"
+             if (d["data"] / "step17_overload.json").exists() else "")],
         ["batch_speedup", "Toplu < tekil", "1,51× (adım 16 ölçümü; T4_maliyet)"],
         ["Tepe CPU (yük kaydırma, spec §7 madde 9)", "Doğrulama tepede CPU almamalı",
          "Tepede toplam: kapalı " + tr(_tot(ph, "dogrulama_kapali"), 0) + " · açık+GB " + tr(_tot(ph, "geri_basinc_acik"), 0)

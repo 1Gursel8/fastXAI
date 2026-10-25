@@ -1,0 +1,71 @@
+
+$ /usr/local/bin/python -m benchmark.engine_compare
+2026-10-25 13:56:08,409 Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 13:56:08,821 Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 13:56:08,821 DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 13:56:08,821 Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 13:56:10,052 E1 motor × leaf_size
+2026-10-25 13:57:10,311 E1 val tur 0 deneme 0: {'seconds': 28.1, 'other_cpu_percent': 0.0, 'max_snapshot_gap_s': 0.29, 'valid': True, 'split': 'val', 'round': 0, 'attempt': 0, 'idle_gate': {'passed': True, 'waited_s': 5.0, 'idle_cpu_mean': 0.1}}
+2026-10-25 13:58:10,334 E1 val tur 1 deneme 0: {'seconds': 28.0, 'other_cpu_percent': 0.0, 'max_snapshot_gap_s': 0.29, 'valid': True, 'split': 'val', 'round': 1, 'attempt': 0, 'idle_gate': {'passed': True, 'waited_s': 5.0, 'idle_cpu_mean': 0.1}}
+2026-10-25 13:59:10,146 E1 test tur 0 deneme 0: {'seconds': 27.8, 'other_cpu_percent': 0.1, 'max_snapshot_gap_s': 0.28, 'valid': True, 'split': 'test', 'round': 0, 'attempt': 0, 'idle_gate': {'passed': True, 'waited_s': 5.0, 'idle_cpu_mean': 0.2}}
+2026-10-25 14:00:10,367 E1 test tur 1 deneme 0: {'seconds': 27.9, 'other_cpu_percent': 0.0, 'max_snapshot_gap_s': 0.29, 'valid': True, 'split': 'test', 'round': 1, 'attempt': 0, 'idle_gate': {'passed': True, 'waited_s': 5.0, 'idle_cpu_mean': 0.1}}
+2026-10-25 14:00:11,017 kurulum + bellek
+2026-10-25 14:00:56,817 seçim (val): {'best_leaf_per_engine': {'cpp_custom': {'leaf_size': 16, 'p50': 8.666, 'p95': 25.0, 'p99': 35.958}, 'scipy': {'leaf_size': 64, 'p50': 49.0, 'p95': 71.333, 'p99': 83.334}, 'python_pure': {'leaf_size': 8, 'p50': 575.875, 'p95': 1948.008, 'p99': 2698.667}}, 'checks': [{'engine': 'cpp_custom', 'p50': 8.666, 'p99': 35.958, 'p99_not_worse': True}, {'engine': 'scipy', 'p50': 49.0, 'p99': 83.334, 'p99_not_worse': False}, {'engine': 'python_pure', 'p50': 575.875, 'p99': 2698.667, 'p99_not_worse': False}], 'winner': 'cpp_custom', 'leaf_size': 16, 'rule': 'val, iki ağaç birlikte: tekil sorgu p50 en düşük (eşitlikte p99 küçük olan); p99 diğer sözleşme motorlarından kötü değil; parite %100 (adım 18)'}
+2026-10-25 14:00:56,818 E3 API
+2026-10-25 14:00:58,627 Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 14:00:59,785 ExplainService hazır: model 5b67348379f3, 120833 centroid, 0.65 s
+2026-10-25 14:01:00,476 ExplainService hazır: model 5b67348379f3, 120833 centroid, 0.68 s
+2026-10-25 14:01:30,432 E3 tur 0: {'round': 0, 'idle_gate': {'passed': True, 'waited_s': 5.0, 'idle_cpu_mean': 0.2}, 'seconds': 4.7, 'other_cpu_percent': 0.0}
+2026-10-25 14:01:59,986 E3 tur 1: {'round': 1, 'idle_gate': {'passed': True, 'waited_s': 5.0, 'idle_cpu_mean': 0.2}, 'seconds': 4.6, 'other_cpu_percent': 0.0}
+2026-10-25 14:02:00,010 E4 ε
+/work/code/benchmark/engine_compare.py:316: RuntimeWarning: invalid value encountered in divide
+  "dist_ratio_max": float(np.nanmax(np.where((i != -1) & (i0 != -1), s / np.where(s0 > 0, s0, np.nan), np.nan)))
+2026-10-25 14:02:00,414 E4 accept/cpp_custom bitti
+2026-10-25 14:02:01,554 E4 accept/scipy bitti
+2026-10-25 14:02:01,815 E4 reject/cpp_custom bitti
+2026-10-25 14:02:03,001 E4 reject/scipy bitti
+{
+ "best_leaf_per_engine": {
+  "cpp_custom": {
+   "leaf_size": 16,
+   "p50": 8.666,
+   "p95": 25.0,
+   "p99": 35.958
+  },
+  "scipy": {
+   "leaf_size": 64,
+   "p50": 49.0,
+   "p95": 71.333,
+   "p99": 83.334
+  },
+  "python_pure": {
+   "leaf_size": 8,
+   "p50": 575.875,
+   "p95": 1948.008,
+   "p99": 2698.667
+  }
+ },
+ "checks": [
+  {
+   "engine": "cpp_custom",
+   "p50": 8.666,
+   "p99": 35.958,
+   "p99_not_worse": true
+  },
+  {
+   "engine": "scipy",
+   "p50": 49.0,
+   "p99": 83.334,
+   "p99_not_worse": false
+  },
+  {
+   "engine": "python_pure",
+   "p50": 575.875,
+   "p99": 2698.667,
+   "p99_not_worse": false
+  }
+ ],
+ "winner": "cpp_custom",
+ "leaf_size": 16,
+ "rule": "val, iki ağaç birlikte: tekil sorgu p50 en düşük (eşitlikte p99 küçük olan); p99 diğer sözleşme motorlarından kötü değil; parite %100 (adım 18)"
+}

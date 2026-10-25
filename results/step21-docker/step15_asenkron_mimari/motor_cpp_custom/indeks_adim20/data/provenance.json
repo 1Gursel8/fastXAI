@@ -1,0 +1,6 @@
+{
+  "step15_worker_pools.json": {
+    "source": "results/step21-docker/step15_asenkron_mimari/tek_kol/data/step15_worker_pools.json",
+    "note": "worker havuzu karşılaştırması motor ve indeksten bağımsız; bir kez ölçüldü, rapor için kopya"
+  }
+}

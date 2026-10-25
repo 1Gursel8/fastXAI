@@ -1,0 +1,16 @@
+
+$ /usr/local/bin/python -m benchmark.api_examples
+2026-10-25 13:00:31,589 INFO ExplainService hazır: model 5b67348379f3, 120833 centroid, 0.64 s
+2026-10-25 13:00:33,602 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 13:00:34,649 INFO served · red             100085  cache    | uçtan uca: fastxai 0.297 / baseline 2.275 ms → 7.66× | bileşen: KD-Tree 0.0710 / TreeSHAP 1.909 ms → 26.9×
+2026-10-25 13:00:35,667 INFO served · red             100087  cache    | uçtan uca: fastxai 0.268 / baseline 2.239 ms → 8.35× | bileşen: KD-Tree 0.0500 / TreeSHAP 1.905 ms → 38.1×
+2026-10-25 13:00:36,661 INFO served · onay            100006  cache    | uçtan uca: fastxai 0.271 / baseline 2.264 ms → 8.35× | bileşen: KD-Tree 0.0470 / TreeSHAP 1.902 ms → 40.5×
+2026-10-25 13:00:37,639 INFO served · onay            100009  cache    | uçtan uca: fastxai 0.263 / baseline 2.236 ms → 8.50× | bileşen: KD-Tree 0.0430 / TreeSHAP 1.887 ms → 43.9×
+2026-10-25 13:00:39,071 INFO kapıdan geçmedi · red    100019  computed | uçtan uca: fastxai 2.253 / baseline 2.256 ms → 1.00× | bileşen: KD-Tree 0.0510 / TreeSHAP 1.896 ms → 37.2×
+2026-10-25 13:00:40,502 INFO kapıdan geçmedi · red    100083  computed | uçtan uca: fastxai 2.208 / baseline 2.211 ms → 1.00× | bileşen: KD-Tree 0.0410 / TreeSHAP 1.864 ms → 45.5×
+2026-10-25 13:00:41,948 INFO kapıdan geçmedi · onay   100014  computed | uçtan uca: fastxai 2.243 / baseline 2.268 ms → 1.01× | bileşen: KD-Tree 0.0450 / TreeSHAP 1.881 ms → 41.8×
+2026-10-25 13:00:43,382 INFO kapıdan geçmedi · onay   100023  computed | uçtan uca: fastxai 2.259 / baseline 2.263 ms → 1.00× | bileşen: KD-Tree 0.0520 / TreeSHAP 1.889 ms → 36.3×
+2026-10-25 13:00:44,732 INFO miss                     100040  computed | uçtan uca: fastxai 2.159 / baseline 2.157 ms → 1.00× | bileşen: KD-Tree 0.0170 / TreeSHAP 1.856 ms → 109.2×
+2026-10-25 13:00:46,155 INFO miss                     100056  computed | uçtan uca: fastxai 2.219 / baseline 2.206 ms → 0.99× | bileşen: KD-Tree 0.0180 / TreeSHAP 1.897 ms → 105.4×
+2026-10-25 13:00:50,005 INFO Karışık iş yükü: {'n': 1000, 'served_share': 0.566, 'fastxai_sync': {'mean_ms': 1.201, 'p50_ms': 0.412, 'p99_ms': 2.468}, 'baseline_sync': {'mean_ms': 2.265, 'p50_ms': 2.248, 'p99_ms': 2.691}, 'total_cpu_ms': {'fastxai_sync': 1200.9, 'baseline_sync': 2265.1}, 'mean_speedup_sync': 1.89, 'by_path_fastxai_p50_ms': {'served': 0.36, 'not_served': 2.263}, 'projection_async_step15': {'note': "PROJEKSİYON (ölçüm değil): adım 15'te sunulamayan istekler TreeSHAP beklemeden 'pending' döner; kullanıcının ilk yanıtı her yolda ≈ önbellek yolunun süresi olur. Asıl ölçüm adım 15'te.", 'first_response_p50_ms_estimate': 0.36}}
+2026-10-25 13:00:50,016 INFO Rapor yazıldı: /work/code/artifacts/reports/step14_api_examples.json

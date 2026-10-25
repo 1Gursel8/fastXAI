@@ -1,0 +1,9 @@
+# Adım 21 — imaja girmeyenler: ortam, üretilen çıktılar (host'tan salt okunur bağlanır), derleme artıkları
+.venv/
+artifacts/
+core_cpp/build/
+**/__pycache__/
+**/*.pyc
+**/*.so
+.pytest_cache/
+.DS_Store

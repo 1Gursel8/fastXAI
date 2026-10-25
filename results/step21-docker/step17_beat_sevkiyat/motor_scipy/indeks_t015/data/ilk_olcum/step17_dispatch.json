@@ -1,0 +1,789 @@
+{
+  "conditions": {
+    "machine": "aarch64 / Linux (Apple M1, 8 GB)",
+    "date": "2026-10-25 14:26",
+    "quick_profile": false,
+    "profile": [
+      {
+        "phase": "durgun",
+        "seconds": 20,
+        "rate_per_s": 100
+      },
+      {
+        "phase": "tepe",
+        "seconds": 15,
+        "rate_per_s": 600
+      },
+      {
+        "phase": "durgun",
+        "seconds": 25,
+        "rate_per_s": 100
+      },
+      {
+        "phase": "tepe",
+        "seconds": 15,
+        "rate_per_s": 600
+      },
+      {
+        "phase": "durgun",
+        "seconds": 35,
+        "rate_per_s": 100
+      }
+    ],
+    "n_requests_per_condition": 26000,
+    "arrival": "deterministik, dilim içinde eşit aralıklı; tek istemci, süreç içi servis (HTTP yok)",
+    "urgent_workers": 1,
+    "verify_workers": 1,
+    "dispatch_worker": 1,
+    "beat": 1,
+    "dispatch_interval_seconds_measured": 1,
+    "dispatch_interval_seconds_system": 5,
+    "max_verification_delay_seconds_measured": 60,
+    "max_verification_delay_seconds_system": 86400,
+    "urgent_depth_threshold_system": 20,
+    "verify_batch_size": 500,
+    "verify_queue_max_batches": 2,
+    "dedup": false,
+    "snapshot_seconds": 0.25,
+    "lock_experiment": {
+      "trials": 20,
+      "dispatchers": 4,
+      "pending": 2000,
+      "send": "gerçek Celery gönderimi, dinlenmeyen atılabilir kuyruğa"
+    },
+    "run_order": [
+      "dogrulama_kapali",
+      "geri_basinc_acik",
+      "geri_basinc_kapali",
+      "geri_basinc_kapali",
+      "geri_basinc_acik",
+      "dogrulama_kapali"
+    ],
+    "background_control": {
+      "cooldown_s": 30,
+      "idle_max_percent": 15.0,
+      "idle_seconds": 5,
+      "idle_wait_max_s": 180,
+      "run_other_cpu_max_percent": 18.0,
+      "max_retries": 1,
+      "max_snapshot_gap_s": 2.0,
+      "sleep_prevention": "caffeinate -dimu (uyku engellendi)",
+      "n_cpu": 8
+    },
+    "model_version": "5b67348379f3",
+    "git_commit": "8b1ea36",
+    "git_uncommitted_changes": true,
+    "runs": [
+      {
+        "run": 0,
+        "slot": 0,
+        "attempt": 0,
+        "condition": "dogrulama_kapali",
+        "verification_rate": 0.0,
+        "urgent_depth_threshold": 20,
+        "load_seconds": 109.99,
+        "all_finished": true,
+        "processes": [
+          "beat",
+          "dispatch1",
+          "redis_broker",
+          "redis_cache",
+          "urgent1",
+          "verify1"
+        ],
+        "idle_gate": {
+          "passed": true,
+          "waited_s": 5.0,
+          "idle_cpu_mean": 0.3
+        },
+        "other_cpu_mean": 0.0,
+        "max_snapshot_gap_s": 0.36,
+        "valid": true
+      },
+      {
+        "run": 1,
+        "slot": 1,
+        "attempt": 0,
+        "condition": "geri_basinc_acik",
+        "verification_rate": 1.0,
+        "urgent_depth_threshold": 20,
+        "load_seconds": 109.99,
+        "all_finished": true,
+        "processes": [
+          "beat",
+          "dispatch1",
+          "redis_broker",
+          "redis_cache",
+          "urgent1",
+          "verify1"
+        ],
+        "idle_gate": {
+          "passed": true,
+          "waited_s": 5.0,
+          "idle_cpu_mean": 0.4
+        },
+        "other_cpu_mean": 0.2,
+        "max_snapshot_gap_s": 0.48,
+        "valid": true
+      },
+      {
+        "run": 2,
+        "slot": 2,
+        "attempt": 0,
+        "condition": "geri_basinc_kapali",
+        "verification_rate": 1.0,
+        "urgent_depth_threshold": 1000000000,
+        "load_seconds": 109.99,
+        "all_finished": true,
+        "processes": [
+          "beat",
+          "dispatch1",
+          "redis_broker",
+          "redis_cache",
+          "urgent1",
+          "verify1"
+        ],
+        "idle_gate": {
+          "passed": true,
+          "waited_s": 5.0,
+          "idle_cpu_mean": 0.6
+        },
+        "other_cpu_mean": 0.3,
+        "max_snapshot_gap_s": 0.36,
+        "valid": true
+      },
+      {
+        "run": 3,
+        "slot": 3,
+        "attempt": 0,
+        "condition": "geri_basinc_kapali",
+        "verification_rate": 1.0,
+        "urgent_depth_threshold": 1000000000,
+        "load_seconds": 110.11,
+        "all_finished": true,
+        "processes": [
+          "beat",
+          "dispatch1",
+          "redis_broker",
+          "redis_cache",
+          "urgent1",
+          "verify1"
+        ],
+        "idle_gate": {
+          "passed": true,
+          "waited_s": 5.0,
+          "idle_cpu_mean": 0.6
+        },
+        "other_cpu_mean": 0.2,
+        "max_snapshot_gap_s": 0.37,
+        "valid": true
+      },
+      {
+        "run": 4,
+        "slot": 4,
+        "attempt": 0,
+        "condition": "geri_basinc_acik",
+        "verification_rate": 1.0,
+        "urgent_depth_threshold": 20,
+        "load_seconds": 110.0,
+        "all_finished": true,
+        "processes": [
+          "beat",
+          "dispatch1",
+          "redis_broker",
+          "redis_cache",
+          "urgent1",
+          "verify1"
+        ],
+        "idle_gate": {
+          "passed": true,
+          "waited_s": 5.0,
+          "idle_cpu_mean": 0.4
+        },
+        "other_cpu_mean": 0.3,
+        "max_snapshot_gap_s": 0.42,
+        "valid": true
+      },
+      {
+        "run": 5,
+        "slot": 5,
+        "attempt": 0,
+        "condition": "dogrulama_kapali",
+        "verification_rate": 0.0,
+        "urgent_depth_threshold": 20,
+        "load_seconds": 109.99,
+        "all_finished": true,
+        "processes": [
+          "beat",
+          "dispatch1",
+          "redis_broker",
+          "redis_cache",
+          "urgent1",
+          "verify1"
+        ],
+        "idle_gate": {
+          "passed": true,
+          "waited_s": 5.0,
+          "idle_cpu_mean": 0.3
+        },
+        "other_cpu_mean": 0.0,
+        "max_snapshot_gap_s": 0.26,
+        "valid": true
+      }
+    ]
+  },
+  "by_condition": {
+    "dogrulama_kapali": {
+      "requests": 52000,
+      "served_share": 0.4543,
+      "first_response_ms": {
+        "all": {
+          "n": 52000,
+          "p50": 0.913,
+          "p95": 1.745,
+          "p99": 2.184,
+          "max": 42.296,
+          "mean": 0.976
+        },
+        "durgun": {
+          "n": 16000,
+          "p50": 1.348,
+          "p95": 2.028,
+          "p99": 2.557,
+          "max": 42.296,
+          "mean": 1.38
+        },
+        "tepe": {
+          "n": 36000,
+          "p50": 0.87,
+          "p95": 1.029,
+          "p99": 1.257,
+          "max": 13.151,
+          "mean": 0.797
+        }
+      },
+      "urgent_ready_ms": {
+        "all": {
+          "n": 28374,
+          "p50": 8.287,
+          "p95": 46.797,
+          "p99": 67.581,
+          "max": 84.895,
+          "mean": 15.231
+        },
+        "durgun": {
+          "n": 8694,
+          "p50": 5.403,
+          "p95": 7.281,
+          "p99": 8.784,
+          "max": 55.414,
+          "mean": 5.636
+        },
+        "tepe": {
+          "n": 19680,
+          "p50": 14.231,
+          "p95": 53.706,
+          "p99": 70.382,
+          "max": 84.895,
+          "mean": 19.469
+        }
+      },
+      "urgent_queue_wait_ms": {
+        "n": 28374,
+        "p50": 5.512,
+        "p95": 44.116,
+        "p99": 65.0,
+        "max": 82.201,
+        "mean": 12.042
+      },
+      "urgent_treeshap_ms": {
+        "n": 28374,
+        "p50": 2.038,
+        "p95": 3.777,
+        "p99": 4.447,
+        "max": 16.634,
+        "mean": 2.442
+      },
+      "max_urgent_depth": 24,
+      "max_pending": 0,
+      "achieved_rate": {
+        "durgun": 100.0,
+        "tepe": 600.1
+      },
+      "lateness_ms": {
+        "all": {
+          "n": 52000,
+          "p50": 3.963,
+          "p95": 6.274,
+          "p99": 7.704,
+          "max": 32.904,
+          "mean": 3.669
+        },
+        "tepe": {
+          "n": 36000,
+          "p50": 3.782,
+          "p95": 4.227,
+          "p99": 4.227,
+          "max": 16.263,
+          "mean": 3.412
+        }
+      },
+      "ticks": {
+        "n": 293,
+        "backpressure_ticks": 1,
+        "overdue_records": 0,
+        "overdue_tasks": 0,
+        "fresh_records": 0,
+        "fresh_tasks": 0,
+        "lock_skipped": 0,
+        "interval_s": {
+          "n": 291,
+          "p50": 1.0,
+          "p95": 1.003,
+          "p99": 1.005,
+          "max": 1.007,
+          "mean": 1.0
+        },
+        "duration_ms": {
+          "n": 293,
+          "p50": 1.065,
+          "p95": 2.58,
+          "p99": 2.895,
+          "max": 5.007,
+          "mean": 1.286
+        }
+      },
+      "cpu_mean_percent": {
+        "total": 10.2,
+        "beat": 0.7,
+        "dispatch1": 0.2,
+        "urgent1": 41.7,
+        "verify1": 0.1,
+        "redis_broker": 3.7,
+        "redis_cache": 0.1,
+        "api_istemci": 35.3
+      },
+      "cpu_other_mean_percent": 0.0
+    },
+    "geri_basinc_acik": {
+      "requests": 52000,
+      "served_share": 0.4543,
+      "first_response_ms": {
+        "all": {
+          "n": 52000,
+          "p50": 0.948,
+          "p95": 1.789,
+          "p99": 2.846,
+          "max": 31.925,
+          "mean": 1.054
+        },
+        "durgun": {
+          "n": 16000,
+          "p50": 1.274,
+          "p95": 1.989,
+          "p99": 2.627,
+          "max": 30.594,
+          "mean": 1.338
+        },
+        "tepe": {
+          "n": 36000,
+          "p50": 0.9,
+          "p95": 1.37,
+          "p99": 3.123,
+          "max": 31.925,
+          "mean": 0.927
+        }
+      },
+      "urgent_ready_ms": {
+        "all": {
+          "n": 28374,
+          "p50": 27.522,
+          "p95": 2135.651,
+          "p99": 2290.833,
+          "max": 2334.207,
+          "mean": 232.245
+        },
+        "durgun": {
+          "n": 8694,
+          "p50": 5.147,
+          "p95": 7.274,
+          "p99": 924.153,
+          "max": 2263.81,
+          "mean": 24.829
+        },
+        "tepe": {
+          "n": 19680,
+          "p50": 60.086,
+          "p95": 2239.872,
+          "p99": 2300.932,
+          "max": 2334.207,
+          "mean": 323.874
+        }
+      },
+      "urgent_queue_wait_ms": {
+        "n": 28374,
+        "p50": 24.766,
+        "p95": 2133.052,
+        "p99": 2288.138,
+        "max": 2331.615,
+        "mean": 229.03
+      },
+      "urgent_treeshap_ms": {
+        "n": 28374,
+        "p50": 2.102,
+        "p95": 3.683,
+        "p99": 4.516,
+        "max": 34.995,
+        "mean": 2.42
+      },
+      "max_urgent_depth": 777,
+      "max_pending": 3883,
+      "achieved_rate": {
+        "durgun": 100.0,
+        "tepe": 600.1
+      },
+      "lateness_ms": {
+        "all": {
+          "n": 52000,
+          "p50": 3.718,
+          "p95": 16.544,
+          "p99": 971.864,
+          "max": 1124.822,
+          "mean": 33.635
+        },
+        "tepe": {
+          "n": 36000,
+          "p50": 3.573,
+          "p95": 328.683,
+          "p99": 1038.503,
+          "max": 1124.822,
+          "mean": 46.622
+        }
+      },
+      "verification": {
+        "verified": 23626,
+        "not_verified": 0,
+        "lag_s": {
+          "n": 23626,
+          "p50": 1.111,
+          "p95": 15.109,
+          "p99": 16.89,
+          "max": 17.825,
+          "mean": 3.365
+        },
+        "dispatch_wait_s": {
+          "n": 23626,
+          "p50": 0.744,
+          "p95": 13.576,
+          "p99": 16.068,
+          "max": 17.004,
+          "mean": 2.656
+        },
+        "within_deadline_share": 1.0,
+        "overdue_dispatched_share": 0.0,
+        "mean_batch_size": 285.1
+      },
+      "ticks": {
+        "n": 294,
+        "backpressure_ticks": 29,
+        "overdue_records": 0,
+        "overdue_tasks": 0,
+        "fresh_records": 23626,
+        "fresh_tasks": 203,
+        "lock_skipped": 0,
+        "interval_s": {
+          "n": 292,
+          "p50": 1.0,
+          "p95": 1.003,
+          "p99": 1.006,
+          "max": 1.032,
+          "mean": 1.0
+        },
+        "duration_ms": {
+          "n": 294,
+          "p50": 2.72,
+          "p95": 10.393,
+          "p99": 22.429,
+          "max": 33.11,
+          "mean": 3.814
+        }
+      },
+      "cpu_mean_percent": {
+        "total": 12.7,
+        "beat": 0.7,
+        "dispatch1": 0.5,
+        "urgent1": 41.6,
+        "verify1": 18.5,
+        "redis_broker": 4.3,
+        "redis_cache": 0.1,
+        "api_istemci": 34.6
+      },
+      "cpu_other_mean_percent": 0.2
+    },
+    "geri_basinc_kapali": {
+      "requests": 52000,
+      "served_share": 0.4543,
+      "first_response_ms": {
+        "all": {
+          "n": 52000,
+          "p50": 0.942,
+          "p95": 1.695,
+          "p99": 2.185,
+          "max": 38.474,
+          "mean": 0.999
+        },
+        "durgun": {
+          "n": 16000,
+          "p50": 1.284,
+          "p95": 1.993,
+          "p99": 2.641,
+          "max": 38.474,
+          "mean": 1.335
+        },
+        "tepe": {
+          "n": 36000,
+          "p50": 0.893,
+          "p95": 1.12,
+          "p99": 1.478,
+          "max": 14.268,
+          "mean": 0.85
+        }
+      },
+      "urgent_ready_ms": {
+        "all": {
+          "n": 28374,
+          "p50": 16.037,
+          "p95": 98.57,
+          "p99": 143.876,
+          "max": 176.139,
+          "mean": 30.452
+        },
+        "durgun": {
+          "n": 8694,
+          "p50": 5.152,
+          "p95": 7.046,
+          "p99": 8.343,
+          "max": 114.668,
+          "mean": 5.313
+        },
+        "tepe": {
+          "n": 19680,
+          "p50": 31.856,
+          "p95": 111.505,
+          "p99": 150.696,
+          "max": 176.139,
+          "mean": 41.557
+        }
+      },
+      "urgent_queue_wait_ms": {
+        "n": 28374,
+        "p50": 13.298,
+        "p95": 95.766,
+        "p99": 141.116,
+        "max": 173.573,
+        "mean": 27.31
+      },
+      "urgent_treeshap_ms": {
+        "n": 28374,
+        "p50": 2.097,
+        "p95": 3.676,
+        "p99": 4.329,
+        "max": 17.677,
+        "mean": 2.385
+      },
+      "max_urgent_depth": 54,
+      "max_pending": 271,
+      "achieved_rate": {
+        "durgun": 99.9,
+        "tepe": 600.1
+      },
+      "lateness_ms": {
+        "all": {
+          "n": 52000,
+          "p50": 3.148,
+          "p95": 119.474,
+          "p99": 120.978,
+          "max": 130.036,
+          "mean": 35.816
+        },
+        "tepe": {
+          "n": 36000,
+          "p50": 3.148,
+          "p95": 117.946,
+          "p99": 117.946,
+          "max": 130.036,
+          "mean": 31.248
+        }
+      },
+      "verification": {
+        "verified": 23626,
+        "not_verified": 0,
+        "lag_s": {
+          "n": 23626,
+          "p50": 0.838,
+          "p95": 1.38,
+          "p99": 1.444,
+          "max": 1.486,
+          "mean": 0.836
+        },
+        "dispatch_wait_s": {
+          "n": 23626,
+          "p50": 0.502,
+          "p95": 0.951,
+          "p99": 0.992,
+          "max": 1.11,
+          "mean": 0.502
+        },
+        "within_deadline_share": 1.0,
+        "overdue_dispatched_share": 0.0,
+        "mean_batch_size": 199.3
+      },
+      "ticks": {
+        "n": 294,
+        "backpressure_ticks": 0,
+        "overdue_records": 0,
+        "overdue_tasks": 0,
+        "fresh_records": 23626,
+        "fresh_tasks": 222,
+        "lock_skipped": 0,
+        "interval_s": {
+          "n": 292,
+          "p50": 1.0,
+          "p95": 1.002,
+          "p99": 1.004,
+          "max": 1.116,
+          "mean": 1.001
+        },
+        "duration_ms": {
+          "n": 294,
+          "p50": 2.9,
+          "p95": 7.456,
+          "p99": 8.228,
+          "max": 10.32,
+          "mean": 3.559
+        }
+      },
+      "cpu_mean_percent": {
+        "total": 12.6,
+        "beat": 0.4,
+        "dispatch1": 0.4,
+        "urgent1": 40.8,
+        "verify1": 18.6,
+        "redis_broker": 4.0,
+        "redis_cache": 0.1,
+        "api_istemci": 34.6
+      },
+      "cpu_other_mean_percent": 0.2
+    }
+  },
+  "by_run": [
+    {
+      "run": 0,
+      "condition": "dogrulama_kapali",
+      "first_response_p50": 0.913,
+      "first_response_p99": 2.246,
+      "urgent_ready_tepe_p50": 13.856,
+      "urgent_ready_tepe_p95": 52.862,
+      "urgent_treeshap_p50": 2.033,
+      "valid": true,
+      "other_cpu_mean": 0.0,
+      "max_urgent_depth": 24,
+      "lateness_mean_ms": 3.6,
+      "lateness_p95_ms": 6.514,
+      "verification_lag_p50": null
+    },
+    {
+      "run": 1,
+      "condition": "geri_basinc_acik",
+      "first_response_p50": 0.97,
+      "first_response_p99": 3.924,
+      "urgent_ready_tepe_p50": 176.002,
+      "urgent_ready_tepe_p95": 2276.127,
+      "urgent_treeshap_p50": 2.121,
+      "valid": true,
+      "other_cpu_mean": 0.2,
+      "max_urgent_depth": 777,
+      "lateness_mean_ms": 64.1,
+      "lateness_p95_ms": 662.265,
+      "verification_lag_p50": 2.829
+    },
+    {
+      "run": 2,
+      "condition": "geri_basinc_kapali",
+      "first_response_p50": 0.948,
+      "first_response_p99": 2.268,
+      "urgent_ready_tepe_p50": 43.965,
+      "urgent_ready_tepe_p95": 132.824,
+      "urgent_treeshap_p50": 2.104,
+      "valid": true,
+      "other_cpu_mean": 0.3,
+      "max_urgent_depth": 54,
+      "lateness_mean_ms": 2.3,
+      "lateness_p95_ms": 4.795,
+      "verification_lag_p50": 0.838
+    },
+    {
+      "run": 3,
+      "condition": "geri_basinc_kapali",
+      "first_response_p50": 0.937,
+      "first_response_p99": 2.111,
+      "urgent_ready_tepe_p50": 24.581,
+      "urgent_ready_tepe_p95": 91.276,
+      "urgent_treeshap_p50": 2.091,
+      "valid": true,
+      "other_cpu_mean": 0.2,
+      "max_urgent_depth": 36,
+      "lateness_mean_ms": 69.3,
+      "lateness_p95_ms": 120.418,
+      "verification_lag_p50": 0.837
+    },
+    {
+      "run": 4,
+      "condition": "geri_basinc_acik",
+      "first_response_p50": 0.928,
+      "first_response_p99": 2.111,
+      "urgent_ready_tepe_p50": 27.669,
+      "urgent_ready_tepe_p95": 127.525,
+      "urgent_treeshap_p50": 2.091,
+      "valid": true,
+      "other_cpu_mean": 0.3,
+      "max_urgent_depth": 47,
+      "lateness_mean_ms": 3.2,
+      "lateness_p95_ms": 5.883,
+      "verification_lag_p50": 0.931
+    },
+    {
+      "run": 5,
+      "condition": "dogrulama_kapali",
+      "first_response_p50": 0.913,
+      "first_response_p99": 2.101,
+      "urgent_ready_tepe_p50": 14.601,
+      "urgent_ready_tepe_p95": 55.288,
+      "urgent_treeshap_p50": 2.043,
+      "valid": true,
+      "other_cpu_mean": 0.0,
+      "max_urgent_depth": 24,
+      "lateness_mean_ms": 3.7,
+      "lateness_p95_ms": 6.183,
+      "verification_lag_p50": null
+    }
+  ],
+  "lock": {
+    "kilitsiz": {
+      "trials": 20,
+      "trials_with_duplicates": 20,
+      "duplicates_mean": 6000.0,
+      "duplicates_max": 6000,
+      "all_records_dispatched": true,
+      "exactly_once": false
+    },
+    "kilitli": {
+      "trials": 20,
+      "trials_with_duplicates": 0,
+      "duplicates_mean": 0.0,
+      "duplicates_max": 0,
+      "all_records_dispatched": true,
+      "exactly_once": true
+    }
+  }
+}

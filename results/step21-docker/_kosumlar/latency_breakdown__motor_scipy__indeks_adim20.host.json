@@ -1,0 +1,39 @@
+{
+  "id": "latency_breakdown__motor_scipy__indeks_adim20",
+  "plan": {
+    "job": "latency_breakdown",
+    "engine": "scipy",
+    "index": "adim20",
+    "arm": "motor_scipy/indeks_adim20",
+    "cpus": null,
+    "id": "latency_breakdown__motor_scipy__indeks_adim20"
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "start": "2026-10-25 16:25:06",
+      "seconds": 83.9,
+      "returncode": 0,
+      "gate": {
+        "waited_s": 6.2,
+        "idle": true
+      },
+      "host_external_cpu_mean": 6.14,
+      "host_external_cpu_max": 29.74,
+      "host_docker_cpu_mean": 4.94,
+      "max_sample_gap_s": 1.03,
+      "valid": true
+    }
+  ],
+  "final_valid": true,
+  "final_returncode": 0,
+  "protocol": {
+    "cooldown_seconds": 30,
+    "bg_idle_max": 15.0,
+    "bg_idle_seconds": 5,
+    "bg_wait_max": 180,
+    "bg_run_max": 18.0,
+    "max_retries": 1,
+    "host_sample_seconds": 1.0
+  }
+}

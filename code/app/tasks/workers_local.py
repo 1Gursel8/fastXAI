@@ -11,6 +11,9 @@
       --no-dispatch: sevkiyat worker'ı ve Beat açılmaz (adım 16 ölçümü elle drain ile yeniden üretilirken)
   .venv/bin/python -m app.tasks.workers_local status
   .venv/bin/python -m app.tasks.workers_local stop
+  python -m app.tasks.workers_local run <urgent|verify|dispatch|beat>
+      Docker Compose (adım 21): TEK bir rolü ön planda çalıştırır (komut yereldekiyle aynı; config'ten kurulur).
+      Konteyner başına bir süreç; acil hat "deploy.replicas" ile N kopya.
 
 Neden prefork değil: macOS'ta billiard alt süreçleri spawn ile açıyor ve Celery görevleri hata veriyor
 (celery#9894). N ayrı süreç, Docker'daki "docker compose up --scale celery-worker=N" ile aynı model.
@@ -135,8 +138,18 @@ if __name__ == "__main__":
     elif cmd == "stop":
         stop(cfg)
         print("worker'lar durduruldu")
+    elif cmd == "run":                       # adım 21: Compose servisi — süreç bu rolün worker'ına dönüşür
+        role = sys.argv[2] if len(sys.argv) > 2 else ""
+        if role not in ROLES:
+            sys.exit(f"rol: {ROLES}")
+        if role == "dispatch":
+            os.environ["FASTXAI_WORKER_ROLE"] = "dispatch"     # model yüklenmez (celery_tasks._preload)
+        cfg.path("workers_dir").mkdir(parents=True, exist_ok=True)
+        argv = worker_command(cfg, role, 1)
+        os.chdir(CODE_DIR)
+        os.execv(argv[0], argv)
     elif cmd == "status":
         for s in status(cfg) or [{"durum": "çalışan worker yok"}]:
             print(s)
     else:
-        sys.exit("kullanım: python -m app.tasks.workers_local start [N_acil] [M_dogrulama] [--no-dispatch]|status|stop")
+        sys.exit("kullanım: python -m app.tasks.workers_local start [N_acil] [M_dogrulama] [--no-dispatch]|status|stop|run <rol>")

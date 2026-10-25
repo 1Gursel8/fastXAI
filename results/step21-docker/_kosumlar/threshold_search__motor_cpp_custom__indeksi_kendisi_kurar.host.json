@@ -1,0 +1,39 @@
+{
+  "id": "threshold_search__motor_cpp_custom__indeksi_kendisi_kurar",
+  "plan": {
+    "job": "threshold_search",
+    "engine": "cpp_custom",
+    "index": "adim20",
+    "arm": "motor_cpp_custom/indeksi_kendisi_kurar",
+    "cpus": null,
+    "id": "threshold_search__motor_cpp_custom__indeksi_kendisi_kurar"
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "start": "2026-10-25 19:03:16",
+      "seconds": 1766.5,
+      "returncode": 0,
+      "gate": {
+        "waited_s": 6.2,
+        "idle": true
+      },
+      "host_external_cpu_mean": 3.17,
+      "host_external_cpu_max": 40.01,
+      "host_docker_cpu_mean": 82.26,
+      "max_sample_gap_s": 1.09,
+      "valid": true
+    }
+  ],
+  "final_valid": true,
+  "final_returncode": 0,
+  "protocol": {
+    "cooldown_seconds": 30,
+    "bg_idle_max": 15.0,
+    "bg_idle_seconds": 5,
+    "bg_wait_max": 180,
+    "bg_run_max": 18.0,
+    "max_retries": 1,
+    "host_sample_seconds": 1.0
+  }
+}

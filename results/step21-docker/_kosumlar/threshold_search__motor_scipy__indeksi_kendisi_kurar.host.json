@@ -1,0 +1,39 @@
+{
+  "id": "threshold_search__motor_scipy__indeksi_kendisi_kurar",
+  "plan": {
+    "job": "threshold_search",
+    "engine": "scipy",
+    "index": "adim20",
+    "arm": "motor_scipy/indeksi_kendisi_kurar",
+    "cpus": null,
+    "id": "threshold_search__motor_scipy__indeksi_kendisi_kurar"
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "start": "2026-10-25 18:34:01",
+      "seconds": 1719.3,
+      "returncode": 0,
+      "gate": {
+        "waited_s": 22.6,
+        "idle": true
+      },
+      "host_external_cpu_mean": 1.88,
+      "host_external_cpu_max": 27.62,
+      "host_docker_cpu_mean": 79.28,
+      "max_sample_gap_s": 1.03,
+      "valid": true
+    }
+  ],
+  "final_valid": true,
+  "final_returncode": 0,
+  "protocol": {
+    "cooldown_seconds": 30,
+    "bg_idle_max": 15.0,
+    "bg_idle_seconds": 5,
+    "bg_wait_max": 180,
+    "bg_run_max": 18.0,
+    "max_retries": 1,
+    "host_sample_seconds": 1.0
+  }
+}

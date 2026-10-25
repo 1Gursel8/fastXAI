@@ -1,0 +1,1113 @@
+beat-1           | celery beat v5.6.3 (recovery) is starting.
+beat-1           | __    -    ... __   -        _
+beat-1           | LocalTime -> 2026-10-25 18:36:54
+beat-1           | Configuration ->
+beat-1           |     . broker -> redis://redis-broker:6379/0
+beat-1           |     . loader -> celery.loaders.app.AppLoader
+beat-1           |     . scheduler -> celery.beat.PersistentScheduler
+beat-1           |     . db -> /work/code/artifacts/workers/celerybeat-schedule
+beat-1           |     . logfile -> [stderr]@%INFO
+beat-1           |     . maxinterval -> 5.00 minutes (300s)
+beat-1           | [2026-10-25 18:36:54,301: INFO/MainProcess] beat: Starting...
+beat-1           | [2026-10-25 18:36:59,359: INFO/MainProcess] Scheduler: Sending due task dispatch-verifications (fastxai.dispatch_verifications)
+beat-1           | [2026-10-25 18:37:04,342: INFO/MainProcess] Scheduler: Sending due task dispatch-verifications (fastxai.dispatch_verifications)
+beat-1           | [2026-10-25 18:37:09,342: INFO/MainProcess] Scheduler: Sending due task dispatch-verifications (fastxai.dispatch_verifications)
+beat-1           | [2026-10-25 18:37:14,342: INFO/MainProcess] Scheduler: Sending due task dispatch-verifications (fastxai.dispatch_verifications)
+worker-urgent-1  | [2026-10-25 18:37:08,716: INFO/MainProcess] Task fastxai.compute_shap[53719fc1-dc7b-49bd-83bd-3042b809a0b7] received
+worker-urgent-1  | [2026-10-25 18:37:08,719: INFO/MainProcess] Task fastxai.compute_shap[53719fc1-dc7b-49bd-83bd-3042b809a0b7] succeeded in 0.002736542002821807s: None
+worker-urgent-1  | [2026-10-25 18:37:08,734: INFO/MainProcess] Task fastxai.compute_shap[a1e745af-74db-4699-8c5a-95cb8e96b249] received
+worker-urgent-1  | [2026-10-25 18:37:08,736: INFO/MainProcess] Task fastxai.compute_shap[a1e745af-74db-4699-8c5a-95cb8e96b249] succeeded in 0.002638459001900628s: None
+worker-urgent-1  | [2026-10-25 18:37:08,755: INFO/MainProcess] Task fastxai.compute_shap[5267a1b9-1f26-4e31-b1b8-e478384e6f4b] received
+worker-urgent-1  | [2026-10-25 18:37:08,757: INFO/MainProcess] Task fastxai.compute_shap[5267a1b9-1f26-4e31-b1b8-e478384e6f4b] succeeded in 0.002705875001993263s: None
+beat-1           | [2026-10-25 18:37:19,343: INFO/MainProcess] Scheduler: Sending due task dispatch-verifications (fastxai.dispatch_verifications)
+worker-urgent-1  | [2026-10-25 18:37:08,784: INFO/MainProcess] Task fastxai.compute_shap[1ce3425b-5d10-4bcd-a17d-af7acd8ce267] received
+worker-urgent-1  | [2026-10-25 18:37:08,787: INFO/MainProcess] Task fastxai.compute_shap[1ce3425b-5d10-4bcd-a17d-af7acd8ce267] succeeded in 0.00259537500096485s: None
+worker-urgent-1  | [2026-10-25 18:37:08,806: INFO/MainProcess] Task fastxai.compute_shap[94fd10c1-b133-42f1-9bb7-a852f56b3cd4] received
+worker-urgent-1  | [2026-10-25 18:37:08,808: INFO/MainProcess] Task fastxai.compute_shap[94fd10c1-b133-42f1-9bb7-a852f56b3cd4] succeeded in 0.002697416999581037s: None
+worker-urgent-1  | [2026-10-25 18:37:08,818: INFO/MainProcess] Task fastxai.compute_shap[8e6d5a1e-9b41-419b-8450-04ecc2c1e3ce] received
+worker-dispatch-1  | /usr/local/lib/python3.11/site-packages/celery/platforms.py:841: SecurityWarning: You're running the worker with superuser privileges: this is
+worker-dispatch-1  | absolutely not recommended!
+worker-dispatch-1  | 
+worker-dispatch-1  | Please specify a different user using the --uid option.
+worker-dispatch-1  | 
+worker-dispatch-1  | User information: uid=0 euid=0 gid=0 egid=0
+worker-dispatch-1  | 
+worker-dispatch-1  |   warnings.warn(SecurityWarning(ROOT_DISCOURAGED.format(
+worker-dispatch-1  |  
+worker-dispatch-1  |  -------------- dispatch1@71d2d29cccd8 v5.6.3 (recovery)
+worker-dispatch-1  | --- ***** ----- 
+worker-dispatch-1  | -- ******* ---- Linux-6.10.14-linuxkit-aarch64-with-glibc2.36 2026-10-25 18:36:54
+worker-dispatch-1  | - *** --- * --- 
+worker-dispatch-1  | - ** ---------- [config]
+worker-dispatch-1  | - ** ---------- .> app:         fastxai:0xffff943c8b90
+worker-dispatch-1  | - ** ---------- .> transport:   redis://redis-broker:6379/0
+worker-dispatch-1  | - ** ---------- .> results:     disabled://
+worker-dispatch-1  | - *** --- * --- .> concurrency: 8 (solo)
+worker-dispatch-1  | -- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+worker-dispatch-1  | --- ***** ----- 
+worker-dispatch-1  |  -------------- [queues]
+worker-dispatch-1  |                 .> shap.dispatch    exchange=shap.dispatch(direct) key=shap.dispatch
+worker-dispatch-1  |                 
+worker-dispatch-1  | 
+worker-dispatch-1  | [tasks]
+worker-dispatch-1  |   . fastxai.compute_shap
+worker-dispatch-1  |   . fastxai.dispatch_verifications
+worker-dispatch-1  |   . fastxai.verify_batch
+worker-dispatch-1  | 
+worker-dispatch-1  | [2026-10-25 18:36:54,410: INFO/MainProcess] Connected to redis://redis-broker:6379/0
+worker-dispatch-1  | [2026-10-25 18:36:54,420: INFO/MainProcess] dispatch1@71d2d29cccd8 ready.
+worker-dispatch-1  | [2026-10-25 18:36:59,368: INFO/MainProcess] Task fastxai.dispatch_verifications[1cdffb6f-bc07-49e4-9452-f5026ca224d1] received
+worker-dispatch-1  | [2026-10-25 18:36:59,391: INFO/MainProcess] Task fastxai.dispatch_verifications[1cdffb6f-bc07-49e4-9452-f5026ca224d1] succeeded in 0.021697874999517808s: {'ts': 1792953419.3889005, 'lock_acquired': 1, 'overdue': 0, 'overdue_tasks': 0, 'fresh': 0, 'fresh_tasks': 0, 'urgent_depth': 0, 'verify_depth': 0, 'backpressure': 0, 'slots': 2, 'pending_after': 0, 'duration_ms': 2.212}
+worker-dispatch-1  | [2026-10-25 18:37:04,344: INFO/MainProcess] Task fastxai.dispatch_verifications[b3a4d3de-fa82-4580-964d-54347cd92351] received
+worker-dispatch-1  | [2026-10-25 18:37:04,353: INFO/MainProcess] Task fastxai.dispatch_verifications[b3a4d3de-fa82-4580-964d-54347cd92351] succeeded in 0.008850582999002654s: {'ts': 1792953424.3444185, 'lock_acquired': 1, 'overdue': 0, 'overdue_tasks': 0, 'fresh': 74, 'fresh_tasks': 1, 'urgent_depth': 0, 'verify_depth': 0, 'backpressure': 0, 'slots': 2, 'pending_after': 0, 'duration_ms': 8.505}
+worker-dispatch-1  | [2026-10-25 18:37:09,345: INFO/MainProcess] Task fastxai.dispatch_verifications[c4e475db-8514-4726-b2b6-89c4e1b30eeb] received
+worker-dispatch-1  | [2026-10-25 18:37:09,375: INFO/MainProcess] Task fastxai.dispatch_verifications[c4e475db-8514-4726-b2b6-89c4e1b30eeb] succeeded in 0.03008879100161721s: {'ts': 1792953429.345816, 'lock_acquired': 1, 'overdue': 0, 'overdue_tasks': 0, 'fresh': 918, 'fresh_tasks': 2, 'urgent_depth': 0, 'verify_depth': 0, 'backpressure': 0, 'slots': 2, 'pending_after': 1, 'duration_ms': 29.617}
+worker-dispatch-1  | [2026-10-25 18:37:14,343: INFO/MainProcess] Task fastxai.dispatch_verifications[9fd6a747-8ce7-4c31-a140-12313de99007] received
+worker-dispatch-1  | [2026-10-25 18:37:14,352: INFO/MainProcess] Task fastxai.dispatch_verifications[9fd6a747-8ce7-4c31-a140-12313de99007] succeeded in 0.00896775000001071s: {'ts': 1792953434.3437657, 'lock_acquired': 1, 'overdue': 0, 'overdue_tasks': 0, 'fresh': 293, 'fresh_tasks': 1, 'urgent_depth': 0, 'verify_depth': 0, 'backpressure': 0, 'slots': 2, 'pending_after': 0, 'duration_ms': 8.638}
+worker-dispatch-1  | [2026-10-25 18:37:19,361: INFO/MainProcess] Task fastxai.dispatch_verifications[96c4250c-a73a-4882-8919-45fee5df7919] received
+worker-dispatch-1  | [2026-10-25 18:37:19,368: INFO/MainProcess] Task fastxai.dispatch_verifications[96c4250c-a73a-4882-8919-45fee5df7919] succeeded in 0.0051579589999164455s: {'ts': 1792953439.3637788, 'lock_acquired': 1, 'overdue': 0, 'overdue_tasks': 0, 'fresh': 0, 'fresh_tasks': 0, 'urgent_depth': 0, 'verify_depth': 0, 'backpressure': 0, 'slots': 2, 'pending_after': 0, 'duration_ms': 3.608}
+worker-urgent-1    | [2026-10-25 18:37:08,821: INFO/MainProcess] Task fastxai.compute_shap[8e6d5a1e-9b41-419b-8450-04ecc2c1e3ce] succeeded in 0.002719457999774022s: None
+worker-urgent-1    | [2026-10-25 18:37:08,832: INFO/MainProcess] Task fastxai.compute_shap[7ff6028b-00a6-4ee2-97dc-f095601e98e9] received
+worker-urgent-1    | [2026-10-25 18:37:08,834: INFO/MainProcess] Task fastxai.compute_shap[7ff6028b-00a6-4ee2-97dc-f095601e98e9] succeeded in 0.002697083000384737s: None
+worker-urgent-1    | [2026-10-25 18:37:08,852: INFO/MainProcess] Task fastxai.compute_shap[27931cd5-6be8-4e90-a48f-63bd27d53784] received
+worker-urgent-1    | [2026-10-25 18:37:08,855: INFO/MainProcess] Task fastxai.compute_shap[27931cd5-6be8-4e90-a48f-63bd27d53784] succeeded in 0.0027056660001107957s: None
+worker-urgent-1    | [2026-10-25 18:37:08,860: INFO/MainProcess] Task fastxai.compute_shap[99d3221a-bbbb-4a5e-bf05-6a04e3bcd7ab] received
+worker-urgent-1    | [2026-10-25 18:37:08,863: INFO/MainProcess] Task fastxai.compute_shap[99d3221a-bbbb-4a5e-bf05-6a04e3bcd7ab] succeeded in 0.002730333999352297s: None
+worker-urgent-1    | [2026-10-25 18:37:08,877: INFO/MainProcess] Task fastxai.compute_shap[512749b3-a359-4077-8633-f87da59841c7] received
+worker-urgent-1    | [2026-10-25 18:37:08,880: INFO/MainProcess] Task fastxai.compute_shap[512749b3-a359-4077-8633-f87da59841c7] succeeded in 0.0027173330017831177s: None
+worker-urgent-1    | [2026-10-25 18:37:08,894: INFO/MainProcess] Task fastxai.compute_shap[6a1be94a-1e71-4481-8ce4-3b803f224891] received
+worker-urgent-1    | [2026-10-25 18:37:08,897: INFO/MainProcess] Task fastxai.compute_shap[6a1be94a-1e71-4481-8ce4-3b803f224891] succeeded in 0.0026674590008042287s: None
+worker-urgent-1    | [2026-10-25 18:37:08,916: INFO/MainProcess] Task fastxai.compute_shap[acff072e-b7cb-4d92-b0f0-21cdc2c4bec4] received
+worker-urgent-1    | [2026-10-25 18:37:08,918: INFO/MainProcess] Task fastxai.compute_shap[acff072e-b7cb-4d92-b0f0-21cdc2c4bec4] succeeded in 0.0025966249995690305s: None
+worker-urgent-1    | [2026-10-25 18:37:08,933: INFO/MainProcess] Task fastxai.compute_shap[254e3693-411a-4aff-8931-4f1f27d60128] received
+worker-urgent-1    | [2026-10-25 18:37:08,936: INFO/MainProcess] Task fastxai.compute_shap[254e3693-411a-4aff-8931-4f1f27d60128] succeeded in 0.0026220830004604068s: None
+worker-urgent-1    | [2026-10-25 18:37:08,946: INFO/MainProcess] Task fastxai.compute_shap[44c66c17-8ff0-4b51-89d5-516d84a0bf2e] received
+worker-urgent-1    | [2026-10-25 18:37:08,949: INFO/MainProcess] Task fastxai.compute_shap[44c66c17-8ff0-4b51-89d5-516d84a0bf2e] succeeded in 0.0026971250008500647s: None
+worker-urgent-1    | [2026-10-25 18:37:08,962: INFO/MainProcess] Task fastxai.compute_shap[d993ef30-ffc7-420c-a4d6-988f00224cda] received
+worker-urgent-1    | [2026-10-25 18:37:08,965: INFO/MainProcess] Task fastxai.compute_shap[d993ef30-ffc7-420c-a4d6-988f00224cda] succeeded in 0.002689375000045402s: None
+worker-urgent-1    | [2026-10-25 18:37:08,974: INFO/MainProcess] Task fastxai.compute_shap[ae168627-0b5b-40cc-8e44-36b6e612558f] received
+worker-urgent-1    | [2026-10-25 18:37:08,977: INFO/MainProcess] Task fastxai.compute_shap[ae168627-0b5b-40cc-8e44-36b6e612558f] succeeded in 0.002724833000684157s: None
+worker-urgent-1    | [2026-10-25 18:37:09,001: INFO/MainProcess] Task fastxai.compute_shap[d961336a-69b7-43c0-991f-a508056ab7e5] received
+worker-urgent-1    | [2026-10-25 18:37:09,004: INFO/MainProcess] Task fastxai.compute_shap[d961336a-69b7-43c0-991f-a508056ab7e5] succeeded in 0.003067042001930531s: None
+worker-urgent-1    | [2026-10-25 18:37:09,014: INFO/MainProcess] Task fastxai.compute_shap[bf5decd3-09c5-4236-9599-2eb9d75d91fb] received
+worker-urgent-1    | [2026-10-25 18:37:09,017: INFO/MainProcess] Task fastxai.compute_shap[bf5decd3-09c5-4236-9599-2eb9d75d91fb] succeeded in 0.002713665999181103s: None
+worker-urgent-1    | [2026-10-25 18:37:09,038: INFO/MainProcess] Task fastxai.compute_shap[29dca7af-b2fc-44be-8a12-7d535092bcb1] received
+worker-urgent-1    | [2026-10-25 18:37:09,040: INFO/MainProcess] Task fastxai.compute_shap[29dca7af-b2fc-44be-8a12-7d535092bcb1] succeeded in 0.0027304170034767594s: None
+worker-urgent-1    | [2026-10-25 18:37:09,057: INFO/MainProcess] Task fastxai.compute_shap[abcad910-1698-4a33-bf02-6e9da6ebe47e] received
+worker-urgent-1    | [2026-10-25 18:37:09,060: INFO/MainProcess] Task fastxai.compute_shap[abcad910-1698-4a33-bf02-6e9da6ebe47e] succeeded in 0.002812833001371473s: None
+worker-urgent-1    | [2026-10-25 18:37:09,079: INFO/MainProcess] Task fastxai.compute_shap[2a31c2ad-03f8-46df-a51d-37c2d3c06953] received
+worker-urgent-1    | [2026-10-25 18:37:09,081: INFO/MainProcess] Task fastxai.compute_shap[2a31c2ad-03f8-46df-a51d-37c2d3c06953] succeeded in 0.002732582997850841s: None
+worker-urgent-1    | [2026-10-25 18:37:09,093: INFO/MainProcess] Task fastxai.compute_shap[8bc52fb9-5a03-407a-84d8-d48e0f857b3d] received
+worker-urgent-1    | [2026-10-25 18:37:09,096: INFO/MainProcess] Task fastxai.compute_shap[8bc52fb9-5a03-407a-84d8-d48e0f857b3d] succeeded in 0.0027682079999067355s: None
+worker-urgent-1    | [2026-10-25 18:37:09,123: INFO/MainProcess] Task fastxai.compute_shap[16c8b1e4-d74c-4322-a356-80dffc9c0d9f] received
+worker-urgent-1    | [2026-10-25 18:37:09,126: INFO/MainProcess] Task fastxai.compute_shap[16c8b1e4-d74c-4322-a356-80dffc9c0d9f] succeeded in 0.002634584001498297s: None
+worker-urgent-1    | [2026-10-25 18:37:09,135: INFO/MainProcess] Task fastxai.compute_shap[c8e32dde-4929-495e-9ca3-c113cf93b290] received
+worker-urgent-1    | [2026-10-25 18:37:09,137: INFO/MainProcess] Task fastxai.compute_shap[c8e32dde-4929-495e-9ca3-c113cf93b290] succeeded in 0.0027929999996558763s: None
+worker-urgent-1    | [2026-10-25 18:37:09,145: INFO/MainProcess] Task fastxai.compute_shap[801f3f99-09b3-4185-aacd-373c3716c83b] received
+worker-urgent-1    | [2026-10-25 18:37:09,148: INFO/MainProcess] Task fastxai.compute_shap[801f3f99-09b3-4185-aacd-373c3716c83b] succeeded in 0.002657375000126194s: None
+worker-urgent-1    | [2026-10-25 18:37:09,160: INFO/MainProcess] Task fastxai.compute_shap[d14605a7-4edf-41ce-a5a0-ebc838e1fc14] received
+worker-urgent-1    | [2026-10-25 18:37:09,163: INFO/MainProcess] Task fastxai.compute_shap[d14605a7-4edf-41ce-a5a0-ebc838e1fc14] succeeded in 0.002712249999603955s: None
+worker-urgent-1    | [2026-10-25 18:37:09,179: INFO/MainProcess] Task fastxai.compute_shap[20055ea4-190c-4862-a2d5-1904e7546fde] received
+worker-urgent-1    | [2026-10-25 18:37:09,181: INFO/MainProcess] Task fastxai.compute_shap[20055ea4-190c-4862-a2d5-1904e7546fde] succeeded in 0.0026571660018817056s: None
+worker-urgent-1    | [2026-10-25 18:37:09,190: INFO/MainProcess] Task fastxai.compute_shap[92f8bd27-ac3b-49c7-802e-5035844a0afe] received
+worker-urgent-1    | [2026-10-25 18:37:09,193: INFO/MainProcess] Task fastxai.compute_shap[92f8bd27-ac3b-49c7-802e-5035844a0afe] succeeded in 0.0026657919988792855s: None
+worker-urgent-1    | [2026-10-25 18:37:09,208: INFO/MainProcess] Task fastxai.compute_shap[a66d95d4-0a57-4225-9faf-b696e759d102] received
+worker-urgent-1    | [2026-10-25 18:37:09,211: INFO/MainProcess] Task fastxai.compute_shap[a66d95d4-0a57-4225-9faf-b696e759d102] succeeded in 0.002730290998442797s: None
+worker-urgent-1    | [2026-10-25 18:37:09,220: INFO/MainProcess] Task fastxai.compute_shap[b3feba8a-7c3a-4fcb-8803-efdbf5cb2996] received
+worker-urgent-1    | [2026-10-25 18:37:09,222: INFO/MainProcess] Task fastxai.compute_shap[b3feba8a-7c3a-4fcb-8803-efdbf5cb2996] succeeded in 0.0027035830025852192s: None
+worker-urgent-1    | [2026-10-25 18:37:09,234: INFO/MainProcess] Task fastxai.compute_shap[e1804760-54ac-40e1-aec0-e551a5f70765] received
+worker-urgent-1    | [2026-10-25 18:37:09,237: INFO/MainProcess] Task fastxai.compute_shap[e1804760-54ac-40e1-aec0-e551a5f70765] succeeded in 0.0028414169973984826s: None
+worker-urgent-1    | [2026-10-25 18:37:09,261: INFO/MainProcess] Task fastxai.compute_shap[0393c363-8a3c-4ec5-a222-4c8685301f5d] received
+worker-urgent-1    | [2026-10-25 18:37:09,263: INFO/MainProcess] Task fastxai.compute_shap[0393c363-8a3c-4ec5-a222-4c8685301f5d] succeeded in 0.002780542003165465s: None
+worker-urgent-1    | [2026-10-25 18:37:09,274: INFO/MainProcess] Task fastxai.compute_shap[4b1c7c40-b0c2-4012-93f9-f94880580f10] received
+worker-urgent-1    | [2026-10-25 18:37:09,277: INFO/MainProcess] Task fastxai.compute_shap[4b1c7c40-b0c2-4012-93f9-f94880580f10] succeeded in 0.0026476670027477667s: None
+worker-urgent-1    | [2026-10-25 18:37:09,289: INFO/MainProcess] Task fastxai.compute_shap[ce4086c3-e9d1-42bd-8811-ca4ebf35d951] received
+worker-urgent-1    | [2026-10-25 18:37:09,291: INFO/MainProcess] Task fastxai.compute_shap[ce4086c3-e9d1-42bd-8811-ca4ebf35d951] succeeded in 0.0026263340005243663s: None
+worker-urgent-1    | [2026-10-25 18:37:09,302: INFO/MainProcess] Task fastxai.compute_shap[b5d9fa57-ae03-408f-9ed0-90171839f1fc] received
+worker-urgent-1    | [2026-10-25 18:37:09,304: INFO/MainProcess] Task fastxai.compute_shap[b5d9fa57-ae03-408f-9ed0-90171839f1fc] succeeded in 0.00269299999854411s: None
+worker-urgent-1    | [2026-10-25 18:37:09,320: INFO/MainProcess] Task fastxai.compute_shap[c86d4fb2-3527-482c-8a2f-ac796fe17f60] received
+worker-urgent-1    | [2026-10-25 18:37:09,323: INFO/MainProcess] Task fastxai.compute_shap[c86d4fb2-3527-482c-8a2f-ac796fe17f60] succeeded in 0.002636875000462169s: None
+worker-urgent-1    | [2026-10-25 18:37:09,336: INFO/MainProcess] Task fastxai.compute_shap[6c6592a6-7701-433e-ae1d-ff42c730de4b] received
+worker-urgent-1    | [2026-10-25 18:37:09,338: INFO/MainProcess] Task fastxai.compute_shap[6c6592a6-7701-433e-ae1d-ff42c730de4b] succeeded in 0.00282366700048442s: None
+worker-urgent-1    | [2026-10-25 18:37:09,353: INFO/MainProcess] Task fastxai.compute_shap[7a54a4b2-87b6-4915-8e39-178512645ca3] received
+worker-urgent-1    | [2026-10-25 18:37:09,358: INFO/MainProcess] Task fastxai.compute_shap[7a54a4b2-87b6-4915-8e39-178512645ca3] succeeded in 0.0054032080006436445s: None
+worker-urgent-1    | [2026-10-25 18:37:09,373: INFO/MainProcess] Task fastxai.compute_shap[9f07f05a-f295-453e-9a7a-8fc063bff39b] received
+worker-urgent-1    | [2026-10-25 18:37:09,376: INFO/MainProcess] Task fastxai.compute_shap[9f07f05a-f295-453e-9a7a-8fc063bff39b] succeeded in 0.0031648749973101076s: None
+worker-urgent-1    | [2026-10-25 18:37:09,388: INFO/MainProcess] Task fastxai.compute_shap[c068a11e-dbbe-422a-8f59-202f383e7a77] received
+worker-urgent-1    | [2026-10-25 18:37:09,391: INFO/MainProcess] Task fastxai.compute_shap[c068a11e-dbbe-422a-8f59-202f383e7a77] succeeded in 0.002761709001788404s: None
+worker-urgent-1    | [2026-10-25 18:37:09,405: INFO/MainProcess] Task fastxai.compute_shap[85c4ac96-797f-4323-af6a-d23ac91e3006] received
+worker-urgent-1    | [2026-10-25 18:37:09,407: INFO/MainProcess] Task fastxai.compute_shap[85c4ac96-797f-4323-af6a-d23ac91e3006] succeeded in 0.0028396250017976854s: None
+worker-urgent-1    | [2026-10-25 18:37:09,422: INFO/MainProcess] Task fastxai.compute_shap[8358de30-9fc1-4ee8-afb0-ce884a09b63c] received
+worker-urgent-1    | [2026-10-25 18:37:09,425: INFO/MainProcess] Task fastxai.compute_shap[8358de30-9fc1-4ee8-afb0-ce884a09b63c] succeeded in 0.003109874996880535s: None
+worker-urgent-1    | [2026-10-25 18:37:09,439: INFO/MainProcess] Task fastxai.compute_shap[aeada692-8690-4f87-89e6-15cdce11124e] received
+worker-urgent-1    | [2026-10-25 18:37:09,442: INFO/MainProcess] Task fastxai.compute_shap[aeada692-8690-4f87-89e6-15cdce11124e] succeeded in 0.0027826250006910414s: None
+worker-urgent-1    | [2026-10-25 18:37:09,449: INFO/MainProcess] Task fastxai.compute_shap[596d9806-569f-4b56-817d-ec158fc6ba0d] received
+worker-urgent-1    | [2026-10-25 18:37:09,452: INFO/MainProcess] Task fastxai.compute_shap[596d9806-569f-4b56-817d-ec158fc6ba0d] succeeded in 0.0027322919995640405s: None
+worker-urgent-1    | [2026-10-25 18:37:09,462: INFO/MainProcess] Task fastxai.compute_shap[0459b187-435a-43b4-b0f3-0e41b4be7e3c] received
+worker-urgent-1    | [2026-10-25 18:37:09,465: INFO/MainProcess] Task fastxai.compute_shap[0459b187-435a-43b4-b0f3-0e41b4be7e3c] succeeded in 0.002732833003392443s: None
+worker-urgent-1    | [2026-10-25 18:37:09,475: INFO/MainProcess] Task fastxai.compute_shap[e223f50d-f31f-45da-a586-0b55351b544f] received
+worker-urgent-1    | [2026-10-25 18:37:09,478: INFO/MainProcess] Task fastxai.compute_shap[e223f50d-f31f-45da-a586-0b55351b544f] succeeded in 0.0027438329998403788s: None
+worker-urgent-1    | [2026-10-25 18:37:09,496: INFO/MainProcess] Task fastxai.compute_shap[a1164b43-db01-4712-a697-20ab5d6d1d15] received
+worker-urgent-1    | [2026-10-25 18:37:09,499: INFO/MainProcess] Task fastxai.compute_shap[a1164b43-db01-4712-a697-20ab5d6d1d15] succeeded in 0.00265933400078211s: None
+worker-urgent-1    | [2026-10-25 18:37:09,509: INFO/MainProcess] Task fastxai.compute_shap[26551355-9862-432c-9247-29bece845614] received
+worker-urgent-1    | [2026-10-25 18:37:09,512: INFO/MainProcess] Task fastxai.compute_shap[26551355-9862-432c-9247-29bece845614] succeeded in 0.0027299579996906687s: None
+worker-urgent-1    | [2026-10-25 18:37:09,526: INFO/MainProcess] Task fastxai.compute_shap[23e42198-a3e4-438e-9bcc-d772844fef01] received
+worker-urgent-1    | [2026-10-25 18:37:09,529: INFO/MainProcess] Task fastxai.compute_shap[23e42198-a3e4-438e-9bcc-d772844fef01] succeeded in 0.0027339590014889836s: None
+worker-urgent-1    | [2026-10-25 18:37:09,552: INFO/MainProcess] Task fastxai.compute_shap[3549eb4e-dfd9-4e57-b33c-e729207b55be] received
+worker-urgent-1    | [2026-10-25 18:37:09,554: INFO/MainProcess] Task fastxai.compute_shap[3549eb4e-dfd9-4e57-b33c-e729207b55be] succeeded in 0.002698874999623513s: None
+worker-urgent-1    | [2026-10-25 18:37:09,568: INFO/MainProcess] Task fastxai.compute_shap[abb8f329-741a-4f9d-a8c9-8f6a77523513] received
+worker-urgent-1    | [2026-10-25 18:37:09,571: INFO/MainProcess] Task fastxai.compute_shap[abb8f329-741a-4f9d-a8c9-8f6a77523513] succeeded in 0.002635917000588961s: None
+worker-urgent-1    | [2026-10-25 18:37:09,594: INFO/MainProcess] Task fastxai.compute_shap[6905aa18-3b63-4d9b-ada6-5c879ae3f5bd] received
+worker-urgent-1    | [2026-10-25 18:37:09,597: INFO/MainProcess] Task fastxai.compute_shap[6905aa18-3b63-4d9b-ada6-5c879ae3f5bd] succeeded in 0.002687500000320142s: None
+worker-urgent-1    | [2026-10-25 18:37:09,608: INFO/MainProcess] Task fastxai.compute_shap[9aad1c10-6c48-45ca-950e-3ba6160e914f] received
+worker-urgent-1    | [2026-10-25 18:37:09,611: INFO/MainProcess] Task fastxai.compute_shap[9aad1c10-6c48-45ca-950e-3ba6160e914f] succeeded in 0.002880374999222113s: None
+worker-urgent-1    | [2026-10-25 18:37:09,627: INFO/MainProcess] Task fastxai.compute_shap[7d1be6ce-3005-4a92-84a2-b333877238f8] received
+worker-urgent-1    | [2026-10-25 18:37:09,629: INFO/MainProcess] Task fastxai.compute_shap[7d1be6ce-3005-4a92-84a2-b333877238f8] succeeded in 0.00270062500203494s: None
+worker-urgent-1    | [2026-10-25 18:37:09,642: INFO/MainProcess] Task fastxai.compute_shap[ac903d99-ccea-4262-b5d5-3b79f6c69bbe] received
+worker-urgent-1    | [2026-10-25 18:37:09,644: INFO/MainProcess] Task fastxai.compute_shap[ac903d99-ccea-4262-b5d5-3b79f6c69bbe] succeeded in 0.002799875001073815s: None
+worker-urgent-1    | [2026-10-25 18:37:09,651: INFO/MainProcess] Task fastxai.compute_shap[b5873d91-ba4a-45ef-84f6-c14915b58485] received
+worker-urgent-1    | [2026-10-25 18:37:09,654: INFO/MainProcess] Task fastxai.compute_shap[b5873d91-ba4a-45ef-84f6-c14915b58485] succeeded in 0.0027493329980643466s: None
+worker-urgent-1    | [2026-10-25 18:37:09,668: INFO/MainProcess] Task fastxai.compute_shap[e3a0778f-ad6a-4668-8b6a-8437ad539b7e] received
+worker-urgent-1    | [2026-10-25 18:37:09,671: INFO/MainProcess] Task fastxai.compute_shap[e3a0778f-ad6a-4668-8b6a-8437ad539b7e] succeeded in 0.00299174999963725s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/b781aaf6-574e-47c1-89ec-67590c364f7d HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/f5d09035-6f99-40d4-a020-c47c5be8a546 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/ec2e9e5d-12fc-4f7b-a23c-9597839d7a14 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/978b867e-d45d-4b73-a099-af0553cc892a HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/9c51bc97-5875-472d-907d-a894248b3447 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/a284c565-7230-473b-9e6b-04c566251efe HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,687: INFO/MainProcess] Task fastxai.compute_shap[b0ba7d83-5ba5-4d51-a4d2-8c8a6e8efdf4] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/6efb8b32-8547-40d9-84ec-a66005bde876 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/e0dfd118-c4f1-47bc-b337-7a06e7a5c848 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/395ad411-fd4f-46cc-8b8a-2d52f772e577 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/97f479bb-24b1-43fc-9a9a-e4f10767584c HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/7b4f6346-8604-4cb4-b2d0-7b4eb4cc5e8f HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,690: INFO/MainProcess] Task fastxai.compute_shap[b0ba7d83-5ba5-4d51-a4d2-8c8a6e8efdf4] succeeded in 0.0026420419999340083s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/912ff6a6-eba3-434e-8e8c-2af06110098a HTTP/1.1" 200 OK
+worker-verify-1    | /usr/local/lib/python3.11/site-packages/celery/platforms.py:841: SecurityWarning: You're running the worker with superuser privileges: this is
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/3ca27ab2-add0-4bb0-9624-b1cdbd9c5665 HTTP/1.1" 200 OK
+worker-verify-1    | absolutely not recommended!
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/6d6ca914-5628-4d30-860b-f3daa050b306 HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,700: INFO/MainProcess] Task fastxai.compute_shap[29d6d530-7edc-43ef-8dd6-9d4a9b6ba815] received
+worker-urgent-1    | [2026-10-25 18:37:09,703: INFO/MainProcess] Task fastxai.compute_shap[29d6d530-7edc-43ef-8dd6-9d4a9b6ba815] succeeded in 0.0028621249985008035s: None
+worker-urgent-1    | [2026-10-25 18:37:09,723: INFO/MainProcess] Task fastxai.compute_shap[7c24dbfd-8da0-43ce-9241-bc0956632a46] received
+worker-verify-1    | 
+worker-verify-1    | Please specify a different user using the --uid option.
+worker-verify-1    | 
+worker-verify-1    | User information: uid=0 euid=0 gid=0 egid=0
+worker-verify-1    | 
+worker-urgent-1    | [2026-10-25 18:37:09,725: INFO/MainProcess] Task fastxai.compute_shap[7c24dbfd-8da0-43ce-9241-bc0956632a46] succeeded in 0.0027533329994184896s: None
+worker-urgent-1    | [2026-10-25 18:37:09,748: INFO/MainProcess] Task fastxai.compute_shap[5928c36e-ca27-45f3-9514-c59e4b81442b] received
+worker-urgent-1    | [2026-10-25 18:37:09,751: INFO/MainProcess] Task fastxai.compute_shap[5928c36e-ca27-45f3-9514-c59e4b81442b] succeeded in 0.00276704099815106s: None
+worker-urgent-1    | [2026-10-25 18:37:09,775: INFO/MainProcess] Task fastxai.compute_shap[35793ce8-9ba3-4911-8f23-cb3a89b0a49c] received
+worker-urgent-1    | [2026-10-25 18:37:09,778: INFO/MainProcess] Task fastxai.compute_shap[35793ce8-9ba3-4911-8f23-cb3a89b0a49c] succeeded in 0.00277641700085951s: None
+worker-urgent-1    | [2026-10-25 18:37:09,786: INFO/MainProcess] Task fastxai.compute_shap[08c62114-b3f7-4d24-b381-bec0caf309eb] received
+worker-verify-1    |   warnings.warn(SecurityWarning(ROOT_DISCOURAGED.format(
+worker-verify-1    | [2026-10-25 18:36:55,830: INFO/MainProcess] worker hazır: model 5b67348379f3, 0.10 s
+worker-verify-1    |  
+worker-verify-1    |  -------------- verify1@e8f95cdcb4f0 v5.6.3 (recovery)
+worker-urgent-1    | [2026-10-25 18:37:09,789: INFO/MainProcess] Task fastxai.compute_shap[08c62114-b3f7-4d24-b381-bec0caf309eb] succeeded in 0.0029159579971747007s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/874dbb58-22ed-448a-8576-71d986093b7e HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,808: INFO/MainProcess] Task fastxai.compute_shap[4c158d2f-e247-4dbc-a079-6f24d56fff2d] received
+worker-urgent-1    | [2026-10-25 18:37:09,811: INFO/MainProcess] Task fastxai.compute_shap[4c158d2f-e247-4dbc-a079-6f24d56fff2d] succeeded in 0.00270829199871514s: None
+worker-urgent-1    | [2026-10-25 18:37:09,826: INFO/MainProcess] Task fastxai.compute_shap[791092f9-d72f-4772-8d7e-1431e2707fc6] received
+worker-urgent-1    | [2026-10-25 18:37:09,829: INFO/MainProcess] Task fastxai.compute_shap[791092f9-d72f-4772-8d7e-1431e2707fc6] succeeded in 0.0027879580011358485s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/6f7cfe86-9925-47a0-bdf1-aa51d5eecd6c HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,837: INFO/MainProcess] Task fastxai.compute_shap[289840fd-51d4-477f-8d0d-54591b38d5a2] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/dcce665d-4a5c-426f-8097-d305f45ab2a1 HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,840: INFO/MainProcess] Task fastxai.compute_shap[289840fd-51d4-477f-8d0d-54591b38d5a2] succeeded in 0.002918041001976235s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/bbd7ad78-a7ac-4f57-a79c-a5d0f56076ce HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,855: INFO/MainProcess] Task fastxai.compute_shap[b5817366-015b-4296-86d0-03299c5f8eeb] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/9e202244-f953-4c5b-8f24-3a0b76f2b8cf HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/f67d6537-bb8b-4a8c-a348-4d628d14bcf8 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/f1cc0321-ce92-4eac-991e-124fbee9376e HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/d72020c9-9361-40c0-939b-4d7a10dc0e21 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/68a69097-f120-4aa9-bde8-363f760e9cfb HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/bd7e930f-3291-4598-aee4-ec277c23ee0f HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/2f1b64fb-0eda-49db-8c83-136837e7b859 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/26f31dbe-28e6-4203-a055-0ecd83b45c0a HTTP/1.1" 200 OK
+worker-verify-1    | --- ***** ----- 
+worker-urgent-1    | [2026-10-25 18:37:09,857: INFO/MainProcess] Task fastxai.compute_shap[b5817366-015b-4296-86d0-03299c5f8eeb] succeeded in 0.002776124998490559s: None
+worker-verify-1    | -- ******* ---- Linux-6.10.14-linuxkit-aarch64-with-glibc2.36 2026-10-25 18:36:55
+worker-urgent-1    | [2026-10-25 18:37:09,877: INFO/MainProcess] Task fastxai.compute_shap[4014fe70-57a9-4fed-b2c7-04ec9e2512ec] received
+worker-urgent-1    | [2026-10-25 18:37:09,880: INFO/MainProcess] Task fastxai.compute_shap[4014fe70-57a9-4fed-b2c7-04ec9e2512ec] succeeded in 0.0027627919989754446s: None
+worker-verify-1    | - *** --- * --- 
+worker-verify-1    | - ** ---------- [config]
+worker-verify-1    | - ** ---------- .> app:         fastxai:0xffff7f7e0b90
+worker-verify-1    | - ** ---------- .> transport:   redis://redis-broker:6379/0
+worker-verify-1    | - ** ---------- .> results:     disabled://
+worker-verify-1    | - *** --- * --- .> concurrency: 8 (solo)
+worker-verify-1    | -- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+worker-verify-1    | --- ***** ----- 
+worker-verify-1    |  -------------- [queues]
+worker-verify-1    |                 .> shap.verify      exchange=shap.verify(direct) key=shap.verify
+worker-verify-1    |                 
+worker-verify-1    | 
+worker-verify-1    | [tasks]
+worker-verify-1    |   . fastxai.compute_shap
+worker-verify-1    |   . fastxai.dispatch_verifications
+worker-verify-1    |   . fastxai.verify_batch
+worker-verify-1    | 
+worker-verify-1    | [2026-10-25 18:36:55,846: INFO/MainProcess] Connected to redis://redis-broker:6379/0
+worker-urgent-1    | [2026-10-25 18:37:09,891: INFO/MainProcess] Task fastxai.compute_shap[844ebd4c-93d5-4889-8a96-29f3cb75bf84] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/9a56ea30-d35f-40b1-bed3-58dcfdb1c525 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/102a1e19-7af3-4209-8c71-6c867a7b9c86 HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,894: INFO/MainProcess] Task fastxai.compute_shap[844ebd4c-93d5-4889-8a96-29f3cb75bf84] succeeded in 0.0027265409989922773s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/b38bca10-3e0b-4cb2-a008-9d08092cd339 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/07e1c138-5eaf-4360-90b5-2748eb3e8b41 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/cbf050e8-977a-439e-ad07-330b64956ee5 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/704631ba-abbb-43a6-87f2-289b01ea302f HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,901: INFO/MainProcess] Task fastxai.compute_shap[fa461d37-b684-470f-ac8c-b0f4d9fa551e] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/3279b99c-1a95-48f9-b83b-f0fa2aa3b94b HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,904: INFO/MainProcess] Task fastxai.compute_shap[fa461d37-b684-470f-ac8c-b0f4d9fa551e] succeeded in 0.002753707998635946s: None
+worker-urgent-1    | [2026-10-25 18:37:09,922: INFO/MainProcess] Task fastxai.compute_shap[052ddd87-b337-4bef-bdc3-4b14818c16c7] received
+worker-urgent-1    | [2026-10-25 18:37:09,925: INFO/MainProcess] Task fastxai.compute_shap[052ddd87-b337-4bef-bdc3-4b14818c16c7] succeeded in 0.0027875829982804134s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/e2c8f4b6-3959-459a-921c-25e58327fe8a HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/baaa6c50-878c-4df0-9727-902de3dd4fc5 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/1aee9b57-fa6d-409e-865b-3df8b2d7bd48 HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,941: INFO/MainProcess] Task fastxai.compute_shap[feead4bb-271a-4e80-923e-54e7c51c6310] received
+worker-verify-1    | [2026-10-25 18:36:55,853: INFO/MainProcess] verify1@e8f95cdcb4f0 ready.
+worker-urgent-1    | [2026-10-25 18:37:09,944: INFO/MainProcess] Task fastxai.compute_shap[feead4bb-271a-4e80-923e-54e7c51c6310] succeeded in 0.002863167002942646s: None
+worker-urgent-1    | [2026-10-25 18:37:09,958: INFO/MainProcess] Task fastxai.compute_shap[710fce0d-bab0-405b-ae54-ea099f551b80] received
+worker-verify-1    | [2026-10-25 18:37:04,359: INFO/MainProcess] Task fastxai.verify_batch[950a0f97-3442-4248-88cb-b90ff1e55e24] received
+worker-urgent-1    | [2026-10-25 18:37:09,961: INFO/MainProcess] Task fastxai.compute_shap[710fce0d-bab0-405b-ae54-ea099f551b80] succeeded in 0.0026814160009962507s: None
+worker-verify-1    | [2026-10-25 18:37:04,512: INFO/MainProcess] Task fastxai.verify_batch[950a0f97-3442-4248-88cb-b90ff1e55e24] succeeded in 0.15080166700136033s: None
+worker-urgent-1    | [2026-10-25 18:37:09,971: INFO/MainProcess] Task fastxai.compute_shap[3882a002-4d99-465b-84b5-eaf12d8cd9cd] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/85ddf31d-97db-4ffb-84c7-09fbcf8a6e84 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/447478c3-69aa-418e-b514-0f5f6d6bdb74 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/3a9c8e34-ab23-4203-a279-c487fa992e9e HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,974: INFO/MainProcess] Task fastxai.compute_shap[3882a002-4d99-465b-84b5-eaf12d8cd9cd] succeeded in 0.002809292000165442s: None
+worker-verify-1    | [2026-10-25 18:37:09,372: INFO/MainProcess] Task fastxai.verify_batch[66f625e6-2014-4732-962e-04737972fc4f] received
+worker-verify-1    | [2026-10-25 18:37:10,262: INFO/MainProcess] Task fastxai.verify_batch[66f625e6-2014-4732-962e-04737972fc4f] succeeded in 0.8892972499997995s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/deeef1c0-59fa-4aaa-80e6-66a927c81b5b HTTP/1.1" 200 OK
+worker-verify-1    | [2026-10-25 18:37:10,270: INFO/MainProcess] Task fastxai.verify_batch[cfabb873-2a46-4ed6-878f-05de804fa0db] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/fbf8ec06-974d-4467-adcf-c6b9a4f856c1 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/d9a3bba0-d910-4219-b968-b034f900ab9d HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/39973a39-0e09-49b2-b315-e019832d7e99 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/cfddf862-590f-48c0-b509-e19a57e3e13b HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/1b63910f-df18-47fc-83f6-bba4cbcf3def HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,982: INFO/MainProcess] Task fastxai.compute_shap[a9c352eb-8b65-4ea0-bdce-2b70b93f4fec] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/92db78e4-9464-46ef-a5e3-f1d317277504 HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,985: INFO/MainProcess] Task fastxai.compute_shap[a9c352eb-8b65-4ea0-bdce-2b70b93f4fec] succeeded in 0.002652582999871811s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/8b720e28-d411-4521-a3f2-f3d9e24e5470 HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,995: INFO/MainProcess] Task fastxai.compute_shap[ff0f6eea-7364-48bc-8ea7-20d79de1e98d] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/62e9ec90-38c1-48fc-bcbd-349c29d7244a HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:09,998: INFO/MainProcess] Task fastxai.compute_shap[ff0f6eea-7364-48bc-8ea7-20d79de1e98d] succeeded in 0.00277095900310087s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/ce4fa64f-5f08-477b-bfce-1df06486f311 HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:10,010: INFO/MainProcess] Task fastxai.compute_shap[49bdcbce-aaeb-48c1-80da-d065f69fc905] received
+worker-urgent-1    | [2026-10-25 18:37:10,014: INFO/MainProcess] Task fastxai.compute_shap[49bdcbce-aaeb-48c1-80da-d065f69fc905] succeeded in 0.004315583002608037s: None
+worker-urgent-1    | [2026-10-25 18:37:10,047: INFO/MainProcess] Task fastxai.compute_shap[688569b6-452d-44c2-88c1-c999782daa67] received
+worker-urgent-1    | [2026-10-25 18:37:10,050: INFO/MainProcess] Task fastxai.compute_shap[688569b6-452d-44c2-88c1-c999782daa67] succeeded in 0.0031230000022333115s: None
+worker-verify-1    | [2026-10-25 18:37:10,983: INFO/MainProcess] Task fastxai.verify_batch[cfabb873-2a46-4ed6-878f-05de804fa0db] succeeded in 0.7120795000009821s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/fba72107-63ed-4abc-8270-16d7d039b581 HTTP/1.1" 200 OK
+worker-verify-1    | [2026-10-25 18:37:14,355: INFO/MainProcess] Task fastxai.verify_batch[948063ef-f150-44b6-8d20-6dc462542060] received
+worker-verify-1    | [2026-10-25 18:37:14,853: INFO/MainProcess] Task fastxai.verify_batch[948063ef-f150-44b6-8d20-6dc462542060] succeeded in 0.49794754200047464s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/21d337ef-fdbd-4e99-9476-ebff1fa5b845 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/9ac975e6-23cd-4766-8da5-6f468aa05a85 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/2f11375d-7fb7-4cf5-b872-e62d01329a07 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/7bd0e0c4-36b3-4ffb-bcbb-fed59aaf7f05 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/ccb92a3a-4e41-4505-a419-bbd5193f51e1 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/933bc1b1-7684-44bc-a4c6-8a53d4ac2e47 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/c7f02d07-4b23-418b-a02f-0561123a8509 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/fff710cb-1e66-4afa-8aef-337998af8d86 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/95489265-08b6-4bbe-ac4e-8b23ffdd1b53 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/b6e0c588-198d-4be0-bbfd-347f8e073849 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/4723063b-5b1a-452d-96be-5e7a02677015 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/40d81134-b285-4cef-a7cf-c7a8c00ef5a5 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/1adda43d-8eec-4b10-9f89-57be82c22086 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/606a21f9-0309-426e-a2f4-8d0c6ecceb2a HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/9487ae3d-8c2c-44a9-bd9b-f267afa8ad66 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/7ee55e36-485c-4fc8-9ce9-13ea49581732 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/82e60074-c2e8-4867-8ac4-60aadc66b23d HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/97b1eef1-a196-4250-9245-057d9c7c0bce HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/6f2deb8f-3e9d-4419-a8cc-d33fa9819308 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/0d0ab7e2-322c-4ddc-92f4-a35825104d4e HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/d97e2d34-4a4c-457a-ba57-d59eb9b6eb1f HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/abad9223-c77d-4bbd-b18a-48189667af70 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/b1fb6c1e-bf62-4716-b11d-07cf383753fe HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/407e07d8-6c0a-4bc8-a1dc-2ff86cf38967 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/826e7b58-f608-4c65-a6f4-2436c3820232 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/b014d809-ddb5-41f7-9173-c02622e0f0da HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/49c5b356-995a-4b8f-a495-5256e3dcd43c HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/c1f986d3-e475-4415-a790-37f1f20df3f0 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/c6c93660-7e25-4df4-868f-3221d0093e62 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/8a38d9c9-6996-4fbb-ba85-cabd3cecacaa HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/de019333-c192-4503-8b21-300981a6279f HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/a16701ab-77f1-45fb-9d13-95b96804376d HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/263cda1c-21fe-4735-86ef-d146451eec70 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/cab23459-9cd6-4155-9203-f07d3dbff31a HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/b0f9f91b-d847-46bd-b60c-87eddbc04229 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/510e55de-38c6-4129-bb84-c0240042b547 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/69de58f0-7aa6-46e5-a439-8529f458ce03 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/9e9e1ca3-73ce-48b0-afd3-66acb1c54a2e HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/997a409c-b24f-4baa-bfbe-03b2965a8d42 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/8414e26b-81a1-49e4-ae5c-84a46465ee2b HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/d8474c8f-5565-4852-91c5-074d25bac7a8 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/84937c5c-a535-4b93-87ae-cc1e41e6e8cd HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/c47d4e33-bb5f-4fcc-aed8-d772003e24fc HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/5fd8f369-fd8f-49f6-9637-9c8fd7315384 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/70ead33b-3a95-4a43-8e73-de6a94737c8b HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/2667b646-80b5-4712-9cb0-0013f089efed HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/7c0a84dd-e915-4bab-b71f-ba8e95a1e9cd HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/e77a26fe-847c-4c1d-aaf0-7327e7360e77 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/5d769def-10a0-47fd-95cc-cf1f5b9613d3 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/733cefca-8dd0-4fca-b354-dc062759dea8 HTTP/1.1" 200 OK
+worker-urgent-1    | [2026-10-25 18:37:10,107: INFO/MainProcess] Task fastxai.compute_shap[f96e5634-51fd-4e51-bbb1-f147fce9fbac] received
+worker-urgent-1    | [2026-10-25 18:37:10,111: INFO/MainProcess] Task fastxai.compute_shap[f96e5634-51fd-4e51-bbb1-f147fce9fbac] succeeded in 0.0032447499979753047s: None
+worker-urgent-1    | [2026-10-25 18:37:10,143: INFO/MainProcess] Task fastxai.compute_shap[d7076293-7b82-45de-bf69-9c1eacb7937e] received
+worker-urgent-1    | [2026-10-25 18:37:10,147: INFO/MainProcess] Task fastxai.compute_shap[d7076293-7b82-45de-bf69-9c1eacb7937e] succeeded in 0.0036392500005604234s: None
+worker-urgent-1    | [2026-10-25 18:37:10,166: INFO/MainProcess] Task fastxai.compute_shap[2f00b607-e330-4766-b1b1-23ef2d995a8a] received
+worker-urgent-1    | [2026-10-25 18:37:10,168: INFO/MainProcess] Task fastxai.compute_shap[2f00b607-e330-4766-b1b1-23ef2d995a8a] succeeded in 0.0027103329994133674s: None
+worker-urgent-1    | [2026-10-25 18:37:10,186: INFO/MainProcess] Task fastxai.compute_shap[aba54df4-8421-4869-9d40-5a4421d238b6] received
+worker-urgent-1    | [2026-10-25 18:37:10,189: INFO/MainProcess] Task fastxai.compute_shap[aba54df4-8421-4869-9d40-5a4421d238b6] succeeded in 0.0026455000006535556s: None
+worker-urgent-1    | [2026-10-25 18:37:10,200: INFO/MainProcess] Task fastxai.compute_shap[1443af6a-7f06-47f9-9d65-6c14f5394fe4] received
+worker-urgent-1    | [2026-10-25 18:37:10,203: INFO/MainProcess] Task fastxai.compute_shap[1443af6a-7f06-47f9-9d65-6c14f5394fe4] succeeded in 0.002696957999432925s: None
+worker-urgent-1    | [2026-10-25 18:37:10,223: INFO/MainProcess] Task fastxai.compute_shap[2542bcc6-a5b9-4cf6-a74a-745cf35f1053] received
+worker-urgent-1    | [2026-10-25 18:37:10,225: INFO/MainProcess] Task fastxai.compute_shap[2542bcc6-a5b9-4cf6-a74a-745cf35f1053] succeeded in 0.0028647500002989545s: None
+worker-urgent-1    | [2026-10-25 18:37:10,232: INFO/MainProcess] Task fastxai.compute_shap[50dd39ad-5ec8-43ac-93f6-666e6746c396] received
+worker-urgent-1    | [2026-10-25 18:37:10,235: INFO/MainProcess] Task fastxai.compute_shap[50dd39ad-5ec8-43ac-93f6-666e6746c396] succeeded in 0.003078875000937842s: None
+worker-urgent-1    | [2026-10-25 18:37:10,244: INFO/MainProcess] Task fastxai.compute_shap[07022ea6-11b8-4700-aaa0-988a0a1ff83e] received
+worker-urgent-1    | [2026-10-25 18:37:10,247: INFO/MainProcess] Task fastxai.compute_shap[07022ea6-11b8-4700-aaa0-988a0a1ff83e] succeeded in 0.0029380419982771855s: None
+worker-urgent-1    | [2026-10-25 18:37:10,269: INFO/MainProcess] Task fastxai.compute_shap[216cac3f-c1c2-4586-a574-b52450aceca5] received
+worker-urgent-1    | [2026-10-25 18:37:10,272: INFO/MainProcess] Task fastxai.compute_shap[216cac3f-c1c2-4586-a574-b52450aceca5] succeeded in 0.002944583000498824s: None
+worker-urgent-1    | [2026-10-25 18:37:10,291: INFO/MainProcess] Task fastxai.compute_shap[c1444007-d958-4783-a257-d8e548e22bcb] received
+worker-urgent-1    | [2026-10-25 18:37:10,294: INFO/MainProcess] Task fastxai.compute_shap[c1444007-d958-4783-a257-d8e548e22bcb] succeeded in 0.002849333999620285s: None
+worker-urgent-1    | [2026-10-25 18:37:10,305: INFO/MainProcess] Task fastxai.compute_shap[47367e0d-627e-4adc-ba72-212956f71fb0] received
+worker-urgent-1    | [2026-10-25 18:37:10,308: INFO/MainProcess] Task fastxai.compute_shap[47367e0d-627e-4adc-ba72-212956f71fb0] succeeded in 0.002817333999701077s: None
+worker-urgent-1    | [2026-10-25 18:37:10,325: INFO/MainProcess] Task fastxai.compute_shap[621b899a-c9f4-4bee-806a-d1bb3acc5b39] received
+worker-urgent-1    | [2026-10-25 18:37:10,328: INFO/MainProcess] Task fastxai.compute_shap[621b899a-c9f4-4bee-806a-d1bb3acc5b39] succeeded in 0.00274691600134247s: None
+worker-urgent-1    | [2026-10-25 18:37:10,347: INFO/MainProcess] Task fastxai.compute_shap[d549e6e6-f55e-4c72-acc2-bc4fc4d42ada] received
+worker-urgent-1    | [2026-10-25 18:37:10,350: INFO/MainProcess] Task fastxai.compute_shap[d549e6e6-f55e-4c72-acc2-bc4fc4d42ada] succeeded in 0.0028684999997494742s: None
+worker-urgent-1    | [2026-10-25 18:37:10,364: INFO/MainProcess] Task fastxai.compute_shap[e4ce762d-9d8c-4b49-ba14-fda45c55459e] received
+worker-urgent-1    | [2026-10-25 18:37:10,367: INFO/MainProcess] Task fastxai.compute_shap[e4ce762d-9d8c-4b49-ba14-fda45c55459e] succeeded in 0.0026904580008704215s: None
+worker-urgent-1    | [2026-10-25 18:37:10,388: INFO/MainProcess] Task fastxai.compute_shap[d8ff9a6d-7efd-4706-868c-cc456ba1a502] received
+worker-urgent-1    | [2026-10-25 18:37:10,391: INFO/MainProcess] Task fastxai.compute_shap[d8ff9a6d-7efd-4706-868c-cc456ba1a502] succeeded in 0.0029222500015748665s: None
+worker-urgent-1    | [2026-10-25 18:37:10,409: INFO/MainProcess] Task fastxai.compute_shap[aea58f39-c156-4ade-a50b-edaa9754622d] received
+worker-urgent-1    | [2026-10-25 18:37:10,412: INFO/MainProcess] Task fastxai.compute_shap[aea58f39-c156-4ade-a50b-edaa9754622d] succeeded in 0.002874458001315361s: None
+worker-urgent-1    | [2026-10-25 18:37:10,420: INFO/MainProcess] Task fastxai.compute_shap[7f2bdea0-1246-4941-9821-ff9fc5b8163d] received
+worker-urgent-1    | [2026-10-25 18:37:10,423: INFO/MainProcess] Task fastxai.compute_shap[7f2bdea0-1246-4941-9821-ff9fc5b8163d] succeeded in 0.002939207999588689s: None
+worker-urgent-1    | [2026-10-25 18:37:10,434: INFO/MainProcess] Task fastxai.compute_shap[9dca31be-bad5-4c55-b796-e7d8eed82a64] received
+worker-urgent-1    | [2026-10-25 18:37:10,437: INFO/MainProcess] Task fastxai.compute_shap[9dca31be-bad5-4c55-b796-e7d8eed82a64] succeeded in 0.0027788340012193657s: None
+worker-urgent-1    | [2026-10-25 18:37:10,453: INFO/MainProcess] Task fastxai.compute_shap[56ac9926-684f-4de8-9ef4-cb7713dad962] received
+worker-urgent-1    | [2026-10-25 18:37:10,456: INFO/MainProcess] Task fastxai.compute_shap[56ac9926-684f-4de8-9ef4-cb7713dad962] succeeded in 0.0027000000009138603s: None
+worker-urgent-1    | [2026-10-25 18:37:10,474: INFO/MainProcess] Task fastxai.compute_shap[bd2b1295-3785-423c-8ab7-00bd2b2e21f3] received
+worker-urgent-1    | [2026-10-25 18:37:10,477: INFO/MainProcess] Task fastxai.compute_shap[bd2b1295-3785-423c-8ab7-00bd2b2e21f3] succeeded in 0.0028115830027672928s: None
+worker-urgent-1    | [2026-10-25 18:37:10,486: INFO/MainProcess] Task fastxai.compute_shap[9eeced2e-57fb-46bd-aae0-ddc5788f4a9d] received
+worker-urgent-1    | [2026-10-25 18:37:10,489: INFO/MainProcess] Task fastxai.compute_shap[9eeced2e-57fb-46bd-aae0-ddc5788f4a9d] succeeded in 0.002947125001810491s: None
+worker-urgent-1    | [2026-10-25 18:37:10,507: INFO/MainProcess] Task fastxai.compute_shap[2bbd644f-7e47-4ea1-af63-f1e83c467694] received
+worker-urgent-1    | [2026-10-25 18:37:10,510: INFO/MainProcess] Task fastxai.compute_shap[2bbd644f-7e47-4ea1-af63-f1e83c467694] succeeded in 0.0029374580008152407s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/70b92d54-9509-4f5e-8a0e-b380db6e07e3 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/7f92f8aa-d5f9-4ef1-9bda-09d64242b622 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/3de90e9c-3b38-4c8e-8834-28b1bad735fc HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/7082378e-7efd-4ae5-a3f7-c05aa177233e HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/7bffc4db-f9fc-4c07-adc7-e522d432e178 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/e95f2608-3cc3-4cae-96bd-0cc03c04528a HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/e928db07-e290-47b1-9850-2496da995b9e HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/c7f530ba-4d22-409d-9564-d86d0c24f6c8 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/060e67c0-8645-4148-a2ee-3ca6acdc5698 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/ab332c6e-14e1-4b61-94f9-b7ebde15cc2b HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/14ea0e8a-20c3-4a87-9c5f-b12f0aafed81 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/25dd156d-dc00-4253-8645-e2ab6f592647 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/3291d9c8-7ed5-4d9f-b0bb-d10932b52895 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/766438fd-0a24-47d0-986f-ef7e73449235 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/9866c9a1-0ecb-459c-9eac-f660c87b4e3b HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/bcb71581-0fee-46ab-93b7-45bf5cbd5ac0 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/7aec4352-3ec5-4f69-a232-bd09862f1c05 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/d776b21e-1e84-431a-9774-fe5d8629076c HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/be0efc8a-b7b4-44c0-901e-eeeb168cd8e4 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/5c6bc686-002a-441b-9cfd-8c82b55f9624 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/1412d83d-c38f-4f77-aab5-fed7212bc74e HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/07b49aaa-bef8-4bd4-96a8-91153957aa94 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/a6da0cc2-47b5-4f68-a1fb-7699db718be0 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/7ae4ce94-b9f2-4ffa-b3c0-e18a329eee05 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/9bdb48c5-194b-4c70-8e2a-e6f402c29921 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/7ef1b345-2be8-4101-8edd-8ae71426dba0 HTTP/1.1" 200 OK
+redis-broker-1     | 1:C 25 Oct 2026 18:36:50.012 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-broker-1     | 1:C 25 Oct 2026 18:36:50.012 * Redis version=7.2.8, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-broker-1     | 1:C 25 Oct 2026 18:36:50.012 * Configuration loaded
+redis-broker-1     | 1:M 25 Oct 2026 18:36:50.013 * monotonic clock: POSIX clock_gettime
+redis-broker-1     | 1:M 25 Oct 2026 18:36:50.014 * Running mode=standalone, port=6379.
+redis-broker-1     | 1:M 25 Oct 2026 18:36:50.014 * Server initialized
+redis-broker-1     | 1:M 25 Oct 2026 18:36:50.016 * Creating AOF base file appendonly.aof.1.base.rdb on server start
+redis-broker-1     | 1:M 25 Oct 2026 18:36:50.018 * Creating AOF incr file appendonly.aof.1.incr.aof on server start
+redis-broker-1     | 1:M 25 Oct 2026 18:36:50.018 * Ready to accept connections tcp
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/dbfdd955-8c54-4a75-9713-1afffc473ad2 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/84ad5d98-332b-4f3e-b5df-20e062e27fd6 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/42aae5fb-0b87-4461-8dde-c7ab834a5d3b HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/8ba54cd7-327a-4815-a90a-7d3194126beb HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/e14b5363-ecc3-47a1-8e3a-504efbb69425 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/40c6a4c9-2d95-4b78-9c52-c69620f75d82 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/9d3d6d43-465a-4742-9947-3be255861270 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/28c0994c-8e6e-4f46-a905-a154cc90f840 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/7c7b4e10-2d3f-48dc-9227-2cf955256f6f HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/1150df92-fa4a-433d-b7f8-3b784fb14186 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/11dbdb92-6cc0-4203-a0cf-aaf91392f582 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/c87de7bf-f401-4230-9542-0c70b6152fda HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/b03da583-41ba-4298-afc0-f78391d49aa6 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/563897b3-a79e-4d2f-838a-8627f5642c42 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/0e1cd6ea-1edd-4504-879c-41b99b098dea HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/1e1eaebf-c49e-4bae-9732-65b21718cc16 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/c8a2b81c-0da1-4808-9121-34b27c2aaecd HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/dcea5961-f4cc-442c-bda4-525d0c035eba HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/511da361-1bc2-4992-8ab6-5d3dbf4421c0 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/54f111ff-4a9d-4ec9-bfa2-4902b3bb0cc6 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/e5b06771-1a29-4fb2-9ab8-4361d5b3309e HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/1e62d7d6-9125-4e8c-b5ba-38c1f4a70452 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/e2cfe009-6c86-40a8-acb5-96bea8767594 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/86ed18a8-2e92-4cc9-9aa0-67ce2f82fcc0 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/29301f20-f6ba-46a1-a73c-ddb21ef2d8d8 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/00bd91d8-b20a-422d-a4fa-2657b647e2c7 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/d247776c-d8fb-4ecd-a807-2c2790394725 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/cc2bc43a-3815-4253-810b-398765f3aa43 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/8707b287-6f35-49f8-8677-44a273c0df5a HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/a9593cb3-1228-4fc6-9cb4-d2cb4e9164c5 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/3a7dcbec-a813-4e5d-b46c-dfcedfc88ee4 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/c76c0125-07e3-4704-a435-408449f8e2d0 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/65752d22-757c-4451-96cc-a4bbae335334 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/14f6038a-669e-460d-a9d3-9336b72330cc HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/e69e6af1-d28a-4885-8e2f-6878a52bd601 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/8d1de4a0-188f-410e-a6e2-cd2d6126f1a2 HTTP/1.1" 200 OK
+worker-urgent-4    | [2026-10-25 18:37:08,720: INFO/MainProcess] Task fastxai.compute_shap[56728383-3670-48ef-81f8-cd0d29f0ef27] received
+worker-urgent-4    | [2026-10-25 18:37:08,722: INFO/MainProcess] Task fastxai.compute_shap[56728383-3670-48ef-81f8-cd0d29f0ef27] succeeded in 0.0026307920015824493s: None
+worker-urgent-4    | [2026-10-25 18:37:08,741: INFO/MainProcess] Task fastxai.compute_shap[e88a4c9a-2eed-4157-9918-252f8baea4c5] received
+worker-urgent-4    | [2026-10-25 18:37:08,744: INFO/MainProcess] Task fastxai.compute_shap[e88a4c9a-2eed-4157-9918-252f8baea4c5] succeeded in 0.0026312079971830826s: None
+worker-urgent-4    | [2026-10-25 18:37:08,764: INFO/MainProcess] Task fastxai.compute_shap[46374e81-0fbc-40a7-a5ff-b264a18fe716] received
+worker-urgent-4    | [2026-10-25 18:37:08,767: INFO/MainProcess] Task fastxai.compute_shap[46374e81-0fbc-40a7-a5ff-b264a18fe716] succeeded in 0.002652999999554595s: None
+worker-urgent-4    | [2026-10-25 18:37:08,794: INFO/MainProcess] Task fastxai.compute_shap[6be976ab-3a21-495e-97a2-ea3e96f74066] received
+worker-urgent-4    | [2026-10-25 18:37:08,796: INFO/MainProcess] Task fastxai.compute_shap[6be976ab-3a21-495e-97a2-ea3e96f74066] succeeded in 0.0026362499993410893s: None
+worker-urgent-4    | [2026-10-25 18:37:08,808: INFO/MainProcess] Task fastxai.compute_shap[77bdf3ca-9b03-437d-9f1b-c3392a9e19e2] received
+redis-cache-1      | 1:C 25 Oct 2026 18:36:50.012 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+worker-urgent-4    | [2026-10-25 18:37:08,810: INFO/MainProcess] Task fastxai.compute_shap[77bdf3ca-9b03-437d-9f1b-c3392a9e19e2] succeeded in 0.0027404169995861594s: None
+worker-urgent-4    | [2026-10-25 18:37:08,825: INFO/MainProcess] Task fastxai.compute_shap[7862ccff-3a40-48a6-934c-7b59bdea335d] received
+redis-cache-1      | 1:C 25 Oct 2026 18:36:50.012 * Redis version=7.2.8, bits=64, commit=00000000, modified=0, pid=1, just started
+worker-urgent-4    | [2026-10-25 18:37:08,828: INFO/MainProcess] Task fastxai.compute_shap[7862ccff-3a40-48a6-934c-7b59bdea335d] succeeded in 0.0026806249989022035s: None
+redis-cache-1      | 1:C 25 Oct 2026 18:36:50.012 * Configuration loaded
+worker-urgent-4    | [2026-10-25 18:37:08,844: INFO/MainProcess] Task fastxai.compute_shap[97009a37-4d92-41c2-b78c-49478b9f6446] received
+redis-cache-1      | 1:M 25 Oct 2026 18:36:50.013 * monotonic clock: POSIX clock_gettime
+worker-urgent-4    | [2026-10-25 18:37:08,847: INFO/MainProcess] Task fastxai.compute_shap[97009a37-4d92-41c2-b78c-49478b9f6446] succeeded in 0.0026621249999152496s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/9c567014-1da9-4ebb-8129-45f6147f3b87 HTTP/1.1" 200 OK
+worker-urgent-4    | [2026-10-25 18:37:08,854: INFO/MainProcess] Task fastxai.compute_shap[fbf634f1-89b6-4f0e-bccb-a684090a8ddf] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/77417158-8497-4982-b085-8ca936406cbd HTTP/1.1" 200 OK
+worker-urgent-2    | [2026-10-25 18:37:08,714: INFO/MainProcess] Task fastxai.compute_shap[3e7239b3-cfba-4fd5-95a4-a1bafae6f75c] received
+worker-urgent-2    | [2026-10-25 18:37:08,716: INFO/MainProcess] Task fastxai.compute_shap[3e7239b3-cfba-4fd5-95a4-a1bafae6f75c] succeeded in 0.002771958002995234s: None
+worker-urgent-4    | [2026-10-25 18:37:08,857: INFO/MainProcess] Task fastxai.compute_shap[fbf634f1-89b6-4f0e-bccb-a684090a8ddf] succeeded in 0.00279216700073448s: None
+worker-urgent-3    | [2026-10-25 18:37:08,726: INFO/MainProcess] Task fastxai.compute_shap[413f3940-d5a6-4023-a49a-040ad4b37247] received
+worker-urgent-4    | [2026-10-25 18:37:08,864: INFO/MainProcess] Task fastxai.compute_shap[4fbf5aaa-2031-4dc5-9f20-43a64dc2775d] received
+worker-urgent-3    | [2026-10-25 18:37:08,729: INFO/MainProcess] Task fastxai.compute_shap[413f3940-d5a6-4023-a49a-040ad4b37247] succeeded in 0.002595999998447951s: None
+worker-urgent-3    | [2026-10-25 18:37:08,748: INFO/MainProcess] Task fastxai.compute_shap[59d5369b-03d4-4388-b2b2-0e3558975681] received
+worker-urgent-3    | [2026-10-25 18:37:08,750: INFO/MainProcess] Task fastxai.compute_shap[59d5369b-03d4-4388-b2b2-0e3558975681] succeeded in 0.002635459000885021s: None
+worker-urgent-4    | [2026-10-25 18:37:08,867: INFO/MainProcess] Task fastxai.compute_shap[4fbf5aaa-2031-4dc5-9f20-43a64dc2775d] succeeded in 0.0026187919975200202s: None
+redis-cache-1      | 1:M 25 Oct 2026 18:36:50.014 * Running mode=standalone, port=6379.
+redis-cache-1      | 1:M 25 Oct 2026 18:36:50.014 * Server initialized
+redis-cache-1      | 1:M 25 Oct 2026 18:36:50.014 * Ready to accept connections tcp
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/30783528-e0fb-4c63-8c74-fa34e4b6d347 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/4cf483ad-ba16-4603-8bb6-1888ecae62f3 HTTP/1.1" 200 OK
+worker-urgent-2    | [2026-10-25 18:37:08,728: INFO/MainProcess] Task fastxai.compute_shap[2c2e177b-3f0a-458e-b640-5c6eea1208da] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/2c254db7-bd42-48b0-bb61-9bbf9a84d7f0 HTTP/1.1" 200 OK
+worker-urgent-2    | [2026-10-25 18:37:08,731: INFO/MainProcess] Task fastxai.compute_shap[2c2e177b-3f0a-458e-b640-5c6eea1208da] succeeded in 0.0027097499987576157s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/1bef2791-c084-435c-99d7-156d4e2a11df HTTP/1.1" 200 OK
+worker-urgent-2    | [2026-10-25 18:37:08,753: INFO/MainProcess] Task fastxai.compute_shap[92204d9b-94a6-4d47-a2ef-dc32379ac641] received
+worker-urgent-3    | [2026-10-25 18:37:08,770: INFO/MainProcess] Task fastxai.compute_shap[49708931-66c1-4f4a-87e4-ee8cbdb2fdbb] received
+worker-urgent-2    | [2026-10-25 18:37:08,755: INFO/MainProcess] Task fastxai.compute_shap[92204d9b-94a6-4d47-a2ef-dc32379ac641] succeeded in 0.0026847919980355073s: None
+worker-urgent-3    | [2026-10-25 18:37:08,773: INFO/MainProcess] Task fastxai.compute_shap[49708931-66c1-4f4a-87e4-ee8cbdb2fdbb] succeeded in 0.0026743750022433233s: None
+worker-urgent-4    | [2026-10-25 18:37:08,879: INFO/MainProcess] Task fastxai.compute_shap[effc302f-1bc9-49cd-bf17-4928225d644b] received
+worker-urgent-4    | [2026-10-25 18:37:08,882: INFO/MainProcess] Task fastxai.compute_shap[effc302f-1bc9-49cd-bf17-4928225d644b] succeeded in 0.0026788750001287553s: None
+worker-urgent-4    | [2026-10-25 18:37:08,896: INFO/MainProcess] Task fastxai.compute_shap[fdf6db54-1a91-44b1-96dc-91c84c301cc2] received
+worker-urgent-4    | [2026-10-25 18:37:08,899: INFO/MainProcess] Task fastxai.compute_shap[fdf6db54-1a91-44b1-96dc-91c84c301cc2] succeeded in 0.0026909580010396894s: None
+worker-urgent-4    | [2026-10-25 18:37:08,922: INFO/MainProcess] Task fastxai.compute_shap[c9c7b8bb-4b8d-4040-9ae2-a80a94315ef4] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/2b518dab-9113-499b-a5bf-a60f01fcf9ca HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/dde3f31e-6cb9-4056-8c2a-abbfe6e9f373 HTTP/1.1" 200 OK
+worker-urgent-3    | [2026-10-25 18:37:08,800: INFO/MainProcess] Task fastxai.compute_shap[073f4fc5-edc6-4e56-812b-f7d2d3110d9f] received
+worker-urgent-3    | [2026-10-25 18:37:08,803: INFO/MainProcess] Task fastxai.compute_shap[073f4fc5-edc6-4e56-812b-f7d2d3110d9f] succeeded in 0.002669541998329805s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/b1179fe2-0c06-4084-8245-c8673b68b682 HTTP/1.1" 200 OK
+worker-urgent-2    | [2026-10-25 18:37:08,777: INFO/MainProcess] Task fastxai.compute_shap[d4cfbfd6-e40a-4437-8076-33f88dd3a292] received
+worker-urgent-2    | [2026-10-25 18:37:08,780: INFO/MainProcess] Task fastxai.compute_shap[d4cfbfd6-e40a-4437-8076-33f88dd3a292] succeeded in 0.0026657089983928017s: None
+worker-urgent-3    | [2026-10-25 18:37:08,814: INFO/MainProcess] Task fastxai.compute_shap[ea8889f5-4350-47df-bd23-d79a31d31a3b] received
+worker-urgent-3    | [2026-10-25 18:37:08,817: INFO/MainProcess] Task fastxai.compute_shap[ea8889f5-4350-47df-bd23-d79a31d31a3b] succeeded in 0.0026523330016061664s: None
+worker-urgent-3    | [2026-10-25 18:37:08,827: INFO/MainProcess] Task fastxai.compute_shap[2fbf4798-8743-4533-831e-18b327f81997] received
+worker-urgent-3    | [2026-10-25 18:37:08,830: INFO/MainProcess] Task fastxai.compute_shap[2fbf4798-8743-4533-831e-18b327f81997] succeeded in 0.0026577079988783225s: None
+worker-urgent-3    | [2026-10-25 18:37:08,846: INFO/MainProcess] Task fastxai.compute_shap[1ad5ab82-b63e-4da1-b167-43be62d325ef] received
+worker-urgent-4    | [2026-10-25 18:37:08,925: INFO/MainProcess] Task fastxai.compute_shap[c9c7b8bb-4b8d-4040-9ae2-a80a94315ef4] succeeded in 0.0027164999992237426s: None
+worker-urgent-4    | [2026-10-25 18:37:08,935: INFO/MainProcess] Task fastxai.compute_shap[bf1f7014-5375-42df-8038-f306510232ba] received
+worker-urgent-4    | [2026-10-25 18:37:08,938: INFO/MainProcess] Task fastxai.compute_shap[bf1f7014-5375-42df-8038-f306510232ba] succeeded in 0.002704124999581836s: None
+worker-urgent-4    | [2026-10-25 18:37:08,949: INFO/MainProcess] Task fastxai.compute_shap[f5cc54a8-30bc-453b-8ef4-57ffcc0691fe] received
+worker-urgent-4    | [2026-10-25 18:37:08,951: INFO/MainProcess] Task fastxai.compute_shap[f5cc54a8-30bc-453b-8ef4-57ffcc0691fe] succeeded in 0.0027210840016778093s: None
+worker-urgent-4    | [2026-10-25 18:37:08,967: INFO/MainProcess] Task fastxai.compute_shap[0173aaa5-97a8-4a71-8e46-0b1d20f96e12] received
+worker-urgent-4    | [2026-10-25 18:37:08,970: INFO/MainProcess] Task fastxai.compute_shap[0173aaa5-97a8-4a71-8e46-0b1d20f96e12] succeeded in 0.0026558749996183906s: None
+worker-urgent-3    | [2026-10-25 18:37:08,849: INFO/MainProcess] Task fastxai.compute_shap[1ad5ab82-b63e-4da1-b167-43be62d325ef] succeeded in 0.0027528749997145496s: None
+worker-urgent-4    | [2026-10-25 18:37:08,981: INFO/MainProcess] Task fastxai.compute_shap[cb40d83f-c72d-49d2-bf8d-363f6a56c228] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/5c96e572-b0e6-492b-bb15-fcaa3ae2765b HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/0fd4627b-f9be-4070-967b-76d6731d3de9 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/006fe551-1117-4968-8033-e812365f0357 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/d0fd48cb-6ed4-440b-943e-a659f742af9e HTTP/1.1" 200 OK
+worker-urgent-4    | [2026-10-25 18:37:08,983: INFO/MainProcess] Task fastxai.compute_shap[cb40d83f-c72d-49d2-bf8d-363f6a56c228] succeeded in 0.002652083003340522s: None
+worker-urgent-2    | [2026-10-25 18:37:08,804: INFO/MainProcess] Task fastxai.compute_shap[bba0a57b-037f-43ad-8e97-3afed1625439] received
+worker-urgent-2    | [2026-10-25 18:37:08,806: INFO/MainProcess] Task fastxai.compute_shap[bba0a57b-037f-43ad-8e97-3afed1625439] succeeded in 0.0027808749982796144s: None
+worker-urgent-2    | [2026-10-25 18:37:08,816: INFO/MainProcess] Task fastxai.compute_shap[3bb3b94b-bac1-4f4e-b868-0ec2cf1063ed] received
+worker-urgent-2    | [2026-10-25 18:37:08,819: INFO/MainProcess] Task fastxai.compute_shap[3bb3b94b-bac1-4f4e-b868-0ec2cf1063ed] succeeded in 0.0027151670001330785s: None
+worker-urgent-2    | [2026-10-25 18:37:08,829: INFO/MainProcess] Task fastxai.compute_shap[e9b8be99-fef8-4288-af1d-7087dc9e0ea8] received
+worker-urgent-3    | [2026-10-25 18:37:08,856: INFO/MainProcess] Task fastxai.compute_shap[fca341ef-1d09-44aa-a278-f59b36f0993d] received
+worker-urgent-2    | [2026-10-25 18:37:08,832: INFO/MainProcess] Task fastxai.compute_shap[e9b8be99-fef8-4288-af1d-7087dc9e0ea8] succeeded in 0.0027290420002827886s: None
+worker-urgent-4    | [2026-10-25 18:37:09,004: INFO/MainProcess] Task fastxai.compute_shap[566e09fa-587a-44e3-abf9-20536ceb8d89] received
+worker-urgent-4    | [2026-10-25 18:37:09,007: INFO/MainProcess] Task fastxai.compute_shap[566e09fa-587a-44e3-abf9-20536ceb8d89] succeeded in 0.0030727919984201435s: None
+worker-urgent-4    | [2026-10-25 18:37:09,020: INFO/MainProcess] Task fastxai.compute_shap[3e93e4f9-8b94-4cd0-9dc0-1ab758ea75e9] received
+worker-urgent-2    | [2026-10-25 18:37:08,848: INFO/MainProcess] Task fastxai.compute_shap[2d6fa390-e040-4658-b9c3-d097c2f14661] received
+worker-urgent-3    | [2026-10-25 18:37:08,859: INFO/MainProcess] Task fastxai.compute_shap[fca341ef-1d09-44aa-a278-f59b36f0993d] succeeded in 0.0027205000005778857s: None
+worker-urgent-2    | [2026-10-25 18:37:08,851: INFO/MainProcess] Task fastxai.compute_shap[2d6fa390-e040-4658-b9c3-d097c2f14661] succeeded in 0.0026982499985024333s: None
+worker-urgent-2    | [2026-10-25 18:37:08,858: INFO/MainProcess] Task fastxai.compute_shap[d01a5b94-320e-49c2-b00c-0506805a9c39] received
+worker-urgent-2    | [2026-10-25 18:37:08,861: INFO/MainProcess] Task fastxai.compute_shap[d01a5b94-320e-49c2-b00c-0506805a9c39] succeeded in 0.002687166997930035s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/3ca67fd3-49fa-418a-96a4-baa8843916dc HTTP/1.1" 200 OK
+worker-urgent-2    | [2026-10-25 18:37:08,872: INFO/MainProcess] Task fastxai.compute_shap[b73f1ff1-add7-4a5d-a564-712757d26a2f] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/818e3058-7f9b-4c2e-9374-556770c64215 HTTP/1.1" 200 OK
+worker-urgent-3    | [2026-10-25 18:37:08,867: INFO/MainProcess] Task fastxai.compute_shap[70786676-0223-4596-8ae2-748d75cb8215] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/c3ffa3dd-86f6-47f4-b405-51f26f87e6eb HTTP/1.1" 200 OK
+worker-urgent-3    | [2026-10-25 18:37:08,870: INFO/MainProcess] Task fastxai.compute_shap[70786676-0223-4596-8ae2-748d75cb8215] succeeded in 0.0026342080018366687s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/9c00a7ab-96ac-4090-80be-c4630273288e HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/dd425984-ef5f-4e23-ba3a-e46feb448e00 HTTP/1.1" 200 OK
+worker-urgent-3    | [2026-10-25 18:37:08,883: INFO/MainProcess] Task fastxai.compute_shap[9187b2e2-1c1f-45ec-af8a-a7b7a37c945c] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/d817f670-7144-46c1-a2b4-4049c9756c1a HTTP/1.1" 200 OK
+worker-urgent-3    | [2026-10-25 18:37:08,885: INFO/MainProcess] Task fastxai.compute_shap[9187b2e2-1c1f-45ec-af8a-a7b7a37c945c] succeeded in 0.0026244170003337786s: None
+worker-urgent-2    | [2026-10-25 18:37:08,874: INFO/MainProcess] Task fastxai.compute_shap[b73f1ff1-add7-4a5d-a564-712757d26a2f] succeeded in 0.0027152909970027395s: None
+worker-urgent-3    | [2026-10-25 18:37:08,904: INFO/MainProcess] Task fastxai.compute_shap[01a02ad3-9af5-4338-aba5-e854eac486be] received
+worker-urgent-2    | [2026-10-25 18:37:08,886: INFO/MainProcess] Task fastxai.compute_shap[0c266b53-0c5b-4d1a-9692-f9751d7e0eb6] received
+worker-urgent-2    | [2026-10-25 18:37:08,889: INFO/MainProcess] Task fastxai.compute_shap[0c266b53-0c5b-4d1a-9692-f9751d7e0eb6] succeeded in 0.002618415997858392s: None
+worker-urgent-3    | [2026-10-25 18:37:08,907: INFO/MainProcess] Task fastxai.compute_shap[01a02ad3-9af5-4338-aba5-e854eac486be] succeeded in 0.0026894590009760577s: None
+worker-urgent-2    | [2026-10-25 18:37:08,909: INFO/MainProcess] Task fastxai.compute_shap[861c85bb-0ece-4dbc-84e0-e02a4a1cb329] received
+worker-urgent-3    | [2026-10-25 18:37:08,924: INFO/MainProcess] Task fastxai.compute_shap[0016542a-f4dd-4b9b-9370-dc94419cdba8] received
+worker-urgent-2    | [2026-10-25 18:37:08,912: INFO/MainProcess] Task fastxai.compute_shap[861c85bb-0ece-4dbc-84e0-e02a4a1cb329] succeeded in 0.002691624998988118s: None
+worker-urgent-3    | [2026-10-25 18:37:08,927: INFO/MainProcess] Task fastxai.compute_shap[0016542a-f4dd-4b9b-9370-dc94419cdba8] succeeded in 0.0026872500020544976s: None
+worker-urgent-2    | [2026-10-25 18:37:08,930: INFO/MainProcess] Task fastxai.compute_shap[b86be08c-e816-4cec-a94c-e7d0dc4ecbdd] received
+worker-urgent-3    | [2026-10-25 18:37:08,939: INFO/MainProcess] Task fastxai.compute_shap[2238b9b3-fb16-459c-8bb4-33dfc0d7f953] received
+worker-urgent-2    | [2026-10-25 18:37:08,932: INFO/MainProcess] Task fastxai.compute_shap[b86be08c-e816-4cec-a94c-e7d0dc4ecbdd] succeeded in 0.002638624999235617s: None
+worker-urgent-3    | [2026-10-25 18:37:08,942: INFO/MainProcess] Task fastxai.compute_shap[2238b9b3-fb16-459c-8bb4-33dfc0d7f953] succeeded in 0.0026357499991718214s: None
+worker-urgent-2    | [2026-10-25 18:37:08,943: INFO/MainProcess] Task fastxai.compute_shap[726cd679-03ec-411e-af73-04d1a6ef4cd9] received
+worker-urgent-3    | [2026-10-25 18:37:08,955: INFO/MainProcess] Task fastxai.compute_shap[69e14b7b-1fa4-416b-b16e-743fa8304eec] received
+worker-urgent-2    | [2026-10-25 18:37:08,946: INFO/MainProcess] Task fastxai.compute_shap[726cd679-03ec-411e-af73-04d1a6ef4cd9] succeeded in 0.002602166001452133s: None
+worker-urgent-3    | [2026-10-25 18:37:08,958: INFO/MainProcess] Task fastxai.compute_shap[69e14b7b-1fa4-416b-b16e-743fa8304eec] succeeded in 0.0026572499991743825s: None
+worker-urgent-2    | [2026-10-25 18:37:08,959: INFO/MainProcess] Task fastxai.compute_shap[e7ce927a-9732-4925-b026-63124ec1f414] received
+worker-urgent-3    | [2026-10-25 18:37:08,970: INFO/MainProcess] Task fastxai.compute_shap[363e5ddc-ba92-457d-9b1d-b19c76da153b] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/2422201b-b29c-4e1c-a4b7-6e43482a19f2 HTTP/1.1" 200 OK
+worker-urgent-3    | [2026-10-25 18:37:08,972: INFO/MainProcess] Task fastxai.compute_shap[363e5ddc-ba92-457d-9b1d-b19c76da153b] succeeded in 0.0027367500006221235s: None
+worker-urgent-4    | [2026-10-25 18:37:09,023: INFO/MainProcess] Task fastxai.compute_shap[3e93e4f9-8b94-4cd0-9dc0-1ab758ea75e9] succeeded in 0.0026395830027468037s: None
+worker-urgent-2    | [2026-10-25 18:37:08,962: INFO/MainProcess] Task fastxai.compute_shap[e7ce927a-9732-4925-b026-63124ec1f414] succeeded in 0.0027035000020987354s: None
+worker-urgent-2    | [2026-10-25 18:37:08,972: INFO/MainProcess] Task fastxai.compute_shap[3ee25d6a-9e91-4694-9cfd-e59ce187fc5c] received
+worker-urgent-4    | [2026-10-25 18:37:09,044: INFO/MainProcess] Task fastxai.compute_shap[61e5bf44-ee5e-436d-ab0d-2104f062ef6d] received
+worker-urgent-3    | [2026-10-25 18:37:08,991: INFO/MainProcess] Task fastxai.compute_shap[43cba311-c14f-4392-9c8c-4366e4cfc244] received
+worker-urgent-4    | [2026-10-25 18:37:09,047: INFO/MainProcess] Task fastxai.compute_shap[61e5bf44-ee5e-436d-ab0d-2104f062ef6d] succeeded in 0.0026773749996209517s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/4e2f5a0d-cead-49a0-a16e-892e5b1a2793 HTTP/1.1" 200 OK
+worker-urgent-3    | [2026-10-25 18:37:08,994: INFO/MainProcess] Task fastxai.compute_shap[43cba311-c14f-4392-9c8c-4366e4cfc244] succeeded in 0.0027361250031390227s: None
+worker-urgent-2    | [2026-10-25 18:37:08,974: INFO/MainProcess] Task fastxai.compute_shap[3ee25d6a-9e91-4694-9cfd-e59ce187fc5c] succeeded in 0.002726582999457605s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/d16cbec4-1078-4df9-becb-551eaa37f203 HTTP/1.1" 200 OK
+worker-urgent-2    | [2026-10-25 18:37:08,999: INFO/MainProcess] Task fastxai.compute_shap[0c5fed88-b69a-4a3a-812a-aba7faf19c03] received
+worker-urgent-2    | [2026-10-25 18:37:09,002: INFO/MainProcess] Task fastxai.compute_shap[0c5fed88-b69a-4a3a-812a-aba7faf19c03] succeeded in 0.00302570800340618s: None
+worker-urgent-2    | [2026-10-25 18:37:09,009: INFO/MainProcess] Task fastxai.compute_shap[475250a9-a2f5-4dae-9e84-e2a31351ceba] received
+worker-urgent-2    | [2026-10-25 18:37:09,012: INFO/MainProcess] Task fastxai.compute_shap[475250a9-a2f5-4dae-9e84-e2a31351ceba] succeeded in 0.002653750001627486s: None
+worker-urgent-2    | [2026-10-25 18:37:09,029: INFO/MainProcess] Task fastxai.compute_shap[e81f191b-397a-481f-bc68-0826d44444ea] received
+worker-urgent-3    | [2026-10-25 18:37:09,006: INFO/MainProcess] Task fastxai.compute_shap[cebebd68-daea-42e6-b87d-9fdf3c17c37c] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/f5390fa7-72aa-4ea8-889c-3bf7f916e57e HTTP/1.1" 200 OK
+worker-urgent-3    | [2026-10-25 18:37:09,009: INFO/MainProcess] Task fastxai.compute_shap[cebebd68-daea-42e6-b87d-9fdf3c17c37c] succeeded in 0.0027618749991233926s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/875c6c89-efcc-4216-88a9-02752481b4bc HTTP/1.1" 200 OK
+worker-urgent-3    | [2026-10-25 18:37:09,027: INFO/MainProcess] Task fastxai.compute_shap[56293d6b-6fce-42f5-85e6-1b19d11ffaf5] received
+worker-urgent-4    | [2026-10-25 18:37:09,066: INFO/MainProcess] Task fastxai.compute_shap[84e6108a-1007-43c3-8ea1-3cedb9b71ba7] received
+worker-urgent-3    | [2026-10-25 18:37:09,030: INFO/MainProcess] Task fastxai.compute_shap[56293d6b-6fce-42f5-85e6-1b19d11ffaf5] succeeded in 0.002627833000587998s: None
+worker-urgent-3    | [2026-10-25 18:37:09,046: INFO/MainProcess] Task fastxai.compute_shap[b8e00906-468a-40bf-b358-8a611309303a] received
+worker-urgent-4    | [2026-10-25 18:37:09,069: INFO/MainProcess] Task fastxai.compute_shap[84e6108a-1007-43c3-8ea1-3cedb9b71ba7] succeeded in 0.0026832090006791987s: None
+worker-urgent-3    | [2026-10-25 18:37:09,049: INFO/MainProcess] Task fastxai.compute_shap[b8e00906-468a-40bf-b358-8a611309303a] succeeded in 0.002709500000491971s: None
+worker-urgent-4    | [2026-10-25 18:37:09,083: INFO/MainProcess] Task fastxai.compute_shap[593b3ccd-5da6-4221-a47c-f3c93ccc9612] received
+worker-urgent-3    | [2026-10-25 18:37:09,068: INFO/MainProcess] Task fastxai.compute_shap[fd651636-b900-44af-9f99-496bc97fa0fd] received
+worker-urgent-4    | [2026-10-25 18:37:09,086: INFO/MainProcess] Task fastxai.compute_shap[593b3ccd-5da6-4221-a47c-f3c93ccc9612] succeeded in 0.002686708001419902s: None
+worker-urgent-3    | [2026-10-25 18:37:09,071: INFO/MainProcess] Task fastxai.compute_shap[fd651636-b900-44af-9f99-496bc97fa0fd] succeeded in 0.002766666999377776s: None
+worker-urgent-4    | [2026-10-25 18:37:09,097: INFO/MainProcess] Task fastxai.compute_shap[22f687ac-6d1b-439d-87e9-564afbd9ad4f] received
+worker-urgent-3    | [2026-10-25 18:37:09,087: INFO/MainProcess] Task fastxai.compute_shap[a677f575-a735-4a23-98fd-081784e8a4fd] received
+worker-urgent-4    | [2026-10-25 18:37:09,100: INFO/MainProcess] Task fastxai.compute_shap[22f687ac-6d1b-439d-87e9-564afbd9ad4f] succeeded in 0.002634583001054125s: None
+worker-urgent-3    | [2026-10-25 18:37:09,090: INFO/MainProcess] Task fastxai.compute_shap[a677f575-a735-4a23-98fd-081784e8a4fd] succeeded in 0.0026910000015050173s: None
+worker-urgent-4    | [2026-10-25 18:37:09,125: INFO/MainProcess] Task fastxai.compute_shap[90f758c7-9acd-4d85-93a9-5adc094adcb0] received
+worker-urgent-3    | [2026-10-25 18:37:09,099: INFO/MainProcess] Task fastxai.compute_shap[c89f7c4a-8230-4451-a38b-4b81c546e04a] received
+worker-urgent-4    | [2026-10-25 18:37:09,128: INFO/MainProcess] Task fastxai.compute_shap[90f758c7-9acd-4d85-93a9-5adc094adcb0] succeeded in 0.002704584003367927s: None
+worker-urgent-3    | [2026-10-25 18:37:09,102: INFO/MainProcess] Task fastxai.compute_shap[c89f7c4a-8230-4451-a38b-4b81c546e04a] succeeded in 0.0026793750002980232s: None
+worker-urgent-4    | [2026-10-25 18:37:09,137: INFO/MainProcess] Task fastxai.compute_shap[3080d5c3-5481-4ab8-804e-e98c38715279] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/a25aae32-9aaa-4da0-813d-41bb87480db5 HTTP/1.1" 200 OK
+worker-urgent-4    | [2026-10-25 18:37:09,140: INFO/MainProcess] Task fastxai.compute_shap[3080d5c3-5481-4ab8-804e-e98c38715279] succeeded in 0.0027771249988290947s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/a6bba7a3-c589-43d4-a170-a9a4953d7c7d HTTP/1.1" 200 OK
+worker-urgent-4    | [2026-10-25 18:37:09,153: INFO/MainProcess] Task fastxai.compute_shap[fe821696-27d4-47a6-af85-3e6c6a628ff6] received
+worker-urgent-4    | [2026-10-25 18:37:09,156: INFO/MainProcess] Task fastxai.compute_shap[fe821696-27d4-47a6-af85-3e6c6a628ff6] succeeded in 0.0026086670004588086s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/b8e98b83-b018-422e-8560-cb692b6bc391 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/0e8664c7-9feb-422a-8d45-94f0784f6868 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/2983ff7e-a210-4236-b1cb-312b7f17756a HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/3c2c2e80-44d0-47b7-9efe-34bca2fbbdcd HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/a32aaee4-7317-4ae9-9383-0a77150a3927 HTTP/1.1" 200 OK
+worker-urgent-3    | [2026-10-25 18:37:09,127: INFO/MainProcess] Task fastxai.compute_shap[3605cc17-95e3-4700-80e7-949e841cb617] received
+worker-urgent-2    | [2026-10-25 18:37:09,032: INFO/MainProcess] Task fastxai.compute_shap[e81f191b-397a-481f-bc68-0826d44444ea] succeeded in 0.002896875001169974s: None
+worker-urgent-2    | [2026-10-25 18:37:09,055: INFO/MainProcess] Task fastxai.compute_shap[dda3f32a-6a9a-459e-850c-de284122fe77] received
+worker-urgent-2    | [2026-10-25 18:37:09,057: INFO/MainProcess] Task fastxai.compute_shap[dda3f32a-6a9a-459e-850c-de284122fe77] succeeded in 0.0027520420007931534s: None
+worker-urgent-4    | [2026-10-25 18:37:09,162: INFO/MainProcess] Task fastxai.compute_shap[b60f4885-ea0f-4c1e-bc77-d8199f13fd7b] received
+worker-urgent-4    | [2026-10-25 18:37:09,165: INFO/MainProcess] Task fastxai.compute_shap[b60f4885-ea0f-4c1e-bc77-d8199f13fd7b] succeeded in 0.0026640420001058374s: None
+worker-urgent-4    | [2026-10-25 18:37:09,181: INFO/MainProcess] Task fastxai.compute_shap[0477c425-b14d-43fe-8b39-6792f625ce43] received
+worker-urgent-2    | [2026-10-25 18:37:09,075: INFO/MainProcess] Task fastxai.compute_shap[b4fcf905-14c9-4532-8691-9bd21025cf34] received
+worker-urgent-3    | [2026-10-25 18:37:09,130: INFO/MainProcess] Task fastxai.compute_shap[3605cc17-95e3-4700-80e7-949e841cb617] succeeded in 0.0027371249998395797s: None
+worker-urgent-3    | [2026-10-25 18:37:09,139: INFO/MainProcess] Task fastxai.compute_shap[a0566466-fd91-4fc2-bdd2-0176c9390f64] received
+worker-urgent-3    | [2026-10-25 18:37:09,142: INFO/MainProcess] Task fastxai.compute_shap[a0566466-fd91-4fc2-bdd2-0176c9390f64] succeeded in 0.0026941249998344574s: None
+worker-urgent-2    | [2026-10-25 18:37:09,078: INFO/MainProcess] Task fastxai.compute_shap[b4fcf905-14c9-4532-8691-9bd21025cf34] succeeded in 0.0026702499999373686s: None
+worker-urgent-2    | [2026-10-25 18:37:09,091: INFO/MainProcess] Task fastxai.compute_shap[ccf8b4f5-d1f3-4755-bdf1-7a7efa61f6b5] received
+worker-urgent-2    | [2026-10-25 18:37:09,094: INFO/MainProcess] Task fastxai.compute_shap[ccf8b4f5-d1f3-4755-bdf1-7a7efa61f6b5] succeeded in 0.0026486659990041517s: None
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/c8ceef96-d908-4a5e-95f6-681d0dffdca3 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/d04c46ed-69b5-440f-a1c3-ba464e8b6323 HTTP/1.1" 200 OK
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/0da22700-e380-483f-8096-d828c346cb5d HTTP/1.1" 200 OK
+worker-urgent-2    | [2026-10-25 18:37:09,111: INFO/MainProcess] Task fastxai.compute_shap[9481a3f4-eef4-4e44-b7d3-ad1c9ad684ac] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/06065b6d-780c-46d7-9c7f-e3f7bea13ce3 HTTP/1.1" 200 OK
+worker-urgent-2    | [2026-10-25 18:37:09,114: INFO/MainProcess] Task fastxai.compute_shap[9481a3f4-eef4-4e44-b7d3-ad1c9ad684ac] succeeded in 0.0026733750019047875s: None
+worker-urgent-2    | [2026-10-25 18:37:09,132: INFO/MainProcess] Task fastxai.compute_shap[8c7bb6e9-1bc1-46ef-872e-9251d39d4894] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /explanation/69eaedae-c546-4429-adc3-fa7cc24908ab HTTP/1.1" 200 OK
+worker-urgent-2    | [2026-10-25 18:37:09,135: INFO/MainProcess] Task fastxai.compute_shap[8c7bb6e9-1bc1-46ef-872e-9251d39d4894] succeeded in 0.0027680420025717467s: None
+worker-urgent-2    | [2026-10-25 18:37:09,141: INFO/MainProcess] Task fastxai.compute_shap[1f9e7f83-e241-4d69-9f3e-4865f4b2fe59] received
+api-1              | INFO:     172.18.0.12:56986 - "GET /health HTTP/1.1" 200 OK
+worker-urgent-2    | [2026-10-25 18:37:09,144: INFO/MainProcess] Task fastxai.compute_shap[1f9e7f83-e241-4d69-9f3e-4865f4b2fe59] succeeded in 0.0026836249999178108s: None
+api-1              | INFO:     127.0.0.1:46358 - "GET /health HTTP/1.1" 200 OK
+worker-urgent-2    | [2026-10-25 18:37:09,158: INFO/MainProcess] Task fastxai.compute_shap[47876027-8481-4803-a1f5-fa308e7545ac] received
+worker-urgent-4    | [2026-10-25 18:37:09,183: INFO/MainProcess] Task fastxai.compute_shap[0477c425-b14d-43fe-8b39-6792f625ce43] succeeded in 0.0027574589985306375s: None
+worker-urgent-2    | [2026-10-25 18:37:09,160: INFO/MainProcess] Task fastxai.compute_shap[47876027-8481-4803-a1f5-fa308e7545ac] succeeded in 0.0027559999980439898s: None
+worker-urgent-2    | [2026-10-25 18:37:09,175: INFO/MainProcess] Task fastxai.compute_shap[c6f2b60a-0e47-4564-9c57-394b4110f6f4] received
+worker-urgent-4    | [2026-10-25 18:37:09,194: INFO/MainProcess] Task fastxai.compute_shap[43c90c65-e882-43e5-a6be-31dd78891cc0] received
+worker-urgent-3    | [2026-10-25 18:37:09,155: INFO/MainProcess] Task fastxai.compute_shap[6d6e9f26-55af-445b-b1ef-50bfa262e4ba] received
+worker-urgent-4    | [2026-10-25 18:37:09,197: INFO/MainProcess] Task fastxai.compute_shap[43c90c65-e882-43e5-a6be-31dd78891cc0] succeeded in 0.002650792001077207s: None
+worker-urgent-4    | [2026-10-25 18:37:09,212: INFO/MainProcess] Task fastxai.compute_shap[18b4f588-8942-4b26-b3f4-b443746a5125] received
+worker-urgent-4    | [2026-10-25 18:37:09,214: INFO/MainProcess] Task fastxai.compute_shap[18b4f588-8942-4b26-b3f4-b443746a5125] succeeded in 0.0027398750025895424s: None
+worker-urgent-3    | [2026-10-25 18:37:09,158: INFO/MainProcess] Task fastxai.compute_shap[6d6e9f26-55af-445b-b1ef-50bfa262e4ba] succeeded in 0.0027116669989482034s: None
+worker-urgent-4    | [2026-10-25 18:37:09,223: INFO/MainProcess] Task fastxai.compute_shap[6b372e45-69ca-4e03-83a6-daefce81daff] received
+worker-urgent-2    | [2026-10-25 18:37:09,178: INFO/MainProcess] Task fastxai.compute_shap[c6f2b60a-0e47-4564-9c57-394b4110f6f4] succeeded in 0.0026454590006323997s: None
+worker-urgent-3    | [2026-10-25 18:37:09,169: INFO/MainProcess] Task fastxai.compute_shap[15fa510e-3b3c-45c1-8ef0-10549b1c2f75] received
+worker-urgent-2    | [2026-10-25 18:37:09,188: INFO/MainProcess] Task fastxai.compute_shap[be19b7b1-d079-4a04-8a98-cffdad241295] received
+worker-urgent-2    | [2026-10-25 18:37:09,191: INFO/MainProcess] Task fastxai.compute_shap[be19b7b1-d079-4a04-8a98-cffdad241295] succeeded in 0.0026217499980702996s: None
+worker-urgent-3    | [2026-10-25 18:37:09,171: INFO/MainProcess] Task fastxai.compute_shap[15fa510e-3b3c-45c1-8ef0-10549b1c2f75] succeeded in 0.00267866699869046s: None
+worker-urgent-4    | [2026-10-25 18:37:09,226: INFO/MainProcess] Task fastxai.compute_shap[6b372e45-69ca-4e03-83a6-daefce81daff] succeeded in 0.0026126660013687797s: None
+worker-urgent-4    | [2026-10-25 18:37:09,243: INFO/MainProcess] Task fastxai.compute_shap[52aedea1-8709-41ac-a2ec-a0e3ac48cc58] received
+worker-urgent-2    | [2026-10-25 18:37:09,206: INFO/MainProcess] Task fastxai.compute_shap[56ce9937-43c6-44df-89a8-bb6b3d835415] received
+worker-urgent-4    | [2026-10-25 18:37:09,245: INFO/MainProcess] Task fastxai.compute_shap[52aedea1-8709-41ac-a2ec-a0e3ac48cc58] succeeded in 0.0028063749996363185s: None
+worker-urgent-2    | [2026-10-25 18:37:09,208: INFO/MainProcess] Task fastxai.compute_shap[56ce9937-43c6-44df-89a8-bb6b3d835415] succeeded in 0.0026757919986266643s: None
+worker-urgent-3    | [2026-10-25 18:37:09,183: INFO/MainProcess] Task fastxai.compute_shap[c27f19db-228a-47bc-950e-70843a893677] received
+worker-urgent-3    | [2026-10-25 18:37:09,186: INFO/MainProcess] Task fastxai.compute_shap[c27f19db-228a-47bc-950e-70843a893677] succeeded in 0.0026811669995367993s: None
+worker-urgent-3    | [2026-10-25 18:37:09,196: INFO/MainProcess] Task fastxai.compute_shap[8d63f91d-b12a-4f9f-92d8-82856eecd501] received
+worker-urgent-2    | [2026-10-25 18:37:09,218: INFO/MainProcess] Task fastxai.compute_shap[d6e21f95-edec-42ac-9281-9afdc8d267db] received
+worker-urgent-3    | [2026-10-25 18:37:09,199: INFO/MainProcess] Task fastxai.compute_shap[8d63f91d-b12a-4f9f-92d8-82856eecd501] succeeded in 0.002696167000976857s: None
+worker-urgent-3    | [2026-10-25 18:37:09,214: INFO/MainProcess] Task fastxai.compute_shap[33bb26c9-956e-4a6d-8464-a6511794ecfc] received
+worker-urgent-2    | [2026-10-25 18:37:09,220: INFO/MainProcess] Task fastxai.compute_shap[d6e21f95-edec-42ac-9281-9afdc8d267db] succeeded in 0.0027237909998802934s: None
+worker-urgent-2    | [2026-10-25 18:37:09,229: INFO/MainProcess] Task fastxai.compute_shap[5d778203-9b14-4379-88ea-2df7cb07ffd1] received
+worker-urgent-2    | [2026-10-25 18:37:09,232: INFO/MainProcess] Task fastxai.compute_shap[5d778203-9b14-4379-88ea-2df7cb07ffd1] succeeded in 0.002697083000384737s: None
+worker-urgent-2    | [2026-10-25 18:37:09,253: INFO/MainProcess] Task fastxai.compute_shap[71a9a4b6-d59c-42e4-ad37-d180d7ebfbec] received
+worker-urgent-2    | [2026-10-25 18:37:09,255: INFO/MainProcess] Task fastxai.compute_shap[71a9a4b6-d59c-42e4-ad37-d180d7ebfbec] succeeded in 0.002624291999381967s: None
+worker-urgent-2    | [2026-10-25 18:37:09,267: INFO/MainProcess] Task fastxai.compute_shap[873b09b4-64da-47c2-b6d2-d629d3d8b9f2] received
+worker-urgent-2    | [2026-10-25 18:37:09,270: INFO/MainProcess] Task fastxai.compute_shap[873b09b4-64da-47c2-b6d2-d629d3d8b9f2] succeeded in 0.002849374999641441s: None
+worker-urgent-2    | [2026-10-25 18:37:09,283: INFO/MainProcess] Task fastxai.compute_shap[a6461dab-dab3-4ba1-a77a-031a3bf1c2ad] received
+worker-urgent-2    | [2026-10-25 18:37:09,286: INFO/MainProcess] Task fastxai.compute_shap[a6461dab-dab3-4ba1-a77a-031a3bf1c2ad] succeeded in 0.002690666002308717s: None
+worker-urgent-2    | [2026-10-25 18:37:09,299: INFO/MainProcess] Task fastxai.compute_shap[325f5ec7-5633-4723-9004-0bdf2ab34a6a] received
+worker-urgent-2    | [2026-10-25 18:37:09,302: INFO/MainProcess] Task fastxai.compute_shap[325f5ec7-5633-4723-9004-0bdf2ab34a6a] succeeded in 0.002665624997462146s: None
+worker-urgent-2    | [2026-10-25 18:37:09,314: INFO/MainProcess] Task fastxai.compute_shap[43d059c0-fe34-4b21-aa48-4497ffd9a72a] received
+worker-urgent-2    | [2026-10-25 18:37:09,317: INFO/MainProcess] Task fastxai.compute_shap[43d059c0-fe34-4b21-aa48-4497ffd9a72a] succeeded in 0.002749499999481486s: None
+worker-urgent-2    | [2026-10-25 18:37:09,333: INFO/MainProcess] Task fastxai.compute_shap[85e7eedd-840e-4300-ac4a-12182d7b446f] received
+worker-urgent-3    | [2026-10-25 18:37:09,216: INFO/MainProcess] Task fastxai.compute_shap[33bb26c9-956e-4a6d-8464-a6511794ecfc] succeeded in 0.002705000002606539s: None
+worker-urgent-3    | [2026-10-25 18:37:09,227: INFO/MainProcess] Task fastxai.compute_shap[592fed2d-825a-4937-8c15-0866e961d165] received
+worker-urgent-4    | [2026-10-25 18:37:09,263: INFO/MainProcess] Task fastxai.compute_shap[7577d6f4-bac5-4ef9-a492-4f06d153283d] received
+worker-urgent-3    | [2026-10-25 18:37:09,230: INFO/MainProcess] Task fastxai.compute_shap[592fed2d-825a-4937-8c15-0866e961d165] succeeded in 0.00275133399918559s: None
+worker-urgent-3    | [2026-10-25 18:37:09,245: INFO/MainProcess] Task fastxai.compute_shap[9c33b8ca-f00d-47a2-99d3-c9e81e436c91] received
+worker-urgent-4    | [2026-10-25 18:37:09,265: INFO/MainProcess] Task fastxai.compute_shap[7577d6f4-bac5-4ef9-a492-4f06d153283d] succeeded in 0.0027592089973040856s: None
+worker-urgent-4    | [2026-10-25 18:37:09,276: INFO/MainProcess] Task fastxai.compute_shap[9670f9aa-ec7f-4751-9af8-9003d85b67f0] received
+worker-urgent-4    | [2026-10-25 18:37:09,279: INFO/MainProcess] Task fastxai.compute_shap[9670f9aa-ec7f-4751-9af8-9003d85b67f0] succeeded in 0.002688083997782087s: None
+worker-urgent-4    | [2026-10-25 18:37:09,291: INFO/MainProcess] Task fastxai.compute_shap[8c5e5e2c-afe3-41e4-8079-bf8a73a2cc7f] received
+worker-urgent-4    | [2026-10-25 18:37:09,293: INFO/MainProcess] Task fastxai.compute_shap[8c5e5e2c-afe3-41e4-8079-bf8a73a2cc7f] succeeded in 0.0026459580003574956s: None
+worker-urgent-4    | [2026-10-25 18:37:09,308: INFO/MainProcess] Task fastxai.compute_shap[0f6027fe-6fb5-4101-8495-693a276c6e20] received
+worker-urgent-4    | [2026-10-25 18:37:09,311: INFO/MainProcess] Task fastxai.compute_shap[0f6027fe-6fb5-4101-8495-693a276c6e20] succeeded in 0.0026153750004596077s: None
+worker-urgent-4    | [2026-10-25 18:37:09,324: INFO/MainProcess] Task fastxai.compute_shap[f7d95489-f433-42d5-9248-160548d2fa72] received
+worker-urgent-4    | [2026-10-25 18:37:09,327: INFO/MainProcess] Task fastxai.compute_shap[f7d95489-f433-42d5-9248-160548d2fa72] succeeded in 0.002665125000930857s: None
+worker-urgent-3    | [2026-10-25 18:37:09,248: INFO/MainProcess] Task fastxai.compute_shap[9c33b8ca-f00d-47a2-99d3-c9e81e436c91] succeeded in 0.00290179199873819s: None
+worker-urgent-3    | [2026-10-25 18:37:09,265: INFO/MainProcess] Task fastxai.compute_shap[41229bce-aae0-4be9-8542-5a5c70af06c4] received
+worker-urgent-3    | [2026-10-25 18:37:09,268: INFO/MainProcess] Task fastxai.compute_shap[41229bce-aae0-4be9-8542-5a5c70af06c4] succeeded in 0.0028185830014990643s: None
+worker-urgent-4    | [2026-10-25 18:37:09,341: INFO/MainProcess] Task fastxai.compute_shap[42b3768c-4bca-4c76-8d60-5b2b0f75317c] received
+worker-urgent-4    | [2026-10-25 18:37:09,345: INFO/MainProcess] Task fastxai.compute_shap[42b3768c-4bca-4c76-8d60-5b2b0f75317c] succeeded in 0.0036217500019120052s: None
+worker-urgent-4    | [2026-10-25 18:37:09,358: INFO/MainProcess] Task fastxai.compute_shap[db23d48a-012a-4e27-adcf-b6e4b64cdad4] received
+worker-urgent-3    | [2026-10-25 18:37:09,280: INFO/MainProcess] Task fastxai.compute_shap[7ddfb7db-28df-45d0-8cf7-e7537cf9bed5] received
+worker-urgent-3    | [2026-10-25 18:37:09,282: INFO/MainProcess] Task fastxai.compute_shap[7ddfb7db-28df-45d0-8cf7-e7537cf9bed5] succeeded in 0.002659750000020722s: None
+worker-urgent-3    | [2026-10-25 18:37:09,295: INFO/MainProcess] Task fastxai.compute_shap[c49c6eb9-e165-4fa6-9969-94ecf45b2d33] received
+worker-urgent-4    | [2026-10-25 18:37:09,362: INFO/MainProcess] Task fastxai.compute_shap[db23d48a-012a-4e27-adcf-b6e4b64cdad4] succeeded in 0.003239624998968793s: None
+worker-urgent-2    | [2026-10-25 18:37:09,336: INFO/MainProcess] Task fastxai.compute_shap[85e7eedd-840e-4300-ac4a-12182d7b446f] succeeded in 0.002850290999049321s: None
+worker-urgent-4    | [2026-10-25 18:37:09,379: INFO/MainProcess] Task fastxai.compute_shap[35264810-db4e-4347-8d7d-c8e02ca553ca] received
+worker-urgent-4    | [2026-10-25 18:37:09,382: INFO/MainProcess] Task fastxai.compute_shap[35264810-db4e-4347-8d7d-c8e02ca553ca] succeeded in 0.0027619579996098764s: None
+worker-urgent-3    | [2026-10-25 18:37:09,297: INFO/MainProcess] Task fastxai.compute_shap[c49c6eb9-e165-4fa6-9969-94ecf45b2d33] succeeded in 0.002589249997981824s: None
+worker-urgent-4    | [2026-10-25 18:37:09,390: INFO/MainProcess] Task fastxai.compute_shap[1c256672-8418-4008-a894-aabdf15752b0] received
+worker-urgent-4    | [2026-10-25 18:37:09,393: INFO/MainProcess] Task fastxai.compute_shap[1c256672-8418-4008-a894-aabdf15752b0] succeeded in 0.0028815000005124602s: None
+worker-urgent-4    | [2026-10-25 18:37:09,412: INFO/MainProcess] Task fastxai.compute_shap[e7c00d29-b068-400a-a564-dc9f603c616d] received
+worker-urgent-4    | [2026-10-25 18:37:09,414: INFO/MainProcess] Task fastxai.compute_shap[e7c00d29-b068-400a-a564-dc9f603c616d] succeeded in 0.0027264579985057935s: None
+worker-urgent-4    | [2026-10-25 18:37:09,424: INFO/MainProcess] Task fastxai.compute_shap[41ad9c04-f9f9-4eab-bec8-9813dda1c797] received
+worker-urgent-4    | [2026-10-25 18:37:09,427: INFO/MainProcess] Task fastxai.compute_shap[41ad9c04-f9f9-4eab-bec8-9813dda1c797] succeeded in 0.0029050830016785767s: None
+worker-urgent-4    | [2026-10-25 18:37:09,441: INFO/MainProcess] Task fastxai.compute_shap[e346bd25-51c9-44f2-b47c-71abc5e1a8ce] received
+worker-urgent-4    | [2026-10-25 18:37:09,444: INFO/MainProcess] Task fastxai.compute_shap[e346bd25-51c9-44f2-b47c-71abc5e1a8ce] succeeded in 0.0029540840005211066s: None
+worker-urgent-3    | [2026-10-25 18:37:09,312: INFO/MainProcess] Task fastxai.compute_shap[3c950376-b093-463a-b300-68877b9d316d] received
+worker-urgent-2    | [2026-10-25 18:37:09,350: INFO/MainProcess] Task fastxai.compute_shap[e08df022-f031-498d-8c4b-9358c80a638d] received
+worker-urgent-3    | [2026-10-25 18:37:09,315: INFO/MainProcess] Task fastxai.compute_shap[3c950376-b093-463a-b300-68877b9d316d] succeeded in 0.0027394999997341074s: None
+worker-urgent-4    | [2026-10-25 18:37:09,451: INFO/MainProcess] Task fastxai.compute_shap[f463e7c9-f417-409e-891b-e03b2382f372] received
+worker-urgent-3    | [2026-10-25 18:37:09,327: INFO/MainProcess] Task fastxai.compute_shap[31e57d71-c70c-4476-b6a3-2b64986e7c21] received
+worker-urgent-4    | [2026-10-25 18:37:09,454: INFO/MainProcess] Task fastxai.compute_shap[f463e7c9-f417-409e-891b-e03b2382f372] succeeded in 0.002770625000266591s: None
+worker-urgent-3    | [2026-10-25 18:37:09,330: INFO/MainProcess] Task fastxai.compute_shap[31e57d71-c70c-4476-b6a3-2b64986e7c21] succeeded in 0.002689415996428579s: None
+worker-urgent-4    | [2026-10-25 18:37:09,466: INFO/MainProcess] Task fastxai.compute_shap[6e056c34-2339-4efb-b613-feac5018f7d7] received
+worker-urgent-3    | [2026-10-25 18:37:09,344: INFO/MainProcess] Task fastxai.compute_shap[5c183957-fdf6-4650-b150-69096ace91c4] received
+worker-urgent-4    | [2026-10-25 18:37:09,469: INFO/MainProcess] Task fastxai.compute_shap[6e056c34-2339-4efb-b613-feac5018f7d7] succeeded in 0.0030687920007039793s: None
+worker-urgent-4    | [2026-10-25 18:37:09,480: INFO/MainProcess] Task fastxai.compute_shap[ff8ee466-c742-4437-9d41-2c8c21b351cf] received
+worker-urgent-4    | [2026-10-25 18:37:09,482: INFO/MainProcess] Task fastxai.compute_shap[ff8ee466-c742-4437-9d41-2c8c21b351cf] succeeded in 0.002631875002407469s: None
+worker-urgent-4    | [2026-10-25 18:37:09,503: INFO/MainProcess] Task fastxai.compute_shap[aef541a9-8568-47d3-bc57-83410f87906c] received
+worker-urgent-2    | [2026-10-25 18:37:09,353: INFO/MainProcess] Task fastxai.compute_shap[e08df022-f031-498d-8c4b-9358c80a638d] succeeded in 0.0029105829999025445s: None
+worker-urgent-2    | [2026-10-25 18:37:09,365: INFO/MainProcess] Task fastxai.compute_shap[ff360e79-1893-4298-95e0-3aaceed1eba9] received
+worker-urgent-3    | [2026-10-25 18:37:09,348: INFO/MainProcess] Task fastxai.compute_shap[5c183957-fdf6-4650-b150-69096ace91c4] succeeded in 0.0032774999999674037s: None
+worker-urgent-3    | [2026-10-25 18:37:09,363: INFO/MainProcess] Task fastxai.compute_shap[beddf728-5380-41d7-88f8-79503af965dc] received
+worker-urgent-3    | [2026-10-25 18:37:09,366: INFO/MainProcess] Task fastxai.compute_shap[beddf728-5380-41d7-88f8-79503af965dc] succeeded in 0.003727541999978712s: None
+worker-urgent-3    | [2026-10-25 18:37:09,381: INFO/MainProcess] Task fastxai.compute_shap[50870104-d2a8-4164-b2e4-36f83c78b7e2] received
+worker-urgent-2    | [2026-10-25 18:37:09,372: INFO/MainProcess] Task fastxai.compute_shap[ff360e79-1893-4298-95e0-3aaceed1eba9] succeeded in 0.0063407499983441085s: None
+worker-urgent-2    | [2026-10-25 18:37:09,383: INFO/MainProcess] Task fastxai.compute_shap[abdd5055-e96c-42d3-b1cb-f7b1816fea3f] received
+worker-urgent-2    | [2026-10-25 18:37:09,386: INFO/MainProcess] Task fastxai.compute_shap[abdd5055-e96c-42d3-b1cb-f7b1816fea3f] succeeded in 0.002745958998275455s: None
+worker-urgent-2    | [2026-10-25 18:37:09,402: INFO/MainProcess] Task fastxai.compute_shap[325debaf-f75f-4bbb-a640-23be047cd391] received
+worker-urgent-2    | [2026-10-25 18:37:09,405: INFO/MainProcess] Task fastxai.compute_shap[325debaf-f75f-4bbb-a640-23be047cd391] succeeded in 0.002790375001495704s: None
+worker-urgent-2    | [2026-10-25 18:37:09,418: INFO/MainProcess] Task fastxai.compute_shap[0c6b59b8-2be8-4fc9-a171-05dc69c3859c] received
+worker-urgent-3    | [2026-10-25 18:37:09,384: INFO/MainProcess] Task fastxai.compute_shap[50870104-d2a8-4164-b2e4-36f83c78b7e2] succeeded in 0.0027285000032861717s: None
+worker-urgent-2    | [2026-10-25 18:37:09,420: INFO/MainProcess] Task fastxai.compute_shap[0c6b59b8-2be8-4fc9-a171-05dc69c3859c] succeeded in 0.0027619590000540484s: None
+worker-urgent-2    | [2026-10-25 18:37:09,434: INFO/MainProcess] Task fastxai.compute_shap[dc575949-6399-464e-a8bc-80a088738344] received
+worker-urgent-2    | [2026-10-25 18:37:09,437: INFO/MainProcess] Task fastxai.compute_shap[dc575949-6399-464e-a8bc-80a088738344] succeeded in 0.0026325829967390746s: None
+worker-urgent-2    | [2026-10-25 18:37:09,446: INFO/MainProcess] Task fastxai.compute_shap[6445241e-abd9-4e3f-858a-338aa97eda39] received
+worker-urgent-3    | [2026-10-25 18:37:09,392: INFO/MainProcess] Task fastxai.compute_shap[4d4125bf-1924-48f6-93f1-8b9455136cbe] received
+worker-urgent-2    | [2026-10-25 18:37:09,449: INFO/MainProcess] Task fastxai.compute_shap[6445241e-abd9-4e3f-858a-338aa97eda39] succeeded in 0.0029689170005440246s: None
+worker-urgent-3    | [2026-10-25 18:37:09,395: INFO/MainProcess] Task fastxai.compute_shap[4d4125bf-1924-48f6-93f1-8b9455136cbe] succeeded in 0.002684874998521991s: None
+worker-urgent-2    | [2026-10-25 18:37:09,460: INFO/MainProcess] Task fastxai.compute_shap[24d4526d-4cc3-406d-9dd5-a89e6ecbe4e4] received
+worker-urgent-2    | [2026-10-25 18:37:09,463: INFO/MainProcess] Task fastxai.compute_shap[24d4526d-4cc3-406d-9dd5-a89e6ecbe4e4] succeeded in 0.0028476670013333205s: None
+worker-urgent-2    | [2026-10-25 18:37:09,473: INFO/MainProcess] Task fastxai.compute_shap[d9a5e28b-4f9c-4bf1-8957-bfedece633fc] received
+worker-urgent-2    | [2026-10-25 18:37:09,476: INFO/MainProcess] Task fastxai.compute_shap[d9a5e28b-4f9c-4bf1-8957-bfedece633fc] succeeded in 0.0028661250034929253s: None
+worker-urgent-2    | [2026-10-25 18:37:09,489: INFO/MainProcess] Task fastxai.compute_shap[271439e7-52d7-4f58-83a7-460b89dba0f2] received
+worker-urgent-2    | [2026-10-25 18:37:09,492: INFO/MainProcess] Task fastxai.compute_shap[271439e7-52d7-4f58-83a7-460b89dba0f2] succeeded in 0.0027106249981443398s: None
+worker-urgent-2    | [2026-10-25 18:37:09,507: INFO/MainProcess] Task fastxai.compute_shap[21062191-ea4b-4d6d-98bb-764011adf6f3] received
+worker-urgent-2    | [2026-10-25 18:37:09,510: INFO/MainProcess] Task fastxai.compute_shap[21062191-ea4b-4d6d-98bb-764011adf6f3] succeeded in 0.0027315409970469773s: None
+worker-urgent-2    | [2026-10-25 18:37:09,524: INFO/MainProcess] Task fastxai.compute_shap[0a3b9a7e-369b-440c-9f11-516465bc85cd] received
+worker-urgent-2    | [2026-10-25 18:37:09,527: INFO/MainProcess] Task fastxai.compute_shap[0a3b9a7e-369b-440c-9f11-516465bc85cd] succeeded in 0.002828042001056019s: None
+worker-urgent-3    | [2026-10-25 18:37:09,415: INFO/MainProcess] Task fastxai.compute_shap[2070accc-c168-4677-bffa-ee02e0b82e6e] received
+worker-urgent-3    | [2026-10-25 18:37:09,418: INFO/MainProcess] Task fastxai.compute_shap[2070accc-c168-4677-bffa-ee02e0b82e6e] succeeded in 0.00280604200088419s: None
+worker-urgent-3    | [2026-10-25 18:37:09,430: INFO/MainProcess] Task fastxai.compute_shap[7c0eda75-b836-45f0-ac4b-5ed10593af65] received
+worker-urgent-3    | [2026-10-25 18:37:09,433: INFO/MainProcess] Task fastxai.compute_shap[7c0eda75-b836-45f0-ac4b-5ed10593af65] succeeded in 0.0027297079977870453s: None
+worker-urgent-3    | [2026-10-25 18:37:09,444: INFO/MainProcess] Task fastxai.compute_shap[2f41807b-86f4-4b48-94f8-1cd2084c18f9] received
+worker-urgent-3    | [2026-10-25 18:37:09,446: INFO/MainProcess] Task fastxai.compute_shap[2f41807b-86f4-4b48-94f8-1cd2084c18f9] succeeded in 0.0027907500007131603s: None
+worker-urgent-3    | [2026-10-25 18:37:09,456: INFO/MainProcess] Task fastxai.compute_shap[f5bfd68d-e84e-4d63-bd92-3685a34251f2] received
+worker-urgent-3    | [2026-10-25 18:37:09,459: INFO/MainProcess] Task fastxai.compute_shap[f5bfd68d-e84e-4d63-bd92-3685a34251f2] succeeded in 0.00276612499874318s: None
+worker-urgent-3    | [2026-10-25 18:37:09,471: INFO/MainProcess] Task fastxai.compute_shap[148e8bc5-6240-4eaa-bdd9-78b21a73f82e] received
+worker-urgent-3    | [2026-10-25 18:37:09,474: INFO/MainProcess] Task fastxai.compute_shap[148e8bc5-6240-4eaa-bdd9-78b21a73f82e] succeeded in 0.0027085000001534354s: None
+worker-urgent-3    | [2026-10-25 18:37:09,487: INFO/MainProcess] Task fastxai.compute_shap[ab3f9bd0-fadc-45c5-a053-e3367d9183c1] received
+worker-urgent-3    | [2026-10-25 18:37:09,490: INFO/MainProcess] Task fastxai.compute_shap[ab3f9bd0-fadc-45c5-a053-e3367d9183c1] succeeded in 0.0027820420000352897s: None
+worker-urgent-3    | [2026-10-25 18:37:09,505: INFO/MainProcess] Task fastxai.compute_shap[43454df1-240f-4ead-8548-314562f743de] received
+worker-urgent-3    | [2026-10-25 18:37:09,508: INFO/MainProcess] Task fastxai.compute_shap[43454df1-240f-4ead-8548-314562f743de] succeeded in 0.0028884999992442317s: None
+worker-urgent-3    | [2026-10-25 18:37:09,520: INFO/MainProcess] Task fastxai.compute_shap[aff3f724-d0ce-470a-ad34-ebb7508fb050] received
+worker-urgent-3    | [2026-10-25 18:37:09,523: INFO/MainProcess] Task fastxai.compute_shap[aff3f724-d0ce-470a-ad34-ebb7508fb050] succeeded in 0.002679040997463744s: None
+worker-urgent-3    | [2026-10-25 18:37:09,544: INFO/MainProcess] Task fastxai.compute_shap[49841e1a-c95e-476c-9026-a27c9d56ccef] received
+worker-urgent-3    | [2026-10-25 18:37:09,547: INFO/MainProcess] Task fastxai.compute_shap[49841e1a-c95e-476c-9026-a27c9d56ccef] succeeded in 0.0026989170000888407s: None
+worker-urgent-3    | [2026-10-25 18:37:09,561: INFO/MainProcess] Task fastxai.compute_shap[d09a8879-99f7-4114-b72b-0c9239db31dd] received
+worker-urgent-3    | [2026-10-25 18:37:09,563: INFO/MainProcess] Task fastxai.compute_shap[d09a8879-99f7-4114-b72b-0c9239db31dd] succeeded in 0.0027330830016580876s: None
+worker-urgent-2    | [2026-10-25 18:37:09,550: INFO/MainProcess] Task fastxai.compute_shap[cd9bd976-fc01-452a-b00e-d5bc01775861] received
+worker-urgent-2    | [2026-10-25 18:37:09,552: INFO/MainProcess] Task fastxai.compute_shap[cd9bd976-fc01-452a-b00e-d5bc01775861] succeeded in 0.0028189160002511926s: None
+worker-urgent-2    | [2026-10-25 18:37:09,566: INFO/MainProcess] Task fastxai.compute_shap[6907845f-667b-4c11-90ae-3c490a0b228d] received
+worker-urgent-2    | [2026-10-25 18:37:09,569: INFO/MainProcess] Task fastxai.compute_shap[6907845f-667b-4c11-90ae-3c490a0b228d] succeeded in 0.002761667001323076s: None
+worker-urgent-2    | [2026-10-25 18:37:09,590: INFO/MainProcess] Task fastxai.compute_shap[d425ce44-29db-4c69-ac85-3fe54f24a3ec] received
+worker-urgent-2    | [2026-10-25 18:37:09,593: INFO/MainProcess] Task fastxai.compute_shap[d425ce44-29db-4c69-ac85-3fe54f24a3ec] succeeded in 0.0026137909990211483s: None
+worker-urgent-2    | [2026-10-25 18:37:09,604: INFO/MainProcess] Task fastxai.compute_shap[fa16109b-d922-4c14-a009-f810f1c46c6b] received
+worker-urgent-3    | [2026-10-25 18:37:09,585: INFO/MainProcess] Task fastxai.compute_shap[b39770f5-107b-4f4a-8bac-18d887d28f55] received
+worker-urgent-2    | [2026-10-25 18:37:09,607: INFO/MainProcess] Task fastxai.compute_shap[fa16109b-d922-4c14-a009-f810f1c46c6b] succeeded in 0.0027745000006689224s: None
+worker-urgent-3    | [2026-10-25 18:37:09,588: INFO/MainProcess] Task fastxai.compute_shap[b39770f5-107b-4f4a-8bac-18d887d28f55] succeeded in 0.0026958749986079056s: None
+worker-urgent-2    | [2026-10-25 18:37:09,621: INFO/MainProcess] Task fastxai.compute_shap[fdfe0141-0c6e-49dd-a803-5ce7f5d96bfd] received
+worker-urgent-3    | [2026-10-25 18:37:09,601: INFO/MainProcess] Task fastxai.compute_shap[2a5d952c-5763-412c-ad86-e9a02357f51b] received
+worker-urgent-3    | [2026-10-25 18:37:09,604: INFO/MainProcess] Task fastxai.compute_shap[2a5d952c-5763-412c-ad86-e9a02357f51b] succeeded in 0.002857458999642404s: None
+worker-urgent-3    | [2026-10-25 18:37:09,615: INFO/MainProcess] Task fastxai.compute_shap[53c6f787-8379-448f-97f3-e3e93feca423] received
+worker-urgent-3    | [2026-10-25 18:37:09,618: INFO/MainProcess] Task fastxai.compute_shap[53c6f787-8379-448f-97f3-e3e93feca423] succeeded in 0.002737082999374252s: None
+worker-urgent-3    | [2026-10-25 18:37:09,635: INFO/MainProcess] Task fastxai.compute_shap[e04ab404-124b-4530-a0e4-9c1d6dbd909c] received
+worker-urgent-3    | [2026-10-25 18:37:09,638: INFO/MainProcess] Task fastxai.compute_shap[e04ab404-124b-4530-a0e4-9c1d6dbd909c] succeeded in 0.002856999999494292s: None
+worker-urgent-3    | [2026-10-25 18:37:09,646: INFO/MainProcess] Task fastxai.compute_shap[97374d1a-a5a8-4325-b8a5-88575a2fc69b] received
+worker-urgent-3    | [2026-10-25 18:37:09,649: INFO/MainProcess] Task fastxai.compute_shap[97374d1a-a5a8-4325-b8a5-88575a2fc69b] succeeded in 0.002803334002237534s: None
+worker-urgent-3    | [2026-10-25 18:37:09,659: INFO/MainProcess] Task fastxai.compute_shap[bb28743b-8522-4e6f-9c9e-ca6c51abcb02] received
+worker-urgent-3    | [2026-10-25 18:37:09,662: INFO/MainProcess] Task fastxai.compute_shap[bb28743b-8522-4e6f-9c9e-ca6c51abcb02] succeeded in 0.0026692909996199887s: None
+worker-urgent-3    | [2026-10-25 18:37:09,678: INFO/MainProcess] Task fastxai.compute_shap[894f8803-9943-4c7a-b1a1-58af2547a279] received
+worker-urgent-2    | [2026-10-25 18:37:09,624: INFO/MainProcess] Task fastxai.compute_shap[fdfe0141-0c6e-49dd-a803-5ce7f5d96bfd] succeeded in 0.0027084169996669516s: None
+worker-urgent-2    | [2026-10-25 18:37:09,638: INFO/MainProcess] Task fastxai.compute_shap[2ae5f4ad-1f3c-4d39-a293-6aa41afd9a59] received
+worker-urgent-2    | [2026-10-25 18:37:09,640: INFO/MainProcess] Task fastxai.compute_shap[2ae5f4ad-1f3c-4d39-a293-6aa41afd9a59] succeeded in 0.002740959000220755s: None
+worker-urgent-2    | [2026-10-25 18:37:09,649: INFO/MainProcess] Task fastxai.compute_shap[a1d911e2-0190-4ae4-8061-11ddc03254b4] received
+worker-urgent-2    | [2026-10-25 18:37:09,652: INFO/MainProcess] Task fastxai.compute_shap[a1d911e2-0190-4ae4-8061-11ddc03254b4] succeeded in 0.0028498339997895528s: None
+worker-urgent-3    | [2026-10-25 18:37:09,681: INFO/MainProcess] Task fastxai.compute_shap[894f8803-9943-4c7a-b1a1-58af2547a279] succeeded in 0.002744707999227103s: None
+worker-urgent-2    | [2026-10-25 18:37:09,666: INFO/MainProcess] Task fastxai.compute_shap[3e684413-2858-4151-ad6c-0ee727f11f05] received
+worker-urgent-2    | [2026-10-25 18:37:09,669: INFO/MainProcess] Task fastxai.compute_shap[3e684413-2858-4151-ad6c-0ee727f11f05] succeeded in 0.002717207997193327s: None
+worker-urgent-2    | [2026-10-25 18:37:09,685: INFO/MainProcess] Task fastxai.compute_shap[f9e8faca-9c46-4382-afce-f72432d3cec4] received
+worker-urgent-2    | [2026-10-25 18:37:09,688: INFO/MainProcess] Task fastxai.compute_shap[f9e8faca-9c46-4382-afce-f72432d3cec4] succeeded in 0.0027260410024609882s: None
+worker-urgent-2    | [2026-10-25 18:37:09,697: INFO/MainProcess] Task fastxai.compute_shap[de9bb997-b596-4ea6-9033-832f0dbbbaae] received
+worker-urgent-2    | [2026-10-25 18:37:09,700: INFO/MainProcess] Task fastxai.compute_shap[de9bb997-b596-4ea6-9033-832f0dbbbaae] succeeded in 0.00279262500043842s: None
+worker-urgent-3    | [2026-10-25 18:37:09,693: INFO/MainProcess] Task fastxai.compute_shap[2ce4fa04-b948-43a6-a7f8-55dc0ddeb998] received
+worker-urgent-3    | [2026-10-25 18:37:09,696: INFO/MainProcess] Task fastxai.compute_shap[2ce4fa04-b948-43a6-a7f8-55dc0ddeb998] succeeded in 0.002744958001130726s: None
+worker-urgent-2    | [2026-10-25 18:37:09,716: INFO/MainProcess] Task fastxai.compute_shap[44c24e82-1139-471a-84a7-f529965bce6f] received
+worker-urgent-3    | [2026-10-25 18:37:09,712: INFO/MainProcess] Task fastxai.compute_shap[db1b53b5-dfba-4c80-b6c7-1d6aafc9c20e] received
+worker-urgent-3    | [2026-10-25 18:37:09,715: INFO/MainProcess] Task fastxai.compute_shap[db1b53b5-dfba-4c80-b6c7-1d6aafc9c20e] succeeded in 0.0026867920023505576s: None
+worker-urgent-2    | [2026-10-25 18:37:09,719: INFO/MainProcess] Task fastxai.compute_shap[44c24e82-1139-471a-84a7-f529965bce6f] succeeded in 0.002707374998863088s: None
+worker-urgent-3    | [2026-10-25 18:37:09,730: INFO/MainProcess] Task fastxai.compute_shap[03a8b6e2-52d5-47d3-b729-e74eb228791a] received
+worker-urgent-2    | [2026-10-25 18:37:09,732: INFO/MainProcess] Task fastxai.compute_shap[21965544-78bd-43b0-a3f8-399c482af7a7] received
+worker-urgent-2    | [2026-10-25 18:37:09,735: INFO/MainProcess] Task fastxai.compute_shap[21965544-78bd-43b0-a3f8-399c482af7a7] succeeded in 0.002780999999231426s: None
+worker-urgent-2    | [2026-10-25 18:37:09,773: INFO/MainProcess] Task fastxai.compute_shap[0b371c99-0f4e-4314-9149-ee9dd83f664b] received
+worker-urgent-2    | [2026-10-25 18:37:09,776: INFO/MainProcess] Task fastxai.compute_shap[0b371c99-0f4e-4314-9149-ee9dd83f664b] succeeded in 0.0028360420001263265s: None
+worker-urgent-2    | [2026-10-25 18:37:09,783: INFO/MainProcess] Task fastxai.compute_shap[64f4a85b-b449-4610-830b-ed75d11ee42a] received
+worker-urgent-2    | [2026-10-25 18:37:09,786: INFO/MainProcess] Task fastxai.compute_shap[64f4a85b-b449-4610-830b-ed75d11ee42a] succeeded in 0.002880625001125736s: None
+worker-urgent-2    | [2026-10-25 18:37:09,793: INFO/MainProcess] Task fastxai.compute_shap[897159b0-1001-4101-ae28-c3bd8b4e8384] received
+worker-urgent-2    | [2026-10-25 18:37:09,796: INFO/MainProcess] Task fastxai.compute_shap[897159b0-1001-4101-ae28-c3bd8b4e8384] succeeded in 0.002773416999843903s: None
+worker-urgent-2    | [2026-10-25 18:37:09,822: INFO/MainProcess] Task fastxai.compute_shap[a406580c-7000-4091-8d89-032164855c6b] received
+worker-urgent-2    | [2026-10-25 18:37:09,825: INFO/MainProcess] Task fastxai.compute_shap[a406580c-7000-4091-8d89-032164855c6b] succeeded in 0.002743791999819223s: None
+worker-urgent-2    | [2026-10-25 18:37:09,834: INFO/MainProcess] Task fastxai.compute_shap[a2b7a2c6-5930-4455-8d23-d7df8d6654f8] received
+worker-urgent-2    | [2026-10-25 18:37:09,837: INFO/MainProcess] Task fastxai.compute_shap[a2b7a2c6-5930-4455-8d23-d7df8d6654f8] succeeded in 0.0028307079992373474s: None
+worker-urgent-2    | [2026-10-25 18:37:09,847: INFO/MainProcess] Task fastxai.compute_shap[0a01439e-e828-4fa8-9c4e-2a55d99652c5] received
+worker-urgent-2    | [2026-10-25 18:37:09,850: INFO/MainProcess] Task fastxai.compute_shap[0a01439e-e828-4fa8-9c4e-2a55d99652c5] succeeded in 0.0027317909989506006s: None
+worker-urgent-2    | [2026-10-25 18:37:09,871: INFO/MainProcess] Task fastxai.compute_shap[303b655e-8169-4762-81fd-2d1f052cc79e] received
+worker-urgent-2    | [2026-10-25 18:37:09,874: INFO/MainProcess] Task fastxai.compute_shap[303b655e-8169-4762-81fd-2d1f052cc79e] succeeded in 0.002822791000653524s: None
+worker-urgent-2    | [2026-10-25 18:37:09,887: INFO/MainProcess] Task fastxai.compute_shap[cdb44bc0-17db-4ed3-837a-7925e21fb417] received
+worker-urgent-3    | [2026-10-25 18:37:09,733: INFO/MainProcess] Task fastxai.compute_shap[03a8b6e2-52d5-47d3-b729-e74eb228791a] succeeded in 0.0028512499993667006s: None
+worker-urgent-3    | [2026-10-25 18:37:09,761: INFO/MainProcess] Task fastxai.compute_shap[3271dae7-a9a7-4a4b-9c0d-465db1be4a06] received
+worker-urgent-3    | [2026-10-25 18:37:09,764: INFO/MainProcess] Task fastxai.compute_shap[3271dae7-a9a7-4a4b-9c0d-465db1be4a06] succeeded in 0.0027169159984623548s: None
+worker-urgent-3    | [2026-10-25 18:37:09,781: INFO/MainProcess] Task fastxai.compute_shap[54322f4c-4bd5-497f-a5eb-c6843bbd41be] received
+worker-urgent-3    | [2026-10-25 18:37:09,784: INFO/MainProcess] Task fastxai.compute_shap[54322f4c-4bd5-497f-a5eb-c6843bbd41be] succeeded in 0.0028167079981358256s: None
+worker-urgent-3    | [2026-10-25 18:37:09,791: INFO/MainProcess] Task fastxai.compute_shap[2daae363-a0f2-470f-9513-7df72386c559] received
+worker-urgent-3    | [2026-10-25 18:37:09,794: INFO/MainProcess] Task fastxai.compute_shap[2daae363-a0f2-470f-9513-7df72386c559] succeeded in 0.0027795419991889503s: None
+worker-urgent-3    | [2026-10-25 18:37:09,815: INFO/MainProcess] Task fastxai.compute_shap[37629a7c-017d-4026-b2b9-172fb673873b] received
+worker-urgent-3    | [2026-10-25 18:37:09,818: INFO/MainProcess] Task fastxai.compute_shap[37629a7c-017d-4026-b2b9-172fb673873b] succeeded in 0.002688499997020699s: None
+worker-urgent-3    | [2026-10-25 18:37:09,832: INFO/MainProcess] Task fastxai.compute_shap[584707df-a2bf-486a-a57e-754947fe2905] received
+worker-urgent-3    | [2026-10-25 18:37:09,835: INFO/MainProcess] Task fastxai.compute_shap[584707df-a2bf-486a-a57e-754947fe2905] succeeded in 0.0027537909991224296s: None
+worker-urgent-3    | [2026-10-25 18:37:09,845: INFO/MainProcess] Task fastxai.compute_shap[6b8fadb5-f194-4c74-b5e7-03848a39b94f] received
+worker-urgent-2    | [2026-10-25 18:37:09,890: INFO/MainProcess] Task fastxai.compute_shap[cdb44bc0-17db-4ed3-837a-7925e21fb417] succeeded in 0.00262999999904423s: None
+worker-urgent-3    | [2026-10-25 18:37:09,848: INFO/MainProcess] Task fastxai.compute_shap[6b8fadb5-f194-4c74-b5e7-03848a39b94f] succeeded in 0.0028552090006996877s: None
+worker-urgent-2    | [2026-10-25 18:37:09,899: INFO/MainProcess] Task fastxai.compute_shap[25feb9bf-80ce-4496-a524-13f25985ffb1] received
+worker-urgent-2    | [2026-10-25 18:37:09,902: INFO/MainProcess] Task fastxai.compute_shap[25feb9bf-80ce-4496-a524-13f25985ffb1] succeeded in 0.002934667001682101s: None
+worker-urgent-2    | [2026-10-25 18:37:09,917: INFO/MainProcess] Task fastxai.compute_shap[ad4fd8d3-07bc-415b-957d-76c0eaf89437] received
+worker-urgent-2    | [2026-10-25 18:37:09,920: INFO/MainProcess] Task fastxai.compute_shap[ad4fd8d3-07bc-415b-957d-76c0eaf89437] succeeded in 0.002843333000782877s: None
+worker-urgent-2    | [2026-10-25 18:37:09,939: INFO/MainProcess] Task fastxai.compute_shap[a13ab14b-b7b5-456e-af65-54e06a9c01e2] received
+worker-urgent-2    | [2026-10-25 18:37:09,942: INFO/MainProcess] Task fastxai.compute_shap[a13ab14b-b7b5-456e-af65-54e06a9c01e2] succeeded in 0.0028222090004419442s: None
+worker-urgent-2    | [2026-10-25 18:37:09,956: INFO/MainProcess] Task fastxai.compute_shap[c5ad781a-cbd2-4ef1-ba81-e420cc65ff43] received
+worker-urgent-3    | [2026-10-25 18:37:09,869: INFO/MainProcess] Task fastxai.compute_shap[14255d09-f3d7-47db-83fd-76a29e05c0b3] received
+worker-urgent-3    | [2026-10-25 18:37:09,872: INFO/MainProcess] Task fastxai.compute_shap[14255d09-f3d7-47db-83fd-76a29e05c0b3] succeeded in 0.0029712499999732245s: None
+worker-urgent-3    | [2026-10-25 18:37:09,883: INFO/MainProcess] Task fastxai.compute_shap[256ff073-206f-442d-89ff-bdc2eb9b0ca2] received
+worker-urgent-3    | [2026-10-25 18:37:09,886: INFO/MainProcess] Task fastxai.compute_shap[256ff073-206f-442d-89ff-bdc2eb9b0ca2] succeeded in 0.0027300000001559965s: None
+worker-urgent-3    | [2026-10-25 18:37:09,897: INFO/MainProcess] Task fastxai.compute_shap[f4df8bdc-304b-4053-ab4d-530d91436177] received
+worker-urgent-3    | [2026-10-25 18:37:09,900: INFO/MainProcess] Task fastxai.compute_shap[f4df8bdc-304b-4053-ab4d-530d91436177] succeeded in 0.0028171250014565885s: None
+worker-urgent-3    | [2026-10-25 18:37:09,911: INFO/MainProcess] Task fastxai.compute_shap[f9461a42-244e-40f8-ae02-a80655323a17] received
+worker-urgent-3    | [2026-10-25 18:37:09,914: INFO/MainProcess] Task fastxai.compute_shap[f9461a42-244e-40f8-ae02-a80655323a17] succeeded in 0.002752584001427749s: None
+worker-urgent-3    | [2026-10-25 18:37:09,936: INFO/MainProcess] Task fastxai.compute_shap[5e348c4e-aa12-4491-a27d-c49d386df904] received
+worker-urgent-3    | [2026-10-25 18:37:09,938: INFO/MainProcess] Task fastxai.compute_shap[5e348c4e-aa12-4491-a27d-c49d386df904] succeeded in 0.0026501659995119553s: None
+worker-urgent-3    | [2026-10-25 18:37:09,950: INFO/MainProcess] Task fastxai.compute_shap[ed79bfaf-29ed-4138-9116-ecdd06d25056] received
+worker-urgent-3    | [2026-10-25 18:37:09,952: INFO/MainProcess] Task fastxai.compute_shap[ed79bfaf-29ed-4138-9116-ecdd06d25056] succeeded in 0.0027159999990544748s: None
+worker-urgent-2    | [2026-10-25 18:37:09,959: INFO/MainProcess] Task fastxai.compute_shap[c5ad781a-cbd2-4ef1-ba81-e420cc65ff43] succeeded in 0.0028395000008458737s: None
+worker-urgent-2    | [2026-10-25 18:37:09,968: INFO/MainProcess] Task fastxai.compute_shap[9e16e863-7bb1-42a5-82c9-a2d3a8cdf3ee] received
+worker-urgent-2    | [2026-10-25 18:37:09,971: INFO/MainProcess] Task fastxai.compute_shap[9e16e863-7bb1-42a5-82c9-a2d3a8cdf3ee] succeeded in 0.002837166997778695s: None
+worker-urgent-2    | [2026-10-25 18:37:09,980: INFO/MainProcess] Task fastxai.compute_shap[abf63542-12e0-4acd-aed9-1b476246884b] received
+worker-urgent-2    | [2026-10-25 18:37:09,983: INFO/MainProcess] Task fastxai.compute_shap[abf63542-12e0-4acd-aed9-1b476246884b] succeeded in 0.002833917002135422s: None
+worker-urgent-2    | [2026-10-25 18:37:09,990: INFO/MainProcess] Task fastxai.compute_shap[2dd5d88b-3691-491e-9888-1f4c4c816ead] received
+worker-urgent-3    | [2026-10-25 18:37:09,966: INFO/MainProcess] Task fastxai.compute_shap[e5d0f327-13db-4c58-9fce-fe192b0706eb] received
+worker-urgent-3    | [2026-10-25 18:37:09,969: INFO/MainProcess] Task fastxai.compute_shap[e5d0f327-13db-4c58-9fce-fe192b0706eb] succeeded in 0.002744958001130726s: None
+worker-urgent-3    | [2026-10-25 18:37:09,976: INFO/MainProcess] Task fastxai.compute_shap[e51a9c45-53ac-45ed-b9d9-5ae7f9c0ff32] received
+worker-urgent-3    | [2026-10-25 18:37:09,979: INFO/MainProcess] Task fastxai.compute_shap[e51a9c45-53ac-45ed-b9d9-5ae7f9c0ff32] succeeded in 0.0027103749998786952s: None
+worker-urgent-2    | [2026-10-25 18:37:09,993: INFO/MainProcess] Task fastxai.compute_shap[2dd5d88b-3691-491e-9888-1f4c4c816ead] succeeded in 0.0027669170012813993s: None
+worker-urgent-2    | [2026-10-25 18:37:10,002: INFO/MainProcess] Task fastxai.compute_shap[99bc05b8-6c8b-43e4-bc14-0ef1de871130] received
+worker-urgent-2    | [2026-10-25 18:37:10,006: INFO/MainProcess] Task fastxai.compute_shap[99bc05b8-6c8b-43e4-bc14-0ef1de871130] succeeded in 0.0029639579988725018s: None
+worker-urgent-2    | [2026-10-25 18:37:10,039: INFO/MainProcess] Task fastxai.compute_shap[c2f8345b-d694-4f86-9d70-dfc2a519855d] received
+worker-urgent-2    | [2026-10-25 18:37:10,042: INFO/MainProcess] Task fastxai.compute_shap[c2f8345b-d694-4f86-9d70-dfc2a519855d] succeeded in 0.002984375001688022s: None
+worker-urgent-2    | [2026-10-25 18:37:10,075: INFO/MainProcess] Task fastxai.compute_shap[6439a88a-20f9-4f6f-b8ca-058447802d43] received
+worker-urgent-2    | [2026-10-25 18:37:10,078: INFO/MainProcess] Task fastxai.compute_shap[6439a88a-20f9-4f6f-b8ca-058447802d43] succeeded in 0.003111625002929941s: None
+worker-urgent-3    | [2026-10-25 18:37:09,988: INFO/MainProcess] Task fastxai.compute_shap[9286f7d2-3c84-4b0f-b61a-babc1fdba507] received
+worker-urgent-2    | [2026-10-25 18:37:10,127: INFO/MainProcess] Task fastxai.compute_shap[28c11f5c-e877-446e-b5d5-a1d4ee1a9056] received
+worker-urgent-2    | [2026-10-25 18:37:10,135: INFO/MainProcess] Task fastxai.compute_shap[28c11f5c-e877-446e-b5d5-a1d4ee1a9056] succeeded in 0.0068707080026797485s: None
+worker-urgent-3    | [2026-10-25 18:37:09,991: INFO/MainProcess] Task fastxai.compute_shap[9286f7d2-3c84-4b0f-b61a-babc1fdba507] succeeded in 0.0027049579985032324s: None
+worker-urgent-4    | [2026-10-25 18:37:09,506: INFO/MainProcess] Task fastxai.compute_shap[aef541a9-8568-47d3-bc57-83410f87906c] succeeded in 0.002754917000856949s: None
+worker-urgent-4    | [2026-10-25 18:37:09,518: INFO/MainProcess] Task fastxai.compute_shap[0859c6ac-36a0-4268-ad29-c88a53c66b53] received
+worker-urgent-4    | [2026-10-25 18:37:09,521: INFO/MainProcess] Task fastxai.compute_shap[0859c6ac-36a0-4268-ad29-c88a53c66b53] succeeded in 0.0027730830006476026s: None
+worker-urgent-4    | [2026-10-25 18:37:09,538: INFO/MainProcess] Task fastxai.compute_shap[4c491254-88e7-4701-9492-f13cc6af8927] received
+worker-urgent-4    | [2026-10-25 18:37:09,541: INFO/MainProcess] Task fastxai.compute_shap[4c491254-88e7-4701-9492-f13cc6af8927] succeeded in 0.002661999998963438s: None
+worker-urgent-3    | [2026-10-25 18:37:09,999: INFO/MainProcess] Task fastxai.compute_shap[057aefa9-901a-4d12-8fc4-0b4e2d107e11] received
+worker-urgent-4    | [2026-10-25 18:37:09,559: INFO/MainProcess] Task fastxai.compute_shap[fd1b86ae-b54b-4026-b552-2bfe6227ee61] received
+worker-urgent-3    | [2026-10-25 18:37:10,002: INFO/MainProcess] Task fastxai.compute_shap[057aefa9-901a-4d12-8fc4-0b4e2d107e11] succeeded in 0.0027404579996073153s: None
+worker-urgent-4    | [2026-10-25 18:37:09,562: INFO/MainProcess] Task fastxai.compute_shap[fd1b86ae-b54b-4026-b552-2bfe6227ee61] succeeded in 0.00280525000198395s: None
+worker-urgent-4    | [2026-10-25 18:37:09,583: INFO/MainProcess] Task fastxai.compute_shap[e32ad1a9-0fb0-46a6-8ca3-f268c2258eb4] received
+worker-urgent-2    | [2026-10-25 18:37:10,160: INFO/MainProcess] Task fastxai.compute_shap[ca9d6e60-9a2c-4662-a053-6dd6fc68398b] received
+worker-urgent-2    | [2026-10-25 18:37:10,163: INFO/MainProcess] Task fastxai.compute_shap[ca9d6e60-9a2c-4662-a053-6dd6fc68398b] succeeded in 0.0028172090023872443s: None
+worker-urgent-2    | [2026-10-25 18:37:10,182: INFO/MainProcess] Task fastxai.compute_shap[62c4f80b-af71-4f15-9637-0451aa88f88c] received
+worker-urgent-4    | [2026-10-25 18:37:09,586: INFO/MainProcess] Task fastxai.compute_shap[e32ad1a9-0fb0-46a6-8ca3-f268c2258eb4] succeeded in 0.002734374997089617s: None
+worker-urgent-2    | [2026-10-25 18:37:10,185: INFO/MainProcess] Task fastxai.compute_shap[62c4f80b-af71-4f15-9637-0451aa88f88c] succeeded in 0.0027052080004068557s: None
+worker-urgent-2    | [2026-10-25 18:37:10,198: INFO/MainProcess] Task fastxai.compute_shap[847a8a6e-6f25-43df-93f7-4570e4255d90] received
+worker-urgent-4    | [2026-10-25 18:37:09,599: INFO/MainProcess] Task fastxai.compute_shap[956a8070-9b51-4bd0-8149-a9e848ca844d] received
+worker-urgent-2    | [2026-10-25 18:37:10,200: INFO/MainProcess] Task fastxai.compute_shap[847a8a6e-6f25-43df-93f7-4570e4255d90] succeeded in 0.002804292002110742s: None
+worker-urgent-4    | [2026-10-25 18:37:09,602: INFO/MainProcess] Task fastxai.compute_shap[956a8070-9b51-4bd0-8149-a9e848ca844d] succeeded in 0.0027906670002266765s: None
+worker-urgent-2    | [2026-10-25 18:37:10,217: INFO/MainProcess] Task fastxai.compute_shap[29ebd157-5b34-452d-bbdb-3d780f8be00c] received
+worker-urgent-4    | [2026-10-25 18:37:09,611: INFO/MainProcess] Task fastxai.compute_shap[8f4b5016-6e33-4a9f-b8f3-887fb8594cc6] received
+worker-urgent-3    | [2026-10-25 18:37:10,033: INFO/MainProcess] Task fastxai.compute_shap[13e262f2-3447-4199-9a4d-f184833dc179] received
+worker-urgent-4    | [2026-10-25 18:37:09,614: INFO/MainProcess] Task fastxai.compute_shap[8f4b5016-6e33-4a9f-b8f3-887fb8594cc6] succeeded in 0.002744708999671275s: None
+worker-urgent-4    | [2026-10-25 18:37:09,630: INFO/MainProcess] Task fastxai.compute_shap[44f77c14-1f69-4ce4-894a-13b9cad210fa] received
+worker-urgent-4    | [2026-10-25 18:37:09,633: INFO/MainProcess] Task fastxai.compute_shap[44f77c14-1f69-4ce4-894a-13b9cad210fa] succeeded in 0.0027376670004741754s: None
+worker-urgent-4    | [2026-10-25 18:37:09,644: INFO/MainProcess] Task fastxai.compute_shap[ff8ded5d-7826-48ca-a685-0157d154dce8] received
+worker-urgent-4    | [2026-10-25 18:37:09,647: INFO/MainProcess] Task fastxai.compute_shap[ff8ded5d-7826-48ca-a685-0157d154dce8] succeeded in 0.00288304100104142s: None
+worker-urgent-4    | [2026-10-25 18:37:09,657: INFO/MainProcess] Task fastxai.compute_shap[a67c9e0d-ff49-48e3-8683-e0fd259dbb76] received
+worker-urgent-3    | [2026-10-25 18:37:10,037: INFO/MainProcess] Task fastxai.compute_shap[13e262f2-3447-4199-9a4d-f184833dc179] succeeded in 0.0033373340011166874s: None
+worker-urgent-3    | [2026-10-25 18:37:10,060: INFO/MainProcess] Task fastxai.compute_shap[a8cef76c-7a03-4a0d-8d89-dd80468f75f5] received
+worker-urgent-3    | [2026-10-25 18:37:10,066: INFO/MainProcess] Task fastxai.compute_shap[a8cef76c-7a03-4a0d-8d89-dd80468f75f5] succeeded in 0.0056363340008829255s: None
+worker-urgent-3    | [2026-10-25 18:37:10,118: INFO/MainProcess] Task fastxai.compute_shap[cbaf9ab9-62a0-490c-9ade-252652633b6d] received
+worker-urgent-2    | [2026-10-25 18:37:10,220: INFO/MainProcess] Task fastxai.compute_shap[29ebd157-5b34-452d-bbdb-3d780f8be00c] succeeded in 0.002727999999478925s: None
+worker-urgent-3    | [2026-10-25 18:37:10,122: INFO/MainProcess] Task fastxai.compute_shap[cbaf9ab9-62a0-490c-9ade-252652633b6d] succeeded in 0.0035236670009908266s: None
+worker-urgent-3    | [2026-10-25 18:37:10,156: INFO/MainProcess] Task fastxai.compute_shap[e7804625-fbe6-4a71-af9f-e106d08d1d25] received
+worker-urgent-3    | [2026-10-25 18:37:10,159: INFO/MainProcess] Task fastxai.compute_shap[e7804625-fbe6-4a71-af9f-e106d08d1d25] succeeded in 0.002720791999308858s: None
+worker-urgent-3    | [2026-10-25 18:37:10,173: INFO/MainProcess] Task fastxai.compute_shap[50f73bf5-1a07-4910-beef-6ea9606855f1] received
+worker-urgent-3    | [2026-10-25 18:37:10,176: INFO/MainProcess] Task fastxai.compute_shap[50f73bf5-1a07-4910-beef-6ea9606855f1] succeeded in 0.0029257910027808975s: None
+worker-urgent-3    | [2026-10-25 18:37:10,196: INFO/MainProcess] Task fastxai.compute_shap[8f6b829d-679b-49ea-9f5a-7b50d567eaac] received
+worker-urgent-3    | [2026-10-25 18:37:10,198: INFO/MainProcess] Task fastxai.compute_shap[8f6b829d-679b-49ea-9f5a-7b50d567eaac] succeeded in 0.0028001659993606154s: None
+worker-urgent-4    | [2026-10-25 18:37:09,660: INFO/MainProcess] Task fastxai.compute_shap[a67c9e0d-ff49-48e3-8683-e0fd259dbb76] succeeded in 0.0026882500023930334s: None
+worker-urgent-3    | [2026-10-25 18:37:10,213: INFO/MainProcess] Task fastxai.compute_shap[beb917e9-2ee1-482a-b8b9-b9601a961586] received
+worker-urgent-4    | [2026-10-25 18:37:09,676: INFO/MainProcess] Task fastxai.compute_shap[388ceea8-5ce3-4d1a-92a3-e3b54839a66b] received
+worker-urgent-4    | [2026-10-25 18:37:09,678: INFO/MainProcess] Task fastxai.compute_shap[388ceea8-5ce3-4d1a-92a3-e3b54839a66b] succeeded in 0.0027003329996659886s: None
+worker-urgent-4    | [2026-10-25 18:37:09,691: INFO/MainProcess] Task fastxai.compute_shap[05736df7-0118-41f1-9fda-62f917d55de2] received
+worker-urgent-4    | [2026-10-25 18:37:09,694: INFO/MainProcess] Task fastxai.compute_shap[05736df7-0118-41f1-9fda-62f917d55de2] succeeded in 0.0026944999990519136s: None
+worker-urgent-4    | [2026-10-25 18:37:09,702: INFO/MainProcess] Task fastxai.compute_shap[9dbceef9-bd39-4ad6-aef2-91c77f75c1a6] received
+worker-urgent-4    | [2026-10-25 18:37:09,705: INFO/MainProcess] Task fastxai.compute_shap[9dbceef9-bd39-4ad6-aef2-91c77f75c1a6] succeeded in 0.002758082999207545s: None
+worker-urgent-3    | [2026-10-25 18:37:10,216: INFO/MainProcess] Task fastxai.compute_shap[beb917e9-2ee1-482a-b8b9-b9601a961586] succeeded in 0.0027742920028686058s: None
+worker-urgent-4    | [2026-10-25 18:37:09,728: INFO/MainProcess] Task fastxai.compute_shap[727c8258-3c55-4e70-92cd-05a4835a60fe] received
+worker-urgent-3    | [2026-10-25 18:37:10,227: INFO/MainProcess] Task fastxai.compute_shap[bee80127-e30c-4526-9f13-c0bc29632423] received
+worker-urgent-4    | [2026-10-25 18:37:09,731: INFO/MainProcess] Task fastxai.compute_shap[727c8258-3c55-4e70-92cd-05a4835a60fe] succeeded in 0.002834499999153195s: None
+worker-urgent-2    | [2026-10-25 18:37:10,230: INFO/MainProcess] Task fastxai.compute_shap[53b8608a-0ac5-416f-bb36-41f0334456de] received
+worker-urgent-2    | [2026-10-25 18:37:10,233: INFO/MainProcess] Task fastxai.compute_shap[53b8608a-0ac5-416f-bb36-41f0334456de] succeeded in 0.0029540840005211066s: None
+worker-urgent-2    | [2026-10-25 18:37:10,240: INFO/MainProcess] Task fastxai.compute_shap[b335632b-6cf2-4399-bd34-fe66dd6f6491] received
+worker-urgent-3    | [2026-10-25 18:37:10,230: INFO/MainProcess] Task fastxai.compute_shap[bee80127-e30c-4526-9f13-c0bc29632423] succeeded in 0.0027629159994830843s: None
+worker-urgent-3    | [2026-10-25 18:37:10,237: INFO/MainProcess] Task fastxai.compute_shap[b9682fea-9d2c-4742-a370-bc47ada1b424] received
+worker-urgent-3    | [2026-10-25 18:37:10,241: INFO/MainProcess] Task fastxai.compute_shap[b9682fea-9d2c-4742-a370-bc47ada1b424] succeeded in 0.0032132910018844996s: None
+worker-urgent-3    | [2026-10-25 18:37:10,249: INFO/MainProcess] Task fastxai.compute_shap[7396b9a8-44b2-4081-9f67-608d86fc67fe] received
+worker-urgent-3    | [2026-10-25 18:37:10,252: INFO/MainProcess] Task fastxai.compute_shap[7396b9a8-44b2-4081-9f67-608d86fc67fe] succeeded in 0.0026810000017576385s: None
+worker-urgent-3    | [2026-10-25 18:37:10,275: INFO/MainProcess] Task fastxai.compute_shap[6e7fa64a-2c8a-4927-b0af-a83e2155a623] received
+worker-urgent-2    | [2026-10-25 18:37:10,244: INFO/MainProcess] Task fastxai.compute_shap[b335632b-6cf2-4399-bd34-fe66dd6f6491] succeeded in 0.003775458000745857s: None
+worker-urgent-2    | [2026-10-25 18:37:10,259: INFO/MainProcess] Task fastxai.compute_shap[7e9d2263-19e4-4ca7-8ff6-2ac75556343e] received
+worker-urgent-3    | [2026-10-25 18:37:10,278: INFO/MainProcess] Task fastxai.compute_shap[6e7fa64a-2c8a-4927-b0af-a83e2155a623] succeeded in 0.002764832999673672s: None
+worker-urgent-2    | [2026-10-25 18:37:10,262: INFO/MainProcess] Task fastxai.compute_shap[7e9d2263-19e4-4ca7-8ff6-2ac75556343e] succeeded in 0.002729832998738857s: None
+worker-urgent-3    | [2026-10-25 18:37:10,297: INFO/MainProcess] Task fastxai.compute_shap[10a2544b-9efc-4d56-8aa4-c5a03e61c25e] received
+worker-urgent-3    | [2026-10-25 18:37:10,300: INFO/MainProcess] Task fastxai.compute_shap[10a2544b-9efc-4d56-8aa4-c5a03e61c25e] succeeded in 0.00283145799767226s: None
+worker-urgent-3    | [2026-10-25 18:37:10,316: INFO/MainProcess] Task fastxai.compute_shap[cd79de30-f5e7-4d32-9c6a-cc10ccf9872d] received
+worker-urgent-3    | [2026-10-25 18:37:10,319: INFO/MainProcess] Task fastxai.compute_shap[cd79de30-f5e7-4d32-9c6a-cc10ccf9872d] succeeded in 0.0027094580000266433s: None
+worker-urgent-3    | [2026-10-25 18:37:10,337: INFO/MainProcess] Task fastxai.compute_shap[838bfe46-04be-40be-881b-8c579f84f2e0] received
+worker-urgent-3    | [2026-10-25 18:37:10,341: INFO/MainProcess] Task fastxai.compute_shap[838bfe46-04be-40be-881b-8c579f84f2e0] succeeded in 0.003134000002319226s: None
+worker-urgent-3    | [2026-10-25 18:37:10,353: INFO/MainProcess] Task fastxai.compute_shap[e9132661-78e2-417b-b471-08dfd44e6607] received
+worker-urgent-3    | [2026-10-25 18:37:10,356: INFO/MainProcess] Task fastxai.compute_shap[e9132661-78e2-417b-b471-08dfd44e6607] succeeded in 0.0026563749997876585s: None
+worker-urgent-3    | [2026-10-25 18:37:10,380: INFO/MainProcess] Task fastxai.compute_shap[8fc9dba5-8037-4fb6-be34-ce561b1eb2cb] received
+worker-urgent-2    | [2026-10-25 18:37:10,280: INFO/MainProcess] Task fastxai.compute_shap[bc67251c-a421-4f96-9564-2c4f6dab2e6b] received
+worker-urgent-4    | [2026-10-25 18:37:09,759: INFO/MainProcess] Task fastxai.compute_shap[a6b0d38b-dc97-488d-afb8-8e540b6fc20e] received
+worker-urgent-2    | [2026-10-25 18:37:10,282: INFO/MainProcess] Task fastxai.compute_shap[bc67251c-a421-4f96-9564-2c4f6dab2e6b] succeeded in 0.002803041999868583s: None
+worker-urgent-2    | [2026-10-25 18:37:10,303: INFO/MainProcess] Task fastxai.compute_shap[c90e4250-204f-412d-95ce-b75c3b5b213b] received
+worker-urgent-2    | [2026-10-25 18:37:10,306: INFO/MainProcess] Task fastxai.compute_shap[c90e4250-204f-412d-95ce-b75c3b5b213b] succeeded in 0.0028159159992355853s: None
+worker-urgent-3    | [2026-10-25 18:37:10,383: INFO/MainProcess] Task fastxai.compute_shap[8fc9dba5-8037-4fb6-be34-ce561b1eb2cb] succeeded in 0.00287358399873483s: None
+worker-urgent-4    | [2026-10-25 18:37:09,762: INFO/MainProcess] Task fastxai.compute_shap[a6b0d38b-dc97-488d-afb8-8e540b6fc20e] succeeded in 0.0026945409990730695s: None
+worker-urgent-3    | [2026-10-25 18:37:10,399: INFO/MainProcess] Task fastxai.compute_shap[a305037d-b007-4151-8f4c-9977e10257d0] received
+worker-urgent-4    | [2026-10-25 18:37:09,779: INFO/MainProcess] Task fastxai.compute_shap[732b27d1-82df-46f5-a717-4153aa3ad694] received
+worker-urgent-3    | [2026-10-25 18:37:10,404: INFO/MainProcess] Task fastxai.compute_shap[a305037d-b007-4151-8f4c-9977e10257d0] succeeded in 0.004996790998120559s: None
+worker-urgent-3    | [2026-10-25 18:37:10,414: INFO/MainProcess] Task fastxai.compute_shap[5d3db60f-ba31-44ae-b598-358b54d12920] received
+worker-urgent-4    | [2026-10-25 18:37:09,782: INFO/MainProcess] Task fastxai.compute_shap[732b27d1-82df-46f5-a717-4153aa3ad694] succeeded in 0.002714041998842731s: None
+worker-urgent-4    | [2026-10-25 18:37:09,788: INFO/MainProcess] Task fastxai.compute_shap[3ce2cec1-514d-45a7-ab7e-8a30865b12ef] received
+worker-urgent-4    | [2026-10-25 18:37:09,791: INFO/MainProcess] Task fastxai.compute_shap[3ce2cec1-514d-45a7-ab7e-8a30865b12ef] succeeded in 0.0028357499977573752s: None
+worker-urgent-4    | [2026-10-25 18:37:09,811: INFO/MainProcess] Task fastxai.compute_shap[94acd776-2e2e-43df-9b21-41bebf7d92af] received
+worker-urgent-3    | [2026-10-25 18:37:10,417: INFO/MainProcess] Task fastxai.compute_shap[5d3db60f-ba31-44ae-b598-358b54d12920] succeeded in 0.002993083999172086s: None
+worker-urgent-4    | [2026-10-25 18:37:09,814: INFO/MainProcess] Task fastxai.compute_shap[94acd776-2e2e-43df-9b21-41bebf7d92af] succeeded in 0.0027559580012166407s: None
+worker-urgent-3    | [2026-10-25 18:37:10,429: INFO/MainProcess] Task fastxai.compute_shap[57089af9-0046-4051-a039-ca8eae7b7561] received
+worker-urgent-4    | [2026-10-25 18:37:09,828: INFO/MainProcess] Task fastxai.compute_shap[f640330b-6a3b-43b7-85c3-8999636732f9] received
+worker-urgent-3    | [2026-10-25 18:37:10,432: INFO/MainProcess] Task fastxai.compute_shap[57089af9-0046-4051-a039-ca8eae7b7561] succeeded in 0.002828166001563659s: None
+worker-urgent-4    | [2026-10-25 18:37:09,831: INFO/MainProcess] Task fastxai.compute_shap[f640330b-6a3b-43b7-85c3-8999636732f9] succeeded in 0.00275845800206298s: None
+worker-urgent-3    | [2026-10-25 18:37:10,441: INFO/MainProcess] Task fastxai.compute_shap[e3074891-fe38-44ba-ac92-f948c248470f] received
+worker-urgent-4    | [2026-10-25 18:37:09,839: INFO/MainProcess] Task fastxai.compute_shap[7ac0e5d3-9149-4f6e-8b9d-efde9841a8f8] received
+worker-urgent-3    | [2026-10-25 18:37:10,443: INFO/MainProcess] Task fastxai.compute_shap[e3074891-fe38-44ba-ac92-f948c248470f] succeeded in 0.0027101250016130507s: None
+worker-urgent-2    | [2026-10-25 18:37:10,322: INFO/MainProcess] Task fastxai.compute_shap[f038bb04-9c78-4d0d-90ad-dcc32b0208f4] received
+worker-urgent-3    | [2026-10-25 18:37:10,464: INFO/MainProcess] Task fastxai.compute_shap[1801b6c4-9cb8-4a55-91c0-193779f7697d] received
+worker-urgent-2    | [2026-10-25 18:37:10,324: INFO/MainProcess] Task fastxai.compute_shap[f038bb04-9c78-4d0d-90ad-dcc32b0208f4] succeeded in 0.002689375000045402s: None
+worker-urgent-4    | [2026-10-25 18:37:09,842: INFO/MainProcess] Task fastxai.compute_shap[7ac0e5d3-9149-4f6e-8b9d-efde9841a8f8] succeeded in 0.00269345799824805s: None
+worker-urgent-2    | [2026-10-25 18:37:10,340: INFO/MainProcess] Task fastxai.compute_shap[4b2cc878-dcb7-436a-bacd-9c6471e6448e] received
+worker-urgent-2    | [2026-10-25 18:37:10,343: INFO/MainProcess] Task fastxai.compute_shap[4b2cc878-dcb7-436a-bacd-9c6471e6448e] succeeded in 0.0026428330020280555s: None
+worker-urgent-2    | [2026-10-25 18:37:10,357: INFO/MainProcess] Task fastxai.compute_shap[c949f234-a6d5-4982-8673-528f8d3687de] received
+worker-urgent-2    | [2026-10-25 18:37:10,360: INFO/MainProcess] Task fastxai.compute_shap[c949f234-a6d5-4982-8673-528f8d3687de] succeeded in 0.0027389169990783557s: None
+worker-urgent-3    | [2026-10-25 18:37:10,466: INFO/MainProcess] Task fastxai.compute_shap[1801b6c4-9cb8-4a55-91c0-193779f7697d] succeeded in 0.002708584001084091s: None
+worker-urgent-2    | [2026-10-25 18:37:10,384: INFO/MainProcess] Task fastxai.compute_shap[786c8b89-70fc-46fb-a584-1f80a0e7e042] received
+worker-urgent-3    | [2026-10-25 18:37:10,480: INFO/MainProcess] Task fastxai.compute_shap[d93fe4ae-7b9c-4731-92d9-7a85e277fe04] received
+worker-urgent-2    | [2026-10-25 18:37:10,388: INFO/MainProcess] Task fastxai.compute_shap[786c8b89-70fc-46fb-a584-1f80a0e7e042] succeeded in 0.003515582997351885s: None
+worker-urgent-3    | [2026-10-25 18:37:10,483: INFO/MainProcess] Task fastxai.compute_shap[d93fe4ae-7b9c-4731-92d9-7a85e277fe04] succeeded in 0.0026481669992790557s: None
+worker-urgent-4    | [2026-10-25 18:37:09,861: INFO/MainProcess] Task fastxai.compute_shap[6eb83372-3bf9-4271-b9ef-3217969c7c60] received
+worker-urgent-3    | [2026-10-25 18:37:10,491: INFO/MainProcess] Task fastxai.compute_shap[e635b903-74ad-4187-8b32-98e381438c39] received
+worker-urgent-4    | [2026-10-25 18:37:09,864: INFO/MainProcess] Task fastxai.compute_shap[6eb83372-3bf9-4271-b9ef-3217969c7c60] succeeded in 0.0028697090019704774s: None
+worker-urgent-4    | [2026-10-25 18:37:09,880: INFO/MainProcess] Task fastxai.compute_shap[37e45b12-7358-4e48-9561-fda99a6ac2f2] received
+worker-urgent-3    | [2026-10-25 18:37:10,494: INFO/MainProcess] Task fastxai.compute_shap[e635b903-74ad-4187-8b32-98e381438c39] succeeded in 0.00277187500250875s: None
+worker-urgent-4    | [2026-10-25 18:37:09,883: INFO/MainProcess] Task fastxai.compute_shap[37e45b12-7358-4e48-9561-fda99a6ac2f2] succeeded in 0.0028072919994883705s: None
+worker-urgent-3    | [2026-10-25 18:37:10,514: INFO/MainProcess] Task fastxai.compute_shap[aa84ea40-1269-4202-a3e4-eaa179d18d42] received
+worker-urgent-3    | [2026-10-25 18:37:10,517: INFO/MainProcess] Task fastxai.compute_shap[aa84ea40-1269-4202-a3e4-eaa179d18d42] succeeded in 0.002838624997821171s: None
+worker-urgent-4    | [2026-10-25 18:37:09,894: INFO/MainProcess] Task fastxai.compute_shap[83d51ad6-f37e-4558-8d67-7881d85846cd] received
+worker-urgent-4    | [2026-10-25 18:37:09,897: INFO/MainProcess] Task fastxai.compute_shap[83d51ad6-f37e-4558-8d67-7881d85846cd] succeeded in 0.002839499997207895s: None
+worker-urgent-4    | [2026-10-25 18:37:09,909: INFO/MainProcess] Task fastxai.compute_shap[c4e03916-3b1e-4b88-aee4-e4baa89ec70a] received
+worker-urgent-2    | [2026-10-25 18:37:10,404: INFO/MainProcess] Task fastxai.compute_shap[832be19c-c489-4ed1-8370-6837c5941bf2] received
+worker-urgent-2    | [2026-10-25 18:37:10,408: INFO/MainProcess] Task fastxai.compute_shap[832be19c-c489-4ed1-8370-6837c5941bf2] succeeded in 0.003623291999247158s: None
+worker-urgent-2    | [2026-10-25 18:37:10,417: INFO/MainProcess] Task fastxai.compute_shap[a077fd56-da36-4a34-bab6-bc0ccc4eeb82] received
+worker-urgent-2    | [2026-10-25 18:37:10,420: INFO/MainProcess] Task fastxai.compute_shap[a077fd56-da36-4a34-bab6-bc0ccc4eeb82] succeeded in 0.0027570000020205043s: None
+worker-urgent-2    | [2026-10-25 18:37:10,431: INFO/MainProcess] Task fastxai.compute_shap[ce5df92a-6b1d-4936-8315-9f2222a73e47] received
+worker-urgent-2    | [2026-10-25 18:37:10,434: INFO/MainProcess] Task fastxai.compute_shap[ce5df92a-6b1d-4936-8315-9f2222a73e47] succeeded in 0.002824167000653688s: None
+worker-urgent-2    | [2026-10-25 18:37:10,448: INFO/MainProcess] Task fastxai.compute_shap[5cb4856c-3e49-44de-a6fc-5955d6026aa1] received
+worker-urgent-4    | [2026-10-25 18:37:09,911: INFO/MainProcess] Task fastxai.compute_shap[c4e03916-3b1e-4b88-aee4-e4baa89ec70a] succeeded in 0.0027556249988265336s: None
+worker-urgent-4    | [2026-10-25 18:37:09,924: INFO/MainProcess] Task fastxai.compute_shap[1f1a8834-4a43-433e-b797-336427ea0920] received
+worker-urgent-4    | [2026-10-25 18:37:09,927: INFO/MainProcess] Task fastxai.compute_shap[1f1a8834-4a43-433e-b797-336427ea0920] succeeded in 0.002720041997235967s: None
+worker-urgent-4    | [2026-10-25 18:37:09,944: INFO/MainProcess] Task fastxai.compute_shap[3b07abcb-aa1a-43f2-8636-05ec37c47d55] received
+worker-urgent-4    | [2026-10-25 18:37:09,947: INFO/MainProcess] Task fastxai.compute_shap[3b07abcb-aa1a-43f2-8636-05ec37c47d55] succeeded in 0.002650874997925712s: None
+worker-urgent-4    | [2026-10-25 18:37:09,962: INFO/MainProcess] Task fastxai.compute_shap[179c9187-a1cd-4189-8795-bb1718ab9bd0] received
+worker-urgent-4    | [2026-10-25 18:37:09,965: INFO/MainProcess] Task fastxai.compute_shap[179c9187-a1cd-4189-8795-bb1718ab9bd0] succeeded in 0.0026438339991727844s: None
+worker-urgent-4    | [2026-10-25 18:37:09,973: INFO/MainProcess] Task fastxai.compute_shap[d548c6e5-2ee4-435c-b86a-689a170a895f] received
+worker-urgent-2    | [2026-10-25 18:37:10,450: INFO/MainProcess] Task fastxai.compute_shap[5cb4856c-3e49-44de-a6fc-5955d6026aa1] succeeded in 0.0026867910019063856s: None
+worker-urgent-2    | [2026-10-25 18:37:10,466: INFO/MainProcess] Task fastxai.compute_shap[0133e224-b5a4-48b7-b729-a28487aa28d0] received
+worker-urgent-2    | [2026-10-25 18:37:10,469: INFO/MainProcess] Task fastxai.compute_shap[0133e224-b5a4-48b7-b729-a28487aa28d0] succeeded in 0.00272495799799799s: None
+worker-urgent-4    | [2026-10-25 18:37:09,976: INFO/MainProcess] Task fastxai.compute_shap[d548c6e5-2ee4-435c-b86a-689a170a895f] succeeded in 0.002955791998829227s: None
+worker-urgent-4    | [2026-10-25 18:37:09,986: INFO/MainProcess] Task fastxai.compute_shap[d72ed317-8b7f-4889-930f-f3e87e0ed9e8] received
+worker-urgent-2    | [2026-10-25 18:37:10,484: INFO/MainProcess] Task fastxai.compute_shap[41cef269-eb58-45b7-a8e5-939a6c5e7f69] received
+worker-urgent-4    | [2026-10-25 18:37:09,989: INFO/MainProcess] Task fastxai.compute_shap[d72ed317-8b7f-4889-930f-f3e87e0ed9e8] succeeded in 0.002766707999398932s: None
+worker-urgent-2    | [2026-10-25 18:37:10,487: INFO/MainProcess] Task fastxai.compute_shap[41cef269-eb58-45b7-a8e5-939a6c5e7f69] succeeded in 0.0028042919984727632s: None
+worker-urgent-4    | [2026-10-25 18:37:09,997: INFO/MainProcess] Task fastxai.compute_shap[857f954a-c857-44a7-8a9c-84a1ac917e22] received
+worker-urgent-2    | [2026-10-25 18:37:10,505: INFO/MainProcess] Task fastxai.compute_shap[a102ed55-dc3a-4f64-b6ae-8008f5fbf32f] received
+worker-urgent-4    | [2026-10-25 18:37:10,000: INFO/MainProcess] Task fastxai.compute_shap[857f954a-c857-44a7-8a9c-84a1ac917e22] succeeded in 0.0028491250013757963s: None
+worker-urgent-2    | [2026-10-25 18:37:10,508: INFO/MainProcess] Task fastxai.compute_shap[a102ed55-dc3a-4f64-b6ae-8008f5fbf32f] succeeded in 0.0028451250000216532s: None
+worker-urgent-4    | [2026-10-25 18:37:10,017: INFO/MainProcess] Task fastxai.compute_shap[d47d8a83-5ebf-420e-9084-5f1067871f48] received
+worker-urgent-4    | [2026-10-25 18:37:10,022: INFO/MainProcess] Task fastxai.compute_shap[d47d8a83-5ebf-420e-9084-5f1067871f48] succeeded in 0.003961124999477761s: None
+worker-urgent-4    | [2026-10-25 18:37:10,053: INFO/MainProcess] Task fastxai.compute_shap[1051a603-4f61-498c-a661-4dd8fb02906b] received
+worker-urgent-4    | [2026-10-25 18:37:10,060: INFO/MainProcess] Task fastxai.compute_shap[1051a603-4f61-498c-a661-4dd8fb02906b] succeeded in 0.00697720799871604s: None
+worker-urgent-4    | [2026-10-25 18:37:10,114: INFO/MainProcess] Task fastxai.compute_shap[56c31aa0-bbe9-40ab-a08d-553fed1739e8] received
+worker-urgent-4    | [2026-10-25 18:37:10,117: INFO/MainProcess] Task fastxai.compute_shap[56c31aa0-bbe9-40ab-a08d-553fed1739e8] succeeded in 0.002891500000259839s: None
+worker-urgent-4    | [2026-10-25 18:37:10,151: INFO/MainProcess] Task fastxai.compute_shap[630e9133-ac21-4719-8744-f6dbc59e17d8] received
+worker-urgent-4    | [2026-10-25 18:37:10,154: INFO/MainProcess] Task fastxai.compute_shap[630e9133-ac21-4719-8744-f6dbc59e17d8] succeeded in 0.0027444579973234795s: None
+worker-urgent-4    | [2026-10-25 18:37:10,171: INFO/MainProcess] Task fastxai.compute_shap[62d37b36-ee77-4a4d-aa6f-8a1fd86b5cb8] received
+worker-urgent-4    | [2026-10-25 18:37:10,174: INFO/MainProcess] Task fastxai.compute_shap[62d37b36-ee77-4a4d-aa6f-8a1fd86b5cb8] succeeded in 0.0028711250015476253s: None
+worker-urgent-4    | [2026-10-25 18:37:10,190: INFO/MainProcess] Task fastxai.compute_shap[4fd40dd6-3425-4cd6-ab62-977be1aa2908] received
+worker-urgent-4    | [2026-10-25 18:37:10,193: INFO/MainProcess] Task fastxai.compute_shap[4fd40dd6-3425-4cd6-ab62-977be1aa2908] succeeded in 0.002805750002153218s: None
+worker-urgent-4    | [2026-10-25 18:37:10,210: INFO/MainProcess] Task fastxai.compute_shap[8867ca2d-736b-42b1-b962-15e116c5eb05] received
+worker-urgent-4    | [2026-10-25 18:37:10,213: INFO/MainProcess] Task fastxai.compute_shap[8867ca2d-736b-42b1-b962-15e116c5eb05] succeeded in 0.002688500000658678s: None
+worker-urgent-4    | [2026-10-25 18:37:10,225: INFO/MainProcess] Task fastxai.compute_shap[0026891b-127d-43d1-a258-0bec55276aa5] received
+worker-urgent-4    | [2026-10-25 18:37:10,228: INFO/MainProcess] Task fastxai.compute_shap[0026891b-127d-43d1-a258-0bec55276aa5] succeeded in 0.0027159999990544748s: None
+worker-urgent-4    | [2026-10-25 18:37:10,235: INFO/MainProcess] Task fastxai.compute_shap[496987b8-630a-4ed0-af95-9ff7cd801673] received
+worker-urgent-4    | [2026-10-25 18:37:10,238: INFO/MainProcess] Task fastxai.compute_shap[496987b8-630a-4ed0-af95-9ff7cd801673] succeeded in 0.0029276249988470227s: None
+worker-urgent-4    | [2026-10-25 18:37:10,246: INFO/MainProcess] Task fastxai.compute_shap[24dfe002-f5f7-4fad-8ba4-2e89105157b2] received
+worker-urgent-4    | [2026-10-25 18:37:10,250: INFO/MainProcess] Task fastxai.compute_shap[24dfe002-f5f7-4fad-8ba4-2e89105157b2] succeeded in 0.0029376249985944014s: None
+worker-urgent-4    | [2026-10-25 18:37:10,273: INFO/MainProcess] Task fastxai.compute_shap[122fcc3a-edc4-4597-b835-2ddae814763f] received
+worker-urgent-4    | [2026-10-25 18:37:10,276: INFO/MainProcess] Task fastxai.compute_shap[122fcc3a-edc4-4597-b835-2ddae814763f] succeeded in 0.002785540997138014s: None
+worker-urgent-4    | [2026-10-25 18:37:10,293: INFO/MainProcess] Task fastxai.compute_shap[6b041ed5-f356-41c1-8671-d73a7357cbff] received
+worker-urgent-4    | [2026-10-25 18:37:10,296: INFO/MainProcess] Task fastxai.compute_shap[6b041ed5-f356-41c1-8671-d73a7357cbff] succeeded in 0.0027025829986087047s: None
+worker-urgent-4    | [2026-10-25 18:37:10,308: INFO/MainProcess] Task fastxai.compute_shap[88b8907e-4108-4d23-aef0-c744e85fb726] received
+worker-urgent-4    | [2026-10-25 18:37:10,311: INFO/MainProcess] Task fastxai.compute_shap[88b8907e-4108-4d23-aef0-c744e85fb726] succeeded in 0.0028028749984514434s: None
+worker-urgent-4    | [2026-10-25 18:37:10,332: INFO/MainProcess] Task fastxai.compute_shap[98901ee7-7724-46c9-8bbc-6d66c2fcaf6c] received
+worker-urgent-4    | [2026-10-25 18:37:10,336: INFO/MainProcess] Task fastxai.compute_shap[98901ee7-7724-46c9-8bbc-6d66c2fcaf6c] succeeded in 0.003461000000243075s: None
+worker-urgent-4    | [2026-10-25 18:37:10,349: INFO/MainProcess] Task fastxai.compute_shap[2f9e22e7-0807-4a49-8432-bdebcc3cd118] received
+worker-urgent-4    | [2026-10-25 18:37:10,352: INFO/MainProcess] Task fastxai.compute_shap[2f9e22e7-0807-4a49-8432-bdebcc3cd118] succeeded in 0.0026977080015058164s: None
+worker-urgent-4    | [2026-10-25 18:37:10,370: INFO/MainProcess] Task fastxai.compute_shap[2fb9b215-497d-4318-b13e-9316a927b1ef] received
+worker-urgent-4    | [2026-10-25 18:37:10,374: INFO/MainProcess] Task fastxai.compute_shap[2fb9b215-497d-4318-b13e-9316a927b1ef] succeeded in 0.003690666002512444s: None
+worker-urgent-4    | [2026-10-25 18:37:10,395: INFO/MainProcess] Task fastxai.compute_shap[c454eaa1-3362-4cf1-b67a-6168eab29bee] received
+worker-urgent-4    | [2026-10-25 18:37:10,399: INFO/MainProcess] Task fastxai.compute_shap[c454eaa1-3362-4cf1-b67a-6168eab29bee] succeeded in 0.003735499998583691s: None
+worker-urgent-4    | [2026-10-25 18:37:10,412: INFO/MainProcess] Task fastxai.compute_shap[782beba4-68d5-4563-9239-47a65ff471da] received
+worker-urgent-4    | [2026-10-25 18:37:10,414: INFO/MainProcess] Task fastxai.compute_shap[782beba4-68d5-4563-9239-47a65ff471da] succeeded in 0.0028558330013765953s: None
+worker-urgent-4    | [2026-10-25 18:37:10,422: INFO/MainProcess] Task fastxai.compute_shap[773a3ba0-bfab-486d-965a-73c12913d03f] received
+worker-urgent-4    | [2026-10-25 18:37:10,425: INFO/MainProcess] Task fastxai.compute_shap[773a3ba0-bfab-486d-965a-73c12913d03f] succeeded in 0.002678500000911299s: None
+worker-urgent-4    | [2026-10-25 18:37:10,437: INFO/MainProcess] Task fastxai.compute_shap[343260db-624e-4d3e-830f-1c55dd9ee16b] received
+worker-urgent-4    | [2026-10-25 18:37:10,439: INFO/MainProcess] Task fastxai.compute_shap[343260db-624e-4d3e-830f-1c55dd9ee16b] succeeded in 0.0027852499988512136s: None
+worker-urgent-4    | [2026-10-25 18:37:10,458: INFO/MainProcess] Task fastxai.compute_shap[25d7c288-aa7d-4397-8c0d-2db15d150645] received
+worker-urgent-4    | [2026-10-25 18:37:10,461: INFO/MainProcess] Task fastxai.compute_shap[25d7c288-aa7d-4397-8c0d-2db15d150645] succeeded in 0.002681291000044439s: None
+worker-urgent-4    | [2026-10-25 18:37:10,476: INFO/MainProcess] Task fastxai.compute_shap[f48b41c6-ba6b-4bcc-8b20-8f83f880e426] received
+worker-urgent-4    | [2026-10-25 18:37:10,479: INFO/MainProcess] Task fastxai.compute_shap[f48b41c6-ba6b-4bcc-8b20-8f83f880e426] succeeded in 0.002719874999456806s: None
+worker-urgent-4    | [2026-10-25 18:37:10,489: INFO/MainProcess] Task fastxai.compute_shap[c6ad2a3f-930d-47af-ba4b-134416bfd6ce] received
+worker-urgent-4    | [2026-10-25 18:37:10,491: INFO/MainProcess] Task fastxai.compute_shap[c6ad2a3f-930d-47af-ba4b-134416bfd6ce] succeeded in 0.002797083001496503s: None
+worker-urgent-4    | [2026-10-25 18:37:10,510: INFO/MainProcess] Task fastxai.compute_shap[8eb8f1d4-2875-42db-9ce2-cff781c50df3] received
+worker-urgent-4    | [2026-10-25 18:37:10,513: INFO/MainProcess] Task fastxai.compute_shap[8eb8f1d4-2875-42db-9ce2-cff781c50df3] succeeded in 0.00269208399913623s: None

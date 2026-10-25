@@ -71,7 +71,9 @@ def cond18(rep) -> str:
 
 def _treeshap_ms() -> float | None:
     """Karşılaştırma çizgisi: acil hattaki tekil TreeSHAP p50 (adım 17'nin kayıtlı verisi)."""
-    p = RESULTS_DIR / "step17_beat_sevkiyat" / "data" / "step17_dispatch.json"
+    from benchmark.report_style import RESULTS_DIR as _RD, results_arm
+    arm = results_arm()                                    # Docker kolunda aynı kolun verisi; yalnızca OKUR (klasör açmaz)
+    p = (_RD / "step17_beat_sevkiyat" / arm if arm else _RD / "step17_beat_sevkiyat") / "data" / "step17_dispatch.json"
     if not p.exists():
         return None
     r = json.loads(p.read_text())
@@ -119,7 +121,8 @@ def step18() -> list:
     rep, P, F, L, B, O = load18(d)
     c = rep["conditions"]
     cond = cond18(rep)
-    src = "Kaynak: results/step18_cpp_kdtree/data/"
+    from benchmark.report_style import src_note
+    src = src_note(STEP18)
     out = []
 
     p = d["figures"] / "F1_cagri_yolu.png"

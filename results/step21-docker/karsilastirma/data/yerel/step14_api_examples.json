@@ -1,0 +1,193 @@
+{
+  "reps_per_example": 200,
+  "note": "tek istemci, sıralı, yük yok; servis düzeyi (HTTP hariç)",
+  "examples": [
+    {
+      "case": "served · red",
+      "SK_ID_CURR": 100019,
+      "decision": "REJECTED",
+      "probability": 0.090934,
+      "path": "cache",
+      "served_reason": "hit_and_margin_gate",
+      "centroid_margin": 0.6527,
+      "top1": "EXT_SOURCE_1",
+      "fastxai_ms": 0.27,
+      "baseline_ms": 2.26,
+      "speedup": 8.37,
+      "kdtree_lookup_ms": 0.05,
+      "treeshap_ms": 1.944,
+      "component_speedup": 38.9
+    },
+    {
+      "case": "served · red",
+      "SK_ID_CURR": 100063,
+      "decision": "REJECTED",
+      "probability": 0.09813,
+      "path": "cache",
+      "served_reason": "hit_and_margin_gate",
+      "centroid_margin": 0.3852,
+      "top1": "EXT_SOURCE_3",
+      "fastxai_ms": 0.27,
+      "baseline_ms": 2.225,
+      "speedup": 8.24,
+      "kdtree_lookup_ms": 0.042,
+      "treeshap_ms": 1.882,
+      "component_speedup": 44.8
+    },
+    {
+      "case": "served · onay",
+      "SK_ID_CURR": 100006,
+      "decision": "ACCEPTED",
+      "probability": 0.049653,
+      "path": "cache",
+      "served_reason": "hit_and_margin_gate",
+      "centroid_margin": 0.544,
+      "top1": "EXT_SOURCE_2",
+      "fastxai_ms": 0.254,
+      "baseline_ms": 2.315,
+      "speedup": 9.11,
+      "kdtree_lookup_ms": 0.043,
+      "treeshap_ms": 1.941,
+      "component_speedup": 45.1
+    },
+    {
+      "case": "served · onay",
+      "SK_ID_CURR": 100009,
+      "decision": "ACCEPTED",
+      "probability": 0.014253,
+      "path": "cache",
+      "served_reason": "hit_and_margin_gate",
+      "centroid_margin": 0.5961,
+      "top1": "EXT_SOURCE_1",
+      "fastxai_ms": 0.275,
+      "baseline_ms": 2.254,
+      "speedup": 8.2,
+      "kdtree_lookup_ms": 0.044,
+      "treeshap_ms": 1.93,
+      "component_speedup": 43.9
+    },
+    {
+      "case": "kapıdan geçmedi · red",
+      "SK_ID_CURR": 100083,
+      "decision": "REJECTED",
+      "probability": 0.136729,
+      "path": "computed",
+      "served_reason": "gated_by_margin",
+      "centroid_margin": 0.9737,
+      "top1": "EXT_SOURCE_2",
+      "fastxai_ms": 2.253,
+      "baseline_ms": 2.22,
+      "speedup": 0.99,
+      "kdtree_lookup_ms": 0.041,
+      "treeshap_ms": 1.901,
+      "component_speedup": 46.4
+    },
+    {
+      "case": "kapıdan geçmedi · red",
+      "SK_ID_CURR": 100089,
+      "decision": "REJECTED",
+      "probability": 0.101474,
+      "path": "computed",
+      "served_reason": "gated_by_margin",
+      "centroid_margin": 0.7852,
+      "top1": "EXT_SOURCE_1",
+      "fastxai_ms": 2.237,
+      "baseline_ms": 2.266,
+      "speedup": 1.01,
+      "kdtree_lookup_ms": 0.045,
+      "treeshap_ms": 1.908,
+      "component_speedup": 42.4
+    },
+    {
+      "case": "kapıdan geçmedi · onay",
+      "SK_ID_CURR": 100014,
+      "decision": "ACCEPTED",
+      "probability": 0.059285,
+      "path": "computed",
+      "served_reason": "gated_by_margin",
+      "centroid_margin": 0.7381,
+      "top1": "EXT_SOURCE_2",
+      "fastxai_ms": 2.287,
+      "baseline_ms": 2.282,
+      "speedup": 1.0,
+      "kdtree_lookup_ms": 0.051,
+      "treeshap_ms": 1.96,
+      "component_speedup": 38.4
+    },
+    {
+      "case": "kapıdan geçmedi · onay",
+      "SK_ID_CURR": 100023,
+      "decision": "ACCEPTED",
+      "probability": 0.037125,
+      "path": "computed",
+      "served_reason": "gated_by_margin",
+      "centroid_margin": 0.6648,
+      "top1": "NAME_EDUCATION_TYPE__Higher_education",
+      "fastxai_ms": 2.295,
+      "baseline_ms": 2.297,
+      "speedup": 1.0,
+      "kdtree_lookup_ms": 0.052,
+      "treeshap_ms": 1.945,
+      "component_speedup": 37.4
+    },
+    {
+      "case": "miss",
+      "SK_ID_CURR": 101936,
+      "decision": "ACCEPTED",
+      "probability": 0.034194,
+      "path": "computed",
+      "served_reason": "miss",
+      "centroid_margin": null,
+      "top1": "EXT_SOURCE_2",
+      "fastxai_ms": 2.24,
+      "baseline_ms": 2.204,
+      "speedup": 0.98,
+      "kdtree_lookup_ms": 0.025,
+      "treeshap_ms": 1.911,
+      "component_speedup": 76.4
+    },
+    {
+      "case": "miss",
+      "SK_ID_CURR": 102729,
+      "decision": "REJECTED",
+      "probability": 0.078631,
+      "path": "computed",
+      "served_reason": "miss",
+      "centroid_margin": null,
+      "top1": "EXT_SOURCE_2",
+      "fastxai_ms": 2.196,
+      "baseline_ms": 2.207,
+      "speedup": 1.01,
+      "kdtree_lookup_ms": 0.016,
+      "treeshap_ms": 1.906,
+      "component_speedup": 119.1
+    }
+  ],
+  "mixed_workload": {
+    "n": 1000,
+    "served_share": 0.471,
+    "fastxai_sync": {
+      "mean_ms": 1.401,
+      "p50_ms": 2.234,
+      "p99_ms": 2.619
+    },
+    "baseline_sync": {
+      "mean_ms": 2.291,
+      "p50_ms": 2.268,
+      "p99_ms": 2.634
+    },
+    "total_cpu_ms": {
+      "fastxai_sync": 1400.8,
+      "baseline_sync": 2291.4
+    },
+    "mean_speedup_sync": 1.64,
+    "by_path_fastxai_p50_ms": {
+      "served": 0.344,
+      "not_served": 2.298
+    },
+    "projection_async_step15": {
+      "note": "PROJEKSİYON (ölçüm değil): adım 15'te sunulamayan istekler TreeSHAP beklemeden 'pending' döner; kullanıcının ilk yanıtı her yolda ≈ önbellek yolunun süresi olur. Asıl ölçüm adım 15'te.",
+      "first_response_p50_ms_estimate": 0.344
+    }
+  }
+}

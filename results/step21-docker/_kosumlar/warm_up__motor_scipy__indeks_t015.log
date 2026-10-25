@@ -1,0 +1,15 @@
+
+$ /usr/local/bin/python -m app.tasks.redis_local start
+broker: başlatıldı redis://localhost:6380/0 · maxmemory 512 MB · noeviction · AOF açık
+cache: başlatıldı redis://localhost:6381/0 · maxmemory 256 MB · allkeys-lru · AOF kapalı
+
+$ /usr/local/bin/python -m benchmark.latency_breakdown cold
+ısıtma off: [[16.837, 1.316, 0.891, 0.912, 0.845], [12.565, 1.148, 0.919, 0.901, 0.813], [13.904, 1.247, 0.972, 0.943, 0.86]] kurulum s: [0.38, 0.342, 0.348]
+ısıtma on: [[2.466, 1.164, 0.947, 0.838, 0.779], [2.662, 1.152, 0.839, 0.762, 0.789], [2.457, 1.135, 0.891, 0.865, 0.88]] kurulum s: [0.343, 0.348, 0.341]
+
+$ /usr/local/bin/python -m app.tasks.workers_local stop
+worker'lar durduruldu
+
+$ /usr/local/bin/python -m app.tasks.redis_local stop
+broker: durduruldu
+cache: durduruldu

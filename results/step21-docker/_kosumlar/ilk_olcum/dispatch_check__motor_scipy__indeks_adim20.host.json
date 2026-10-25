@@ -1,0 +1,40 @@
+{
+  "id": "dispatch_check__motor_scipy__indeks_adim20",
+  "plan": {
+    "job": "dispatch_check",
+    "engine": "scipy",
+    "index": "adim20",
+    "arm": "motor_scipy/indeks_adim20",
+    "cpus": null,
+    "id": "dispatch_check__motor_scipy__indeks_adim20"
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "start": "2026-10-25 17:26:53",
+      "seconds": 1299.4,
+      "returncode": 1,
+      "gate": {
+        "waited_s": 6.2,
+        "idle": true
+      },
+      "host_external_cpu_mean": 3.14,
+      "host_external_cpu_max": 39.35,
+      "host_docker_cpu_mean": 7.86,
+      "max_sample_gap_s": 1.06,
+      "valid": true
+    }
+  ],
+  "final_valid": true,
+  "final_returncode": 1,
+  "protocol": {
+    "cooldown_seconds": 30,
+    "bg_idle_max": 15.0,
+    "bg_idle_seconds": 5,
+    "bg_wait_max": 180,
+    "bg_run_max": 18.0,
+    "max_retries": 1,
+    "host_sample_seconds": 1.0
+  },
+  "measurement_complete_note": "Ölçüm tamam (6 koşumun hepsi geçerli, veri dosyaları eksiksiz); rc=1 betiğin sonundaki step17() rapor çağrısından: yerelde bir kez yapılmış aşırı yük senaryosunun verisi (step17_overload.json) Docker'da yok. Rapor şablonu düzeltildi, görseller host'ta kayıtlı veriden üretildi."
+}

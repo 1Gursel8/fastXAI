@@ -1,0 +1,54 @@
+{
+  "id": "latency_breakdown__motor_cpp_custom__indeks_adim20",
+  "plan": {
+    "job": "latency_breakdown",
+    "engine": "cpp_custom",
+    "index": "adim20",
+    "arm": "motor_cpp_custom/indeks_adim20",
+    "cpus": null,
+    "id": "latency_breakdown__motor_cpp_custom__indeks_adim20"
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "start": "2026-10-25 16:30:31",
+      "seconds": 84.1,
+      "returncode": 0,
+      "gate": {
+        "waited_s": 6.2,
+        "idle": true
+      },
+      "host_external_cpu_mean": 25.37,
+      "host_external_cpu_max": 95.1,
+      "host_docker_cpu_mean": 4.87,
+      "max_sample_gap_s": 1.19,
+      "valid": false
+    },
+    {
+      "attempt": 1,
+      "start": "2026-10-25 16:32:31",
+      "seconds": 84.0,
+      "returncode": 0,
+      "gate": {
+        "waited_s": 6.2,
+        "idle": true
+      },
+      "host_external_cpu_mean": 1.62,
+      "host_external_cpu_max": 10.89,
+      "host_docker_cpu_mean": 4.78,
+      "max_sample_gap_s": 1.04,
+      "valid": true
+    }
+  ],
+  "final_valid": true,
+  "final_returncode": 0,
+  "protocol": {
+    "cooldown_seconds": 30,
+    "bg_idle_max": 15.0,
+    "bg_idle_seconds": 5,
+    "bg_wait_max": 180,
+    "bg_run_max": 18.0,
+    "max_retries": 1,
+    "host_sample_seconds": 1.0
+  }
+}

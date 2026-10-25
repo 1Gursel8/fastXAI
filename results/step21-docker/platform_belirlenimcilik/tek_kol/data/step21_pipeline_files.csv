@@ -1,0 +1,16 @@
+file,sha_host,sha_docker,bytes_equal,arrays_equal,frames_equal
+index/accept_tree.npz,97b7617b3251d146,4b71eb78faf38df7,False,False,
+index/index_meta.json,0e3ae1d6ea257319,6f0f834a98223aa2,False,,
+index/reject_tree.npz,7d3100648894afc6,ab47811b50e6a660,False,False,
+model/decision_threshold.json,f81221052afb9e3b,2bba9a1fe22136ea,False,,
+model/model_meta.json,82644b76c6212dcf,aa2d777392097022,False,,
+model/xgb_model.json,5b67348379f3f473,d386ed3c32191447,False,,
+preprocessor.json,cfab26e04434107c,cfab26e04434107c,True,,
+scaler_bounds.json,e1c46677bf0e4419,e3b538339fa21ee9,False,,
+selected_features.json,09f803fceda2ccc1,a84121cf546d99a0,False,,
+splits/centroid_pool_ids.csv,96b9710c04b5159b,96b9710c04b5159b,True,,
+splits/fit_ids.csv,5cd50c75b398a89a,5cd50c75b398a89a,True,,
+splits/split_summary.json,921cd7f6a2918a69,921cd7f6a2918a69,True,,
+splits/test_ids.csv,4b422e63995fbf8b,4b422e63995fbf8b,True,,
+splits/val_ids.csv,432066dd00907bbb,432066dd00907bbb,True,,
+reports/results_offline_test.csv,063d4d2c36e4a838,e60e9a1a1d8e8aea,False,,False

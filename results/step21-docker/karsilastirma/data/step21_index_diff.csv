@@ -1,0 +1,123 @@
+adim,olcum,gosterge,motor,adim20,t015
+14,api_examples,karışık iş yükü: Fast-XAI ort. (ms),cpp_custom,1.078,1.265
+14,api_examples,karışık iş yükü: Fast-XAI ort. (ms),scipy,1.201,1.378
+14,api_examples,karışık iş yükü: hızlanma (×),cpp_custom,1.98,1.7
+14,api_examples,karışık iş yükü: hızlanma (×),scipy,1.89,1.64
+14,api_examples,karışık iş yükü: önbelleksiz ort. (ms),cpp_custom,2.131,2.151
+14,api_examples,karışık iş yükü: önbelleksiz ort. (ms),scipy,2.265,2.254
+14,api_examples,sunulan pay,cpp_custom,0.566,0.471
+14,api_examples,sunulan pay,scipy,0.566,0.471
+14,api_latency,HTTP: TreeSHAP yolu p50 (ms),cpp_custom,3.692,3.688
+14,api_latency,HTTP: TreeSHAP yolu p50 (ms),scipy,3.527,3.841
+14,api_latency,HTTP: ön açıklama p50 (ms),cpp_custom,1.751,1.754
+14,api_latency,HTTP: ön açıklama p50 (ms),scipy,1.561,1.863
+14,api_latency,"hızlanma, HTTP (×)",cpp_custom,2.11,2.1
+14,api_latency,"hızlanma, HTTP (×)",scipy,2.26,2.06
+14,api_latency,"hızlanma, servis (×)",cpp_custom,8.6,8.62
+14,api_latency,"hızlanma, servis (×)",scipy,6.76,7.02
+14,api_latency,servis: TreeSHAP yolu p50 (ms),cpp_custom,2.158,2.156
+14,api_latency,servis: TreeSHAP yolu p50 (ms),scipy,2.245,2.248
+14,api_latency,servis: ön açıklama p50 (ms),cpp_custom,0.251,0.25
+14,api_latency,servis: ön açıklama p50 (ms),scipy,0.332,0.32
+14,verification_cost,"CPU / önbelleksiz, doğrulama 0,0",cpp_custom,0.4823,0.5867
+14,verification_cost,"CPU / önbelleksiz, doğrulama 0,0",scipy,0.5071,0.6018
+14,verification_cost,"CPU / önbelleksiz, doğrulama 1,0 toplu",cpp_custom,0.8334,0.8728
+14,verification_cost,"CPU / önbelleksiz, doğrulama 1,0 toplu",scipy,0.8487,0.882
+14,verification_cost,sunulan pay,cpp_custom,0.5712,0.4608
+14,verification_cost,sunulan pay,scipy,0.5712,0.4608
+14,verification_cost,önbelleksiz CPU (sn),cpp_custom,11.271,11.127
+14,verification_cost,önbelleksiz CPU (sn),scipy,11.582,11.398
+15,async_check_1w,patlama: en derin kuyruk,cpp_custom,475.0,617.0
+15,async_check_1w,patlama: en derin kuyruk,scipy,411.0,557.0
+15,async_check_1w,patlama: gönderim hızı (istek/sn),cpp_custom,1609.2,1449.0
+15,async_check_1w,patlama: gönderim hızı (istek/sn),scipy,1370.9,1279.9
+15,async_check_1w,patlama: tamamlanma p50 (ms),cpp_custom,747.858,1017.154
+15,async_check_1w,patlama: tamamlanma p50 (ms),scipy,659.499,891.464
+15,async_check_1w,patlama: tamamlanma p99 (ms),cpp_custom,1396.65,1848.129
+15,async_check_1w,patlama: tamamlanma p99 (ms),scipy,1207.849,1743.073
+15,async_check_1w,worker SHAP bit düzeyinde aynı (pay),cpp_custom,1.0,1.0
+15,async_check_1w,worker SHAP bit düzeyinde aynı (pay),scipy,1.0,1.0
+15,async_check_1w,yüksüz: bekleyen p50 (ms),cpp_custom,0.835,0.838
+15,async_check_1w,yüksüz: bekleyen p50 (ms),scipy,0.921,0.935
+15,async_check_1w,yüksüz: ön açıklama p50 (ms),cpp_custom,0.478,0.528
+15,async_check_1w,yüksüz: ön açıklama p50 (ms),scipy,0.583,0.613
+15,async_check_4w,patlama: en derin kuyruk,cpp_custom,0.0,0.0
+15,async_check_4w,patlama: en derin kuyruk,scipy,0.0,0.0
+15,async_check_4w,patlama: gönderim hızı (istek/sn),cpp_custom,1367.0,1266.2
+15,async_check_4w,patlama: gönderim hızı (istek/sn),scipy,1202.0,1129.8
+15,async_check_4w,patlama: tamamlanma p50 (ms),cpp_custom,3.358,3.384
+15,async_check_4w,patlama: tamamlanma p50 (ms),scipy,3.363,3.382
+15,async_check_4w,patlama: tamamlanma p99 (ms),cpp_custom,4.08,4.125
+15,async_check_4w,patlama: tamamlanma p99 (ms),scipy,3.915,3.989
+15,async_check_4w,worker SHAP bit düzeyinde aynı (pay),cpp_custom,1.0,1.0
+15,async_check_4w,worker SHAP bit düzeyinde aynı (pay),scipy,1.0,1.0
+15,async_check_4w,yüksüz: bekleyen p50 (ms),cpp_custom,0.847,0.849
+15,async_check_4w,yüksüz: bekleyen p50 (ms),scipy,0.947,0.969
+15,async_check_4w,yüksüz: ön açıklama p50 (ms),cpp_custom,0.478,0.537
+15,async_check_4w,yüksüz: ön açıklama p50 (ms),scipy,0.606,0.645
+15,latency_breakdown,4 worker açık · 5 ms aralıklı: p50 (ms),cpp_custom,1.09,1.066
+15,latency_breakdown,4 worker açık · 5 ms aralıklı: p50 (ms),scipy,1.19,1.192
+15,latency_breakdown,4 worker açık · arka arkaya: p50 (ms),cpp_custom,1.172,1.122
+15,latency_breakdown,4 worker açık · arka arkaya: p50 (ms),scipy,1.213,1.206
+15,latency_breakdown,4 worker açık · ön açıklama yolu (karşılaştırma): p50 (ms),cpp_custom,0.435,0.443
+15,latency_breakdown,4 worker açık · ön açıklama yolu (karşılaştırma): p50 (ms),scipy,0.518,0.488
+15,latency_breakdown,"worker kapalı · 5 ms aralıklı, meşgul bekleme: p50 (ms)",cpp_custom,0.702,0.713
+15,latency_breakdown,"worker kapalı · 5 ms aralıklı, meşgul bekleme: p50 (ms)",scipy,0.764,0.765
+15,latency_breakdown,worker kapalı · 5 ms aralıklı: p50 (ms),cpp_custom,3.298,3.91
+15,latency_breakdown,worker kapalı · 5 ms aralıklı: p50 (ms),scipy,3.495,3.829
+15,latency_breakdown,worker kapalı · arka arkaya: p50 (ms),cpp_custom,0.668,0.673
+15,latency_breakdown,worker kapalı · arka arkaya: p50 (ms),scipy,0.756,0.732
+15,latency_breakdown,worker kapalı · ön açıklama yolu (karşılaştırma): p50 (ms),cpp_custom,0.413,0.417
+15,latency_breakdown,worker kapalı · ön açıklama yolu (karşılaştırma): p50 (ms),scipy,0.482,0.476
+15,warm_up,ısıtma açık: ilk istek medyanı (ms),cpp_custom,3.107,3.075
+15,warm_up,ısıtma açık: ilk istek medyanı (ms),scipy,2.52,2.466
+15,warm_up,ısıtma kapalı: ilk istek medyanı (ms),cpp_custom,12.796,14.554
+15,warm_up,ısıtma kapalı: ilk istek medyanı (ms),scipy,12.867,13.904
+16,verification_check,acil hat tekil TreeSHAP p50 (ms),cpp_custom,2.283,2.259
+16,verification_check,acil hat tekil TreeSHAP p50 (ms),scipy,2.258,2.273
+16,verification_check,canlı kritik tutarsızlık,cpp_custom,0.2378,0.2477
+16,verification_check,canlı kritik tutarsızlık,scipy,0.2378,0.2477
+16,verification_check,"toplu TreeSHAP, başvuru başına p50 (ms)",cpp_custom,1.415,1.414
+16,verification_check,"toplu TreeSHAP, başvuru başına p50 (ms)",scipy,1.422,1.443
+16,verification_check,çevrimdışıyla satır uyumu,cpp_custom,1.0,1.0
+16,verification_check,çevrimdışıyla satır uyumu,scipy,1.0,1.0
+16,verification_check,"ön açıklama yanıtı, doğrulama kaydıyla p50 (ms)",cpp_custom,0.398,0.39
+16,verification_check,"ön açıklama yanıtı, doğrulama kaydıyla p50 (ms)",scipy,0.48,0.473
+17,dispatch_check,dogrulama_kapali: acil TreeSHAP p50 (ms),cpp_custom,2.041,2.041
+17,dispatch_check,dogrulama_kapali: acil TreeSHAP p50 (ms),scipy,2.057,2.047
+17,dispatch_check,"dogrulama_kapali: acil açıklama p95, tepe (ms)",cpp_custom,10.499,170.7
+17,dispatch_check,"dogrulama_kapali: acil açıklama p95, tepe (ms)",scipy,11.142,63.616
+17,dispatch_check,dogrulama_kapali: en derin acil kuyruk,cpp_custom,4.0,74.0
+17,dispatch_check,dogrulama_kapali: en derin acil kuyruk,scipy,6.0,34.0
+17,dispatch_check,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",cpp_custom,0.921,0.964
+17,dispatch_check,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",scipy,1.055,1.073
+17,dispatch_check,dogrulama_kapali: ortalama toplam CPU (%),cpp_custom,9.5,10.3
+17,dispatch_check,dogrulama_kapali: ortalama toplam CPU (%),scipy,9.7,10.3
+17,dispatch_check,geri_basinc_acik: acil TreeSHAP p50 (ms),cpp_custom,2.108,2.08
+17,dispatch_check,geri_basinc_acik: acil TreeSHAP p50 (ms),scipy,2.131,2.103
+17,dispatch_check,"geri_basinc_acik: acil açıklama p95, tepe (ms)",cpp_custom,12.27,77.089
+17,dispatch_check,"geri_basinc_acik: acil açıklama p95, tepe (ms)",scipy,15.502,250.556
+17,dispatch_check,geri_basinc_acik: doğrulama gecikmesi p95 (sn),cpp_custom,1.498,1.786
+17,dispatch_check,geri_basinc_acik: doğrulama gecikmesi p95 (sn),scipy,1.505,6.097
+17,dispatch_check,geri_basinc_acik: en derin acil kuyruk,cpp_custom,4.0,31.0
+17,dispatch_check,geri_basinc_acik: en derin acil kuyruk,scipy,11.0,96.0
+17,dispatch_check,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",cpp_custom,0.99,0.985
+17,dispatch_check,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",scipy,1.171,1.155
+17,dispatch_check,geri_basinc_acik: ortalama toplam CPU (%),cpp_custom,12.2,12.4
+17,dispatch_check,geri_basinc_acik: ortalama toplam CPU (%),scipy,12.5,12.7
+17,dispatch_check,geri_basinc_acik: son tarih içinde doğrulanan pay,cpp_custom,1.0,1.0
+17,dispatch_check,geri_basinc_acik: son tarih içinde doğrulanan pay,scipy,1.0,1.0
+17,dispatch_check,geri_basinc_kapali: acil TreeSHAP p50 (ms),cpp_custom,2.1,2.082
+17,dispatch_check,geri_basinc_kapali: acil TreeSHAP p50 (ms),scipy,2.122,2.106
+17,dispatch_check,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",cpp_custom,12.537,72.564
+17,dispatch_check,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",scipy,14.284,288.918
+17,dispatch_check,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),cpp_custom,1.497,1.382
+17,dispatch_check,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),scipy,1.503,1.382
+17,dispatch_check,geri_basinc_kapali: en derin acil kuyruk,cpp_custom,8.0,32.0
+17,dispatch_check,geri_basinc_kapali: en derin acil kuyruk,scipy,15.0,116.0
+17,dispatch_check,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",cpp_custom,0.991,0.994
+17,dispatch_check,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",scipy,1.15,1.181
+17,dispatch_check,geri_basinc_kapali: ortalama toplam CPU (%),cpp_custom,12.3,12.5
+17,dispatch_check,geri_basinc_kapali: ortalama toplam CPU (%),scipy,12.5,12.7
+17,dispatch_check,geri_basinc_kapali: son tarih içinde doğrulanan pay,cpp_custom,1.0,1.0
+17,dispatch_check,geri_basinc_kapali: son tarih içinde doğrulanan pay,scipy,1.0,1.0

@@ -1,0 +1,39 @@
+{
+  "id": "latency_breakdown__motor_scipy__indeks_t015",
+  "plan": {
+    "job": "latency_breakdown",
+    "engine": "scipy",
+    "index": "t015",
+    "arm": "motor_scipy/indeks_t015",
+    "cpus": null,
+    "id": "latency_breakdown__motor_scipy__indeks_t015"
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "start": "2026-10-25 16:23:05",
+      "seconds": 85.0,
+      "returncode": 0,
+      "gate": {
+        "waited_s": 6.2,
+        "idle": true
+      },
+      "host_external_cpu_mean": 7.31,
+      "host_external_cpu_max": 89.03,
+      "host_docker_cpu_mean": 4.82,
+      "max_sample_gap_s": 1.03,
+      "valid": true
+    }
+  ],
+  "final_valid": true,
+  "final_returncode": 0,
+  "protocol": {
+    "cooldown_seconds": 30,
+    "bg_idle_max": 15.0,
+    "bg_idle_seconds": 5,
+    "bg_wait_max": 180,
+    "bg_run_max": 18.0,
+    "max_retries": 1,
+    "host_sample_seconds": 1.0
+  }
+}

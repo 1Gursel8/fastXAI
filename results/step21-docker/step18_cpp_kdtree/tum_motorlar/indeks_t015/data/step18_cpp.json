@@ -1,0 +1,511 @@
+{
+  "conditions": {
+    "machine": "aarch64 / Linux (Apple M1, 8 GB)",
+    "date": "2026-10-25 12:44",
+    "quick": false,
+    "params": {
+      "latency_queries": 5000,
+      "latency_queries_pure": 1000,
+      "rounds": 4,
+      "warmup": 300,
+      "batch_reps": 15,
+      "build_reps": 5,
+      "memory_copies": 10,
+      "parity_pure_max": null
+    },
+    "model_version": "5b67348379f3",
+    "d": 10,
+    "n_centroids": {
+      "accept": 37308,
+      "reject": 16787
+    },
+    "threshold_squared": {
+      "accept": 0.22499999999999998,
+      "reject": 0.22499999999999998
+    },
+    "epsilon": 0.0,
+    "leaf_size": 32,
+    "n_queries": {
+      "val/accept": 18577,
+      "val/reject": 9099,
+      "test/accept": 41313,
+      "test/reject": 20190
+    },
+    "cpp": {
+      "compiler": "gcc 12.2.0",
+      "build_flags": "-O3 -ffp-contract=off -fno-fast-math"
+    },
+    "scipy_version": "1.17.1",
+    "numpy_version": "2.2.6",
+    "python": "3.11.15",
+    "timing": "perf_counter_ns, tek iş parçacığı, gc kapalı (tekil), motorlar dönüşümlü turlar; her turdan önce soğuma + boşta CPU kapısı",
+    "background_control": {
+      "cooldown_s": 20,
+      "idle_max_percent": 15.0,
+      "idle_seconds": 5
+    },
+    "sleep_prevention": "caffeinate -dimu",
+    "rounds": [
+      {
+        "round": 0,
+        "order": [
+          "cpp_custom",
+          "scipy",
+          "python_pure"
+        ],
+        "idle_gate": {
+          "passed": true,
+          "waited_s": 5.0,
+          "idle_cpu_mean": 0.1
+        },
+        "seconds": 8.0,
+        "own_cpu_percent_of_core": 100.1,
+        "other_cpu_percent": 0.1,
+        "max_snapshot_gap_s": 0.28
+      },
+      {
+        "round": 1,
+        "order": [
+          "python_pure",
+          "scipy",
+          "cpp_custom"
+        ],
+        "idle_gate": {
+          "passed": true,
+          "waited_s": 5.0,
+          "idle_cpu_mean": 0.2
+        },
+        "seconds": 8.0,
+        "own_cpu_percent_of_core": 99.9,
+        "other_cpu_percent": 0.1,
+        "max_snapshot_gap_s": 0.29
+      },
+      {
+        "round": 2,
+        "order": [
+          "cpp_custom",
+          "scipy",
+          "python_pure"
+        ],
+        "idle_gate": {
+          "passed": true,
+          "waited_s": 5.0,
+          "idle_cpu_mean": 0.0
+        },
+        "seconds": 8.1,
+        "own_cpu_percent_of_core": 100.1,
+        "other_cpu_percent": 0.0,
+        "max_snapshot_gap_s": 0.28
+      },
+      {
+        "round": 3,
+        "order": [
+          "python_pure",
+          "scipy",
+          "cpp_custom"
+        ],
+        "idle_gate": {
+          "passed": true,
+          "waited_s": 5.0,
+          "idle_cpu_mean": 0.0
+        },
+        "seconds": 7.9,
+        "own_cpu_percent_of_core": 100.0,
+        "other_cpu_percent": 0.0,
+        "max_snapshot_gap_s": 0.29
+      }
+    ],
+    "git_commit": "8b1ea36",
+    "git_uncommitted_changes": true
+  },
+  "parity": {
+    "val/accept": {
+      "n": 18577,
+      "hit_rate": 0.9978,
+      "cpp_custom": {
+        "n": 18577,
+        "idx_equal": 18577,
+        "sq_bitwise_equal": 18577
+      },
+      "scipy": {
+        "n": 18577,
+        "idx_equal": 18577,
+        "sq_bitwise_equal": 18577
+      },
+      "python_pure": {
+        "n": 18577,
+        "idx_equal": 18577,
+        "sq_bitwise_equal": 18577
+      }
+    },
+    "val/reject": {
+      "n": 9099,
+      "hit_rate": 0.9949,
+      "cpp_custom": {
+        "n": 9099,
+        "idx_equal": 9099,
+        "sq_bitwise_equal": 9099
+      },
+      "scipy": {
+        "n": 9099,
+        "idx_equal": 9099,
+        "sq_bitwise_equal": 9099
+      },
+      "python_pure": {
+        "n": 9099,
+        "idx_equal": 9099,
+        "sq_bitwise_equal": 9099
+      }
+    },
+    "test/accept": {
+      "n": 41313,
+      "hit_rate": 0.9977,
+      "cpp_custom": {
+        "n": 41313,
+        "idx_equal": 41313,
+        "sq_bitwise_equal": 41313
+      },
+      "scipy": {
+        "n": 41313,
+        "idx_equal": 41313,
+        "sq_bitwise_equal": 41313
+      },
+      "python_pure": {
+        "n": 41313,
+        "idx_equal": 41313,
+        "sq_bitwise_equal": 41313
+      }
+    },
+    "test/reject": {
+      "n": 20190,
+      "hit_rate": 0.9942,
+      "cpp_custom": {
+        "n": 20190,
+        "idx_equal": 20190,
+        "sq_bitwise_equal": 20190
+      },
+      "scipy": {
+        "n": 20190,
+        "idx_equal": 20190,
+        "sq_bitwise_equal": 20190
+      },
+      "python_pure": {
+        "n": 20190,
+        "idx_equal": 20190,
+        "sq_bitwise_equal": 20190
+      }
+    }
+  },
+  "fp_contract": [
+    {
+      "variant": "off",
+      "flags": "-O3 -ffp-contract=off -fno-fast-math",
+      "tree": "accept",
+      "n": 41313,
+      "idx_mismatch": 0,
+      "sq_mismatch": 0,
+      "hit_mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    {
+      "variant": "default",
+      "flags": "-O3 -fno-fast-math",
+      "tree": "accept",
+      "n": 41313,
+      "idx_mismatch": 0,
+      "sq_mismatch": 33,
+      "hit_mismatch": 0,
+      "max_abs_diff": 2.7755575615628914e-17
+    },
+    {
+      "variant": "fast",
+      "flags": "-O3 -ffp-contract=fast -fno-fast-math",
+      "tree": "accept",
+      "n": 41313,
+      "idx_mismatch": 0,
+      "sq_mismatch": 33,
+      "hit_mismatch": 0,
+      "max_abs_diff": 2.7755575615628914e-17
+    },
+    {
+      "variant": "off",
+      "flags": "-O3 -ffp-contract=off -fno-fast-math",
+      "tree": "reject",
+      "n": 20190,
+      "idx_mismatch": 0,
+      "sq_mismatch": 0,
+      "hit_mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    {
+      "variant": "default",
+      "flags": "-O3 -fno-fast-math",
+      "tree": "reject",
+      "n": 20190,
+      "idx_mismatch": 0,
+      "sq_mismatch": 15,
+      "hit_mismatch": 0,
+      "max_abs_diff": 1.3877787807814457e-17
+    },
+    {
+      "variant": "fast",
+      "flags": "-O3 -ffp-contract=fast -fno-fast-math",
+      "tree": "reject",
+      "n": 20190,
+      "idx_mismatch": 0,
+      "sq_mismatch": 15,
+      "hit_mismatch": 0,
+      "max_abs_diff": 1.3877787807814457e-17
+    }
+  ],
+  "latency": {
+    "accept/cpp_custom/single": {
+      "n": 20000,
+      "p50_us": 8.834,
+      "p95_us": 33.375,
+      "p99_us": 55.0,
+      "mean_us": 12.313,
+      "round_p50_us": [
+        10.958,
+        7.25,
+        11.459,
+        7.167
+      ]
+    },
+    "accept/scipy/single": {
+      "n": 20000,
+      "p50_us": 48.875,
+      "p95_us": 67.711,
+      "p99_us": 82.251,
+      "mean_us": 50.623,
+      "round_p50_us": [
+        49.541,
+        49.083,
+        48.5,
+        48.188
+      ]
+    },
+    "accept/python_pure/single": {
+      "n": 4000,
+      "p50_us": 591.834,
+      "p95_us": 2112.086,
+      "p99_us": 3083.13,
+      "mean_us": 770.29,
+      "round_p50_us": [
+        592.542,
+        596.354,
+        610.396,
+        572.271
+      ]
+    },
+    "accept/cpp_custom/batch": {
+      "n": 60,
+      "p50_us": 8.209,
+      "p95_us": 8.301,
+      "p99_us": 8.353,
+      "mean_us": 8.193,
+      "round_p50_us": [
+        8.222,
+        8.231,
+        8.177,
+        8.104
+      ]
+    },
+    "accept/scipy/batch": {
+      "n": 60,
+      "p50_us": 32.916,
+      "p95_us": 34.453,
+      "p99_us": 37.998,
+      "mean_us": 33.119,
+      "round_p50_us": [
+        33.001,
+        33.155,
+        32.78,
+        32.539
+      ]
+    },
+    "reject/cpp_custom/single": {
+      "n": 20000,
+      "p50_us": 5.625,
+      "p95_us": 16.961,
+      "p99_us": 24.25,
+      "mean_us": 6.966,
+      "round_p50_us": [
+        5.625,
+        5.583,
+        5.625,
+        5.625
+      ]
+    },
+    "reject/scipy/single": {
+      "n": 20000,
+      "p50_us": 43.938,
+      "p95_us": 57.292,
+      "p99_us": 66.75,
+      "mean_us": 45.061,
+      "round_p50_us": [
+        44.083,
+        44.208,
+        43.834,
+        43.583
+      ]
+    },
+    "reject/python_pure/single": {
+      "n": 4000,
+      "p50_us": 364.167,
+      "p95_us": 1210.964,
+      "p99_us": 1729.667,
+      "mean_us": 464.518,
+      "round_p50_us": [
+        362.729,
+        365.792,
+        369.208,
+        360.917
+      ]
+    },
+    "reject/cpp_custom/batch": {
+      "n": 60,
+      "p50_us": 6.04,
+      "p95_us": 6.073,
+      "p99_us": 6.33,
+      "mean_us": 6.038,
+      "round_p50_us": [
+        6.061,
+        6.047,
+        6.007,
+        5.983
+      ]
+    },
+    "reject/scipy/batch": {
+      "n": 60,
+      "p50_us": 28.485,
+      "p95_us": 29.077,
+      "p99_us": 32.029,
+      "mean_us": 28.545,
+      "round_p50_us": [
+        28.511,
+        28.546,
+        28.3,
+        28.081
+      ]
+    }
+  },
+  "build_memory": [
+    {
+      "tree": "accept",
+      "engine": "cpp_custom",
+      "metric": "build_seconds",
+      "value": 0.026736
+    },
+    {
+      "tree": "accept",
+      "engine": "cpp_custom",
+      "metric": "max_depth",
+      "value": 12.0
+    },
+    {
+      "tree": "accept",
+      "engine": "cpp_custom",
+      "metric": "memory_bytes",
+      "value": 1977448.0
+    },
+    {
+      "tree": "accept",
+      "engine": "cpp_custom",
+      "metric": "node_count",
+      "value": 4095.0
+    },
+    {
+      "tree": "accept",
+      "engine": "cpp_custom",
+      "metric": "rss_bytes_per_tree",
+      "value": 1966080.0
+    },
+    {
+      "tree": "accept",
+      "engine": "python_pure",
+      "metric": "build_seconds",
+      "value": 0.393318
+    },
+    {
+      "tree": "accept",
+      "engine": "python_pure",
+      "metric": "rss_bytes_per_tree",
+      "value": 20047462.4
+    },
+    {
+      "tree": "accept",
+      "engine": "scipy",
+      "metric": "build_seconds",
+      "value": 0.0096
+    },
+    {
+      "tree": "accept",
+      "engine": "scipy",
+      "metric": "rss_bytes_per_tree",
+      "value": 3587276.8
+    },
+    {
+      "tree": "reject",
+      "engine": "cpp_custom",
+      "metric": "build_seconds",
+      "value": 0.01016
+    },
+    {
+      "tree": "reject",
+      "engine": "cpp_custom",
+      "metric": "max_depth",
+      "value": 11.0
+    },
+    {
+      "tree": "reject",
+      "engine": "cpp_custom",
+      "metric": "memory_bytes",
+      "value": 889880.0
+    },
+    {
+      "tree": "reject",
+      "engine": "cpp_custom",
+      "metric": "node_count",
+      "value": 1829.0
+    },
+    {
+      "tree": "reject",
+      "engine": "cpp_custom",
+      "metric": "rss_bytes_per_tree",
+      "value": 878182.4
+    },
+    {
+      "tree": "reject",
+      "engine": "python_pure",
+      "metric": "build_seconds",
+      "value": 0.114181
+    },
+    {
+      "tree": "reject",
+      "engine": "python_pure",
+      "metric": "rss_bytes_per_tree",
+      "value": 9053388.8
+    },
+    {
+      "tree": "reject",
+      "engine": "scipy",
+      "metric": "build_seconds",
+      "value": 0.004043
+    },
+    {
+      "tree": "reject",
+      "engine": "scipy",
+      "metric": "rss_bytes_per_tree",
+      "value": 1612185.6
+    }
+  ],
+  "offline_parity": {
+    "n": 61503,
+    "served_rate": {
+      "cpp_custom": 0.4547,
+      "scipy": 0.4547,
+      "step13_file": 0.4547
+    }
+  }
+}

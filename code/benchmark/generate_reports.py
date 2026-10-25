@@ -1,7 +1,7 @@
 """Rapor görselleri ve tabloları — YALNIZCA kayıtlı veriden üretir, ölçüm yapmaz (K19).
 
   .venv/bin/python -m benchmark.generate_reports                # bütün adımlar
-  .venv/bin/python -m benchmark.generate_reports step09 step13 step15 step16 step17 step18 step19 step20
+  .venv/bin/python -m benchmark.generate_reports step09 step13 step15 step16 step17 step18 step19 step20 step21
 
 Her adım bir fonksiyon. Girdi: results/<adım>/data/*. Çıktı: results/<adım>/{figures,tables}/ ve
 results/<adım>/README.md (her çıktının ne gösterdiği). Stil: benchmark/report_style.py.
@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-from benchmark.report_style import (GRID, SURFACE, NEUTRAL, RESULTS_DIR, SEQ_BLUE, SERIES, TEXT, TEXT_2, apply_style,
+from benchmark.report_style import (GRID, SURFACE, NEUTRAL, RESULTS_DIR, SEQ_BLUE, SERIES, TEXT, TEXT_2, apply_style, src_note,
                                     finish, plt, step_dirs, table, tr, tr_axis, tr_int)
 
 # ======================================================================== adım 16
@@ -89,7 +89,7 @@ def step16() -> list:
     d = step_dirs(STEP16)
     R, rep, T, C = _load16(d)
     cond = _cond16(rep)
-    src = "Kaynak: results/step16_iki_asamali_model/data/step16_verification.csv"
+    src = src_note(STEP16, "step16_verification.csv")
     out = []
 
     # F1 — akış şeması
@@ -422,6 +422,9 @@ Ayrıntılı anlatım: [ILERLEME.md → Adım 16](../../mdDosyalari/ILERLEME.md)
 
 
 def _results_index():
+    from benchmark.report_style import alternate_layout
+    if alternate_layout():       # Docker düzeni (adım 21): yerel dizin dosyasına dokunulmaz
+        return
     steps = sorted(p for p in RESULTS_DIR.iterdir() if p.is_dir())
     lines = ["# Rapor çıktıları (`results/`)", "",
              "Raporda kullanılacak bütün görseller (grafik ve tablo PNG'leri), tabloların Markdown hâlleri ve bunların",
@@ -430,8 +433,8 @@ def _results_index():
              "`benchmark/generate_reports.py` ile üretilir.", "",
              "| Klasör | Konu | Grafik | Tablo |", "|---|---|---|---|"]
     for p in steps:
-        nf = len(list((p / "figures").glob("*.png"))) if (p / "figures").exists() else 0
-        nt = len(list((p / "tables").glob("*.png"))) if (p / "tables").exists() else 0
+        nf = len(list(p.rglob("figures/*.png")))      # alt klasörler dahil (adım 20 motor_tekrari, adım 21 kolları)
+        nt = len(list(p.rglob("tables/*.png")))
         title = (p / "README.md").read_text(encoding="utf-8").splitlines()[0].lstrip("# ") if (p / "README.md").exists() else p.name
         lines.append(f"| [`{p.name}/`]({p.name}/README.md) | {title} | {nf} | {nt} |")
     lines += ["", "Her klasörde: `figures/` (grafikler), `tables/` (tablolar: PNG + Markdown), `data/` (veri + koşullar),",
@@ -444,9 +447,10 @@ from benchmark.reports_step17 import step17  # noqa: E402
 from benchmark.reports_step18 import step18  # noqa: E402
 from benchmark.reports_step19 import step19  # noqa: E402
 from benchmark.reports_step20 import step20  # noqa: E402
+from benchmark.reports_step21 import step21  # noqa: E402
 
 REPORTS = {"step09": step09, "step13": step13, "step15": step15, "step16": step16, "step17": step17, "step18": step18,
-           "step19": step19, "step20": step20}
+           "step19": step19, "step20": step20, "step21": step21}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(REPORTS)

@@ -1,0 +1,39 @@
+{
+  "id": "cpp_check__tum_motorlar__indeks_t015",
+  "plan": {
+    "job": "cpp_check",
+    "engine": "cpp_custom",
+    "index": "t015",
+    "arm": "tum_motorlar/indeks_t015",
+    "cpus": null,
+    "id": "cpp_check__tum_motorlar__indeks_t015"
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "start": "2026-10-25 15:38:47",
+      "seconds": 368.5,
+      "returncode": 0,
+      "gate": {
+        "waited_s": 6.1,
+        "idle": true
+      },
+      "host_external_cpu_mean": 8.09,
+      "host_external_cpu_max": 49.98,
+      "host_docker_cpu_mean": 18.51,
+      "max_sample_gap_s": 1.03,
+      "valid": true
+    }
+  ],
+  "final_valid": true,
+  "final_returncode": 0,
+  "protocol": {
+    "cooldown_seconds": 30,
+    "bg_idle_max": 15.0,
+    "bg_idle_seconds": 5,
+    "bg_wait_max": 180,
+    "bg_run_max": 18.0,
+    "max_retries": 1,
+    "host_sample_seconds": 1.0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "dispatch_check__motor_scipy__indeks_adim20",
+  "plan": {
+    "job": "dispatch_check",
+    "engine": "scipy",
+    "index": "adim20",
+    "arm": "motor_scipy/indeks_adim20",
+    "cpus": null,
+    "id": "dispatch_check__motor_scipy__indeks_adim20"
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "start": "2026-10-25 20:49:14",
+      "seconds": 1300.8,
+      "returncode": 0,
+      "gate": {
+        "waited_s": 7.2,
+        "idle": true
+      },
+      "host_external_cpu_mean": 6.82,
+      "host_external_cpu_max": 92.03,
+      "host_docker_cpu_mean": 7.91,
+      "max_sample_gap_s": 1.07,
+      "valid": true
+    }
+  ],
+  "final_valid": true,
+  "final_returncode": 0,
+  "protocol": {
+    "cooldown_seconds": 30,
+    "bg_idle_max": 15.0,
+    "bg_idle_seconds": 5,
+    "bg_wait_max": 180,
+    "bg_run_max": 18.0,
+    "max_retries": 1,
+    "host_sample_seconds": 1.0
+  }
+}

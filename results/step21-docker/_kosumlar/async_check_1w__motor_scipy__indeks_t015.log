@@ -1,0 +1,269 @@
+
+$ /usr/local/bin/python -m app.tasks.redis_local start
+broker: başlatıldı redis://localhost:6380/0 · maxmemory 512 MB · noeviction · AOF açık
+cache: başlatıldı redis://localhost:6381/0 · maxmemory 256 MB · allkeys-lru · AOF kapalı
+
+$ /usr/local/bin/python -m app.tasks.workers_local start 1 0 --no-dispatch
+{'name': 'urgent1', 'pid': 70, 'alive': True, 'log': '/work/code/artifacts_variants/t015/workers/urgent1.log'}
+
+$ /usr/local/bin/python -m benchmark.async_check 1w
+INFO ExplainService hazır: model 5b67348379f3, 54095 centroid, 0.38 s
+INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+INFO ExplainService hazır: model 5b67348379f3, 54095 centroid, 0.29 s
+INFO ExplainService hazır: model 5b67348379f3, 54095 centroid, 0.28 s
+INFO yazıldı: /work/code/artifacts_variants/t015/reports/step15_async_report_1w.json
+{
+  "n_workers": 1,
+  "worker_pool": "solo",
+  "paced": {
+    "responses_ms": {
+      "preliminary": {
+        "n": 137,
+        "p50": 0.613,
+        "p95": 0.699,
+        "p99": 0.975,
+        "mean": 0.611,
+        "max": 1.203
+      },
+      "pending": {
+        "n": 163,
+        "p50": 0.935,
+        "p95": 1.037,
+        "p99": 1.127,
+        "mean": 0.941,
+        "max": 1.138
+      }
+    },
+    "stage_breakdown_ms_pending": {
+      "t_preprocess": {
+        "n": 163,
+        "p50": 0.081,
+        "p95": 0.098,
+        "p99": 0.111,
+        "mean": 0.081,
+        "max": 0.118
+      },
+      "t_predict": {
+        "n": 163,
+        "p50": 0.209,
+        "p95": 0.232,
+        "p99": 0.241,
+        "mean": 0.206,
+        "max": 0.288
+      },
+      "t_cache": {
+        "n": 163,
+        "p50": 0.108,
+        "p95": 0.168,
+        "p99": 0.188,
+        "mean": 0.112,
+        "max": 0.211
+      },
+      "t_dedup": {
+        "n": 163,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "t_store_enqueue": {
+        "n": 163,
+        "p50": 0.519,
+        "p95": 0.562,
+        "p99": 0.655,
+        "mean": 0.522,
+        "max": 0.665
+      },
+      "t_total": {
+        "n": 163,
+        "p50": 0.927,
+        "p95": 1.03,
+        "p99": 1.117,
+        "mean": 0.934,
+        "max": 1.13
+      }
+    },
+    "stage_breakdown_ms_preliminary": {
+      "t_preprocess": {
+        "n": 137,
+        "p50": 0.081,
+        "p95": 0.096,
+        "p99": 0.104,
+        "mean": 0.08,
+        "max": 0.14
+      },
+      "t_predict": {
+        "n": 137,
+        "p50": 0.206,
+        "p95": 0.235,
+        "p99": 0.335,
+        "mean": 0.209,
+        "max": 0.704
+      },
+      "t_cache": {
+        "n": 137,
+        "p50": 0.104,
+        "p95": 0.15,
+        "p99": 0.189,
+        "mean": 0.108,
+        "max": 0.317
+      },
+      "t_dedup": {
+        "n": 0
+      },
+      "t_store_enqueue": {
+        "n": 137,
+        "p50": 0.156,
+        "p95": 0.181,
+        "p99": 0.227,
+        "mean": 0.159,
+        "max": 0.266
+      },
+      "t_total": {
+        "n": 137,
+        "p50": 0.605,
+        "p95": 0.69,
+        "p99": 0.967,
+        "mean": 0.604,
+        "max": 1.193
+      }
+    },
+    "n_pending": 163,
+    "n_completed": 163,
+    "completion_ms": {
+      "n": 163,
+      "p50": 2.845,
+      "p95": 2.956,
+      "p99": 3.221,
+      "mean": 2.859,
+      "max": 3.688
+    },
+    "queue_wait_ms": {
+      "n": 163,
+      "p50": 0.691,
+      "p95": 0.753,
+      "p99": 0.884,
+      "mean": 0.701,
+      "max": 0.97
+    },
+    "worker_treeshap_ms": {
+      "n": 163,
+      "p50": 1.982,
+      "p95": 2.037,
+      "p99": 2.218,
+      "mean": 1.99,
+      "max": 2.574
+    }
+  },
+  "burst": {
+    "n": 2000,
+    "send_seconds": 1.563,
+    "send_rate_per_s": 1279.9,
+    "pending_rate_per_s": 676.4,
+    "drain_seconds": 3.319,
+    "max_sampled_queue_depth": 557,
+    "responses_ms": {
+      "preliminary": {
+        "n": 943,
+        "p50": 0.585,
+        "p95": 0.727,
+        "p99": 1.258,
+        "mean": 0.611,
+        "max": 2.042
+      },
+      "pending": {
+        "n": 1057,
+        "p50": 0.888,
+        "p95": 1.047,
+        "p99": 1.974,
+        "mean": 0.922,
+        "max": 3.046
+      }
+    },
+    "n_pending": 1057,
+    "n_completed": 1057,
+    "completion_ms": {
+      "n": 1057,
+      "p50": 891.464,
+      "p95": 1682.554,
+      "p99": 1743.073,
+      "mean": 894.823,
+      "max": 1760.892
+    },
+    "queue_wait_ms": {
+      "n": 1057,
+      "p50": 889.226,
+      "p95": 1679.375,
+      "p99": 1741.009,
+      "mean": 892.569,
+      "max": 1758.809
+    },
+    "worker_treeshap_ms": {
+      "n": 1057,
+      "p50": 2.054,
+      "p95": 2.327,
+      "p99": 3.154,
+      "mean": 2.074,
+      "max": 3.799
+    }
+  },
+  "sync_same_burst": {
+    "responses_ms": {
+      "preliminary": {
+        "n": 943,
+        "p50": 0.326,
+        "p95": 0.398,
+        "p99": 0.512,
+        "mean": 0.333,
+        "max": 0.91
+      },
+      "final": {
+        "n": 1057,
+        "p50": 2.215,
+        "p95": 2.326,
+        "p99": 2.668,
+        "mean": 2.247,
+        "max": 15.72
+      }
+    }
+  },
+  "parity": {
+    "decision_equal": 1.0,
+    "probability_max_abs_diff": 5.000000000143778e-07,
+    "served_equal": 1.0,
+    "worker_shap_bit_exact": 1057,
+    "worker_shap_mismatch": 0
+  },
+  "message": {
+    "msgpack_bytes": 1140,
+    "json_bytes": 2124
+  },
+  "memory": {
+    "worker_rss_mb": {
+      "urgent1": 235.6
+    },
+    "broker_used_mb_after": 25.6,
+    "broker_bytes_per_record_est": 3348.6
+  },
+  "dedup": {
+    "n_repeat": 100,
+    "first_pending": 53,
+    "repeat_final_from_dedup": 53,
+    "repeat_wall_ms_p50_dedup": {
+      "n": 53,
+      "p50": 0.589,
+      "p95": 0.708,
+      "p99": 0.994,
+      "mean": 0.612,
+      "max": 1.24
+    }
+  }
+}
+
+$ /usr/local/bin/python -m app.tasks.workers_local stop
+worker'lar durduruldu
+
+$ /usr/local/bin/python -m app.tasks.redis_local stop
+broker: durduruldu
+cache: durduruldu

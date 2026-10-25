@@ -1,0 +1,70 @@
+{
+  "conditions": {
+    "machine": "aarch64 / Linux (Apple M1, 8 GB)",
+    "timeout_seconds": 45.0,
+    "model_version": "5b67348379f3",
+    "method": "N gerçek test başvurusu acil kuyruğa; boşalma süresi gönderim dahil"
+  },
+  "pools": [
+    {
+      "label": "prefork, 4 alt süreç",
+      "args": "-P prefork -c 4",
+      "processes": 1,
+      "n_tasks": 50,
+      "completed": 50,
+      "task_errors": 0,
+      "send_seconds": 0.092,
+      "elapsed_seconds": 0.219,
+      "timed_out": false,
+      "throughput_per_s": 227.8
+    },
+    {
+      "label": "threads, 4 iş parçacığı, prefetch 1",
+      "args": "-P threads -c 4 --prefetch-multiplier 1",
+      "processes": 1,
+      "n_tasks": 400,
+      "completed": 112,
+      "task_errors": 0,
+      "send_seconds": 0.114,
+      "elapsed_seconds": 45.062,
+      "timed_out": true,
+      "throughput_per_s": 2.5
+    },
+    {
+      "label": "threads, 4 iş parçacığı, prefetch 4",
+      "args": "-P threads -c 4 --prefetch-multiplier 4",
+      "processes": 1,
+      "n_tasks": 400,
+      "completed": 400,
+      "task_errors": 0,
+      "send_seconds": 0.129,
+      "elapsed_seconds": 2.533,
+      "timed_out": false,
+      "throughput_per_s": 157.9
+    },
+    {
+      "label": "solo, 1 süreç",
+      "args": "-P solo --prefetch-multiplier 1",
+      "processes": 1,
+      "n_tasks": 1000,
+      "completed": 1000,
+      "task_errors": 0,
+      "send_seconds": 0.3,
+      "elapsed_seconds": 3.043,
+      "timed_out": false,
+      "throughput_per_s": 328.6
+    },
+    {
+      "label": "solo, 4 ayrı süreç (seçilen)",
+      "args": "-P solo --prefetch-multiplier 1",
+      "processes": 4,
+      "n_tasks": 4000,
+      "completed": 4000,
+      "task_errors": 0,
+      "send_seconds": 2.07,
+      "elapsed_seconds": 4.015,
+      "timed_out": false,
+      "throughput_per_s": 996.3
+    }
+  ]
+}

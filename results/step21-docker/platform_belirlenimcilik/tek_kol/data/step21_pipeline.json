@@ -1,0 +1,181 @@
+{
+  "returncode": 0,
+  "seconds": {
+    "app.pipeline.data_loading": 2.9,
+    "app.pipeline.splitting": 3.0,
+    "app.pipeline.preprocessing": 3.3,
+    "app.models.xgboost_model": 10.5,
+    "app.models.decision": 3.6,
+    "app.pipeline.feature_selection": 25.0,
+    "app.pipeline.normalization": 3.6,
+    "app.core.index_builder": 42.0,
+    "benchmark.gate_selection": 49.6,
+    "benchmark.offline_eval": 36.8
+  },
+  "steps": [
+    "app.pipeline.data_loading",
+    "app.pipeline.splitting",
+    "app.pipeline.preprocessing",
+    "app.models.xgboost_model",
+    "app.models.decision",
+    "app.pipeline.feature_selection",
+    "app.pipeline.normalization",
+    "app.core.index_builder",
+    "benchmark.gate_selection",
+    "benchmark.offline_eval"
+  ],
+  "model_meta": {
+    "host": {
+      "trained_on": "fit",
+      "n_train_rows": 156830,
+      "params": {
+        "max_depth": 6,
+        "n_estimators": 300,
+        "learning_rate": 0.1,
+        "tree_method": "hist",
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "random_state": 42,
+        "min_auc": 0.74
+      },
+      "train_seconds": 4.7,
+      "auc": {
+        "fit": 0.8959,
+        "val": 0.7519,
+        "centroid_pool": 0.7506,
+        "test": 0.7569
+      },
+      "min_auc": 0.74,
+      "passes_min_auc": true,
+      "n_features_used": 213,
+      "top15_gain": {
+        "EXT_SOURCE_2": 26.61,
+        "EXT_SOURCE_3": 25.05,
+        "NAME_EDUCATION_TYPE__Higher_education": 19.76,
+        "CODE_GENDER__F": 17.13,
+        "NAME_EDUCATION_TYPE__Secondary_secondary_special": 13.5,
+        "FLAG_DOCUMENT_3": 12.5,
+        "EXT_SOURCE_1": 12.44,
+        "REGION_RATING_CLIENT": 12.04,
+        "NAME_CONTRACT_TYPE__Cash_loans": 11.58,
+        "CODE_GENDER__M": 11.41,
+        "ORGANIZATION_TYPE__Transport_type_3": 11.17,
+        "AMT_REQ_CREDIT_BUREAU_DAY": 10.49,
+        "REGION_RATING_CLIENT_W_CITY": 10.39,
+        "ORGANIZATION_TYPE__Cleaning": 9.98,
+        "AMT_GOODS_PRICE": 9.87
+      },
+      "latency": {
+        "single_row_ms": {
+          "p50": 5.38,
+          "p95": 5.689,
+          "p99": 5.974
+        },
+        "batch_rows": 61503,
+        "batch_total_s": 0.085,
+        "batch_per_row_us": 1.39
+      },
+      "model_version": "5b67348379f3",
+      "n_features": 249
+    },
+    "docker": {
+      "trained_on": "fit",
+      "n_train_rows": 156830,
+      "params": {
+        "max_depth": 6,
+        "n_estimators": 300,
+        "learning_rate": 0.1,
+        "tree_method": "hist",
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "random_state": 42,
+        "min_auc": 0.74
+      },
+      "train_seconds": 5.4,
+      "auc": {
+        "fit": 0.8959,
+        "val": 0.7562,
+        "centroid_pool": 0.7512,
+        "test": 0.7562
+      },
+      "min_auc": 0.74,
+      "passes_min_auc": true,
+      "n_features_used": 214,
+      "top15_gain": {
+        "EXT_SOURCE_2": 26.5,
+        "EXT_SOURCE_3": 25.17,
+        "NAME_EDUCATION_TYPE__Higher_education": 24.4,
+        "NAME_CONTRACT_TYPE__Revolving_loans": 17.19,
+        "AMT_REQ_CREDIT_BUREAU_HOUR": 17.09,
+        "CODE_GENDER__F": 15.45,
+        "CODE_GENDER__M": 14.08,
+        "FLAG_OWN_CAR": 13.76,
+        "NAME_EDUCATION_TYPE__Secondary_secondary_special": 13.23,
+        "FLAG_DOCUMENT_3": 12.59,
+        "EXT_SOURCE_1": 12.44,
+        "NAME_INCOME_TYPE__State_servant": 11.92,
+        "REGION_RATING_CLIENT_W_CITY": 11.24,
+        "NAME_CONTRACT_TYPE__Cash_loans": 11.21,
+        "REG_CITY_NOT_LIVE_CITY": 11.01
+      },
+      "latency": {
+        "single_row_ms": {
+          "p50": 5.323,
+          "p95": 5.987,
+          "p99": 16.278
+        },
+        "batch_rows": 61503,
+        "batch_total_s": 0.077,
+        "batch_per_row_us": 1.26
+      },
+      "model_version": "d386ed3c3219",
+      "n_features": 249
+    }
+  },
+  "offline_eval": {
+    "host": {
+      "rates": {
+        "hit_rate": 0.9027,
+        "served_rate": 0.5794,
+        "hit_but_gated_rate": 0.3234,
+        "miss_rate": 0.0973
+      },
+      "served": {
+        "n": 35632,
+        "top1_match": 0.7432,
+        "critical_discrepancy_rate": 0.2568,
+        "discrepancy_rate": 0.9177,
+        "top3_overlap": 0.6189,
+        "kendall_tau": 0.7586,
+        "cosine": 0.7379,
+        "rmse": 0.0369
+      },
+      "gates": {
+        "accept": 0.74,
+        "reject": 0.85
+      }
+    },
+    "docker": {
+      "rates": {
+        "hit_rate": 0.9343,
+        "served_rate": 0.6298,
+        "hit_but_gated_rate": 0.3045,
+        "miss_rate": 0.0657
+      },
+      "served": {
+        "n": 38734,
+        "top1_match": 0.7538,
+        "critical_discrepancy_rate": 0.2462,
+        "discrepancy_rate": 0.9022,
+        "top3_overlap": 0.6389,
+        "kendall_tau": 0.759,
+        "cosine": 0.7531,
+        "rmse": 0.0357
+      },
+      "gates": {
+        "accept": 0.76,
+        "reject": 0.86
+      }
+    }
+  }
+}

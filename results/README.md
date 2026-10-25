@@ -14,8 +14,8 @@ PNG olarak görselleştirilir; görseller yalnızca `data/` altındaki kayıtlı
 | [`step17_beat_sevkiyat/`](step17_beat_sevkiyat/README.md) | Adım 17 — Kilitli periyodik doğrulama sevkiyatı (Beat, geri basınç, son tarih): rapor çıktıları | 10 | 8 |
 | [`step18_cpp_kdtree/`](step18_cpp_kdtree/README.md) | Adım 18 — C++ KD-Tree motoru ve pybind11: rapor çıktıları | 7 | 8 |
 | [`step19_motor_karsilastirma/`](step19_motor_karsilastirma/README.md) | Adım 19 — Üç yönlü KD-Tree motor karşılaştırması ve motor seçimi: rapor çıktıları | 8 | 8 |
-| [`step20_esik_optimizasyonu/`](step20_esik_optimizasyonu/README.md) | Adım 20 — Golden-section eşik optimizasyonu (C++): rapor çıktıları | 10 | 11 |
-| [`step21-docker/`](step21-docker/README.md) | Adım 21 — Docker'da tekrarlanan ölçümler (yerel ölçümlerden ayrı) | 0 | 0 |
+| [`step20_esik_optimizasyonu/`](step20_esik_optimizasyonu/README.md) | Adım 20 — Golden-section eşik optimizasyonu (C++): rapor çıktıları | 18 | 19 |
+| [`step21-docker/`](step21-docker/README.md) | Adım 21 — Docker'da tekrarlanan ölçümler (yerel ölçümlerden ayrı) | 174 | 167 |
 
 Her klasörde: `figures/` (grafikler), `tables/` (tablolar: PNG + Markdown), `data/` (veri + koşullar),
 `README.md` (her çıktının ne gösterdiği ve rapordaki önerilen yeri).

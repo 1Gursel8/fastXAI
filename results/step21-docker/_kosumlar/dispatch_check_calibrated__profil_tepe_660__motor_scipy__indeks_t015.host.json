@@ -1,0 +1,39 @@
+{
+  "id": "dispatch_check_calibrated__profil_tepe_660__motor_scipy__indeks_t015",
+  "plan": {
+    "job": "dispatch_check_calibrated",
+    "engine": "scipy",
+    "index": "t015",
+    "arm": "profil_tepe_660/motor_scipy/indeks_t015",
+    "cpus": null,
+    "id": "dispatch_check_calibrated__profil_tepe_660__motor_scipy__indeks_t015"
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "start": "2026-10-25 21:11:31",
+      "seconds": 1299.2,
+      "returncode": 0,
+      "gate": {
+        "waited_s": 6.2,
+        "idle": true
+      },
+      "host_external_cpu_mean": 3.11,
+      "host_external_cpu_max": 39.17,
+      "host_docker_cpu_mean": 8.26,
+      "max_sample_gap_s": 1.15,
+      "valid": true
+    }
+  ],
+  "final_valid": true,
+  "final_returncode": 0,
+  "protocol": {
+    "cooldown_seconds": 30,
+    "bg_idle_max": 15.0,
+    "bg_idle_seconds": 5,
+    "bg_wait_max": 180,
+    "bg_run_max": 18.0,
+    "max_retries": 1,
+    "host_sample_seconds": 1.0
+  }
+}

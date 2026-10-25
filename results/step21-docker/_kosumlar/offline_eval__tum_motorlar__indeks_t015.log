@@ -1,0 +1,13 @@
+
+$ /usr/local/bin/python -m benchmark.offline_eval test
+2026-10-25 12:34:26,365 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 12:34:26,790 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 12:34:26,790 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 12:34:26,791 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 12:34:45,227 INFO Test SHAP (ground truth): (61503, 249), 17.5 s
+2026-10-25 12:34:57,628 INFO Oranlar: {'hit_rate': 0.9965, 'served_rate': 0.4547, 'hit_but_gated_rate': 0.5418, 'miss_rate': 0.0035}
+2026-10-25 12:34:57,629 INFO Served: {'n': 27967, 'top1_match': 0.7527, 'critical_discrepancy_rate': 0.2473, 'discrepancy_rate': 0.9388, 'top3_overlap': 0.5842, 'kendall_tau': 0.7601, 'cosine': 0.7209, 'rmse': 0.039}
+2026-10-25 12:34:57,629 INFO Ağaç bazında: {'accept': (0.3595, 0.7463), 'reject': (0.6495, 0.7599)}
+2026-10-25 12:34:57,629 INFO Sınır: {'near_boundary': (0.4497, 0.6584), 'far_from_boundary': (0.4553, 0.7631)}
+2026-10-25 12:34:57,629 INFO Kapılar (val seçimi): {'accept': 0.63, 'reject': 0.75}
+2026-10-25 12:34:57,629 INFO Referans: {'chance_top1': 0.2448, 'naive_single_explanation_per_tree_top1': 0.3678} | yönlendirici tekil sorgu: {'p50': np.float64(0.0081), 'p95': np.float64(0.0237), 'p99': np.float64(0.035)}

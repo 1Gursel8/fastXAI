@@ -1,0 +1,2010 @@
+{
+  "n": 300,
+  "machine": "Apple M1 (4 performans + 4 verimlilik çekirdeği), 8 GB",
+  "scenarios": [
+    {
+      "label": "worker kapalı · arka arkaya",
+      "n": 300,
+      "stages": [
+        "pending"
+      ],
+      "components_ms": {
+        "wall_ms": {
+          "p50": 0.732,
+          "p95": 0.783,
+          "p99": 0.842,
+          "max": 1.309
+        },
+        "svc_preprocess": {
+          "p50": 0.065,
+          "p95": 0.075,
+          "p99": 0.081,
+          "max": 0.084
+        },
+        "svc_predict": {
+          "p50": 0.16,
+          "p95": 0.177,
+          "p99": 0.186,
+          "max": 0.197
+        },
+        "svc_cache": {
+          "p50": 0.076,
+          "p95": 0.105,
+          "p99": 0.121,
+          "max": 0.125
+        },
+        "svc_dedup": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "svc_store_enqueue": {
+          "p50": 0.414,
+          "p95": 0.451,
+          "p99": 0.515,
+          "max": 0.972
+        },
+        "store_put_ms": {
+          "p50": 0.123,
+          "p95": 0.135,
+          "p99": 0.143,
+          "max": 0.179
+        },
+        "send_task_ms": {
+          "p50": 0.281,
+          "p95": 0.304,
+          "p99": 0.379,
+          "max": 0.834
+        },
+        "send_task_redis_ms": {
+          "p50": 0.095,
+          "p95": 0.107,
+          "p99": 0.114,
+          "max": 0.143
+        },
+        "send_task_python_ms": {
+          "p50": 0.184,
+          "p95": 0.204,
+          "p99": 0.272,
+          "max": 0.724
+        },
+        "redis_ms": {
+          "p50": 0.212,
+          "p95": 0.227,
+          "p99": 0.251,
+          "max": 0.268
+        },
+        "gc_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.082,
+          "max": 0.511
+        }
+      },
+      "redis_client_ms_by_command": {
+        "PIPELINE(HSET+EXPIRE)": {
+          "p50": 0.115,
+          "p95": 0.128,
+          "p99": 0.136,
+          "max": 0.172,
+          "calls_per_request": 1.0
+        },
+        "LPUSH": {
+          "p50": 0.095,
+          "p95": 0.107,
+          "p99": 0.114,
+          "max": 0.143,
+          "calls_per_request": 1.0
+        }
+      },
+      "redis_server_usec_per_call": {
+        "info": {
+          "calls": 1,
+          "usec_per_call": 62.0
+        },
+        "lpush": {
+          "calls": 300,
+          "usec_per_call": 1.99
+        },
+        "expire": {
+          "calls": 300,
+          "usec_per_call": 0.77
+        },
+        "multi": {
+          "calls": 300,
+          "usec_per_call": 0.25
+        },
+        "exec": {
+          "calls": 300,
+          "usec_per_call": 2.81
+        },
+        "hset": {
+          "calls": 300,
+          "usec_per_call": 1.4
+        }
+      },
+      "redis_round_trips_per_request": {
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "max": 2.0
+      },
+      "share_over_3ms": 0.0,
+      "slow_requests_breakdown": null,
+      "all_requests_breakdown": {
+        "n": 300,
+        "redis": 0.289,
+        "celery_python": 0.258,
+        "gc": 0.006,
+        "rest": 0.448,
+        "with_gc": 10
+      },
+      "worst5": [
+        {
+          "redis_ms": 0.23,
+          "store_put_ms": 0.128,
+          "gc_ms": 0.511,
+          "gc_gen": 1,
+          "send_task_ms": 0.834,
+          "send_task_redis_ms": 0.11,
+          "wall_ms": 1.309,
+          "stage": "pending",
+          "svc_preprocess": 0.066,
+          "svc_predict": 0.159,
+          "svc_cache": 0.095,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 0.972,
+          "svc_total": 1.303,
+          "send_task_python_ms": 0.724,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.12
+            ],
+            [
+              "LPUSH",
+              0.11
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.259,
+          "store_put_ms": 0.123,
+          "gc_ms": 0.083,
+          "gc_gen": 0,
+          "send_task_ms": 0.417,
+          "send_task_redis_ms": 0.143,
+          "wall_ms": 0.878,
+          "stage": "pending",
+          "svc_preprocess": 0.059,
+          "svc_predict": 0.174,
+          "svc_cache": 0.081,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 0.549,
+          "svc_total": 0.873,
+          "send_task_python_ms": 0.274,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.116
+            ],
+            [
+              "LPUSH",
+              0.143
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.224,
+          "store_put_ms": 0.13,
+          "send_task_ms": 0.303,
+          "send_task_redis_ms": 0.103,
+          "gc_ms": 0.0,
+          "wall_ms": 0.855,
+          "stage": "pending",
+          "svc_preprocess": 0.075,
+          "svc_predict": 0.197,
+          "svc_cache": 0.122,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 0.443,
+          "svc_total": 0.849,
+          "send_task_python_ms": 0.2,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.121
+            ],
+            [
+              "LPUSH",
+              0.103
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.232,
+          "store_put_ms": 0.121,
+          "gc_ms": 0.083,
+          "gc_gen": 0,
+          "send_task_ms": 0.39,
+          "send_task_redis_ms": 0.118,
+          "wall_ms": 0.842,
+          "stage": "pending",
+          "svc_preprocess": 0.067,
+          "svc_predict": 0.155,
+          "svc_cache": 0.085,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 0.52,
+          "svc_total": 0.837,
+          "send_task_python_ms": 0.272,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.114
+            ],
+            [
+              "LPUSH",
+              0.118
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.229,
+          "store_put_ms": 0.132,
+          "gc_ms": 0.078,
+          "gc_gen": 0,
+          "send_task_ms": 0.374,
+          "send_task_redis_ms": 0.105,
+          "wall_ms": 0.826,
+          "stage": "pending",
+          "svc_preprocess": 0.059,
+          "svc_predict": 0.161,
+          "svc_cache": 0.076,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 0.515,
+          "svc_total": 0.821,
+          "send_task_python_ms": 0.269,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.124
+            ],
+            [
+              "LPUSH",
+              0.105
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "worker kapalı · 5 ms aralıklı",
+      "n": 300,
+      "stages": [
+        "pending"
+      ],
+      "components_ms": {
+        "wall_ms": {
+          "p50": 3.829,
+          "p95": 5.127,
+          "p99": 5.702,
+          "max": 6.272
+        },
+        "svc_preprocess": {
+          "p50": 0.326,
+          "p95": 0.468,
+          "p99": 0.589,
+          "max": 0.614
+        },
+        "svc_predict": {
+          "p50": 1.019,
+          "p95": 1.468,
+          "p99": 1.605,
+          "max": 1.671
+        },
+        "svc_cache": {
+          "p50": 0.599,
+          "p95": 1.143,
+          "p99": 1.481,
+          "max": 1.784
+        },
+        "svc_dedup": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.003,
+          "max": 0.005
+        },
+        "svc_store_enqueue": {
+          "p50": 1.767,
+          "p95": 2.407,
+          "p99": 2.666,
+          "max": 3.436
+        },
+        "store_put_ms": {
+          "p50": 0.492,
+          "p95": 0.701,
+          "p99": 0.756,
+          "max": 0.843
+        },
+        "send_task_ms": {
+          "p50": 1.165,
+          "p95": 1.735,
+          "p99": 2.036,
+          "max": 2.729
+        },
+        "send_task_redis_ms": {
+          "p50": 0.277,
+          "p95": 0.426,
+          "p99": 0.476,
+          "max": 0.549
+        },
+        "send_task_python_ms": {
+          "p50": 0.873,
+          "p95": 1.331,
+          "p99": 1.747,
+          "max": 2.394
+        },
+        "redis_ms": {
+          "p50": 0.749,
+          "p95": 0.999,
+          "p99": 1.116,
+          "max": 1.217
+        },
+        "gc_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.702,
+          "max": 1.095
+        }
+      },
+      "redis_client_ms_by_command": {
+        "PIPELINE(HSET+EXPIRE)": {
+          "p50": 0.448,
+          "p95": 0.644,
+          "p99": 0.693,
+          "max": 0.786,
+          "calls_per_request": 1.0
+        },
+        "LPUSH": {
+          "p50": 0.277,
+          "p95": 0.426,
+          "p99": 0.476,
+          "max": 0.549,
+          "calls_per_request": 1.0
+        }
+      },
+      "redis_server_usec_per_call": {
+        "info": {
+          "calls": 1,
+          "usec_per_call": 17.0
+        },
+        "lpush": {
+          "calls": 300,
+          "usec_per_call": 8.19
+        },
+        "expire": {
+          "calls": 300,
+          "usec_per_call": 4.25
+        },
+        "multi": {
+          "calls": 300,
+          "usec_per_call": 1.18
+        },
+        "exec": {
+          "calls": 300,
+          "usec_per_call": 14.94
+        },
+        "hset": {
+          "calls": 300,
+          "usec_per_call": 7.43
+        }
+      },
+      "redis_round_trips_per_request": {
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "max": 2.0
+      },
+      "share_over_3ms": 0.8667,
+      "slow_requests_breakdown": {
+        "n": 260,
+        "redis": 0.195,
+        "celery_python": 0.236,
+        "gc": 0.006,
+        "rest": 0.563,
+        "with_gc": 9
+      },
+      "all_requests_breakdown": {
+        "n": 300,
+        "redis": 0.199,
+        "celery_python": 0.237,
+        "gc": 0.006,
+        "rest": 0.557,
+        "with_gc": 10
+      },
+      "worst5": [
+        {
+          "redis_ms": 1.096,
+          "store_put_ms": 0.756,
+          "send_task_ms": 1.86,
+          "send_task_redis_ms": 0.404,
+          "gc_ms": 0.0,
+          "wall_ms": 6.272,
+          "stage": "pending",
+          "svc_preprocess": 0.477,
+          "svc_predict": 1.587,
+          "svc_cache": 1.425,
+          "svc_dedup": 0.001,
+          "svc_store_enqueue": 2.665,
+          "svc_total": 6.238,
+          "send_task_python_ms": 1.456,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.692
+            ],
+            [
+              "LPUSH",
+              0.404
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.934,
+          "store_put_ms": 0.661,
+          "gc_ms": 1.007,
+          "gc_gen": 1,
+          "send_task_ms": 2.729,
+          "send_task_redis_ms": 0.334,
+          "wall_ms": 6.135,
+          "stage": "pending",
+          "svc_preprocess": 0.468,
+          "svc_predict": 1.486,
+          "svc_cache": 0.635,
+          "svc_dedup": 0.001,
+          "svc_store_enqueue": 3.436,
+          "svc_total": 6.106,
+          "send_task_python_ms": 2.394,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.599
+            ],
+            [
+              "LPUSH",
+              0.334
+            ]
+          ]
+        },
+        {
+          "redis_ms": 1.204,
+          "store_put_ms": 0.743,
+          "send_task_ms": 1.982,
+          "send_task_redis_ms": 0.515,
+          "gc_ms": 0.0,
+          "wall_ms": 5.84,
+          "stage": "pending",
+          "svc_preprocess": 0.416,
+          "svc_predict": 1.106,
+          "svc_cache": 1.438,
+          "svc_dedup": 0.001,
+          "svc_store_enqueue": 2.782,
+          "svc_total": 5.802,
+          "send_task_python_ms": 1.467,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.689
+            ],
+            [
+              "LPUSH",
+              0.515
+            ]
+          ]
+        },
+        {
+          "redis_ms": 1.062,
+          "store_put_ms": 0.711,
+          "send_task_ms": 1.768,
+          "send_task_redis_ms": 0.419,
+          "gc_ms": 0.0,
+          "wall_ms": 5.701,
+          "stage": "pending",
+          "svc_preprocess": 0.53,
+          "svc_predict": 1.482,
+          "svc_cache": 1.037,
+          "svc_dedup": 0.001,
+          "svc_store_enqueue": 2.533,
+          "svc_total": 5.661,
+          "send_task_python_ms": 1.349,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.644
+            ],
+            [
+              "LPUSH",
+              0.419
+            ]
+          ]
+        },
+        {
+          "redis_ms": 1.217,
+          "store_put_ms": 0.734,
+          "send_task_ms": 1.76,
+          "send_task_redis_ms": 0.549,
+          "gc_ms": 0.0,
+          "wall_ms": 5.597,
+          "stage": "pending",
+          "svc_preprocess": 0.601,
+          "svc_predict": 1.608,
+          "svc_cache": 0.729,
+          "svc_dedup": 0.001,
+          "svc_store_enqueue": 2.543,
+          "svc_total": 5.562,
+          "send_task_python_ms": 1.211,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.668
+            ],
+            [
+              "LPUSH",
+              0.549
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "worker kapalı · 5 ms aralıklı, meşgul bekleme",
+      "n": 300,
+      "stages": [
+        "pending"
+      ],
+      "components_ms": {
+        "wall_ms": {
+          "p50": 0.765,
+          "p95": 1.238,
+          "p99": 2.5,
+          "max": 5.176
+        },
+        "svc_preprocess": {
+          "p50": 0.068,
+          "p95": 0.129,
+          "p99": 0.269,
+          "max": 0.838
+        },
+        "svc_predict": {
+          "p50": 0.166,
+          "p95": 0.275,
+          "p99": 0.734,
+          "max": 2.13
+        },
+        "svc_cache": {
+          "p50": 0.085,
+          "p95": 0.174,
+          "p99": 0.291,
+          "max": 0.886
+        },
+        "svc_dedup": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "svc_store_enqueue": {
+          "p50": 0.431,
+          "p95": 0.657,
+          "p99": 1.136,
+          "max": 1.255
+        },
+        "store_put_ms": {
+          "p50": 0.129,
+          "p95": 0.186,
+          "p99": 0.36,
+          "max": 0.509
+        },
+        "send_task_ms": {
+          "p50": 0.292,
+          "p95": 0.47,
+          "p99": 0.722,
+          "max": 0.875
+        },
+        "send_task_redis_ms": {
+          "p50": 0.1,
+          "p95": 0.125,
+          "p99": 0.177,
+          "max": 0.211
+        },
+        "send_task_python_ms": {
+          "p50": 0.19,
+          "p95": 0.353,
+          "p99": 0.545,
+          "max": 0.695
+        },
+        "redis_ms": {
+          "p50": 0.223,
+          "p95": 0.283,
+          "p99": 0.489,
+          "max": 0.629
+        },
+        "gc_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.116,
+          "max": 0.199
+        }
+      },
+      "redis_client_ms_by_command": {
+        "PIPELINE(HSET+EXPIRE)": {
+          "p50": 0.121,
+          "p95": 0.175,
+          "p99": 0.336,
+          "max": 0.482,
+          "calls_per_request": 1.0
+        },
+        "LPUSH": {
+          "p50": 0.1,
+          "p95": 0.125,
+          "p99": 0.177,
+          "max": 0.211,
+          "calls_per_request": 1.0
+        }
+      },
+      "redis_server_usec_per_call": {
+        "info": {
+          "calls": 1,
+          "usec_per_call": 44.0
+        },
+        "lpush": {
+          "calls": 300,
+          "usec_per_call": 3.26
+        },
+        "expire": {
+          "calls": 300,
+          "usec_per_call": 0.99
+        },
+        "multi": {
+          "calls": 300,
+          "usec_per_call": 0.31
+        },
+        "exec": {
+          "calls": 300,
+          "usec_per_call": 3.49
+        },
+        "hset": {
+          "calls": 300,
+          "usec_per_call": 1.75
+        }
+      },
+      "redis_round_trips_per_request": {
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "max": 2.0
+      },
+      "share_over_3ms": 0.0033,
+      "slow_requests_breakdown": {
+        "n": 1,
+        "redis": 0.094,
+        "celery_python": 0.127,
+        "gc": 0.0,
+        "rest": 0.779,
+        "with_gc": 0
+      },
+      "all_requests_breakdown": {
+        "n": 300,
+        "redis": 0.275,
+        "celery_python": 0.247,
+        "gc": 0.005,
+        "rest": 0.474,
+        "with_gc": 10
+      },
+      "worst5": [
+        {
+          "redis_ms": 0.489,
+          "store_put_ms": 0.388,
+          "send_task_ms": 0.795,
+          "send_task_redis_ms": 0.14,
+          "gc_ms": 0.0,
+          "wall_ms": 5.176,
+          "stage": "pending",
+          "svc_preprocess": 0.838,
+          "svc_predict": 2.13,
+          "svc_cache": 0.886,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 1.212,
+          "svc_total": 5.158,
+          "send_task_python_ms": 0.655,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.349
+            ],
+            [
+              "LPUSH",
+              0.14
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.436,
+          "store_put_ms": 0.34,
+          "send_task_ms": 0.573,
+          "send_task_redis_ms": 0.128,
+          "gc_ms": 0.0,
+          "wall_ms": 2.573,
+          "stage": "pending",
+          "svc_preprocess": 0.269,
+          "svc_predict": 0.982,
+          "svc_cache": 0.279,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 0.936,
+          "svc_total": 2.545,
+          "send_task_python_ms": 0.445,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.307
+            ],
+            [
+              "LPUSH",
+              0.128
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.441,
+          "store_put_ms": 0.323,
+          "send_task_ms": 0.74,
+          "send_task_redis_ms": 0.161,
+          "gc_ms": 0.0,
+          "wall_ms": 2.55,
+          "stage": "pending",
+          "svc_preprocess": 0.36,
+          "svc_predict": 0.687,
+          "svc_cache": 0.291,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 1.135,
+          "svc_total": 2.513,
+          "send_task_python_ms": 0.579,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.28
+            ],
+            [
+              "LPUSH",
+              0.161
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.629,
+          "store_put_ms": 0.509,
+          "send_task_ms": 0.655,
+          "send_task_redis_ms": 0.148,
+          "gc_ms": 0.0,
+          "wall_ms": 2.5,
+          "stage": "pending",
+          "svc_preprocess": 0.2,
+          "svc_predict": 0.732,
+          "svc_cache": 0.308,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 1.193,
+          "svc_total": 2.472,
+          "send_task_python_ms": 0.507,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.482
+            ],
+            [
+              "LPUSH",
+              0.148
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.478,
+          "store_put_ms": 0.333,
+          "send_task_ms": 0.694,
+          "send_task_redis_ms": 0.176,
+          "gc_ms": 0.0,
+          "wall_ms": 2.467,
+          "stage": "pending",
+          "svc_preprocess": 0.24,
+          "svc_predict": 0.905,
+          "svc_cache": 0.169,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 1.072,
+          "svc_total": 2.428,
+          "send_task_python_ms": 0.519,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.302
+            ],
+            [
+              "LPUSH",
+              0.176
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "worker kapalı · ön açıklama yolu (karşılaştırma)",
+      "n": 300,
+      "stages": [
+        "preliminary"
+      ],
+      "components_ms": {
+        "wall_ms": {
+          "p50": 0.476,
+          "p95": 0.672,
+          "p99": 0.893,
+          "max": 2.646
+        },
+        "svc_preprocess": {
+          "p50": 0.064,
+          "p95": 0.089,
+          "p99": 0.134,
+          "max": 0.154
+        },
+        "svc_predict": {
+          "p50": 0.158,
+          "p95": 0.216,
+          "p99": 0.251,
+          "max": 0.429
+        },
+        "svc_cache": {
+          "p50": 0.076,
+          "p95": 0.146,
+          "p99": 0.241,
+          "max": 0.324
+        },
+        "svc_dedup": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "svc_store_enqueue": {
+          "p50": 0.138,
+          "p95": 0.183,
+          "p99": 0.211,
+          "max": 0.297
+        },
+        "store_put_ms": {
+          "p50": 0.137,
+          "p95": 0.181,
+          "p99": 0.208,
+          "max": 0.295
+        },
+        "send_task_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "send_task_redis_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "send_task_python_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "redis_ms": {
+          "p50": 0.128,
+          "p95": 0.167,
+          "p99": 0.196,
+          "max": 0.286
+        },
+        "gc_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.125,
+          "max": 0.207
+        }
+      },
+      "redis_client_ms_by_command": {
+        "PIPELINE(HSET+EXPIRE+ZADD)": {
+          "p50": 0.128,
+          "p95": 0.167,
+          "p99": 0.196,
+          "max": 0.286,
+          "calls_per_request": 1.0
+        }
+      },
+      "redis_server_usec_per_call": {
+        "info": {
+          "calls": 1,
+          "usec_per_call": 32.0
+        },
+        "zadd": {
+          "calls": 300,
+          "usec_per_call": 5.68
+        },
+        "expire": {
+          "calls": 300,
+          "usec_per_call": 0.74
+        },
+        "multi": {
+          "calls": 300,
+          "usec_per_call": 0.22
+        },
+        "exec": {
+          "calls": 300,
+          "usec_per_call": 8.8
+        },
+        "hset": {
+          "calls": 300,
+          "usec_per_call": 1.55
+        }
+      },
+      "redis_round_trips_per_request": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "share_over_3ms": 0.0,
+      "slow_requests_breakdown": null,
+      "all_requests_breakdown": {
+        "n": 300,
+        "redis": 0.251,
+        "celery_python": 0.0,
+        "gc": 0.007,
+        "rest": 0.742,
+        "with_gc": 8
+      },
+      "worst5": [
+        {
+          "redis_ms": 0.182,
+          "store_put_ms": 0.204,
+          "send_task_ms": 0.0,
+          "gc_ms": 0.0,
+          "wall_ms": 2.646,
+          "stage": "preliminary",
+          "svc_preprocess": 0.134,
+          "svc_predict": 0.429,
+          "svc_cache": 0.153,
+          "svc_store_enqueue": 0.208,
+          "svc_total": 2.634,
+          "send_task_python_ms": 0.0,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE+ZADD)",
+              0.182
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.19,
+          "store_put_ms": 0.207,
+          "send_task_ms": 0.0,
+          "gc_ms": 0.0,
+          "wall_ms": 0.951,
+          "stage": "preliminary",
+          "svc_preprocess": 0.154,
+          "svc_predict": 0.248,
+          "svc_cache": 0.241,
+          "svc_store_enqueue": 0.211,
+          "svc_total": 0.945,
+          "send_task_python_ms": 0.0,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE+ZADD)",
+              0.19
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.26,
+          "store_put_ms": 0.278,
+          "send_task_ms": 0.0,
+          "gc_ms": 0.0,
+          "wall_ms": 0.908,
+          "stage": "preliminary",
+          "svc_preprocess": 0.101,
+          "svc_predict": 0.238,
+          "svc_cache": 0.201,
+          "svc_store_enqueue": 0.282,
+          "svc_total": 0.9,
+          "send_task_python_ms": 0.0,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE+ZADD)",
+              0.26
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.21,
+          "store_put_ms": 0.226,
+          "send_task_ms": 0.0,
+          "gc_ms": 0.0,
+          "wall_ms": 0.893,
+          "stage": "preliminary",
+          "svc_preprocess": 0.139,
+          "svc_predict": 0.24,
+          "svc_cache": 0.193,
+          "svc_store_enqueue": 0.23,
+          "svc_total": 0.884,
+          "send_task_python_ms": 0.0,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE+ZADD)",
+              0.21
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.19,
+          "store_put_ms": 0.206,
+          "send_task_ms": 0.0,
+          "gc_ms": 0.0,
+          "wall_ms": 0.879,
+          "stage": "preliminary",
+          "svc_preprocess": 0.101,
+          "svc_predict": 0.259,
+          "svc_cache": 0.243,
+          "svc_store_enqueue": 0.208,
+          "svc_total": 0.871,
+          "send_task_python_ms": 0.0,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE+ZADD)",
+              0.19
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4 worker açık · arka arkaya",
+      "n": 300,
+      "stages": [
+        "pending"
+      ],
+      "components_ms": {
+        "wall_ms": {
+          "p50": 1.206,
+          "p95": 1.93,
+          "p99": 3.344,
+          "max": 9.253
+        },
+        "svc_preprocess": {
+          "p50": 0.096,
+          "p95": 0.165,
+          "p99": 0.27,
+          "max": 0.987
+        },
+        "svc_predict": {
+          "p50": 0.271,
+          "p95": 0.399,
+          "p99": 0.791,
+          "max": 2.6
+        },
+        "svc_cache": {
+          "p50": 0.145,
+          "p95": 0.252,
+          "p99": 0.383,
+          "max": 1.368
+        },
+        "svc_dedup": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.001
+        },
+        "svc_store_enqueue": {
+          "p50": 0.651,
+          "p95": 1.087,
+          "p99": 1.573,
+          "max": 3.87
+        },
+        "store_put_ms": {
+          "p50": 0.182,
+          "p95": 0.355,
+          "p99": 0.446,
+          "max": 1.422
+        },
+        "send_task_ms": {
+          "p50": 0.453,
+          "p95": 0.788,
+          "p99": 1.189,
+          "max": 2.337
+        },
+        "send_task_redis_ms": {
+          "p50": 0.166,
+          "p95": 0.326,
+          "p99": 0.483,
+          "max": 1.028
+        },
+        "send_task_python_ms": {
+          "p50": 0.281,
+          "p95": 0.48,
+          "p99": 0.722,
+          "max": 1.855
+        },
+        "redis_ms": {
+          "p50": 0.342,
+          "p95": 0.587,
+          "p99": 0.908,
+          "max": 1.608
+        },
+        "gc_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.145,
+          "max": 0.222
+        }
+      },
+      "redis_client_ms_by_command": {
+        "PIPELINE(HSET+EXPIRE)": {
+          "p50": 0.169,
+          "p95": 0.33,
+          "p99": 0.431,
+          "max": 1.125,
+          "calls_per_request": 1.0
+        },
+        "LPUSH": {
+          "p50": 0.166,
+          "p95": 0.326,
+          "p99": 0.483,
+          "max": 1.028,
+          "calls_per_request": 1.0
+        }
+      },
+      "redis_server_usec_per_call": {
+        "info": {
+          "calls": 1,
+          "usec_per_call": 306.0
+        },
+        "lpush": {
+          "calls": 300,
+          "usec_per_call": 2.85
+        },
+        "zadd": {
+          "calls": 300,
+          "usec_per_call": 6.4
+        },
+        "client|setinfo": {
+          "calls": 8,
+          "usec_per_call": 0.5
+        },
+        "zrem": {
+          "calls": 297,
+          "usec_per_call": 2.4
+        },
+        "expire": {
+          "calls": 598,
+          "usec_per_call": 1.04
+        },
+        "hdel": {
+          "calls": 297,
+          "usec_per_call": 1.09
+        },
+        "multi": {
+          "calls": 1195,
+          "usec_per_call": 0.61
+        },
+        "exec": {
+          "calls": 1195,
+          "usec_per_call": 5.55
+        },
+        "brpop": {
+          "calls": 300,
+          "usec_per_call": 10.68
+        },
+        "hset": {
+          "calls": 898,
+          "usec_per_call": 2.02
+        }
+      },
+      "redis_round_trips_per_request": {
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "max": 2.0
+      },
+      "share_over_3ms": 0.0133,
+      "slow_requests_breakdown": {
+        "n": 4,
+        "redis": 0.242,
+        "celery_python": 0.202,
+        "gc": 0.0,
+        "rest": 0.556,
+        "with_gc": 0
+      },
+      "all_requests_breakdown": {
+        "n": 300,
+        "redis": 0.29,
+        "celery_python": 0.239,
+        "gc": 0.004,
+        "rest": 0.467,
+        "with_gc": 10
+      },
+      "worst5": [
+        {
+          "redis_ms": 1.608,
+          "store_put_ms": 1.422,
+          "send_task_ms": 2.337,
+          "send_task_redis_ms": 0.482,
+          "gc_ms": 0.0,
+          "wall_ms": 9.253,
+          "stage": "pending",
+          "svc_preprocess": 0.987,
+          "svc_predict": 2.6,
+          "svc_cache": 1.368,
+          "svc_dedup": 0.001,
+          "svc_store_enqueue": 3.87,
+          "svc_total": 9.129,
+          "send_task_python_ms": 1.855,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              1.125
+            ],
+            [
+              "LPUSH",
+              0.482
+            ]
+          ]
+        },
+        {
+          "redis_ms": 1.41,
+          "store_put_ms": 0.418,
+          "send_task_ms": 1.75,
+          "send_task_redis_ms": 1.028,
+          "gc_ms": 0.0,
+          "wall_ms": 3.631,
+          "stage": "pending",
+          "svc_preprocess": 0.247,
+          "svc_predict": 0.79,
+          "svc_cache": 0.315,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 2.2,
+          "svc_total": 3.605,
+          "send_task_python_ms": 0.722,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.382
+            ],
+            [
+              "LPUSH",
+              1.028
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.731,
+          "store_put_ms": 0.422,
+          "send_task_ms": 1.079,
+          "send_task_redis_ms": 0.343,
+          "gc_ms": 0.0,
+          "wall_ms": 3.577,
+          "stage": "pending",
+          "svc_preprocess": 0.287,
+          "svc_predict": 1.149,
+          "svc_cache": 0.518,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 1.533,
+          "svc_total": 3.543,
+          "send_task_python_ms": 0.736,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.388
+            ],
+            [
+              "LPUSH",
+              0.343
+            ]
+          ]
+        },
+        {
+          "redis_ms": 1.042,
+          "store_put_ms": 0.421,
+          "send_task_ms": 1.334,
+          "send_task_redis_ms": 0.655,
+          "gc_ms": 0.0,
+          "wall_ms": 3.342,
+          "stage": "pending",
+          "svc_preprocess": 0.27,
+          "svc_predict": 0.866,
+          "svc_cache": 0.351,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 1.786,
+          "svc_total": 3.322,
+          "send_task_python_ms": 0.68,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.388
+            ],
+            [
+              "LPUSH",
+              0.655
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.857,
+          "store_put_ms": 0.358,
+          "send_task_ms": 1.187,
+          "send_task_redis_ms": 0.526,
+          "gc_ms": 0.0,
+          "wall_ms": 2.832,
+          "stage": "pending",
+          "svc_preprocess": 0.267,
+          "svc_predict": 0.684,
+          "svc_cache": 0.252,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 1.571,
+          "svc_total": 2.813,
+          "send_task_python_ms": 0.661,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.33
+            ],
+            [
+              "LPUSH",
+              0.526
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4 worker açık · 5 ms aralıklı",
+      "n": 300,
+      "stages": [
+        "pending"
+      ],
+      "components_ms": {
+        "wall_ms": {
+          "p50": 1.192,
+          "p95": 1.678,
+          "p99": 3.615,
+          "max": 4.914
+        },
+        "svc_preprocess": {
+          "p50": 0.124,
+          "p95": 0.169,
+          "p99": 0.281,
+          "max": 0.726
+        },
+        "svc_predict": {
+          "p50": 0.297,
+          "p95": 0.405,
+          "p99": 0.885,
+          "max": 1.404
+        },
+        "svc_cache": {
+          "p50": 0.141,
+          "p95": 0.221,
+          "p99": 0.462,
+          "max": 0.57
+        },
+        "svc_dedup": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "svc_store_enqueue": {
+          "p50": 0.597,
+          "p95": 0.856,
+          "p99": 1.71,
+          "max": 2.703
+        },
+        "store_put_ms": {
+          "p50": 0.159,
+          "p95": 0.242,
+          "p99": 0.561,
+          "max": 0.763
+        },
+        "send_task_ms": {
+          "p50": 0.425,
+          "p95": 0.608,
+          "p99": 1.202,
+          "max": 2.121
+        },
+        "send_task_redis_ms": {
+          "p50": 0.133,
+          "p95": 0.18,
+          "p99": 0.363,
+          "max": 1.113
+        },
+        "send_task_python_ms": {
+          "p50": 0.29,
+          "p95": 0.439,
+          "p99": 0.935,
+          "max": 1.067
+        },
+        "redis_ms": {
+          "p50": 0.281,
+          "p95": 0.401,
+          "p99": 0.877,
+          "max": 1.64
+        },
+        "gc_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.148,
+          "max": 0.253
+        }
+      },
+      "redis_client_ms_by_command": {
+        "PIPELINE(HSET+EXPIRE)": {
+          "p50": 0.146,
+          "p95": 0.222,
+          "p99": 0.528,
+          "max": 0.72,
+          "calls_per_request": 1.0
+        },
+        "LPUSH": {
+          "p50": 0.133,
+          "p95": 0.18,
+          "p99": 0.363,
+          "max": 1.113,
+          "calls_per_request": 1.0
+        }
+      },
+      "redis_server_usec_per_call": {
+        "info": {
+          "calls": 1,
+          "usec_per_call": 107.0
+        },
+        "publish": {
+          "calls": 4,
+          "usec_per_call": 1.5
+        },
+        "lpush": {
+          "calls": 300,
+          "usec_per_call": 2.42
+        },
+        "zadd": {
+          "calls": 300,
+          "usec_per_call": 3.93
+        },
+        "zrem": {
+          "calls": 300,
+          "usec_per_call": 2.02
+        },
+        "expire": {
+          "calls": 600,
+          "usec_per_call": 1.05
+        },
+        "hdel": {
+          "calls": 300,
+          "usec_per_call": 0.89
+        },
+        "multi": {
+          "calls": 1200,
+          "usec_per_call": 0.39
+        },
+        "exec": {
+          "calls": 1200,
+          "usec_per_call": 4.31
+        },
+        "brpop": {
+          "calls": 304,
+          "usec_per_call": 7.52
+        },
+        "hset": {
+          "calls": 900,
+          "usec_per_call": 1.86
+        }
+      },
+      "redis_round_trips_per_request": {
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "max": 2.0
+      },
+      "share_over_3ms": 0.02,
+      "slow_requests_breakdown": {
+        "n": 6,
+        "redis": 0.244,
+        "celery_python": 0.23,
+        "gc": 0.0,
+        "rest": 0.526,
+        "with_gc": 0
+      },
+      "all_requests_breakdown": {
+        "n": 300,
+        "redis": 0.239,
+        "celery_python": 0.245,
+        "gc": 0.004,
+        "rest": 0.512,
+        "with_gc": 10
+      },
+      "worst5": [
+        {
+          "redis_ms": 1.64,
+          "store_put_ms": 0.561,
+          "send_task_ms": 2.121,
+          "send_task_redis_ms": 1.113,
+          "gc_ms": 0.0,
+          "wall_ms": 4.914,
+          "stage": "pending",
+          "svc_preprocess": 0.324,
+          "svc_predict": 1.236,
+          "svc_cache": 0.558,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 2.703,
+          "svc_total": 4.865,
+          "send_task_python_ms": 1.008,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.528
+            ],
+            [
+              "LPUSH",
+              1.113
+            ]
+          ]
+        },
+        {
+          "redis_ms": 1.082,
+          "store_put_ms": 0.763,
+          "send_task_ms": 1.296,
+          "send_task_redis_ms": 0.362,
+          "gc_ms": 0.0,
+          "wall_ms": 4.358,
+          "stage": "pending",
+          "svc_preprocess": 0.433,
+          "svc_predict": 1.154,
+          "svc_cache": 0.57,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 2.096,
+          "svc_total": 4.314,
+          "send_task_python_ms": 0.934,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.72
+            ],
+            [
+              "LPUSH",
+              0.362
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.503,
+          "store_put_ms": 0.266,
+          "send_task_ms": 0.935,
+          "send_task_redis_ms": 0.272,
+          "gc_ms": 0.0,
+          "wall_ms": 3.947,
+          "stage": "pending",
+          "svc_preprocess": 0.726,
+          "svc_predict": 1.404,
+          "svc_cache": 0.497,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 1.239,
+          "svc_total": 3.917,
+          "send_task_python_ms": 0.663,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.231
+            ],
+            [
+              "LPUSH",
+              0.272
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.876,
+          "store_put_ms": 0.745,
+          "send_task_ms": 1.187,
+          "send_task_redis_ms": 0.18,
+          "gc_ms": 0.0,
+          "wall_ms": 3.612,
+          "stage": "pending",
+          "svc_preprocess": 0.235,
+          "svc_predict": 0.882,
+          "svc_cache": 0.462,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 1.961,
+          "svc_total": 3.586,
+          "send_task_python_ms": 1.006,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.696
+            ],
+            [
+              "LPUSH",
+              0.18
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.556,
+          "store_put_ms": 0.3,
+          "send_task_ms": 1.36,
+          "send_task_redis_ms": 0.293,
+          "gc_ms": 0.0,
+          "wall_ms": 3.191,
+          "stage": "pending",
+          "svc_preprocess": 0.281,
+          "svc_predict": 0.737,
+          "svc_cache": 0.346,
+          "svc_dedup": 0.0,
+          "svc_store_enqueue": 1.707,
+          "svc_total": 3.108,
+          "send_task_python_ms": 1.067,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE)",
+              0.263
+            ],
+            [
+              "LPUSH",
+              0.293
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4 worker açık · ön açıklama yolu (karşılaştırma)",
+      "n": 300,
+      "stages": [
+        "preliminary"
+      ],
+      "components_ms": {
+        "wall_ms": {
+          "p50": 0.488,
+          "p95": 1.21,
+          "p99": 1.668,
+          "max": 6.706
+        },
+        "svc_preprocess": {
+          "p50": 0.064,
+          "p95": 0.157,
+          "p99": 0.234,
+          "max": 0.799
+        },
+        "svc_predict": {
+          "p50": 0.157,
+          "p95": 0.402,
+          "p99": 0.582,
+          "max": 2.811
+        },
+        "svc_cache": {
+          "p50": 0.08,
+          "p95": 0.208,
+          "p99": 0.33,
+          "max": 1.01
+        },
+        "svc_dedup": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "svc_store_enqueue": {
+          "p50": 0.147,
+          "p95": 0.31,
+          "p99": 0.437,
+          "max": 1.325
+        },
+        "store_put_ms": {
+          "p50": 0.145,
+          "p95": 0.307,
+          "p99": 0.431,
+          "max": 1.307
+        },
+        "send_task_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "send_task_redis_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "send_task_python_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "redis_ms": {
+          "p50": 0.136,
+          "p95": 0.281,
+          "p99": 0.397,
+          "max": 1.195
+        },
+        "gc_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.11,
+          "max": 0.331
+        }
+      },
+      "redis_client_ms_by_command": {
+        "PIPELINE(HSET+EXPIRE+ZADD)": {
+          "p50": 0.136,
+          "p95": 0.281,
+          "p99": 0.397,
+          "max": 1.195,
+          "calls_per_request": 1.0
+        }
+      },
+      "redis_server_usec_per_call": {
+        "info": {
+          "calls": 1,
+          "usec_per_call": 252.0
+        },
+        "zadd": {
+          "calls": 300,
+          "usec_per_call": 8.78
+        },
+        "expire": {
+          "calls": 300,
+          "usec_per_call": 0.75
+        },
+        "multi": {
+          "calls": 300,
+          "usec_per_call": 0.28
+        },
+        "exec": {
+          "calls": 300,
+          "usec_per_call": 13.06
+        },
+        "brpop": {
+          "calls": 2,
+          "usec_per_call": 3.5
+        },
+        "hset": {
+          "calls": 300,
+          "usec_per_call": 2.74
+        }
+      },
+      "redis_round_trips_per_request": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "share_over_3ms": 0.0033,
+      "slow_requests_breakdown": {
+        "n": 1,
+        "redis": 0.178,
+        "celery_python": 0.0,
+        "gc": 0.0,
+        "rest": 0.822,
+        "with_gc": 0
+      },
+      "all_requests_breakdown": {
+        "n": 300,
+        "redis": 0.26,
+        "celery_python": 0.0,
+        "gc": 0.006,
+        "rest": 0.734,
+        "with_gc": 8
+      },
+      "worst5": [
+        {
+          "redis_ms": 1.195,
+          "store_put_ms": 1.307,
+          "send_task_ms": 0.0,
+          "gc_ms": 0.0,
+          "wall_ms": 6.706,
+          "stage": "preliminary",
+          "svc_preprocess": 0.799,
+          "svc_predict": 2.811,
+          "svc_cache": 1.01,
+          "svc_store_enqueue": 1.325,
+          "svc_total": 6.637,
+          "send_task_python_ms": 0.0,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE+ZADD)",
+              1.195
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.446,
+          "store_put_ms": 0.492,
+          "send_task_ms": 0.0,
+          "gc_ms": 0.0,
+          "wall_ms": 2.398,
+          "stage": "preliminary",
+          "svc_preprocess": 0.297,
+          "svc_predict": 0.955,
+          "svc_cache": 0.424,
+          "svc_store_enqueue": 0.499,
+          "svc_total": 2.367,
+          "send_task_python_ms": 0.0,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE+ZADD)",
+              0.446
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.397,
+          "store_put_ms": 0.431,
+          "send_task_ms": 0.0,
+          "gc_ms": 0.0,
+          "wall_ms": 1.771,
+          "stage": "preliminary",
+          "svc_preprocess": 0.223,
+          "svc_predict": 0.635,
+          "svc_cache": 0.322,
+          "svc_store_enqueue": 0.436,
+          "svc_total": 1.752,
+          "send_task_python_ms": 0.0,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE+ZADD)",
+              0.397
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.371,
+          "store_put_ms": 0.409,
+          "send_task_ms": 0.0,
+          "gc_ms": 0.0,
+          "wall_ms": 1.667,
+          "stage": "preliminary",
+          "svc_preprocess": 0.222,
+          "svc_predict": 0.525,
+          "svc_cache": 0.336,
+          "svc_store_enqueue": 0.416,
+          "svc_total": 1.649,
+          "send_task_python_ms": 0.0,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE+ZADD)",
+              0.371
+            ]
+          ]
+        },
+        {
+          "redis_ms": 0.384,
+          "store_put_ms": 0.416,
+          "send_task_ms": 0.0,
+          "gc_ms": 0.0,
+          "wall_ms": 1.664,
+          "stage": "preliminary",
+          "svc_preprocess": 0.234,
+          "svc_predict": 0.581,
+          "svc_cache": 0.249,
+          "svc_store_enqueue": 0.421,
+          "svc_total": 1.615,
+          "send_task_python_ms": 0.0,
+          "redis_cmds": [
+            [
+              "PIPELINE(HSET+EXPIRE+ZADD)",
+              0.384
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "cold_start_first5": [
+    {
+      "wall_ms": 2.781,
+      "store_put_ms": 0.359,
+      "send_task_ms": 1.535,
+      "redis_cmds": [
+        [
+          "PIPELINE(HSET+EXPIRE)",
+          0.299
+        ],
+        [
+          "LPUSH",
+          0.14
+        ]
+      ]
+    },
+    {
+      "wall_ms": 1.0,
+      "store_put_ms": 0.171,
+      "send_task_ms": 0.349,
+      "redis_cmds": [
+        [
+          "PIPELINE(HSET+EXPIRE)",
+          0.156
+        ],
+        [
+          "LPUSH",
+          0.107
+        ]
+      ]
+    },
+    {
+      "wall_ms": 0.859,
+      "store_put_ms": 0.134,
+      "send_task_ms": 0.343,
+      "redis_cmds": [
+        [
+          "PIPELINE(HSET+EXPIRE)",
+          0.122
+        ],
+        [
+          "LPUSH",
+          0.103
+        ]
+      ]
+    },
+    {
+      "wall_ms": 0.852,
+      "store_put_ms": 0.14,
+      "send_task_ms": 0.332,
+      "redis_cmds": [
+        [
+          "PIPELINE(HSET+EXPIRE)",
+          0.129
+        ],
+        [
+          "LPUSH",
+          0.111
+        ]
+      ]
+    },
+    {
+      "wall_ms": 0.814,
+      "store_put_ms": 0.13,
+      "send_task_ms": 0.307,
+      "redis_cmds": [
+        [
+          "PIPELINE(HSET+EXPIRE)",
+          0.119
+        ],
+        [
+          "LPUSH",
+          0.098
+        ]
+      ]
+    }
+  ],
+  "pure_cpu_control": {
+    "arka arkaya": {
+      "p50": 0.113,
+      "p95": 0.135,
+      "p99": 0.22,
+      "max": 0.281
+    },
+    "5 ms sleep": {
+      "p50": 1.042,
+      "p95": 1.434,
+      "p99": 2.321,
+      "max": 5.76
+    },
+    "5 ms meşgul bekleme": {
+      "p50": 0.126,
+      "p95": 0.261,
+      "p99": 0.54,
+      "max": 1.749
+    }
+  }
+}

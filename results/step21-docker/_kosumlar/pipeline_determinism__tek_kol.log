@@ -1,0 +1,149 @@
+
+$ /usr/local/bin/python -m app.pipeline.data_loading
+2026-10-25 16:37:39,107 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 16:37:39,568 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 16:37:39,568 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 16:37:39,568 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 16:37:39,585 INFO Rapor yazıldı: /tmp/pipeline_artifacts/reports/step1_data_report.json
+
+$ /usr/local/bin/python -m app.pipeline.splitting
+2026-10-25 16:37:42,010 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 16:37:42,253 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 16:37:42,253 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 16:37:42,253 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 16:37:42,568 INFO fit            n=156830  pay=0.5100  temerrüt=0.0807
+2026-10-25 16:37:42,569 INFO val            n= 27676  pay=0.0900  temerrüt=0.0807
+2026-10-25 16:37:42,569 INFO centroid_pool  n= 61502  pay=0.2000  temerrüt=0.0807
+2026-10-25 16:37:42,569 INFO test           n= 61503  pay=0.2000  temerrüt=0.0807
+2026-10-25 16:37:42,569 INFO Bölmeler yazıldı: /tmp/pipeline_artifacts/splits
+
+$ /usr/local/bin/python -m app.pipeline.preprocessing
+2026-10-25 16:37:44,969 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 16:37:45,154 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 16:37:45,155 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 16:37:45,155 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 16:37:45,325 INFO Preprocessor X_fit üzerinde fit edildi ve kaydedildi: /tmp/pipeline_artifacts/preprocessor.json
+2026-10-25 16:37:45,769 INFO fit            X_model=(156830, 249)  bilinmeyen kategori=yok
+2026-10-25 16:37:45,785 INFO val            X_model=(27676, 249)  bilinmeyen kategori=yok
+2026-10-25 16:37:45,812 INFO centroid_pool  X_model=(61502, 249)  bilinmeyen kategori=yok
+2026-10-25 16:37:45,837 INFO test           X_model=(61503, 249)  bilinmeyen kategori=yok
+2026-10-25 16:37:45,838 INFO Rapor yazıldı: /tmp/pipeline_artifacts/reports/step3_preprocessing_report.json
+
+$ /usr/local/bin/python -m app.models.xgboost_model
+2026-10-25 16:37:48,491 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 16:37:48,781 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 16:37:48,781 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 16:37:48,781 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 16:37:49,182 INFO XGBoost eğitimi başlıyor: X_fit=(156830, 249)
+2026-10-25 16:37:54,569 INFO Eğitim tamamlandı: 5.4 s
+2026-10-25 16:37:55,055 INFO AUC fit            0.8959
+2026-10-25 16:37:55,055 INFO AUC val            0.7562
+2026-10-25 16:37:55,055 INFO AUC centroid_pool  0.7512
+2026-10-25 16:37:55,055 INFO AUC test           0.7562
+2026-10-25 16:37:56,332 INFO Tek satır tahmin p50=5.323 ms, p99=16.278 ms
+2026-10-25 16:37:56,347 INFO Model kaydedildi: model_version=d386ed3c3219
+
+$ /usr/local/bin/python -m app.models.decision
+2026-10-25 16:37:58,965 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 16:37:59,185 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 16:37:59,185 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 16:37:59,185 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 16:37:59,986 INFO Karar eşiği (youden, val): 0.0725
+2026-10-25 16:37:59,998 INFO fit            red oranı=0.3516  TPR=0.8975  FPR=0.3036  kabul edilenlerde temerrüt=0.0128
+2026-10-25 16:37:59,998 INFO val            red oranı=0.3554  TPR=0.7189  FPR=0.3235  kabul edilenlerde temerrüt=0.0352
+2026-10-25 16:37:59,998 INFO centroid_pool  red oranı=0.3558  TPR=0.6937  FPR=0.3261  kabul edilenlerde temerrüt=0.0384
+2026-10-25 16:37:59,998 INFO test           red oranı=0.3536  TPR=0.7019  FPR=0.3231  kabul edilenlerde temerrüt=0.0372
+2026-10-25 16:37:59,999 INFO Sınır bandı: log-odds delta=0.1481 → olasılık aralığı [0.0631, 0.0831]
+2026-10-25 16:38:00,006 INFO fit içinde ağaç büyüklükleri: accept=101694 reject=55136
+2026-10-25 16:38:00,006 INFO Test kümesinde sınıra yakın oran: 0.0994
+2026-10-25 16:38:00,006 INFO Kaydedildi: /tmp/pipeline_artifacts/model/decision_threshold.json
+
+$ /usr/local/bin/python -m app.pipeline.feature_selection
+2026-10-25 16:38:02,422 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 16:38:02,675 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 16:38:02,675 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 16:38:02,675 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 16:38:25,009 INFO EXT_SOURCE_3                                  IG=0.1082  VIF=1.0  ikili=False  eksik=0.198  kümülatif=0.131
+2026-10-25 16:38:25,010 INFO EXT_SOURCE_2                                  IG=0.0958  VIF=1.009  ikili=False  eksik=0.002  kümülatif=0.247
+2026-10-25 16:38:25,010 INFO EXT_SOURCE_1                                  IG=0.0471  VIF=1.027  ikili=False  eksik=0.564  kümülatif=0.304
+2026-10-25 16:38:25,011 INFO DAYS_EMPLOYED                                 IG=0.0357  VIF=1.025  ikili=False  eksik=0.181  kümülatif=0.348
+2026-10-25 16:38:25,011 INFO DAYS_BIRTH                                    IG=0.0255  VIF=1.197  ikili=False  eksik=0.000  kümülatif=0.379
+2026-10-25 16:38:25,011 INFO AMT_GOODS_PRICE                               IG=0.0224  VIF=1.036  ikili=False  eksik=0.001  kümülatif=0.406
+2026-10-25 16:38:25,011 INFO NAME_EDUCATION_TYPE__Higher_education         IG=0.0172  VIF=None  ikili=True  eksik=0.000  kümülatif=0.427
+2026-10-25 16:38:25,011 INFO FLOORSMAX_AVG                                 IG=0.0147  VIF=1.027  ikili=False  eksik=0.497  kümülatif=0.445
+2026-10-25 16:38:25,011 INFO TOTALAREA_MODE                                IG=0.0137  VIF=1.755  ikili=False  eksik=0.482  kümülatif=0.461
+2026-10-25 16:38:25,011 INFO LIVINGAREA_AVG                                IG=0.0132  VIF=6.309  ikili=False  eksik=0.502  kümülatif=0.477
+2026-10-25 16:38:25,011 INFO d=10, ulaşılan oran=0.477 (hedef 0.90, durma: max_features, hedef için gereken: 51)
+2026-10-25 16:38:25,011 INFO Elenen: {'vif': 31, 'binary_duplicate': 7}
+2026-10-25 16:38:25,011 INFO Bölmeler [all]: 168 bölme, en büyüğü %13.5, <100 kayıtlı bölmelerde 1697 satır
+2026-10-25 16:38:25,011 INFO Bölmeler [accept]: 158 bölme, en büyüğü %11.0, <100 kayıtlı bölmelerde 1464 satır
+2026-10-25 16:38:25,011 INFO Bölmeler [reject]: 133 bölme, en büyüğü %19.1, <100 kayıtlı bölmelerde 1327 satır
+2026-10-25 16:38:25,012 INFO Kaydedildi: /tmp/pipeline_artifacts/selected_features.json
+
+$ /usr/local/bin/python -m app.pipeline.normalization
+2026-10-25 16:38:27,694 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 16:38:28,041 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 16:38:28,041 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 16:38:28,041 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 16:38:28,570 INFO Sınırlar X_fit'ten hesaplandı ve kaydedildi: /tmp/pipeline_artifacts/scaler_bounds.json (d=10)
+2026-10-25 16:38:28,570 INFO   EXT_SOURCE_3                             [0.06338, 0.8338]
+2026-10-25 16:38:28,570 INFO   EXT_SOURCE_2                             [0.02859, 0.7831]
+2026-10-25 16:38:28,570 INFO   EXT_SOURCE_1                             [0.08304, 0.8904]
+2026-10-25 16:38:28,571 INFO   DAYS_EMPLOYED                            [-1.132e+04, -111]
+2026-10-25 16:38:28,571 INFO   DAYS_BIRTH                               [-2.44e+04, -8262]
+2026-10-25 16:38:28,571 INFO   AMT_GOODS_PRICE                          [6.75e+04, 1.8e+06]
+2026-10-25 16:38:28,571 INFO   NAME_EDUCATION_TYPE__Higher_education    ikili (muaf)
+2026-10-25 16:38:28,571 INFO   FLOORSMAX_AVG                            [0, 0.6667]
+2026-10-25 16:38:28,571 INFO   TOTALAREA_MODE                           [0.0016, 0.5211]
+2026-10-25 16:38:28,571 INFO   LIVINGAREA_AVG                           [0.0023, 0.5464]
+2026-10-25 16:38:28,592 INFO fit            X_index=(156830, 10)  geçerli değerler=True  eksik içeren satır=0.835
+2026-10-25 16:38:28,595 INFO val            X_index=(27676, 10)  geçerli değerler=True  eksik içeren satır=0.836
+2026-10-25 16:38:28,603 INFO centroid_pool  X_index=(61502, 10)  geçerli değerler=True  eksik içeren satır=0.834
+2026-10-25 16:38:28,611 INFO test           X_index=(61503, 10)  geçerli değerler=True  eksik içeren satır=0.835
+2026-10-25 16:38:28,611 INFO Rapor yazıldı: /tmp/pipeline_artifacts/reports/step8_normalization_report.json
+
+$ /usr/local/bin/python -m app.core.index_builder
+2026-10-25 16:38:31,097 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 16:38:31,291 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 16:38:31,291 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 16:38:31,291 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 16:38:56,806 INFO [accept] 101694 nokta → 64226 centroid (sıkıştırma 1.6×), tekil centroid %79.1 | kümeleme 4.6s, SHAP 19.5s
+2026-10-25 16:38:56,807 INFO [accept] karar tutarlılığı %98.5 | marj ≤ kapı: centroid %54.5, üye ağırlıklı %56.3 | eşik dışı kayan üye %0.00
+2026-10-25 16:39:06,892 INFO [reject] 55136 nokta → 25668 centroid (sıkıştırma 2.1×), tekil centroid %69.8 | kümeleme 1.7s, SHAP 8.1s
+2026-10-25 16:39:06,893 INFO [reject] karar tutarlılığı %96.4 | marj ≤ kapı: centroid %77.6, üye ağırlıklı %78.3 | eşik dışı kayan üye %0.00
+2026-10-25 16:39:07,256 INFO val (akıl sağlığı): hit 0.936, served 0.602 | {'accept': {'hit_rate': 0.9231, 'served_rate': 0.5172}, 'reject': {'hit_rate': 0.9587, 'served_rate': 0.757}}
+2026-10-25 16:39:10,531 INFO İndeks kaydedildi: /tmp/pipeline_artifacts/index (35.2 s)
+
+$ /usr/local/bin/python -m benchmark.gate_selection
+2026-10-25 16:39:13,313 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 16:39:13,685 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 16:39:13,686 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 16:39:13,686 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 16:39:23,801 INFO [accept] seçilen g=0.76 → served 0.5488, kritik tutarsızlık 0.2455 (val)
+2026-10-25 16:39:23,802 INFO [reject] seçilen g=0.86 → served 0.7715, kritik tutarsızlık 0.2459 (val)
+2026-10-25 16:39:23,802 INFO Toplam (val): {'served_rate': 0.628, 'critical_discrepancy': 0.2457}
+2026-10-25 16:39:23,803 INFO Yazıldı: /tmp/pipeline_artifacts/reports/gate_selection.json — config.cache.margin_gate_accept/reject değerlerini buna göre güncelleyin
+2026-10-25 16:39:25,533 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 16:39:25,750 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 16:39:25,750 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 16:39:25,750 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 16:39:37,738 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 16:39:37,980 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 16:39:37,980 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 16:39:37,980 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 16:40:00,086 INFO [single_overall] kapı={'accept': 0.8, 'reject': 0.8} | val: served 0.6394 tutarsızlık 0.2446 | test: served 0.6416 tutarsızlık 0.2457 (onay 0.2669 / red 0.2103)
+2026-10-25 16:40:00,087 INFO [single_strict] kapı={'accept': 0.76, 'reject': 0.76} | val: served 0.5797 tutarsızlık 0.2230 | test: served 0.5824 tutarsızlık 0.2246 (onay 0.2465 / red 0.1892)
+2026-10-25 16:40:00,088 INFO [dual] kapı={'accept': 0.76, 'reject': 0.86} | val: served 0.6279 tutarsızlık 0.2457 | test: served 0.6298 tutarsızlık 0.2462 (onay 0.2465 / red 0.2458)
+
+$ /usr/local/bin/python -m benchmark.offline_eval test
+2026-10-25 16:40:02,826 INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+2026-10-25 16:40:03,076 INFO Temizlenmiş veri: X=(307511, 121), temerrüt oranı=0.0807
+2026-10-25 16:40:03,076 INFO DAYS_EMPLOYED anomalisi: 55374 satır
+2026-10-25 16:40:03,076 INFO Eksik değer içeren sütun: 68 (>%50 eksik: 41)
+2026-10-25 16:40:24,927 INFO Test SHAP (ground truth): (61503, 249), 20.8 s
+2026-10-25 16:40:36,903 INFO Oranlar: {'hit_rate': 0.9343, 'served_rate': 0.6298, 'hit_but_gated_rate': 0.3045, 'miss_rate': 0.0657}
+2026-10-25 16:40:36,904 INFO Served: {'n': 38734, 'top1_match': 0.7538, 'critical_discrepancy_rate': 0.2462, 'discrepancy_rate': 0.9022, 'top3_overlap': 0.6389, 'kendall_tau': 0.759, 'cosine': 0.7531, 'rmse': 0.0357}
+2026-10-25 16:40:36,904 INFO Ağaç bazında: {'accept': (0.5566, 0.7535), 'reject': (0.7636, 0.7542)}
+2026-10-25 16:40:36,904 INFO Sınır: {'near_boundary': (0.6234, 0.6673), 'far_from_boundary': (0.6305, 0.7633)}
+2026-10-25 16:40:36,904 INFO Kapılar (val seçimi): {'accept': 0.76, 'reject': 0.86}
+2026-10-25 16:40:36,904 INFO Referans: {'chance_top1': 0.242, 'naive_single_explanation_per_tree_top1': 0.3698} | yönlendirici tekil sorgu: {'p50': np.float64(0.0076), 'p95': np.float64(0.0298), 'p99': np.float64(0.0493)}

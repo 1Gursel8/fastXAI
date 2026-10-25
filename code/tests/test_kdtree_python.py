@@ -168,6 +168,7 @@ def test_canonical_distance_is_sequential_float64():
     for row in P:
         s = 0.0
         for k in range(13):
-            s += (row[k] - q[k]) ** 2
+            diff = row[k] - q[k]
+            s += diff * diff      # çarpma (K13): `** 2` libm pow() çağırır; glibc'de son hanede farklı (adım 21 bulgusu)
         seq.append(s)
     assert squared_distances(P, q).tolist() == seq         # bit düzeyinde aynı

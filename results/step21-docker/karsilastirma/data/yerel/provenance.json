@@ -1,0 +1,20 @@
+{
+  "step14_api_latency.json": {
+    "source": "code/artifacts/reports/step14_api_latency.json",
+    "source_modified": "2026-10-19 19:44",
+    "sha256": "8436b0ef65a0b676",
+    "condition": "adım 14 (scipy, T = 0,15 indeksi)"
+  },
+  "step14_api_examples.json": {
+    "source": "code/artifacts/reports/step14_api_examples.json",
+    "source_modified": "2026-10-19 19:50",
+    "sha256": "296ab381f12f6b11",
+    "condition": "adım 14 (scipy, T = 0,15 indeksi)"
+  },
+  "verification_cost.json": {
+    "source": "code/artifacts/reports/verification_cost.json",
+    "source_modified": "2026-10-19 19:58",
+    "sha256": "9e5fc27dcc45f68c",
+    "condition": "adım 14 (scipy, T = 0,15 indeksi)"
+  }
+}

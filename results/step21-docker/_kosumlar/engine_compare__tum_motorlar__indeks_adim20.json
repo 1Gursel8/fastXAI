@@ -1,0 +1,41 @@
+{
+  "id": "engine_compare__tum_motorlar__indeks_adim20",
+  "job": "engine_compare",
+  "engine": "cpp_custom",
+  "index": "adim20",
+  "arm": "tum_motorlar/indeks_adim20",
+  "slug": "step19_motor_karsilastirma",
+  "returncode": 0,
+  "seconds": 361.8,
+  "started": "2026-10-25 13:56:05",
+  "container": {
+    "platform": "Linux-6.10.14-linuxkit-aarch64-with-glibc2.36",
+    "machine": "aarch64",
+    "python": "3.11.15",
+    "nproc_visible": 8,
+    "cgroup_cpu_max": "max 100000",
+    "cgroup_memory_max": "max",
+    "vm_memory_gb": 3.83,
+    "cpp": {
+      "compiler": "gcc 12.2.0",
+      "build_flags": "-O3 -ffp-contract=off -fno-fast-math"
+    },
+    "redis_server": "Redis server v=7.2.8 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=482c9da17cf4a322",
+    "image": "sha256:5f5e918e9f95",
+    "host": "Apple M1, 8 GB (Docker Desktop VM)"
+  },
+  "config": {
+    "engine": "cpp_custom",
+    "dual_threshold": true,
+    "threshold_squared": {
+      "accept": 0.06288490000000001,
+      "reject": 0.0851929
+    },
+    "gates": {
+      "accept": 0.74,
+      "reject": 0.85
+    }
+  },
+  "git_commit": "8b1ea36",
+  "git_uncommitted_changes": true
+}

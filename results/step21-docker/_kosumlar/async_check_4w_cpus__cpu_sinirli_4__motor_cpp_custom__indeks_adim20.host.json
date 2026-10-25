@@ -1,0 +1,39 @@
+{
+  "id": "async_check_4w_cpus__cpu_sinirli_4__motor_cpp_custom__indeks_adim20",
+  "plan": {
+    "job": "async_check_4w_cpus",
+    "engine": "cpp_custom",
+    "index": "adim20",
+    "arm": "cpu_sinirli_4/motor_cpp_custom/indeks_adim20",
+    "cpus": 4,
+    "id": "async_check_4w_cpus__cpu_sinirli_4__motor_cpp_custom__indeks_adim20"
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "start": "2026-10-25 17:02:48",
+      "seconds": 76.8,
+      "returncode": 0,
+      "gate": {
+        "waited_s": 10.3,
+        "idle": true
+      },
+      "host_external_cpu_mean": 5.69,
+      "host_external_cpu_max": 37.3,
+      "host_docker_cpu_mean": 5.44,
+      "max_sample_gap_s": 1.03,
+      "valid": true
+    }
+  ],
+  "final_valid": true,
+  "final_returncode": 0,
+  "protocol": {
+    "cooldown_seconds": 30,
+    "bg_idle_max": 15.0,
+    "bg_idle_seconds": 5,
+    "bg_wait_max": 180,
+    "bg_run_max": 18.0,
+    "max_retries": 1,
+    "host_sample_seconds": 1.0
+  }
+}

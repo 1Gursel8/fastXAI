@@ -1,0 +1,132 @@
+{
+  "n_requests": 1000,
+  "note": "tek istemci, sıralı istekler, yük yok",
+  "service_stages_ms": {
+    "served": {
+      "preprocess": {
+        "n": 471,
+        "p50": 0.057,
+        "p95": 0.07,
+        "p99": 0.08,
+        "mean": 0.059
+      },
+      "predict": {
+        "n": 471,
+        "p50": 0.154,
+        "p95": 0.171,
+        "p99": 0.252,
+        "mean": 0.157
+      },
+      "cache": {
+        "n": 471,
+        "p50": 0.076,
+        "p95": 0.11,
+        "p99": 0.13,
+        "mean": 0.08
+      },
+      "store_enqueue": {
+        "n": 471,
+        "p50": 0.002,
+        "p95": 0.002,
+        "p99": 0.004,
+        "mean": 0.002
+      },
+      "total": {
+        "n": 471,
+        "p50": 0.32,
+        "p95": 0.375,
+        "p99": 0.457,
+        "mean": 0.326
+      }
+    },
+    "computed": {
+      "preprocess": {
+        "n": 529,
+        "p50": 0.06,
+        "p95": 0.071,
+        "p99": 0.081,
+        "mean": 0.06
+      },
+      "predict": {
+        "n": 529,
+        "p50": 0.153,
+        "p95": 0.19,
+        "p99": 0.249,
+        "mean": 0.159
+      },
+      "cache": {
+        "n": 529,
+        "p50": 0.079,
+        "p95": 0.124,
+        "p99": 0.159,
+        "mean": 0.082
+      },
+      "treeshap": {
+        "n": 529,
+        "p50": 1.918,
+        "p95": 1.986,
+        "p99": 2.21,
+        "mean": 1.925
+      },
+      "store_enqueue": {
+        "n": 529,
+        "p50": 0.002,
+        "p95": 0.003,
+        "p99": 0.007,
+        "mean": 0.002
+      },
+      "total": {
+        "n": 529,
+        "p50": 2.248,
+        "p95": 2.367,
+        "p99": 2.709,
+        "mean": 2.265
+      }
+    }
+  },
+  "http_total_ms": {
+    "served": {
+      "n": 471,
+      "p50": 1.863,
+      "p95": 2.032,
+      "p99": 2.139,
+      "mean": 1.884
+    },
+    "computed": {
+      "n": 529,
+      "p50": 3.841,
+      "p95": 4.034,
+      "p99": 4.217,
+      "mean": 3.93
+    }
+  },
+  "health_after": {
+    "status": "ok",
+    "model_version": "5b67348379f3",
+    "cpu_percent": 0.0,
+    "ram_mb": 539.1,
+    "tree_size": {
+      "accept": 37308,
+      "reject": 16787
+    },
+    "margin_gate": {
+      "accept": 0.63,
+      "reject": 0.75
+    },
+    "uptime_seconds": 4.4,
+    "load_seconds": 0.32,
+    "explain_mode": "sync",
+    "warm_up": null,
+    "requests_window": 2020,
+    "hit_rate": 0.996,
+    "served_rate": 0.4713,
+    "requests_total": 2020
+  },
+  "summary": {
+    "served_total_p50_ms": 0.32,
+    "computed_total_p50_ms": 2.248,
+    "speedup_service_p50": 7.02,
+    "preprocess_share_of_served_p50": 0.178,
+    "speedup_http_p50": 2.06
+  }
+}

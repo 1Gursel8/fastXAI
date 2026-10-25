@@ -1,0 +1,142 @@
+adim,olcum,gosterge,indeks,cpp_custom,scipy,oran
+14,api_examples,karışık iş yükü: Fast-XAI ort. (ms),adim20,1.078,1.201,0.8975853455453788
+14,api_examples,karışık iş yükü: Fast-XAI ort. (ms),t015,1.265,1.378,0.9179970972423802
+14,api_examples,karışık iş yükü: hızlanma (×),adim20,1.98,1.89,1.0476190476190477
+14,api_examples,karışık iş yükü: hızlanma (×),t015,1.7,1.64,1.0365853658536586
+14,api_examples,karışık iş yükü: önbelleksiz ort. (ms),adim20,2.131,2.265,0.9408388520971301
+14,api_examples,karışık iş yükü: önbelleksiz ort. (ms),t015,2.151,2.254,0.9543034605146405
+14,api_examples,sunulan pay,adim20,0.566,0.566,1.0
+14,api_examples,sunulan pay,t015,0.471,0.471,1.0
+14,api_latency,HTTP: TreeSHAP yolu p50 (ms),adim20,3.692,3.527,1.0467819676779133
+14,api_latency,HTTP: TreeSHAP yolu p50 (ms),t015,3.688,3.841,0.9601666232751888
+14,api_latency,HTTP: ön açıklama p50 (ms),adim20,1.751,1.561,1.1217168481742472
+14,api_latency,HTTP: ön açıklama p50 (ms),t015,1.754,1.863,0.9414922168545357
+14,api_latency,"hızlanma, HTTP (×)",adim20,2.11,2.26,0.9336283185840708
+14,api_latency,"hızlanma, HTTP (×)",t015,2.1,2.06,1.0194174757281553
+14,api_latency,"hızlanma, servis (×)",adim20,8.6,6.76,1.272189349112426
+14,api_latency,"hızlanma, servis (×)",t015,8.62,7.02,1.227920227920228
+14,api_latency,servis: TreeSHAP yolu p50 (ms),adim20,2.158,2.245,0.9612472160356347
+14,api_latency,servis: TreeSHAP yolu p50 (ms),t015,2.156,2.248,0.9590747330960854
+14,api_latency,servis: ön açıklama p50 (ms),adim20,0.251,0.332,0.7560240963855421
+14,api_latency,servis: ön açıklama p50 (ms),t015,0.25,0.32,0.78125
+14,verification_cost,"CPU / önbelleksiz, doğrulama 0,0",adim20,0.4823,0.5071,0.9510944586866495
+14,verification_cost,"CPU / önbelleksiz, doğrulama 0,0",t015,0.5867,0.6018,0.9749086075108009
+14,verification_cost,"CPU / önbelleksiz, doğrulama 1,0 toplu",adim20,0.8334,0.8487,0.9819724284199364
+14,verification_cost,"CPU / önbelleksiz, doğrulama 1,0 toplu",t015,0.8728,0.882,0.9895691609977324
+14,verification_cost,sunulan pay,adim20,0.5712,0.5712,1.0
+14,verification_cost,sunulan pay,t015,0.4608,0.4608,1.0
+14,verification_cost,önbelleksiz CPU (sn),adim20,11.271,11.582,0.9731479882576411
+14,verification_cost,önbelleksiz CPU (sn),t015,11.127,11.398,0.9762238989296369
+15,async_check_1w,patlama: en derin kuyruk,adim20,475.0,411.0,1.1557177615571776
+15,async_check_1w,patlama: en derin kuyruk,t015,617.0,557.0,1.1077199281867145
+15,async_check_1w,patlama: gönderim hızı (istek/sn),adim20,1609.2,1370.9,1.173827412648625
+15,async_check_1w,patlama: gönderim hızı (istek/sn),t015,1449.0,1279.9,1.1321196968513165
+15,async_check_1w,patlama: tamamlanma p50 (ms),adim20,747.858,659.499,1.1339789749491658
+15,async_check_1w,patlama: tamamlanma p50 (ms),t015,1017.154,891.464,1.1409927938761408
+15,async_check_1w,patlama: tamamlanma p99 (ms),adim20,1396.65,1207.849,1.1563117575127355
+15,async_check_1w,patlama: tamamlanma p99 (ms),t015,1848.129,1743.073,1.060270568128816
+15,async_check_1w,worker SHAP bit düzeyinde aynı (pay),adim20,1.0,1.0,1.0
+15,async_check_1w,worker SHAP bit düzeyinde aynı (pay),t015,1.0,1.0,1.0
+15,async_check_1w,yüksüz: bekleyen p50 (ms),adim20,0.835,0.921,0.9066232356134636
+15,async_check_1w,yüksüz: bekleyen p50 (ms),t015,0.838,0.935,0.8962566844919785
+15,async_check_1w,yüksüz: ön açıklama p50 (ms),adim20,0.478,0.583,0.8198970840480274
+15,async_check_1w,yüksüz: ön açıklama p50 (ms),t015,0.528,0.613,0.8613376835236543
+15,async_check_4w,patlama: en derin kuyruk,adim20,0.0,0.0,
+15,async_check_4w,patlama: en derin kuyruk,t015,0.0,0.0,
+15,async_check_4w,patlama: gönderim hızı (istek/sn),adim20,1367.0,1202.0,1.137271214642263
+15,async_check_4w,patlama: gönderim hızı (istek/sn),t015,1266.2,1129.8,1.1207293326252434
+15,async_check_4w,patlama: tamamlanma p50 (ms),adim20,3.358,3.363,0.9985132322331253
+15,async_check_4w,patlama: tamamlanma p50 (ms),t015,3.384,3.382,1.0005913660555883
+15,async_check_4w,patlama: tamamlanma p99 (ms),adim20,4.08,3.915,1.0421455938697317
+15,async_check_4w,patlama: tamamlanma p99 (ms),t015,4.125,3.989,1.0340937578340437
+15,async_check_4w,worker SHAP bit düzeyinde aynı (pay),adim20,1.0,1.0,1.0
+15,async_check_4w,worker SHAP bit düzeyinde aynı (pay),t015,1.0,1.0,1.0
+15,async_check_4w,yüksüz: bekleyen p50 (ms),adim20,0.847,0.947,0.8944033790918691
+15,async_check_4w,yüksüz: bekleyen p50 (ms),t015,0.849,0.969,0.8761609907120743
+15,async_check_4w,yüksüz: ön açıklama p50 (ms),adim20,0.478,0.606,0.7887788778877888
+15,async_check_4w,yüksüz: ön açıklama p50 (ms),t015,0.537,0.645,0.8325581395348838
+15,latency_breakdown,4 worker açık · 5 ms aralıklı: p50 (ms),adim20,1.09,1.19,0.9159663865546219
+15,latency_breakdown,4 worker açık · 5 ms aralıklı: p50 (ms),t015,1.066,1.192,0.8942953020134229
+15,latency_breakdown,4 worker açık · arka arkaya: p50 (ms),adim20,1.172,1.213,0.9661995053586149
+15,latency_breakdown,4 worker açık · arka arkaya: p50 (ms),t015,1.122,1.206,0.9303482587064678
+15,latency_breakdown,4 worker açık · ön açıklama yolu (karşılaştırma): p50 (ms),adim20,0.435,0.518,0.8397683397683398
+15,latency_breakdown,4 worker açık · ön açıklama yolu (karşılaştırma): p50 (ms),t015,0.443,0.488,0.9077868852459017
+15,latency_breakdown,"worker kapalı · 5 ms aralıklı, meşgul bekleme: p50 (ms)",adim20,0.702,0.764,0.9188481675392669
+15,latency_breakdown,"worker kapalı · 5 ms aralıklı, meşgul bekleme: p50 (ms)",t015,0.713,0.765,0.9320261437908496
+15,latency_breakdown,worker kapalı · 5 ms aralıklı: p50 (ms),adim20,3.298,3.495,0.9436337625178827
+15,latency_breakdown,worker kapalı · 5 ms aralıklı: p50 (ms),t015,3.91,3.829,1.0211543483938366
+15,latency_breakdown,worker kapalı · arka arkaya: p50 (ms),adim20,0.668,0.756,0.8835978835978836
+15,latency_breakdown,worker kapalı · arka arkaya: p50 (ms),t015,0.673,0.732,0.9193989071038252
+15,latency_breakdown,worker kapalı · ön açıklama yolu (karşılaştırma): p50 (ms),adim20,0.413,0.482,0.8568464730290456
+15,latency_breakdown,worker kapalı · ön açıklama yolu (karşılaştırma): p50 (ms),t015,0.417,0.476,0.8760504201680672
+15,warm_up,ısıtma açık: ilk istek medyanı (ms),adim20,3.107,2.52,1.232936507936508
+15,warm_up,ısıtma açık: ilk istek medyanı (ms),t015,3.075,2.466,1.2469586374695862
+15,warm_up,ısıtma kapalı: ilk istek medyanı (ms),adim20,12.796,12.867,0.9944820082381284
+15,warm_up,ısıtma kapalı: ilk istek medyanı (ms),t015,14.554,13.904,1.0467491369390103
+16,verification_check,acil hat tekil TreeSHAP p50 (ms),adim20,2.283,2.258,1.0110717449069972
+16,verification_check,acil hat tekil TreeSHAP p50 (ms),t015,2.259,2.273,0.9938407391113065
+16,verification_check,canlı kritik tutarsızlık,adim20,0.2378,0.2378,1.0
+16,verification_check,canlı kritik tutarsızlık,t015,0.2477,0.2477,1.0
+16,verification_check,"toplu TreeSHAP, başvuru başına p50 (ms)",adim20,1.415,1.422,0.9950773558368495
+16,verification_check,"toplu TreeSHAP, başvuru başına p50 (ms)",t015,1.414,1.443,0.9799029799029798
+16,verification_check,çevrimdışıyla satır uyumu,adim20,1.0,1.0,1.0
+16,verification_check,çevrimdışıyla satır uyumu,t015,1.0,1.0,1.0
+16,verification_check,"ön açıklama yanıtı, doğrulama kaydıyla p50 (ms)",adim20,0.398,0.48,0.8291666666666667
+16,verification_check,"ön açıklama yanıtı, doğrulama kaydıyla p50 (ms)",t015,0.39,0.473,0.824524312896406
+17,dispatch_check,dogrulama_kapali: acil TreeSHAP p50 (ms),adim20,2.041,2.057,0.9922216820612543
+17,dispatch_check,dogrulama_kapali: acil TreeSHAP p50 (ms),t015,2.041,2.047,0.9970688812896922
+17,dispatch_check,"dogrulama_kapali: acil açıklama p95, tepe (ms)",adim20,10.499,11.142,0.9422904325973794
+17,dispatch_check,"dogrulama_kapali: acil açıklama p95, tepe (ms)",t015,170.7,63.616,2.68328722334004
+17,dispatch_check,dogrulama_kapali: en derin acil kuyruk,adim20,4.0,6.0,0.6666666666666666
+17,dispatch_check,dogrulama_kapali: en derin acil kuyruk,t015,74.0,34.0,2.176470588235294
+17,dispatch_check,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",adim20,0.921,1.055,0.8729857819905215
+17,dispatch_check,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",t015,0.964,1.073,0.8984156570363467
+17,dispatch_check,dogrulama_kapali: ortalama toplam CPU (%),adim20,9.5,9.7,0.9793814432989691
+17,dispatch_check,dogrulama_kapali: ortalama toplam CPU (%),t015,10.3,10.3,1.0
+17,dispatch_check,geri_basinc_acik: acil TreeSHAP p50 (ms),adim20,2.108,2.131,0.9892069450961991
+17,dispatch_check,geri_basinc_acik: acil TreeSHAP p50 (ms),t015,2.08,2.103,0.9890632429862101
+17,dispatch_check,"geri_basinc_acik: acil açıklama p95, tepe (ms)",adim20,12.27,15.502,0.7915107728035091
+17,dispatch_check,"geri_basinc_acik: acil açıklama p95, tepe (ms)",t015,77.089,250.556,0.3076717380545666
+17,dispatch_check,geri_basinc_acik: doğrulama gecikmesi p95 (sn),adim20,1.498,1.505,0.9953488372093023
+17,dispatch_check,geri_basinc_acik: doğrulama gecikmesi p95 (sn),t015,1.786,6.097,0.29293094964736754
+17,dispatch_check,geri_basinc_acik: en derin acil kuyruk,adim20,4.0,11.0,0.36363636363636365
+17,dispatch_check,geri_basinc_acik: en derin acil kuyruk,t015,31.0,96.0,0.3229166666666667
+17,dispatch_check,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",adim20,0.99,1.171,0.8454312553373184
+17,dispatch_check,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",t015,0.985,1.155,0.8528138528138528
+17,dispatch_check,geri_basinc_acik: ortalama toplam CPU (%),adim20,12.2,12.5,0.976
+17,dispatch_check,geri_basinc_acik: ortalama toplam CPU (%),t015,12.4,12.7,0.9763779527559056
+17,dispatch_check,geri_basinc_acik: son tarih içinde doğrulanan pay,adim20,1.0,1.0,1.0
+17,dispatch_check,geri_basinc_acik: son tarih içinde doğrulanan pay,t015,1.0,1.0,1.0
+17,dispatch_check,geri_basinc_kapali: acil TreeSHAP p50 (ms),adim20,2.1,2.122,0.9896324222431669
+17,dispatch_check,geri_basinc_kapali: acil TreeSHAP p50 (ms),t015,2.082,2.106,0.9886039886039886
+17,dispatch_check,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",adim20,12.537,14.284,0.8776953234388126
+17,dispatch_check,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",t015,72.564,288.918,0.25115776794799904
+17,dispatch_check,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),adim20,1.497,1.503,0.9960079840319362
+17,dispatch_check,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),t015,1.382,1.382,1.0
+17,dispatch_check,geri_basinc_kapali: en derin acil kuyruk,adim20,8.0,15.0,0.5333333333333333
+17,dispatch_check,geri_basinc_kapali: en derin acil kuyruk,t015,32.0,116.0,0.27586206896551724
+17,dispatch_check,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",adim20,0.991,1.15,0.8617391304347827
+17,dispatch_check,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",t015,0.994,1.181,0.8416596104995766
+17,dispatch_check,geri_basinc_kapali: ortalama toplam CPU (%),adim20,12.3,12.5,0.9840000000000001
+17,dispatch_check,geri_basinc_kapali: ortalama toplam CPU (%),t015,12.5,12.7,0.984251968503937
+17,dispatch_check,geri_basinc_kapali: son tarih içinde doğrulanan pay,adim20,1.0,1.0,1.0
+17,dispatch_check,geri_basinc_kapali: son tarih içinde doğrulanan pay,t015,1.0,1.0,1.0
+17,dispatch_check_ayarli,dogrulama_kapali: acil TreeSHAP p50 (ms),t015,2.03,2.037,0.9965635738831614
+17,dispatch_check_ayarli,"dogrulama_kapali: acil açıklama p95, tepe (ms)",t015,915.699,1023.704,0.8944958698998929
+17,dispatch_check_ayarli,dogrulama_kapali: en derin acil kuyruk,t015,353.0,383.0,0.9216710182767625
+17,dispatch_check_ayarli,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",t015,0.919,1.041,0.8828049951969261
+17,dispatch_check_ayarli,dogrulama_kapali: ortalama toplam CPU (%),t015,10.6,10.7,0.9906542056074766
+17,dispatch_check_ayarli,geri_basinc_acik: acil TreeSHAP p50 (ms),t015,2.036,2.037,0.9995090819833088
+17,dispatch_check_ayarli,"geri_basinc_acik: acil açıklama p95, tepe (ms)",t015,1158.774,1069.768,1.0832012174602343
+17,dispatch_check_ayarli,geri_basinc_acik: doğrulama gecikmesi p95 (sn),t015,16.712,16.204,1.0313502838805233
+17,dispatch_check_ayarli,geri_basinc_acik: en derin acil kuyruk,t015,502.0,397.0,1.2644836272040303
+17,dispatch_check_ayarli,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",t015,0.982,1.051,0.934348239771646
+17,dispatch_check_ayarli,geri_basinc_acik: ortalama toplam CPU (%),t015,12.7,12.7,1.0
+17,dispatch_check_ayarli,geri_basinc_acik: son tarih içinde doğrulanan pay,t015,1.0,1.0,1.0
+17,dispatch_check_ayarli,geri_basinc_kapali: acil TreeSHAP p50 (ms),t015,2.084,2.098,0.9933269780743567
+17,dispatch_check_ayarli,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",t015,1173.847,1340.663,0.8755720117583613
+17,dispatch_check_ayarli,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),t015,1.427,1.424,1.0021067415730338
+17,dispatch_check_ayarli,geri_basinc_kapali: en derin acil kuyruk,t015,445.0,491.0,0.9063136456211812
+17,dispatch_check_ayarli,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",t015,0.974,1.113,0.8751123090745732
+17,dispatch_check_ayarli,geri_basinc_kapali: ortalama toplam CPU (%),t015,12.9,13.0,0.9923076923076923
+17,dispatch_check_ayarli,geri_basinc_kapali: son tarih içinde doğrulanan pay,t015,1.0,1.0,1.0

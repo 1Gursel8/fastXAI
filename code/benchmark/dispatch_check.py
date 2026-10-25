@@ -4,6 +4,8 @@
 Worker'ları, sevkiyat worker'ını ve Beat'i BU BETİK açıp kapatır (çalışan worker varsa durur).
 Çalıştırma: .venv/bin/python -m benchmark.dispatch_check            (~30 dk; makine bu sürede kullanılmamalı)
             .venv/bin/python -m benchmark.dispatch_check quick      (kısa profil; yalnızca deneme/kalibrasyon)
+            .venv/bin/python -m benchmark.dispatch_check --peak 660 (tepe hızı farklı; adım 21: Docker kapasitesine göre
+                                                                      ayarlı profil, config docker.dispatch_calibrated_peak)
             .venv/bin/python -m benchmark.dispatch_check resummarize (ölçümsüz, kayıtlı veriden özet)
 
 Deney 1–3 (aynı istek dizisi, aynı zaman çizelgesi; tepe/durgunluk profili; üç koşul):
@@ -418,7 +420,7 @@ def summarize(R: pd.DataFrame, S: pd.DataFrame, T: pd.DataFrame, L: pd.DataFrame
     return {"by_condition": out, "by_run": by_run, "lock": lock}
 
 
-def main(quick: bool = False) -> dict:
+def main(quick: bool = False, peak: int | None = None) -> dict:
     from app.tasks import redis_local, workers_local
     from benchmark.async_check import payloads_from_test
     from benchmark.report_style import step_dirs
@@ -429,6 +431,8 @@ def main(quick: bool = False) -> dict:
     if any(w["alive"] for w in workers_local.status(base)):
         raise SystemExit("çalışan worker var; bu betik kendi worker'larını açar: python -m app.tasks.workers_local stop")
     profile = QUICK_PROFILE if quick else FULL_PROFILE
+    if peak:                                          # adım 21: tepe hızı ortama göre ayarlanır, profilin biçimi aynı
+        profile = [(k, s_, peak if k == "tepe" else r) for k, s_, r in profile]
     sched = schedule(profile)
     log.info("profil: %s → %d istek", profile, len(sched))
     rows = payloads_from_test(base, len(sched) + 300)
@@ -436,7 +440,8 @@ def main(quick: bool = False) -> dict:
     vdir = base.path("workers_dir")
     vdir.mkdir(parents=True, exist_ok=True)
 
-    parts, meta, run = [], [], 0
+    from benchmark import measure_protocol
+    parts, meta, run, ref_ts = [], [], 0, None
     try:
         for slot, ci in enumerate(ORDER):
             name, rate, thr = CONDITIONS[ci]
@@ -445,7 +450,10 @@ def main(quick: bool = False) -> dict:
                 res = run_condition(name, rate, thr, base, payloads, sched, vdir, run)
                 oc = float(other_cpu(res["snapshots"]).mean())
                 gap = float(res["snapshots"].t.diff().max())      # sistem uykusu (adım 17: pil + 1 dk uyku ayarı)
-                valid = bool(oc <= BG_RUN_MAX and res["finished"] and gap <= MAX_SNAPSHOT_GAP_S)
+                # adım 21 ek ölçütleri: istemci gecikmesi ve hız kayması (ortamın kendi geçici yavaşlaması)
+                pc = measure_protocol.check(res["requests"].assign(served=res["requests"]["served"].astype(bool)),
+                                            ref_ts, base.benchmark.protocol)
+                valid = bool(oc <= BG_RUN_MAX and res["finished"] and gap <= MAX_SNAPSHOT_GAP_S and pc["valid"])
                 for k in ("requests", "snapshots", "ticks"):
                     if len(res[k]):
                         res[k]["valid"] = valid
@@ -453,11 +461,15 @@ def main(quick: bool = False) -> dict:
                 meta.append({"run": run, "slot": slot, "attempt": attempt, "condition": name, "verification_rate": rate,
                              "urgent_depth_threshold": res["threshold"], "load_seconds": round(res["load_seconds"], 2),
                              "all_finished": res["finished"], "processes": res["workers"], "idle_gate": res["idle_gate"],
-                             "other_cpu_mean": round(oc, 1), "max_snapshot_gap_s": round(gap, 2), "valid": valid})
-                log.info("koşum %d: %s bitti (%.1f sn yük, tamamlandı: %s, dış CPU %%%.1f → %s)", run, name,
-                         res["load_seconds"], res["finished"], oc, "geçerli" if valid else "GEÇERSİZ")
+                             "other_cpu_mean": round(oc, 1), "max_snapshot_gap_s": round(gap, 2), "valid": valid,
+                             "protocol": pc})
+                log.info("koşum %d: %s bitti (%.1f sn yük, tamamlandı: %s, dış CPU %%%.1f, istemci gecikmesi %.1f ms, "
+                         "TreeSHAP kayması %s → %s)", run, name, res["load_seconds"], res["finished"], oc,
+                         pc["peak_lateness_ms"], pc["treeshap_drift"], "geçerli" if valid else "GEÇERSİZ")
                 run += 1
                 if valid:
+                    if ref_ts is None:
+                        ref_ts = pc["peak_treeshap_ms"]
                     break
     finally:
         workers_local.stop(base)
@@ -490,6 +502,7 @@ def main(quick: bool = False) -> dict:
                                    "idle_seconds": BG_IDLE_SECONDS, "idle_wait_max_s": BG_WAIT_MAX,
                                    "run_other_cpu_max_percent": BG_RUN_MAX, "max_retries": MAX_RETRIES,
                                    "max_snapshot_gap_s": MAX_SNAPSHOT_GAP_S,
+                                   "extra_criteria": base.benchmark.protocol.to_dict(),
                                    "sleep_prevention": "caffeinate -dimu (uyku engellendi)" if os.environ.get("FASTXAI_CAFFEINATED") else None,
                                    "n_cpu": os.cpu_count()},
             "model_version": None, "git_commit": commit, "git_uncommitted_changes": dirty,
@@ -545,4 +558,5 @@ if __name__ == "__main__":
     if arg == "resummarize":
         resummarize(overload="overload" in sys.argv[2:])
     else:
-        main(quick=arg == "quick")
+        pk = int(sys.argv[sys.argv.index("--peak") + 1]) if "--peak" in sys.argv else None
+        main(quick=arg == "quick", peak=pk)

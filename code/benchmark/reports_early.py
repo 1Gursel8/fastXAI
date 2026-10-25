@@ -16,7 +16,16 @@ from benchmark.report_style import (NEUTRAL, SEQ_BLUE, SERIES, SURFACE, TEXT, TE
                                     step_dirs, table, tr, tr_axis, tr_int)
 
 EXTRA = ["#eda100", "#e87ba4"]           # paletin 4. ve 5. dilimi (yalnızca yığılmış çubuklarda, sabit sırayla)
-SRC = "Kaynak: results/{slug}/data/{f}"
+class _Src:
+    """Kaynak notu: verinin gerçek yolu (Docker kolunda da doğru; report_style.src_note)."""
+
+    @staticmethod
+    def format(slug: str, f: str) -> str:
+        from benchmark.report_style import src_note
+        return src_note(slug, f)
+
+
+SRC = _Src()
 
 
 def _pct(v, d=1):

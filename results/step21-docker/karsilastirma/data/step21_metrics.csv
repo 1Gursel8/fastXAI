@@ -1,0 +1,550 @@
+adim,olcum,gosterge,ortam,motor,indeks,deger,kaynak
+14,api_latency,servis: ön açıklama p50 (ms),yerel,scipy,t015,0.335,results/step21-docker/karsilastirma/data/yerel/step14_api_latency.json
+14,api_latency,servis: TreeSHAP yolu p50 (ms),yerel,scipy,t015,2.303,results/step21-docker/karsilastirma/data/yerel/step14_api_latency.json
+14,api_latency,HTTP: ön açıklama p50 (ms),yerel,scipy,t015,1.271,results/step21-docker/karsilastirma/data/yerel/step14_api_latency.json
+14,api_latency,HTTP: TreeSHAP yolu p50 (ms),yerel,scipy,t015,3.275,results/step21-docker/karsilastirma/data/yerel/step14_api_latency.json
+14,api_latency,"hızlanma, servis (×)",yerel,scipy,t015,6.87,results/step21-docker/karsilastirma/data/yerel/step14_api_latency.json
+14,api_latency,"hızlanma, HTTP (×)",yerel,scipy,t015,2.58,results/step21-docker/karsilastirma/data/yerel/step14_api_latency.json
+14,api_latency,servis: ön açıklama p50 (ms),docker,scipy,t015,0.32,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/step14_api_latency.json
+14,api_latency,servis: TreeSHAP yolu p50 (ms),docker,scipy,t015,2.248,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/step14_api_latency.json
+14,api_latency,HTTP: ön açıklama p50 (ms),docker,scipy,t015,1.863,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/step14_api_latency.json
+14,api_latency,HTTP: TreeSHAP yolu p50 (ms),docker,scipy,t015,3.841,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/step14_api_latency.json
+14,api_latency,"hızlanma, servis (×)",docker,scipy,t015,7.02,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/step14_api_latency.json
+14,api_latency,"hızlanma, HTTP (×)",docker,scipy,t015,2.06,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/step14_api_latency.json
+14,api_latency,servis: ön açıklama p50 (ms),docker,scipy,adim20,0.332,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/step14_api_latency.json
+14,api_latency,servis: TreeSHAP yolu p50 (ms),docker,scipy,adim20,2.245,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/step14_api_latency.json
+14,api_latency,HTTP: ön açıklama p50 (ms),docker,scipy,adim20,1.561,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/step14_api_latency.json
+14,api_latency,HTTP: TreeSHAP yolu p50 (ms),docker,scipy,adim20,3.527,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/step14_api_latency.json
+14,api_latency,"hızlanma, servis (×)",docker,scipy,adim20,6.76,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/step14_api_latency.json
+14,api_latency,"hızlanma, HTTP (×)",docker,scipy,adim20,2.26,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/step14_api_latency.json
+14,api_latency,servis: ön açıklama p50 (ms),docker,cpp_custom,t015,0.25,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/step14_api_latency.json
+14,api_latency,servis: TreeSHAP yolu p50 (ms),docker,cpp_custom,t015,2.156,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/step14_api_latency.json
+14,api_latency,HTTP: ön açıklama p50 (ms),docker,cpp_custom,t015,1.754,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/step14_api_latency.json
+14,api_latency,HTTP: TreeSHAP yolu p50 (ms),docker,cpp_custom,t015,3.688,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/step14_api_latency.json
+14,api_latency,"hızlanma, servis (×)",docker,cpp_custom,t015,8.62,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/step14_api_latency.json
+14,api_latency,"hızlanma, HTTP (×)",docker,cpp_custom,t015,2.1,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/step14_api_latency.json
+14,api_latency,servis: ön açıklama p50 (ms),docker,cpp_custom,adim20,0.251,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/step14_api_latency.json
+14,api_latency,servis: TreeSHAP yolu p50 (ms),docker,cpp_custom,adim20,2.158,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/step14_api_latency.json
+14,api_latency,HTTP: ön açıklama p50 (ms),docker,cpp_custom,adim20,1.751,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/step14_api_latency.json
+14,api_latency,HTTP: TreeSHAP yolu p50 (ms),docker,cpp_custom,adim20,3.692,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/step14_api_latency.json
+14,api_latency,"hızlanma, servis (×)",docker,cpp_custom,adim20,8.6,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/step14_api_latency.json
+14,api_latency,"hızlanma, HTTP (×)",docker,cpp_custom,adim20,2.11,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/step14_api_latency.json
+14,api_examples,karışık iş yükü: Fast-XAI ort. (ms),yerel,scipy,t015,1.401,results/step21-docker/karsilastirma/data/yerel/step14_api_examples.json
+14,api_examples,karışık iş yükü: önbelleksiz ort. (ms),yerel,scipy,t015,2.291,results/step21-docker/karsilastirma/data/yerel/step14_api_examples.json
+14,api_examples,karışık iş yükü: hızlanma (×),yerel,scipy,t015,1.64,results/step21-docker/karsilastirma/data/yerel/step14_api_examples.json
+14,api_examples,sunulan pay,yerel,scipy,t015,0.471,results/step21-docker/karsilastirma/data/yerel/step14_api_examples.json
+14,api_examples,karışık iş yükü: Fast-XAI ort. (ms),docker,scipy,t015,1.378,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/step14_api_examples.json
+14,api_examples,karışık iş yükü: önbelleksiz ort. (ms),docker,scipy,t015,2.254,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/step14_api_examples.json
+14,api_examples,karışık iş yükü: hızlanma (×),docker,scipy,t015,1.64,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/step14_api_examples.json
+14,api_examples,sunulan pay,docker,scipy,t015,0.471,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/step14_api_examples.json
+14,api_examples,karışık iş yükü: Fast-XAI ort. (ms),docker,scipy,adim20,1.201,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/step14_api_examples.json
+14,api_examples,karışık iş yükü: önbelleksiz ort. (ms),docker,scipy,adim20,2.265,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/step14_api_examples.json
+14,api_examples,karışık iş yükü: hızlanma (×),docker,scipy,adim20,1.89,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/step14_api_examples.json
+14,api_examples,sunulan pay,docker,scipy,adim20,0.566,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/step14_api_examples.json
+14,api_examples,karışık iş yükü: Fast-XAI ort. (ms),docker,cpp_custom,t015,1.265,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/step14_api_examples.json
+14,api_examples,karışık iş yükü: önbelleksiz ort. (ms),docker,cpp_custom,t015,2.151,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/step14_api_examples.json
+14,api_examples,karışık iş yükü: hızlanma (×),docker,cpp_custom,t015,1.7,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/step14_api_examples.json
+14,api_examples,sunulan pay,docker,cpp_custom,t015,0.471,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/step14_api_examples.json
+14,api_examples,karışık iş yükü: Fast-XAI ort. (ms),docker,cpp_custom,adim20,1.078,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/step14_api_examples.json
+14,api_examples,karışık iş yükü: önbelleksiz ort. (ms),docker,cpp_custom,adim20,2.131,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/step14_api_examples.json
+14,api_examples,karışık iş yükü: hızlanma (×),docker,cpp_custom,adim20,1.98,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/step14_api_examples.json
+14,api_examples,sunulan pay,docker,cpp_custom,adim20,0.566,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/step14_api_examples.json
+14,verification_cost,"CPU / önbelleksiz, doğrulama 1,0 toplu",yerel,scipy,t015,0.8772,results/step21-docker/karsilastirma/data/yerel/verification_cost.json
+14,verification_cost,"CPU / önbelleksiz, doğrulama 0,0",yerel,scipy,t015,0.5992,results/step21-docker/karsilastirma/data/yerel/verification_cost.json
+14,verification_cost,önbelleksiz CPU (sn),yerel,scipy,t015,11.631,results/step21-docker/karsilastirma/data/yerel/verification_cost.json
+14,verification_cost,sunulan pay,yerel,scipy,t015,0.4608,results/step21-docker/karsilastirma/data/yerel/verification_cost.json
+14,verification_cost,"CPU / önbelleksiz, doğrulama 1,0 toplu",docker,scipy,t015,0.882,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/verification_cost.json
+14,verification_cost,"CPU / önbelleksiz, doğrulama 0,0",docker,scipy,t015,0.6018,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/verification_cost.json
+14,verification_cost,önbelleksiz CPU (sn),docker,scipy,t015,11.398,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/verification_cost.json
+14,verification_cost,sunulan pay,docker,scipy,t015,0.4608,results/step21-docker/step14_api/motor_scipy/indeks_t015/data/verification_cost.json
+14,verification_cost,"CPU / önbelleksiz, doğrulama 1,0 toplu",docker,scipy,adim20,0.8487,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/verification_cost.json
+14,verification_cost,"CPU / önbelleksiz, doğrulama 0,0",docker,scipy,adim20,0.5071,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/verification_cost.json
+14,verification_cost,önbelleksiz CPU (sn),docker,scipy,adim20,11.582,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/verification_cost.json
+14,verification_cost,sunulan pay,docker,scipy,adim20,0.5712,results/step21-docker/step14_api/motor_scipy/indeks_adim20/data/verification_cost.json
+14,verification_cost,"CPU / önbelleksiz, doğrulama 1,0 toplu",docker,cpp_custom,t015,0.8728,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/verification_cost.json
+14,verification_cost,"CPU / önbelleksiz, doğrulama 0,0",docker,cpp_custom,t015,0.5867,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/verification_cost.json
+14,verification_cost,önbelleksiz CPU (sn),docker,cpp_custom,t015,11.127,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/verification_cost.json
+14,verification_cost,sunulan pay,docker,cpp_custom,t015,0.4608,results/step21-docker/step14_api/motor_cpp_custom/indeks_t015/data/verification_cost.json
+14,verification_cost,"CPU / önbelleksiz, doğrulama 1,0 toplu",docker,cpp_custom,adim20,0.8334,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/verification_cost.json
+14,verification_cost,"CPU / önbelleksiz, doğrulama 0,0",docker,cpp_custom,adim20,0.4823,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/verification_cost.json
+14,verification_cost,önbelleksiz CPU (sn),docker,cpp_custom,adim20,11.271,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/verification_cost.json
+14,verification_cost,sunulan pay,docker,cpp_custom,adim20,0.5712,results/step21-docker/step14_api/motor_cpp_custom/indeks_adim20/data/verification_cost.json
+15,async_check_4w,yüksüz: ön açıklama p50 (ms),yerel,scipy,t015,0.793,results/step15_asenkron_mimari/data/step15_async_report_4w.json
+15,async_check_4w,yüksüz: bekleyen p50 (ms),yerel,scipy,t015,1.53,results/step15_asenkron_mimari/data/step15_async_report_4w.json
+15,async_check_4w,patlama: gönderim hızı (istek/sn),yerel,scipy,t015,798.1,results/step15_asenkron_mimari/data/step15_async_report_4w.json
+15,async_check_4w,patlama: en derin kuyruk,yerel,scipy,t015,0.0,results/step15_asenkron_mimari/data/step15_async_report_4w.json
+15,async_check_4w,patlama: tamamlanma p50 (ms),yerel,scipy,t015,3.936,results/step15_asenkron_mimari/data/step15_async_report_4w.json
+15,async_check_4w,patlama: tamamlanma p99 (ms),yerel,scipy,t015,5.063,results/step15_asenkron_mimari/data/step15_async_report_4w.json
+15,async_check_4w,worker SHAP bit düzeyinde aynı (pay),yerel,scipy,t015,1.0,results/step15_asenkron_mimari/data/step15_async_report_4w.json
+15,async_check_4w,yüksüz: ön açıklama p50 (ms),docker,scipy,t015,0.645,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,yüksüz: bekleyen p50 (ms),docker,scipy,t015,0.969,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,patlama: gönderim hızı (istek/sn),docker,scipy,t015,1129.8,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,patlama: en derin kuyruk,docker,scipy,t015,0.0,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,patlama: tamamlanma p50 (ms),docker,scipy,t015,3.382,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,patlama: tamamlanma p99 (ms),docker,scipy,t015,3.989,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,worker SHAP bit düzeyinde aynı (pay),docker,scipy,t015,1.0,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,yüksüz: ön açıklama p50 (ms),docker,scipy,adim20,0.606,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,yüksüz: bekleyen p50 (ms),docker,scipy,adim20,0.947,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,patlama: gönderim hızı (istek/sn),docker,scipy,adim20,1202.0,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,patlama: en derin kuyruk,docker,scipy,adim20,0.0,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,patlama: tamamlanma p50 (ms),docker,scipy,adim20,3.363,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,patlama: tamamlanma p99 (ms),docker,scipy,adim20,3.915,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,worker SHAP bit düzeyinde aynı (pay),docker,scipy,adim20,1.0,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,yüksüz: ön açıklama p50 (ms),docker,cpp_custom,t015,0.537,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,yüksüz: bekleyen p50 (ms),docker,cpp_custom,t015,0.849,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,patlama: gönderim hızı (istek/sn),docker,cpp_custom,t015,1266.2,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,patlama: en derin kuyruk,docker,cpp_custom,t015,0.0,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,patlama: tamamlanma p50 (ms),docker,cpp_custom,t015,3.384,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,patlama: tamamlanma p99 (ms),docker,cpp_custom,t015,4.125,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,worker SHAP bit düzeyinde aynı (pay),docker,cpp_custom,t015,1.0,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_4w.json
+15,async_check_4w,yüksüz: ön açıklama p50 (ms),docker,cpp_custom,adim20,0.478,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,yüksüz: bekleyen p50 (ms),docker,cpp_custom,adim20,0.847,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,patlama: gönderim hızı (istek/sn),docker,cpp_custom,adim20,1367.0,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,patlama: en derin kuyruk,docker,cpp_custom,adim20,0.0,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,patlama: tamamlanma p50 (ms),docker,cpp_custom,adim20,3.358,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,patlama: tamamlanma p99 (ms),docker,cpp_custom,adim20,4.08,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_4w,worker SHAP bit düzeyinde aynı (pay),docker,cpp_custom,adim20,1.0,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_4w.json
+15,async_check_1w,yüksüz: ön açıklama p50 (ms),yerel,scipy,t015,0.744,results/step15_asenkron_mimari/data/step15_async_report_1w.json
+15,async_check_1w,yüksüz: bekleyen p50 (ms),yerel,scipy,t015,1.426,results/step15_asenkron_mimari/data/step15_async_report_1w.json
+15,async_check_1w,patlama: gönderim hızı (istek/sn),yerel,scipy,t015,938.6,results/step15_asenkron_mimari/data/step15_async_report_1w.json
+15,async_check_1w,patlama: en derin kuyruk,yerel,scipy,t015,488.0,results/step15_asenkron_mimari/data/step15_async_report_1w.json
+15,async_check_1w,patlama: tamamlanma p50 (ms),yerel,scipy,t015,913.36,results/step15_asenkron_mimari/data/step15_async_report_1w.json
+15,async_check_1w,patlama: tamamlanma p99 (ms),yerel,scipy,t015,1634.173,results/step15_asenkron_mimari/data/step15_async_report_1w.json
+15,async_check_1w,worker SHAP bit düzeyinde aynı (pay),yerel,scipy,t015,1.0,results/step15_asenkron_mimari/data/step15_async_report_1w.json
+15,async_check_1w,yüksüz: ön açıklama p50 (ms),docker,scipy,t015,0.613,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,yüksüz: bekleyen p50 (ms),docker,scipy,t015,0.935,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,patlama: gönderim hızı (istek/sn),docker,scipy,t015,1279.9,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,patlama: en derin kuyruk,docker,scipy,t015,557.0,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,patlama: tamamlanma p50 (ms),docker,scipy,t015,891.464,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,patlama: tamamlanma p99 (ms),docker,scipy,t015,1743.073,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,worker SHAP bit düzeyinde aynı (pay),docker,scipy,t015,1.0,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,yüksüz: ön açıklama p50 (ms),docker,scipy,adim20,0.583,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,yüksüz: bekleyen p50 (ms),docker,scipy,adim20,0.921,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,patlama: gönderim hızı (istek/sn),docker,scipy,adim20,1370.9,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,patlama: en derin kuyruk,docker,scipy,adim20,411.0,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,patlama: tamamlanma p50 (ms),docker,scipy,adim20,659.499,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,patlama: tamamlanma p99 (ms),docker,scipy,adim20,1207.849,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,worker SHAP bit düzeyinde aynı (pay),docker,scipy,adim20,1.0,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,yüksüz: ön açıklama p50 (ms),docker,cpp_custom,t015,0.528,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,yüksüz: bekleyen p50 (ms),docker,cpp_custom,t015,0.838,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,patlama: gönderim hızı (istek/sn),docker,cpp_custom,t015,1449.0,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,patlama: en derin kuyruk,docker,cpp_custom,t015,617.0,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,patlama: tamamlanma p50 (ms),docker,cpp_custom,t015,1017.154,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,patlama: tamamlanma p99 (ms),docker,cpp_custom,t015,1848.129,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,worker SHAP bit düzeyinde aynı (pay),docker,cpp_custom,t015,1.0,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_async_report_1w.json
+15,async_check_1w,yüksüz: ön açıklama p50 (ms),docker,cpp_custom,adim20,0.478,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,yüksüz: bekleyen p50 (ms),docker,cpp_custom,adim20,0.835,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,patlama: gönderim hızı (istek/sn),docker,cpp_custom,adim20,1609.2,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,patlama: en derin kuyruk,docker,cpp_custom,adim20,475.0,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,patlama: tamamlanma p50 (ms),docker,cpp_custom,adim20,747.858,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,patlama: tamamlanma p99 (ms),docker,cpp_custom,adim20,1396.65,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_1w.json
+15,async_check_1w,worker SHAP bit düzeyinde aynı (pay),docker,cpp_custom,adim20,1.0,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_async_report_1w.json
+15,latency_breakdown,worker kapalı · arka arkaya: p50 (ms),yerel,scipy,t015,0.979,results/step15_asenkron_mimari/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · 5 ms aralıklı: p50 (ms),yerel,scipy,t015,3.247,results/step15_asenkron_mimari/data/step15_latency_breakdown.json
+15,latency_breakdown,"worker kapalı · 5 ms aralıklı, meşgul bekleme: p50 (ms)",yerel,scipy,t015,1.029,results/step15_asenkron_mimari/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · ön açıklama yolu (karşılaştırma): p50 (ms),yerel,scipy,t015,0.521,results/step15_asenkron_mimari/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · arka arkaya: p50 (ms),yerel,scipy,t015,2.251,results/step15_asenkron_mimari/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · 5 ms aralıklı: p50 (ms),yerel,scipy,t015,1.264,results/step15_asenkron_mimari/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · ön açıklama yolu (karşılaştırma): p50 (ms),yerel,scipy,t015,0.544,results/step15_asenkron_mimari/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · arka arkaya: p50 (ms),docker,scipy,t015,0.732,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · 5 ms aralıklı: p50 (ms),docker,scipy,t015,3.829,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,"worker kapalı · 5 ms aralıklı, meşgul bekleme: p50 (ms)",docker,scipy,t015,0.765,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · ön açıklama yolu (karşılaştırma): p50 (ms),docker,scipy,t015,0.476,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · arka arkaya: p50 (ms),docker,scipy,t015,1.206,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · 5 ms aralıklı: p50 (ms),docker,scipy,t015,1.192,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · ön açıklama yolu (karşılaştırma): p50 (ms),docker,scipy,t015,0.488,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · arka arkaya: p50 (ms),docker,scipy,adim20,0.756,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · 5 ms aralıklı: p50 (ms),docker,scipy,adim20,3.495,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,"worker kapalı · 5 ms aralıklı, meşgul bekleme: p50 (ms)",docker,scipy,adim20,0.764,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · ön açıklama yolu (karşılaştırma): p50 (ms),docker,scipy,adim20,0.482,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · arka arkaya: p50 (ms),docker,scipy,adim20,1.213,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · 5 ms aralıklı: p50 (ms),docker,scipy,adim20,1.19,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · ön açıklama yolu (karşılaştırma): p50 (ms),docker,scipy,adim20,0.518,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · arka arkaya: p50 (ms),docker,cpp_custom,t015,0.673,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · 5 ms aralıklı: p50 (ms),docker,cpp_custom,t015,3.91,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,"worker kapalı · 5 ms aralıklı, meşgul bekleme: p50 (ms)",docker,cpp_custom,t015,0.713,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · ön açıklama yolu (karşılaştırma): p50 (ms),docker,cpp_custom,t015,0.417,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · arka arkaya: p50 (ms),docker,cpp_custom,t015,1.122,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · 5 ms aralıklı: p50 (ms),docker,cpp_custom,t015,1.066,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · ön açıklama yolu (karşılaştırma): p50 (ms),docker,cpp_custom,t015,0.443,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · arka arkaya: p50 (ms),docker,cpp_custom,adim20,0.668,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · 5 ms aralıklı: p50 (ms),docker,cpp_custom,adim20,3.298,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,"worker kapalı · 5 ms aralıklı, meşgul bekleme: p50 (ms)",docker,cpp_custom,adim20,0.702,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,worker kapalı · ön açıklama yolu (karşılaştırma): p50 (ms),docker,cpp_custom,adim20,0.413,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · arka arkaya: p50 (ms),docker,cpp_custom,adim20,1.172,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · 5 ms aralıklı: p50 (ms),docker,cpp_custom,adim20,1.09,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_latency_breakdown.json
+15,latency_breakdown,4 worker açık · ön açıklama yolu (karşılaştırma): p50 (ms),docker,cpp_custom,adim20,0.435,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_latency_breakdown.json
+15,warm_up,ısıtma kapalı: ilk istek medyanı (ms),yerel,scipy,t015,17.358,results/step15_asenkron_mimari/data/step15_warm_up.json
+15,warm_up,ısıtma açık: ilk istek medyanı (ms),yerel,scipy,t015,3.62,results/step15_asenkron_mimari/data/step15_warm_up.json
+15,warm_up,ısıtma kapalı: ilk istek medyanı (ms),docker,scipy,t015,13.904,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_warm_up.json
+15,warm_up,ısıtma açık: ilk istek medyanı (ms),docker,scipy,t015,2.466,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_t015/data/step15_warm_up.json
+15,warm_up,ısıtma kapalı: ilk istek medyanı (ms),docker,scipy,adim20,12.867,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_warm_up.json
+15,warm_up,ısıtma açık: ilk istek medyanı (ms),docker,scipy,adim20,2.52,results/step21-docker/step15_asenkron_mimari/motor_scipy/indeks_adim20/data/step15_warm_up.json
+15,warm_up,ısıtma kapalı: ilk istek medyanı (ms),docker,cpp_custom,t015,14.554,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_warm_up.json
+15,warm_up,ısıtma açık: ilk istek medyanı (ms),docker,cpp_custom,t015,3.075,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_t015/data/step15_warm_up.json
+15,warm_up,ısıtma kapalı: ilk istek medyanı (ms),docker,cpp_custom,adim20,12.796,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_warm_up.json
+15,warm_up,ısıtma açık: ilk istek medyanı (ms),docker,cpp_custom,adim20,3.107,results/step21-docker/step15_asenkron_mimari/motor_cpp_custom/indeks_adim20/data/step15_warm_up.json
+15,worker_pool_check,"prefork, 4 alt süreç: iş hızı (görev/sn)",yerel,scipy,t015,0.0,results/step15_asenkron_mimari/data/step15_worker_pools.json
+15,worker_pool_check,"threads, 4 iş parçacığı, prefetch 1: iş hızı (görev/sn)",yerel,scipy,t015,2.5,results/step15_asenkron_mimari/data/step15_worker_pools.json
+15,worker_pool_check,"threads, 4 iş parçacığı, prefetch 4: iş hızı (görev/sn)",yerel,scipy,t015,155.3,results/step15_asenkron_mimari/data/step15_worker_pools.json
+15,worker_pool_check,"solo, 1 süreç: iş hızı (görev/sn)",yerel,scipy,t015,297.5,results/step15_asenkron_mimari/data/step15_worker_pools.json
+15,worker_pool_check,"solo, 4 ayrı süreç (seçilen): iş hızı (görev/sn)",yerel,scipy,t015,861.7,results/step15_asenkron_mimari/data/step15_worker_pools.json
+15,worker_pool_check,"prefork, 4 alt süreç: hatalı görev",yerel,scipy,t015,50.0,results/step15_asenkron_mimari/data/step15_worker_pools.json
+15,worker_pool_check,"threads, 4 iş parçacığı, prefetch 1: hatalı görev",yerel,scipy,t015,0.0,results/step15_asenkron_mimari/data/step15_worker_pools.json
+15,worker_pool_check,"threads, 4 iş parçacığı, prefetch 4: hatalı görev",yerel,scipy,t015,0.0,results/step15_asenkron_mimari/data/step15_worker_pools.json
+15,worker_pool_check,"solo, 1 süreç: hatalı görev",yerel,scipy,t015,0.0,results/step15_asenkron_mimari/data/step15_worker_pools.json
+15,worker_pool_check,"solo, 4 ayrı süreç (seçilen): hatalı görev",yerel,scipy,t015,0.0,results/step15_asenkron_mimari/data/step15_worker_pools.json
+15,worker_pool_check,"prefork, 4 alt süreç: iş hızı (görev/sn)",docker,scipy,t015,227.8,results/step21-docker/step15_asenkron_mimari/tek_kol/data/step15_worker_pools.json
+15,worker_pool_check,"threads, 4 iş parçacığı, prefetch 1: iş hızı (görev/sn)",docker,scipy,t015,2.5,results/step21-docker/step15_asenkron_mimari/tek_kol/data/step15_worker_pools.json
+15,worker_pool_check,"threads, 4 iş parçacığı, prefetch 4: iş hızı (görev/sn)",docker,scipy,t015,157.9,results/step21-docker/step15_asenkron_mimari/tek_kol/data/step15_worker_pools.json
+15,worker_pool_check,"solo, 1 süreç: iş hızı (görev/sn)",docker,scipy,t015,328.6,results/step21-docker/step15_asenkron_mimari/tek_kol/data/step15_worker_pools.json
+15,worker_pool_check,"solo, 4 ayrı süreç (seçilen): iş hızı (görev/sn)",docker,scipy,t015,996.3,results/step21-docker/step15_asenkron_mimari/tek_kol/data/step15_worker_pools.json
+15,worker_pool_check,"prefork, 4 alt süreç: hatalı görev",docker,scipy,t015,0.0,results/step21-docker/step15_asenkron_mimari/tek_kol/data/step15_worker_pools.json
+15,worker_pool_check,"threads, 4 iş parçacığı, prefetch 1: hatalı görev",docker,scipy,t015,0.0,results/step21-docker/step15_asenkron_mimari/tek_kol/data/step15_worker_pools.json
+15,worker_pool_check,"threads, 4 iş parçacığı, prefetch 4: hatalı görev",docker,scipy,t015,0.0,results/step21-docker/step15_asenkron_mimari/tek_kol/data/step15_worker_pools.json
+15,worker_pool_check,"solo, 1 süreç: hatalı görev",docker,scipy,t015,0.0,results/step21-docker/step15_asenkron_mimari/tek_kol/data/step15_worker_pools.json
+15,worker_pool_check,"solo, 4 ayrı süreç (seçilen): hatalı görev",docker,scipy,t015,0.0,results/step21-docker/step15_asenkron_mimari/tek_kol/data/step15_worker_pools.json
+16,verification_check,canlı kritik tutarsızlık,yerel,scipy,t015,0.2477,results/step16_iki_asamali_model/data/step16_verification.json
+16,verification_check,çevrimdışıyla satır uyumu,yerel,scipy,t015,1.0,results/step16_iki_asamali_model/data/step16_verification.json
+16,verification_check,"toplu TreeSHAP, başvuru başına p50 (ms)",yerel,scipy,t015,1.486,results/step16_iki_asamali_model/data/step16_verification.json
+16,verification_check,acil hat tekil TreeSHAP p50 (ms),yerel,scipy,t015,2.247,results/step16_iki_asamali_model/data/step16_verification.json
+16,verification_check,"ön açıklama yanıtı, doğrulama kaydıyla p50 (ms)",yerel,scipy,t015,0.601,results/step16_iki_asamali_model/data/step16_verification.json
+16,verification_check,canlı kritik tutarsızlık,docker,scipy,t015,0.2477,results/step21-docker/step16_iki_asamali_model/motor_scipy/indeks_t015/data/step16_verification.json
+16,verification_check,çevrimdışıyla satır uyumu,docker,scipy,t015,1.0,results/step21-docker/step16_iki_asamali_model/motor_scipy/indeks_t015/data/step16_verification.json
+16,verification_check,"toplu TreeSHAP, başvuru başına p50 (ms)",docker,scipy,t015,1.443,results/step21-docker/step16_iki_asamali_model/motor_scipy/indeks_t015/data/step16_verification.json
+16,verification_check,acil hat tekil TreeSHAP p50 (ms),docker,scipy,t015,2.273,results/step21-docker/step16_iki_asamali_model/motor_scipy/indeks_t015/data/step16_verification.json
+16,verification_check,"ön açıklama yanıtı, doğrulama kaydıyla p50 (ms)",docker,scipy,t015,0.473,results/step21-docker/step16_iki_asamali_model/motor_scipy/indeks_t015/data/step16_verification.json
+16,verification_check,canlı kritik tutarsızlık,docker,scipy,adim20,0.2378,results/step21-docker/step16_iki_asamali_model/motor_scipy/indeks_adim20/data/step16_verification.json
+16,verification_check,çevrimdışıyla satır uyumu,docker,scipy,adim20,1.0,results/step21-docker/step16_iki_asamali_model/motor_scipy/indeks_adim20/data/step16_verification.json
+16,verification_check,"toplu TreeSHAP, başvuru başına p50 (ms)",docker,scipy,adim20,1.422,results/step21-docker/step16_iki_asamali_model/motor_scipy/indeks_adim20/data/step16_verification.json
+16,verification_check,acil hat tekil TreeSHAP p50 (ms),docker,scipy,adim20,2.258,results/step21-docker/step16_iki_asamali_model/motor_scipy/indeks_adim20/data/step16_verification.json
+16,verification_check,"ön açıklama yanıtı, doğrulama kaydıyla p50 (ms)",docker,scipy,adim20,0.48,results/step21-docker/step16_iki_asamali_model/motor_scipy/indeks_adim20/data/step16_verification.json
+16,verification_check,canlı kritik tutarsızlık,docker,cpp_custom,t015,0.2477,results/step21-docker/step16_iki_asamali_model/motor_cpp_custom/indeks_t015/data/step16_verification.json
+16,verification_check,çevrimdışıyla satır uyumu,docker,cpp_custom,t015,1.0,results/step21-docker/step16_iki_asamali_model/motor_cpp_custom/indeks_t015/data/step16_verification.json
+16,verification_check,"toplu TreeSHAP, başvuru başına p50 (ms)",docker,cpp_custom,t015,1.414,results/step21-docker/step16_iki_asamali_model/motor_cpp_custom/indeks_t015/data/step16_verification.json
+16,verification_check,acil hat tekil TreeSHAP p50 (ms),docker,cpp_custom,t015,2.259,results/step21-docker/step16_iki_asamali_model/motor_cpp_custom/indeks_t015/data/step16_verification.json
+16,verification_check,"ön açıklama yanıtı, doğrulama kaydıyla p50 (ms)",docker,cpp_custom,t015,0.39,results/step21-docker/step16_iki_asamali_model/motor_cpp_custom/indeks_t015/data/step16_verification.json
+16,verification_check,canlı kritik tutarsızlık,docker,cpp_custom,adim20,0.2378,results/step21-docker/step16_iki_asamali_model/motor_cpp_custom/indeks_adim20/data/step16_verification.json
+16,verification_check,çevrimdışıyla satır uyumu,docker,cpp_custom,adim20,1.0,results/step21-docker/step16_iki_asamali_model/motor_cpp_custom/indeks_adim20/data/step16_verification.json
+16,verification_check,"toplu TreeSHAP, başvuru başına p50 (ms)",docker,cpp_custom,adim20,1.415,results/step21-docker/step16_iki_asamali_model/motor_cpp_custom/indeks_adim20/data/step16_verification.json
+16,verification_check,acil hat tekil TreeSHAP p50 (ms),docker,cpp_custom,adim20,2.283,results/step21-docker/step16_iki_asamali_model/motor_cpp_custom/indeks_adim20/data/step16_verification.json
+16,verification_check,"ön açıklama yanıtı, doğrulama kaydıyla p50 (ms)",docker,cpp_custom,adim20,0.398,results/step21-docker/step16_iki_asamali_model/motor_cpp_custom/indeks_adim20/data/step16_verification.json
+17,dispatch_check,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",yerel,scipy,t015,1.321,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,"dogrulama_kapali: acil açıklama p95, tepe (ms)",yerel,scipy,t015,2027.373,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: acil TreeSHAP p50 (ms),yerel,scipy,t015,2.093,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: en derin acil kuyruk,yerel,scipy,t015,695.0,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: ortalama toplam CPU (%),yerel,scipy,t015,12.2,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",yerel,scipy,t015,1.212,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_acik: acil açıklama p95, tepe (ms)",yerel,scipy,t015,1880.717,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: acil TreeSHAP p50 (ms),yerel,scipy,t015,2.085,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: en derin acil kuyruk,yerel,scipy,t015,644.0,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: ortalama toplam CPU (%),yerel,scipy,t015,13.3,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: doğrulama gecikmesi p95 (sn),yerel,scipy,t015,17.731,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: son tarih içinde doğrulanan pay,yerel,scipy,t015,1.0,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",yerel,scipy,t015,1.288,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",yerel,scipy,t015,2314.445,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: acil TreeSHAP p50 (ms),yerel,scipy,t015,2.139,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: en derin acil kuyruk,yerel,scipy,t015,760.0,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: ortalama toplam CPU (%),yerel,scipy,t015,14.8,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),yerel,scipy,t015,1.389,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: son tarih içinde doğrulanan pay,yerel,scipy,t015,1.0,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",docker,scipy,t015,1.073,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,"dogrulama_kapali: acil açıklama p95, tepe (ms)",docker,scipy,t015,63.616,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: acil TreeSHAP p50 (ms),docker,scipy,t015,2.047,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: en derin acil kuyruk,docker,scipy,t015,34.0,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: ortalama toplam CPU (%),docker,scipy,t015,10.3,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",docker,scipy,t015,1.155,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_acik: acil açıklama p95, tepe (ms)",docker,scipy,t015,250.556,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: acil TreeSHAP p50 (ms),docker,scipy,t015,2.103,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: en derin acil kuyruk,docker,scipy,t015,96.0,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: ortalama toplam CPU (%),docker,scipy,t015,12.7,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: doğrulama gecikmesi p95 (sn),docker,scipy,t015,6.097,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: son tarih içinde doğrulanan pay,docker,scipy,t015,1.0,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",docker,scipy,t015,1.181,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",docker,scipy,t015,288.918,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: acil TreeSHAP p50 (ms),docker,scipy,t015,2.106,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: en derin acil kuyruk,docker,scipy,t015,116.0,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: ortalama toplam CPU (%),docker,scipy,t015,12.7,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),docker,scipy,t015,1.382,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: son tarih içinde doğrulanan pay,docker,scipy,t015,1.0,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",docker,scipy,adim20,1.055,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,"dogrulama_kapali: acil açıklama p95, tepe (ms)",docker,scipy,adim20,11.142,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: acil TreeSHAP p50 (ms),docker,scipy,adim20,2.057,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: en derin acil kuyruk,docker,scipy,adim20,6.0,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: ortalama toplam CPU (%),docker,scipy,adim20,9.7,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",docker,scipy,adim20,1.171,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_acik: acil açıklama p95, tepe (ms)",docker,scipy,adim20,15.502,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: acil TreeSHAP p50 (ms),docker,scipy,adim20,2.131,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: en derin acil kuyruk,docker,scipy,adim20,11.0,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: ortalama toplam CPU (%),docker,scipy,adim20,12.5,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: doğrulama gecikmesi p95 (sn),docker,scipy,adim20,1.505,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: son tarih içinde doğrulanan pay,docker,scipy,adim20,1.0,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",docker,scipy,adim20,1.15,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",docker,scipy,adim20,14.284,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: acil TreeSHAP p50 (ms),docker,scipy,adim20,2.122,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: en derin acil kuyruk,docker,scipy,adim20,15.0,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: ortalama toplam CPU (%),docker,scipy,adim20,12.5,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),docker,scipy,adim20,1.503,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: son tarih içinde doğrulanan pay,docker,scipy,adim20,1.0,results/step21-docker/step17_beat_sevkiyat/motor_scipy/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",docker,cpp_custom,t015,0.964,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,"dogrulama_kapali: acil açıklama p95, tepe (ms)",docker,cpp_custom,t015,170.7,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: acil TreeSHAP p50 (ms),docker,cpp_custom,t015,2.041,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: en derin acil kuyruk,docker,cpp_custom,t015,74.0,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: ortalama toplam CPU (%),docker,cpp_custom,t015,10.3,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",docker,cpp_custom,t015,0.985,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_acik: acil açıklama p95, tepe (ms)",docker,cpp_custom,t015,77.089,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: acil TreeSHAP p50 (ms),docker,cpp_custom,t015,2.08,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: en derin acil kuyruk,docker,cpp_custom,t015,31.0,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: ortalama toplam CPU (%),docker,cpp_custom,t015,12.4,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: doğrulama gecikmesi p95 (sn),docker,cpp_custom,t015,1.786,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: son tarih içinde doğrulanan pay,docker,cpp_custom,t015,1.0,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",docker,cpp_custom,t015,0.994,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",docker,cpp_custom,t015,72.564,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: acil TreeSHAP p50 (ms),docker,cpp_custom,t015,2.082,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: en derin acil kuyruk,docker,cpp_custom,t015,32.0,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: ortalama toplam CPU (%),docker,cpp_custom,t015,12.5,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),docker,cpp_custom,t015,1.382,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: son tarih içinde doğrulanan pay,docker,cpp_custom,t015,1.0,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",docker,cpp_custom,adim20,0.921,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,"dogrulama_kapali: acil açıklama p95, tepe (ms)",docker,cpp_custom,adim20,10.499,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: acil TreeSHAP p50 (ms),docker,cpp_custom,adim20,2.041,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: en derin acil kuyruk,docker,cpp_custom,adim20,4.0,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,dogrulama_kapali: ortalama toplam CPU (%),docker,cpp_custom,adim20,9.5,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",docker,cpp_custom,adim20,0.99,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_acik: acil açıklama p95, tepe (ms)",docker,cpp_custom,adim20,12.27,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: acil TreeSHAP p50 (ms),docker,cpp_custom,adim20,2.108,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: en derin acil kuyruk,docker,cpp_custom,adim20,4.0,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: ortalama toplam CPU (%),docker,cpp_custom,adim20,12.2,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: doğrulama gecikmesi p95 (sn),docker,cpp_custom,adim20,1.498,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_acik: son tarih içinde doğrulanan pay,docker,cpp_custom,adim20,1.0,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",docker,cpp_custom,adim20,0.991,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",docker,cpp_custom,adim20,12.537,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: acil TreeSHAP p50 (ms),docker,cpp_custom,adim20,2.1,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: en derin acil kuyruk,docker,cpp_custom,adim20,8.0,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: ortalama toplam CPU (%),docker,cpp_custom,adim20,12.3,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),docker,cpp_custom,adim20,1.497,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check,geri_basinc_kapali: son tarih içinde doğrulanan pay,docker,cpp_custom,adim20,1.0,results/step21-docker/step17_beat_sevkiyat/motor_cpp_custom/indeks_adim20/data/step17_dispatch.json
+17,dispatch_check_ayarli,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",yerel,scipy,t015,1.321,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,"dogrulama_kapali: acil açıklama p95, tepe (ms)",yerel,scipy,t015,2027.373,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,dogrulama_kapali: acil TreeSHAP p50 (ms),yerel,scipy,t015,2.093,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,dogrulama_kapali: en derin acil kuyruk,yerel,scipy,t015,695.0,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,dogrulama_kapali: ortalama toplam CPU (%),yerel,scipy,t015,12.2,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",yerel,scipy,t015,1.212,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,"geri_basinc_acik: acil açıklama p95, tepe (ms)",yerel,scipy,t015,1880.717,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: acil TreeSHAP p50 (ms),yerel,scipy,t015,2.085,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: en derin acil kuyruk,yerel,scipy,t015,644.0,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: ortalama toplam CPU (%),yerel,scipy,t015,13.3,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: doğrulama gecikmesi p95 (sn),yerel,scipy,t015,17.731,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: son tarih içinde doğrulanan pay,yerel,scipy,t015,1.0,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",yerel,scipy,t015,1.288,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",yerel,scipy,t015,2314.445,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: acil TreeSHAP p50 (ms),yerel,scipy,t015,2.139,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: en derin acil kuyruk,yerel,scipy,t015,760.0,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: ortalama toplam CPU (%),yerel,scipy,t015,14.8,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),yerel,scipy,t015,1.389,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: son tarih içinde doğrulanan pay,yerel,scipy,t015,1.0,results/step17_beat_sevkiyat/data/step17_dispatch.json
+17,dispatch_check_ayarli,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",docker,scipy,t015,1.041,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,"dogrulama_kapali: acil açıklama p95, tepe (ms)",docker,scipy,t015,1023.704,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,dogrulama_kapali: acil TreeSHAP p50 (ms),docker,scipy,t015,2.037,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,dogrulama_kapali: en derin acil kuyruk,docker,scipy,t015,383.0,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,dogrulama_kapali: ortalama toplam CPU (%),docker,scipy,t015,10.7,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",docker,scipy,t015,1.051,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,"geri_basinc_acik: acil açıklama p95, tepe (ms)",docker,scipy,t015,1069.768,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: acil TreeSHAP p50 (ms),docker,scipy,t015,2.037,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: en derin acil kuyruk,docker,scipy,t015,397.0,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: ortalama toplam CPU (%),docker,scipy,t015,12.7,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: doğrulama gecikmesi p95 (sn),docker,scipy,t015,16.204,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: son tarih içinde doğrulanan pay,docker,scipy,t015,1.0,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",docker,scipy,t015,1.113,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",docker,scipy,t015,1340.663,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: acil TreeSHAP p50 (ms),docker,scipy,t015,2.098,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: en derin acil kuyruk,docker,scipy,t015,491.0,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: ortalama toplam CPU (%),docker,scipy,t015,13.0,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),docker,scipy,t015,1.424,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: son tarih içinde doğrulanan pay,docker,scipy,t015,1.0,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_scipy/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,"dogrulama_kapali: ilk yanıt p95, tepe (ms)",docker,cpp_custom,t015,0.919,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,"dogrulama_kapali: acil açıklama p95, tepe (ms)",docker,cpp_custom,t015,915.699,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,dogrulama_kapali: acil TreeSHAP p50 (ms),docker,cpp_custom,t015,2.03,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,dogrulama_kapali: en derin acil kuyruk,docker,cpp_custom,t015,353.0,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,dogrulama_kapali: ortalama toplam CPU (%),docker,cpp_custom,t015,10.6,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,"geri_basinc_acik: ilk yanıt p95, tepe (ms)",docker,cpp_custom,t015,0.982,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,"geri_basinc_acik: acil açıklama p95, tepe (ms)",docker,cpp_custom,t015,1158.774,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: acil TreeSHAP p50 (ms),docker,cpp_custom,t015,2.036,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: en derin acil kuyruk,docker,cpp_custom,t015,502.0,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: ortalama toplam CPU (%),docker,cpp_custom,t015,12.7,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: doğrulama gecikmesi p95 (sn),docker,cpp_custom,t015,16.712,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_acik: son tarih içinde doğrulanan pay,docker,cpp_custom,t015,1.0,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,"geri_basinc_kapali: ilk yanıt p95, tepe (ms)",docker,cpp_custom,t015,0.974,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,"geri_basinc_kapali: acil açıklama p95, tepe (ms)",docker,cpp_custom,t015,1173.847,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: acil TreeSHAP p50 (ms),docker,cpp_custom,t015,2.084,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: en derin acil kuyruk,docker,cpp_custom,t015,445.0,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: ortalama toplam CPU (%),docker,cpp_custom,t015,12.9,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: doğrulama gecikmesi p95 (sn),docker,cpp_custom,t015,1.427,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+17,dispatch_check_ayarli,geri_basinc_kapali: son tarih içinde doğrulanan pay,docker,cpp_custom,t015,1.0,results/step21-docker/step17_beat_sevkiyat/profil_tepe_660/motor_cpp_custom/indeks_t015/data/step17_dispatch.json
+18,cpp_check,accept · cpp_custom · single: p50 (µs),yerel,tum,t015,8.875,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,accept · scipy · single: p50 (µs),yerel,tum,t015,52.375,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,accept · python_pure · single: p50 (µs),yerel,tum,t015,653.084,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,accept · cpp_custom · batch: p50 (µs),yerel,tum,t015,8.392,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,accept · scipy · batch: p50 (µs),yerel,tum,t015,36.842,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,reject · cpp_custom · single: p50 (µs),yerel,tum,t015,5.666,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,reject · scipy · single: p50 (µs),yerel,tum,t015,44.625,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,reject · python_pure · single: p50 (µs),yerel,tum,t015,438.646,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,reject · cpp_custom · batch: p50 (µs),yerel,tum,t015,6.185,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,reject · scipy · batch: p50 (µs),yerel,tum,t015,31.021,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,parite val/accept · cpp_custom (pay),yerel,tum,t015,1.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,parite val/accept · scipy (pay),yerel,tum,t015,1.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,parite val/accept · python_pure (pay),yerel,tum,t015,1.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,parite val/reject · cpp_custom (pay),yerel,tum,t015,1.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,parite val/reject · scipy (pay),yerel,tum,t015,1.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,parite val/reject · python_pure (pay),yerel,tum,t015,1.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,parite test/accept · cpp_custom (pay),yerel,tum,t015,1.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,parite test/accept · scipy (pay),yerel,tum,t015,1.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,parite test/accept · python_pure (pay),yerel,tum,t015,1.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,parite test/reject · cpp_custom (pay),yerel,tum,t015,1.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,parite test/reject · scipy (pay),yerel,tum,t015,1.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,parite test/reject · python_pure (pay),yerel,tum,t015,1.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,FMA deneyi off · accept: farklı mesafe,yerel,tum,t015,0.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,FMA deneyi default · accept: farklı mesafe,yerel,tum,t015,33.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,FMA deneyi fast · accept: farklı mesafe,yerel,tum,t015,33.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,FMA deneyi off · reject: farklı mesafe,yerel,tum,t015,0.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,FMA deneyi default · reject: farklı mesafe,yerel,tum,t015,15.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,FMA deneyi fast · reject: farklı mesafe,yerel,tum,t015,15.0,results/step18_cpp_kdtree/data/step18_cpp.json
+18,cpp_check,accept · cpp_custom · single: p50 (µs),docker,tum,t015,8.834,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,accept · scipy · single: p50 (µs),docker,tum,t015,48.875,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,accept · python_pure · single: p50 (µs),docker,tum,t015,591.834,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,accept · cpp_custom · batch: p50 (µs),docker,tum,t015,8.209,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,accept · scipy · batch: p50 (µs),docker,tum,t015,32.916,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,reject · cpp_custom · single: p50 (µs),docker,tum,t015,5.625,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,reject · scipy · single: p50 (µs),docker,tum,t015,43.938,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,reject · python_pure · single: p50 (µs),docker,tum,t015,364.167,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,reject · cpp_custom · batch: p50 (µs),docker,tum,t015,6.04,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,reject · scipy · batch: p50 (µs),docker,tum,t015,28.485,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,parite val/accept · cpp_custom (pay),docker,tum,t015,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,parite val/accept · scipy (pay),docker,tum,t015,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,parite val/accept · python_pure (pay),docker,tum,t015,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,parite val/reject · cpp_custom (pay),docker,tum,t015,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,parite val/reject · scipy (pay),docker,tum,t015,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,parite val/reject · python_pure (pay),docker,tum,t015,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,parite test/accept · cpp_custom (pay),docker,tum,t015,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,parite test/accept · scipy (pay),docker,tum,t015,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,parite test/accept · python_pure (pay),docker,tum,t015,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,parite test/reject · cpp_custom (pay),docker,tum,t015,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,parite test/reject · scipy (pay),docker,tum,t015,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,parite test/reject · python_pure (pay),docker,tum,t015,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,FMA deneyi off · accept: farklı mesafe,docker,tum,t015,0.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,FMA deneyi default · accept: farklı mesafe,docker,tum,t015,33.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,FMA deneyi fast · accept: farklı mesafe,docker,tum,t015,33.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,FMA deneyi off · reject: farklı mesafe,docker,tum,t015,0.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,FMA deneyi default · reject: farklı mesafe,docker,tum,t015,15.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,FMA deneyi fast · reject: farklı mesafe,docker,tum,t015,15.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_t015/data/step18_cpp.json
+18,cpp_check,accept · cpp_custom · single: p50 (µs),docker,tum,adim20,11.833,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,accept · scipy · single: p50 (µs),docker,tum,adim20,48.584,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,accept · python_pure · single: p50 (µs),docker,tum,adim20,1167.75,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,accept · cpp_custom · batch: p50 (µs),docker,tum,adim20,11.345,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,accept · scipy · batch: p50 (µs),docker,tum,adim20,32.125,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,reject · cpp_custom · single: p50 (µs),docker,tum,adim20,8.083,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,reject · scipy · single: p50 (µs),docker,tum,adim20,49.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,reject · python_pure · single: p50 (µs),docker,tum,adim20,627.417,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,reject · cpp_custom · batch: p50 (µs),docker,tum,adim20,8.598,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,reject · scipy · batch: p50 (µs),docker,tum,adim20,33.032,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,parite val/accept · cpp_custom (pay),docker,tum,adim20,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,parite val/accept · scipy (pay),docker,tum,adim20,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,parite val/accept · python_pure (pay),docker,tum,adim20,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,parite val/reject · cpp_custom (pay),docker,tum,adim20,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,parite val/reject · scipy (pay),docker,tum,adim20,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,parite val/reject · python_pure (pay),docker,tum,adim20,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,parite test/accept · cpp_custom (pay),docker,tum,adim20,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,parite test/accept · scipy (pay),docker,tum,adim20,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,parite test/accept · python_pure (pay),docker,tum,adim20,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,parite test/reject · cpp_custom (pay),docker,tum,adim20,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,parite test/reject · scipy (pay),docker,tum,adim20,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,parite test/reject · python_pure (pay),docker,tum,adim20,1.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,FMA deneyi off · accept: farklı mesafe,docker,tum,adim20,0.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,FMA deneyi default · accept: farklı mesafe,docker,tum,adim20,21.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,FMA deneyi fast · accept: farklı mesafe,docker,tum,adim20,21.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,FMA deneyi off · reject: farklı mesafe,docker,tum,adim20,0.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,FMA deneyi default · reject: farklı mesafe,docker,tum,adim20,14.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+18,cpp_check,FMA deneyi fast · reject: farklı mesafe,docker,tum,adim20,14.0,results/step21-docker/step18_cpp_kdtree/tum_motorlar/indeks_adim20/data/step18_cpp.json
+19,engine_compare,seçilen leaf_size,yerel,tum,t015,32.0,results/step19_motor_karsilastirma/data/step19_engines.json
+19,engine_compare,seçilen motor,yerel,tum,t015,1.0,results/step19_motor_karsilastirma/data/step19_engines.json
+19,engine_compare,cpp_custom: en iyi leaf_size,yerel,tum,t015,32.0,results/step19_motor_karsilastirma/data/step19_engines.json
+19,engine_compare,cpp_custom: tekil p50 (µs),yerel,tum,t015,6.375,results/step19_motor_karsilastirma/data/step19_engines.json
+19,engine_compare,cpp_custom: tekil p99 (µs),yerel,tum,t015,31.458,results/step19_motor_karsilastirma/data/step19_engines.json
+19,engine_compare,scipy: en iyi leaf_size,yerel,tum,t015,64.0,results/step19_motor_karsilastirma/data/step19_engines.json
+19,engine_compare,scipy: tekil p50 (µs),yerel,tum,t015,45.875,results/step19_motor_karsilastirma/data/step19_engines.json
+19,engine_compare,scipy: tekil p99 (µs),yerel,tum,t015,82.667,results/step19_motor_karsilastirma/data/step19_engines.json
+19,engine_compare,python_pure: en iyi leaf_size,yerel,tum,t015,8.0,results/step19_motor_karsilastirma/data/step19_engines.json
+19,engine_compare,python_pure: tekil p50 (µs),yerel,tum,t015,390.438,results/step19_motor_karsilastirma/data/step19_engines.json
+19,engine_compare,python_pure: tekil p99 (µs),yerel,tum,t015,1867.412,results/step19_motor_karsilastirma/data/step19_engines.json
+19,engine_compare,seçilen leaf_size,yerel,tum,adim20,32.0,results/step20_esik_optimizasyonu/motor_tekrari/data/step19_engines.json
+19,engine_compare,seçilen motor,yerel,tum,adim20,1.0,results/step20_esik_optimizasyonu/motor_tekrari/data/step19_engines.json
+19,engine_compare,cpp_custom: en iyi leaf_size,yerel,tum,adim20,32.0,results/step20_esik_optimizasyonu/motor_tekrari/data/step19_engines.json
+19,engine_compare,cpp_custom: tekil p50 (µs),yerel,tum,adim20,9.125,results/step20_esik_optimizasyonu/motor_tekrari/data/step19_engines.json
+19,engine_compare,cpp_custom: tekil p99 (µs),yerel,tum,adim20,38.458,results/step20_esik_optimizasyonu/motor_tekrari/data/step19_engines.json
+19,engine_compare,scipy: en iyi leaf_size,yerel,tum,adim20,64.0,results/step20_esik_optimizasyonu/motor_tekrari/data/step19_engines.json
+19,engine_compare,scipy: tekil p50 (µs),yerel,tum,adim20,50.583,results/step20_esik_optimizasyonu/motor_tekrari/data/step19_engines.json
+19,engine_compare,scipy: tekil p99 (µs),yerel,tum,adim20,98.25,results/step20_esik_optimizasyonu/motor_tekrari/data/step19_engines.json
+19,engine_compare,python_pure: en iyi leaf_size,yerel,tum,adim20,8.0,results/step20_esik_optimizasyonu/motor_tekrari/data/step19_engines.json
+19,engine_compare,python_pure: tekil p50 (µs),yerel,tum,adim20,622.917,results/step20_esik_optimizasyonu/motor_tekrari/data/step19_engines.json
+19,engine_compare,python_pure: tekil p99 (µs),yerel,tum,adim20,2850.494,results/step20_esik_optimizasyonu/motor_tekrari/data/step19_engines.json
+19,engine_compare,seçilen leaf_size,docker,tum,t015,16.0,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_t015/data/step19_engines.json
+19,engine_compare,seçilen motor,docker,tum,t015,1.0,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_t015/data/step19_engines.json
+19,engine_compare,cpp_custom: en iyi leaf_size,docker,tum,t015,16.0,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_t015/data/step19_engines.json
+19,engine_compare,cpp_custom: tekil p50 (µs),docker,tum,t015,6.209,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_t015/data/step19_engines.json
+19,engine_compare,cpp_custom: tekil p99 (µs),docker,tum,t015,29.708,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_t015/data/step19_engines.json
+19,engine_compare,scipy: en iyi leaf_size,docker,tum,t015,64.0,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_t015/data/step19_engines.json
+19,engine_compare,scipy: tekil p50 (µs),docker,tum,t015,45.125,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_t015/data/step19_engines.json
+19,engine_compare,scipy: tekil p99 (µs),docker,tum,t015,75.208,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_t015/data/step19_engines.json
+19,engine_compare,python_pure: en iyi leaf_size,docker,tum,t015,8.0,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_t015/data/step19_engines.json
+19,engine_compare,python_pure: tekil p50 (µs),docker,tum,t015,329.02,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_t015/data/step19_engines.json
+19,engine_compare,python_pure: tekil p99 (µs),docker,tum,t015,1675.596,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_t015/data/step19_engines.json
+19,engine_compare,seçilen leaf_size,docker,tum,adim20,16.0,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_adim20/data/step19_engines.json
+19,engine_compare,seçilen motor,docker,tum,adim20,1.0,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_adim20/data/step19_engines.json
+19,engine_compare,cpp_custom: en iyi leaf_size,docker,tum,adim20,16.0,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_adim20/data/step19_engines.json
+19,engine_compare,cpp_custom: tekil p50 (µs),docker,tum,adim20,8.666,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_adim20/data/step19_engines.json
+19,engine_compare,cpp_custom: tekil p99 (µs),docker,tum,adim20,35.958,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_adim20/data/step19_engines.json
+19,engine_compare,scipy: en iyi leaf_size,docker,tum,adim20,64.0,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_adim20/data/step19_engines.json
+19,engine_compare,scipy: tekil p50 (µs),docker,tum,adim20,49.0,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_adim20/data/step19_engines.json
+19,engine_compare,scipy: tekil p99 (µs),docker,tum,adim20,83.334,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_adim20/data/step19_engines.json
+19,engine_compare,python_pure: en iyi leaf_size,docker,tum,adim20,8.0,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_adim20/data/step19_engines.json
+19,engine_compare,python_pure: tekil p50 (µs),docker,tum,adim20,575.875,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_adim20/data/step19_engines.json
+19,engine_compare,python_pure: tekil p99 (µs),docker,tum,adim20,2698.667,results/step21-docker/step19_motor_karsilastirma/tum_motorlar/indeks_adim20/data/step19_engines.json
+20,threshold_search,accept: seçilen T,yerel,cpp_custom,kendisi,0.0793,results/step20_esik_optimizasyonu/data/step20_threshold.json
+20,threshold_search,accept: kapı,yerel,cpp_custom,kendisi,0.74,results/step20_esik_optimizasyonu/data/step20_threshold.json
+20,threshold_search,accept: val kapsamı,yerel,cpp_custom,kendisi,0.5028799052591915,results/step20_esik_optimizasyonu/data/step20_threshold.json
+20,threshold_search,reject: seçilen T,yerel,cpp_custom,kendisi,0.0923,results/step20_esik_optimizasyonu/data/step20_threshold.json
+20,threshold_search,reject: kapı,yerel,cpp_custom,kendisi,0.85,results/step20_esik_optimizasyonu/data/step20_threshold.json
+20,threshold_search,reject: val kapsamı,yerel,cpp_custom,kendisi,0.7334871963952083,results/step20_esik_optimizasyonu/data/step20_threshold.json
+20,threshold_search,test kapsamı (sonra),yerel,cpp_custom,kendisi,0.579353852657594,results/step20_esik_optimizasyonu/data/step20_threshold.json
+20,threshold_search,"golden-section süresi, onay (sn)",yerel,cpp_custom,kendisi,557.6,results/step20_esik_optimizasyonu/data/step20_threshold.json
+20,threshold_search,"ızgara süresi, yeniden kurarak (sn)",yerel,cpp_custom,kendisi,906.3,results/step20_esik_optimizasyonu/data/step20_threshold.json
+20,threshold_search,accept: seçilen T,docker,scipy,kendisi,0.0793,results/step21-docker/step20_esik_optimizasyonu/motor_scipy/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,accept: kapı,docker,scipy,kendisi,0.74,results/step21-docker/step20_esik_optimizasyonu/motor_scipy/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,accept: val kapsamı,docker,scipy,kendisi,0.5028799052591915,results/step21-docker/step20_esik_optimizasyonu/motor_scipy/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,reject: seçilen T,docker,scipy,kendisi,0.0923,results/step21-docker/step20_esik_optimizasyonu/motor_scipy/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,reject: kapı,docker,scipy,kendisi,0.85,results/step21-docker/step20_esik_optimizasyonu/motor_scipy/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,reject: val kapsamı,docker,scipy,kendisi,0.7334871963952083,results/step21-docker/step20_esik_optimizasyonu/motor_scipy/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,test kapsamı (sonra),docker,scipy,kendisi,0.579353852657594,results/step21-docker/step20_esik_optimizasyonu/motor_scipy/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,"golden-section süresi, onay (sn)",docker,scipy,kendisi,463.2,results/step21-docker/step20_esik_optimizasyonu/motor_scipy/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,"ızgara süresi, yeniden kurarak (sn)",docker,scipy,kendisi,806.0,results/step21-docker/step20_esik_optimizasyonu/motor_scipy/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,accept: seçilen T,docker,cpp_custom,kendisi,0.0793,results/step21-docker/step20_esik_optimizasyonu/motor_cpp_custom/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,accept: kapı,docker,cpp_custom,kendisi,0.74,results/step21-docker/step20_esik_optimizasyonu/motor_cpp_custom/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,accept: val kapsamı,docker,cpp_custom,kendisi,0.5028799052591915,results/step21-docker/step20_esik_optimizasyonu/motor_cpp_custom/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,reject: seçilen T,docker,cpp_custom,kendisi,0.0923,results/step21-docker/step20_esik_optimizasyonu/motor_cpp_custom/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,reject: kapı,docker,cpp_custom,kendisi,0.85,results/step21-docker/step20_esik_optimizasyonu/motor_cpp_custom/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,reject: val kapsamı,docker,cpp_custom,kendisi,0.7334871963952083,results/step21-docker/step20_esik_optimizasyonu/motor_cpp_custom/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,test kapsamı (sonra),docker,cpp_custom,kendisi,0.579353852657594,results/step21-docker/step20_esik_optimizasyonu/motor_cpp_custom/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,"golden-section süresi, onay (sn)",docker,cpp_custom,kendisi,484.1,results/step21-docker/step20_esik_optimizasyonu/motor_cpp_custom/indeksi_kendisi_kurar/data/step20_threshold.json
+20,threshold_search,"ızgara süresi, yeniden kurarak (sn)",docker,cpp_custom,kendisi,834.7,results/step21-docker/step20_esik_optimizasyonu/motor_cpp_custom/indeksi_kendisi_kurar/data/step20_threshold.json
+13,offline_eval,hit,yerel,tum,t015,0.9965,results/step13_cevrimdisi_dogruluk/data/step13_offline_eval.json
+13,offline_eval,kapsam,yerel,tum,t015,0.4547,results/step13_cevrimdisi_dogruluk/data/step13_offline_eval.json
+13,offline_eval,top-1 (sunulanlar),yerel,tum,t015,0.7527,results/step13_cevrimdisi_dogruluk/data/step13_offline_eval.json
+13,offline_eval,kritik tutarsızlık,yerel,tum,t015,0.2473,results/step13_cevrimdisi_dogruluk/data/step13_offline_eval.json
+13,offline_eval,hit,docker,tum,t015,0.9965,results/step21-docker/step13_cevrimdisi_dogruluk/tum_motorlar/indeks_t015/data/step13_offline_eval.json
+13,offline_eval,kapsam,docker,tum,t015,0.4547,results/step21-docker/step13_cevrimdisi_dogruluk/tum_motorlar/indeks_t015/data/step13_offline_eval.json
+13,offline_eval,top-1 (sunulanlar),docker,tum,t015,0.7527,results/step21-docker/step13_cevrimdisi_dogruluk/tum_motorlar/indeks_t015/data/step13_offline_eval.json
+13,offline_eval,kritik tutarsızlık,docker,tum,t015,0.2473,results/step21-docker/step13_cevrimdisi_dogruluk/tum_motorlar/indeks_t015/data/step13_offline_eval.json
+13,offline_eval,hit,docker,tum,adim20,0.9027,results/step21-docker/step13_cevrimdisi_dogruluk/tum_motorlar/indeks_adim20/data/step13_offline_eval.json
+13,offline_eval,kapsam,docker,tum,adim20,0.5794,results/step21-docker/step13_cevrimdisi_dogruluk/tum_motorlar/indeks_adim20/data/step13_offline_eval.json
+13,offline_eval,top-1 (sunulanlar),docker,tum,adim20,0.7432,results/step21-docker/step13_cevrimdisi_dogruluk/tum_motorlar/indeks_adim20/data/step13_offline_eval.json
+13,offline_eval,kritik tutarsızlık,docker,tum,adim20,0.2568,results/step21-docker/step13_cevrimdisi_dogruluk/tum_motorlar/indeks_adim20/data/step13_offline_eval.json

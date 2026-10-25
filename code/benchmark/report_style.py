@@ -11,6 +11,7 @@ yok); ince işaretler, ızgara ve eksenler arka planda; ≥ 2 seride gösterge; 
 sayılar Türkçe ondalık virgülüyle. Palet doğrulandı (validate_palette.js, açık mod, tüm çiftler: GEÇTİ;
 3. dilim açık zeminde 3:1'in altında → kullanıldığı yerde değerler doğrudan etiketlenir).
 """
+import os
 from pathlib import Path
 
 import matplotlib
@@ -20,7 +21,16 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-RESULTS_DIR = REPO_ROOT / "results"
+# Adım 21 (Docker): ölçümler aynı betiklerle ama AYRI klasöre yazılır (K23). FASTXAI_RESULTS_DIR kökü değiştirir
+# (ör. results/step21-docker), FASTXAI_RESULTS_ARM adım klasörünün altına kol klasörü ekler (ör.
+# motor_scipy/indeks_t015) → results/step21-docker/<adım>/<kol>/{data,figures,tables}. Yerelde ikisi de boş.
+RESULTS_DIR = Path(os.environ.get("FASTXAI_RESULTS_DIR") or REPO_ROOT / "results")
+
+
+def results_arm() -> str:
+    """Kol klasörü HER ÇAĞRIDA ortamdan okunur: modül, kol ayarlanmadan önce içe aktarılmış olabilir (adım 21'de
+    bulunan hata: docker_suite'in toplama adımı kolu görmüyordu)."""
+    return os.environ.get("FASTXAI_RESULTS_ARM", "")
 
 # Kategorik dilimler — sabit sıra (renk varlığı izler, sırayı değil)
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a"]     # 1: Fast-XAI / canlı · 2: karşılaştırma / çevrimdışı · 3: üçüncü
@@ -75,6 +85,8 @@ def git_info() -> tuple:
     arıyor ve değişiklik olsa da boş dönüyordu (adım 17'de bulunan hata; adım 16 betiğinde de vardı).
     """
     import subprocess
+    if os.environ.get("FASTXAI_GIT_COMMIT"):     # Docker (adım 21): konteynerde .git yok; host yöneticisi geçirir
+        return os.environ["FASTXAI_GIT_COMMIT"], os.environ.get("FASTXAI_GIT_DIRTY") == "1"
     try:
         run = lambda *a: subprocess.run(["git", "-C", str(REPO_ROOT), *a], capture_output=True,  # noqa: E731
                                         text=True, check=True).stdout.strip()
@@ -83,12 +95,36 @@ def git_info() -> tuple:
         return None, None
 
 
+def alternate_layout() -> bool:
+    """Docker düzeni (adım 21) etkin mi? Etkinse results/README.md dizini yeniden yazılmaz."""
+    return bool(os.environ.get("FASTXAI_RESULTS_DIR") or results_arm())
+
+
 def step_dirs(step_slug: str) -> dict:
-    base = RESULTS_DIR / step_slug
+    arm = results_arm()
+    base = RESULTS_DIR / step_slug / arm if arm else RESULTS_DIR / step_slug
     out = {"base": base, "figures": base / "figures", "tables": base / "tables", "data": base / "data"}
     for p in out.values():
         p.mkdir(parents=True, exist_ok=True)
     return out
+
+
+def env_note() -> str:
+    """Docker düzeninde (adım 21) her görselin koşul satırına eklenen ortam bilgisi; yerelde boş."""
+    arm = results_arm()
+    if not arm:
+        return ""
+    return f" · ORTAM: Docker (Linux arm64 VM, 8 CPU, 4 GB; Apple M1 üzerinde) · kol: {arm}"
+
+
+def src_note(step_slug: str, files: str = "") -> str:
+    """Grafik/tablo kaynak notu: verinin depo köküne göre gerçek yolu (Docker kolunda da doğru yolu gösterir)."""
+    d = step_dirs(step_slug)["data"]
+    try:
+        rel = d.resolve().relative_to(REPO_ROOT.resolve()).as_posix()
+    except ValueError:
+        rel = d.as_posix()
+    return f"Kaynak: {rel}/{files}"
 
 
 def wrap(text: str, fig_width_in: float, fontsize: float) -> str:
@@ -101,6 +137,8 @@ def wrap(text: str, fig_width_in: float, fontsize: float) -> str:
 def finish(fig, path: Path, title: str, subtitle: str | None = None, source: str | None = None) -> Path:
     """Başlık (sorunun kendisi), alt başlık (koşullar), kaynak notu; 200 dpi PNG."""
     w, h = fig.get_size_inches()                      # boşluklar inç cinsinden: yükseklikten bağımsız
+    if env_note():
+        subtitle = (subtitle or "") + env_note()
     fig.text(0.01, 1 - 0.08 / h, title, ha="left", va="top", fontsize=12.5, fontweight="bold", color=TEXT)
     head = 0.42
     if subtitle:
@@ -182,5 +220,7 @@ def table_md(rows: list[list], header: list[str], path: Path, title: str, note: 
 
 def table(rows, header, dirs: dict, name: str, title: str, note: str | None = None, **kw) -> list[Path]:
     """Aynı tabloyu hem PNG (rapor) hem Markdown (belgeler) olarak yazar."""
+    if env_note():
+        note = (note or "") + env_note()
     return [table_png(rows, header, dirs["tables"] / f"{name}.png", title, note, **kw),
             table_md(rows, header, dirs["tables"] / f"{name}.md", title, note)]

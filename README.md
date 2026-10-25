@@ -38,13 +38,20 @@ Modül derlenemezse sistem `scipy` motoruyla çalışır (`FASTXAI_USE_CPP=0`); 
 Redis olmadan servis adım 14 davranışıyla çalıştırılabilir: `config.yaml` → `api.explain_mode: sync`,
 `api.result_store: memory`.
 
+**Docker (adım 21+):** Docker Desktop (Compose v2) gerekir; VM'ye en az 4 GB bellek (bu projede 8 CPU, 4 GB). Konteynerler
+`code/artifacts/` ve `dataset/`'ı host'tan salt okunur bağlar; Docker ölçümlerinden önce artifact'lar host'ta üretilmiş
+olmalı (aşağıdaki adım 1–13).
+
 **Veri seti:** [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk/data)
 yarışmasından `application_train.csv` dosyası indirilip `dataset/` klasörüne konur. Veri seti
 boyutu (166 MB) ve lisansı nedeniyle depoda yer almaz.
 
 ## Çalıştırma
 
-Adımlar sırayla çalıştırılır; her adım çıktısını `code/artifacts/` altına yazar.
+Adımlar sırayla çalıştırılır; her adım çıktısını `code/artifacts/` altına yazar. Config şimdiki sistemi tanımlar
+(adım 20 eşikleri ve kapıları, `cpp_custom` motoru); adım 11–13 komutları bu yüzden adım 20 indeksini kurar. Adım 13–19'un
+kayıtlı ölçümleri T = 0,15 indeksi ve scipy motoruyla alındı; aynı koşulda yeniden üretim için bkz. ILERLEME.md →
+"Artifact'lar git'te değil".
 
 ```bash
 cd code
@@ -85,6 +92,11 @@ FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.cpp_check  
 FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.engine_compare   # Adım 19: üç yönlü motor karşılaştırması ve seçim
 FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.threshold_search # Adım 20: golden-section eşik seçimi (~33 dk)
 .venv/bin/python -m benchmark.gate_selection        # Adım 20 sonrası: eşik değişince kapılar val'de yeniden (önce index_builder)
+# Adım 21 — Docker (Docker Desktop açık olmalı)
+docker compose build && docker compose up -d       # bütün sistem: 2 Redis + API (:8000) + 4 acil + 1 doğrulama worker'ı + sevkiyat + Beat
+FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.docker_host run       # adım 14–20 ölçümleri Docker'da (~4–7 sa)
+FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.compose_check host    # Compose uçtan uca doğrulaması
+.venv/bin/python -m benchmark.docker_compare        # yerel ↔ Docker karşılaştırma verisi (ardından generate_reports step21)
 # Rapor görselleri ve kapatma
 .venv/bin/python -m benchmark.export_results step13 step15  # eski adımların kayıtlı ölçümlerini results/'a aktar
 .venv/bin/python -m benchmark.generate_reports       # results/ altındaki bütün görselleri kayıtlı veriden yeniden üret
@@ -110,6 +122,9 @@ Test kümesinde başvuruların %57,9'una ön açıklama anında sunuluyor (adım
 neden %74,3 oranında doğru. KD-Tree araması TreeSHAP'tan scipy ile ~40 kat, C++ ile ~290–360 kat hızlı; uçtan uca önbellek yolu
 ~8,5 kat hızlı (adım 14).
 
-**Sıradaki:** adım 21 (Docker Compose). Sonraki adımların planı: adım 21'de bütün ölçümler Docker'da
+Docker Compose ile bütün sistem tek komutla ayağa kalkıyor (adım 21); adım 14–20'nin ölçümleri Docker'da (Linux)
+tekrarlandı: doğruluk bit düzeyinde aynı, süreler çoğunlukla biraz daha iyi (`results/step21-docker/`).
+
+**Sıradaki:** adım 22 (bütün karşılaştırmalar ve ideal Fast-XAI seçimi). Sonraki adımların planı: adım 21'de bütün ölçümler Docker'da
 tekrarlanır; adım 22'de bütün karşılaştırmalar yapılıp ideal Fast-XAI yapılandırması seçilir; adım 23–24 bu
 sistemle (K23). Güncel durum ve bulgular için [ILERLEME.md](mdDosyalari/ILERLEME.md).

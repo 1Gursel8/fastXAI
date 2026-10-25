@@ -61,7 +61,11 @@ def test_step17_report_regenerates_from_data():
 
 def test_git_info_sees_uncommitted_changes_from_code_dir(monkeypatch):
     # adım 17'de bulunan hata: code/ içinden "git status -- code" boş dönüyordu
+    import shutil
     import subprocess
+    if shutil.which("git") is None:                       # Docker imajında git yok (adım 21)
+        pytest.skip("git yok")
+    monkeypatch.delenv("FASTXAI_GIT_COMMIT", raising=False)   # Docker'da host'un geçirdiği değer bu testi atlatmasın
     monkeypatch.chdir(rs.REPO_ROOT / "code")
     commit, dirty = rs.git_info()
     if commit is None:
@@ -125,3 +129,14 @@ def test_config_thresholds_match_step20_selection():
     for key, v in want.items():
         sec, name = key.split(".")
         assert getattr(getattr(cfg, sec), name) == v, key
+
+
+def test_step_dirs_reads_arm_at_call_time(monkeypatch, tmp_path):
+    """Adım 21'de bulunan hata: kol (FASTXAI_RESULTS_ARM) modül içe aktarıldıktan SONRA ayarlanınca step_dirs onu
+    görmüyordu; çıktılar kol klasörü olmadan yazılıyordu."""
+    monkeypatch.setattr(rs, "RESULTS_DIR", tmp_path)
+    monkeypatch.setenv("FASTXAI_RESULTS_ARM", "motor_scipy/indeks_t015")
+    assert rs.step_dirs("stepX")["data"] == tmp_path / "stepX" / "motor_scipy" / "indeks_t015" / "data"
+    assert rs.alternate_layout()
+    monkeypatch.delenv("FASTXAI_RESULTS_ARM")
+    assert rs.step_dirs("stepX")["data"] == tmp_path / "stepX" / "data"

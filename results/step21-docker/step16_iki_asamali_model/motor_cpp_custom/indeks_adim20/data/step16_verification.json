@@ -1,0 +1,249 @@
+{
+  "conditions": {
+    "machine": "aarch64 / Linux (Apple M1, 8 GB)",
+    "workers": [
+      "urgent1",
+      "urgent2",
+      "urgent3",
+      "urgent4",
+      "verify1"
+    ],
+    "n_requests": 3000,
+    "verification_rate": 1.0,
+    "verify_batch_size": 500,
+    "dedup": false,
+    "model_version": "5b67348379f3",
+    "git_commit": "8b1ea36",
+    "git_uncommitted_changes": true,
+    "dispatch": "elle (drain), bütün istekler gönderildikten sonra — adım 16"
+  },
+  "counts": {
+    "requests": 3000,
+    "served": 1699,
+    "pending_verifications_written": 1699,
+    "dispatched": 1699,
+    "verified": 1699,
+    "send_seconds": 2.74,
+    "verify_seconds_after_dispatch": 2.99
+  },
+  "parity_with_step13": {
+    "top1_changed_agreement": 1.0,
+    "n_disagree": 0,
+    "cosine_max_abs_diff": 0.0
+  },
+  "live_discrepancy": {
+    "all": {
+      "n": 1699,
+      "critical_discrepancy": 0.2378,
+      "offline_critical_discrepancy": 0.2378,
+      "topk_set_changed": 0.8428,
+      "topk_order_changed": 0.9176,
+      "mean_cosine": 0.7421
+    },
+    "accept": {
+      "n": 992,
+      "critical_discrepancy": 0.2308,
+      "offline_critical_discrepancy": 0.2308,
+      "topk_set_changed": 0.8478,
+      "topk_order_changed": 0.9194,
+      "mean_cosine": 0.7411
+    },
+    "reject": {
+      "n": 707,
+      "critical_discrepancy": 0.2475,
+      "offline_critical_discrepancy": 0.2475,
+      "topk_set_changed": 0.8359,
+      "topk_order_changed": 0.9151,
+      "mean_cosine": 0.7435
+    },
+    "near_boundary": {
+      "n": 190,
+      "critical_discrepancy": 0.2789,
+      "offline_critical_discrepancy": 0.2789,
+      "topk_set_changed": 0.8684,
+      "topk_order_changed": 0.9211,
+      "mean_cosine": 0.6801
+    },
+    "far": {
+      "n": 1509,
+      "critical_discrepancy": 0.2326,
+      "offline_critical_discrepancy": 0.2326,
+      "topk_set_changed": 0.8396,
+      "topk_order_changed": 0.9172,
+      "mean_cosine": 0.7499
+    }
+  },
+  "live_counters": {
+    "accept": {
+      "n_verified": 992,
+      "n_top1_changed": 229,
+      "n_topk_set_changed": 841,
+      "n_topk_order_changed": 912,
+      "n_failed": 0,
+      "critical_discrepancy_rate": 0.2308,
+      "mean_cosine": 0.7411
+    },
+    "reject": {
+      "n_verified": 707,
+      "n_top1_changed": 175,
+      "n_topk_set_changed": 591,
+      "n_topk_order_changed": 647,
+      "n_failed": 0,
+      "critical_discrepancy_rate": 0.2475,
+      "mean_cosine": 0.7435
+    }
+  },
+  "notifications": {
+    "stream_events": 404,
+    "top1_changed": 404,
+    "was_updated": 404,
+    "latest": [
+      {
+        "id": "1792936104815-47",
+        "request_id": "bf7684ab-a3f5-46d5-ab4d-ee761af42008",
+        "tree_kind": "accept",
+        "preliminary_top1": "EXT_SOURCE_3",
+        "final_top1": "EXT_SOURCE_2",
+        "ts": "1792936104.807000"
+      },
+      {
+        "id": "1792936104815-46",
+        "request_id": "a828fb92-35e3-4872-ae8c-ce28d46a8613",
+        "tree_kind": "accept",
+        "preliminary_top1": "AMT_CREDIT",
+        "final_top1": "AMT_GOODS_PRICE",
+        "ts": "1792936104.807000"
+      },
+      {
+        "id": "1792936104815-45",
+        "request_id": "fd5897c6-7761-4b52-9981-5ddae904ab1d",
+        "tree_kind": "reject",
+        "preliminary_top1": "AMT_GOODS_PRICE",
+        "final_top1": "EXT_SOURCE_2",
+        "ts": "1792936104.807000"
+      }
+    ]
+  },
+  "cost": {
+    "verify_treeshap_per_item_ms": {
+      "n": 4,
+      "p50": 1.415,
+      "p95": 1.498,
+      "p99": 1.51,
+      "mean": 1.434
+    },
+    "verify_batch_sizes": [
+      199,
+      500
+    ],
+    "urgent_single_treeshap_ms": {
+      "n": 1301,
+      "p50": 2.283,
+      "p95": 3.201,
+      "p99": 4.753,
+      "mean": 2.438
+    },
+    "batch_speedup_vs_single_p50": 1.608,
+    "processing_after_dispatch_ms": {
+      "n": 1699,
+      "p50": 1714.273,
+      "p95": 2861.789,
+      "p99": 2861.789,
+      "mean": 1846.132
+    }
+  },
+  "served_response_overhead_ms": {
+    "0.0": {
+      "n": 600,
+      "p50": 0.377,
+      "p95": 0.427,
+      "p99": 0.512,
+      "mean": 0.386
+    },
+    "1.0": {
+      "n": 600,
+      "p50": 0.398,
+      "p95": 0.451,
+      "p99": 0.592,
+      "mean": 0.408
+    }
+  },
+  "notification_write_cost": {
+    "client_ms": {
+      "kayıt (HSET+EXPIRE)": {
+        "n": 2000,
+        "p50": 0.098,
+        "p95": 0.108,
+        "p99": 0.118,
+        "mean": 0.099
+      },
+      "kayıt + bildirim, aynı pipeline": {
+        "n": 2000,
+        "p50": 0.111,
+        "p95": 0.122,
+        "p99": 0.137,
+        "mean": 0.113
+      },
+      "bildirim ayrı gidiş-dönüş": {
+        "n": 2000,
+        "p50": 0.09,
+        "p95": 0.097,
+        "p99": 0.103,
+        "mean": 0.091
+      }
+    },
+    "server_usec_per_call": {
+      "xadd": 1.79,
+      "hset": 0.5,
+      "expire": 0.4
+    },
+    "events": 4100,
+    "bytes_per_event": 103.5
+  },
+  "sampling": {
+    "1.0": {
+      "n_verified": 1699,
+      "share": 1.0,
+      "estimated_critical": 0.2378,
+      "ci95": [
+        0.2175,
+        0.258
+      ],
+      "true_critical": 0.2378,
+      "unverified_wrong_top1_share_of_served": 0.0
+    },
+    "0.5": {
+      "n_verified": 824,
+      "share": 0.485,
+      "estimated_critical": 0.2524,
+      "ci95": [
+        0.2228,
+        0.2821
+      ],
+      "true_critical": 0.2378,
+      "unverified_wrong_top1_share_of_served": 0.1154
+    },
+    "0.25": {
+      "n_verified": 390,
+      "share": 0.2295,
+      "estimated_critical": 0.2538,
+      "ci95": [
+        0.2107,
+        0.297
+      ],
+      "true_critical": 0.2378,
+      "unverified_wrong_top1_share_of_served": 0.1795
+    },
+    "0.1": {
+      "n_verified": 161,
+      "share": 0.0948,
+      "estimated_critical": 0.2112,
+      "ci95": [
+        0.1481,
+        0.2742
+      ],
+      "true_critical": 0.2378,
+      "unverified_wrong_top1_share_of_served": 0.2178
+    }
+  }
+}

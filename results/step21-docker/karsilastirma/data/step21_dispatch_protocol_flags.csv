@@ -1,0 +1,61 @@
+kaynak,run,condition,peak_lateness_ms,peak_treeshap_ms,treeshap_drift,ok_lateness,ok_treeshap_drift,valid
+motor_cpp_custom/indeks_adim20,0,dogrulama_kapali,4.1,2.0422,,True,True,True
+motor_cpp_custom/indeks_adim20,1,geri_basinc_acik,2.33,2.086,0.0215,True,True,True
+motor_cpp_custom/indeks_adim20,2,geri_basinc_kapali,4.79,2.084,0.0205,True,True,True
+motor_cpp_custom/indeks_adim20,3,geri_basinc_kapali,2.52,2.0825,0.0197,True,True,True
+motor_cpp_custom/indeks_adim20,4,geri_basinc_acik,4.04,2.117,0.0366,True,True,True
+motor_cpp_custom/indeks_adim20,5,dogrulama_kapali,1.81,2.0309,-0.0055,True,True,True
+motor_cpp_custom/indeks_t015,0,dogrulama_kapali,5.64,2.0226,,True,True,True
+motor_cpp_custom/indeks_t015,1,geri_basinc_acik,4.57,2.062,0.0195,True,True,True
+motor_cpp_custom/indeks_t015,2,geri_basinc_kapali,1.75,2.0605,0.0187,True,True,True
+motor_cpp_custom/indeks_t015,3,geri_basinc_kapali,4.44,2.0683,0.0226,True,True,True
+motor_cpp_custom/indeks_t015,4,geri_basinc_acik,3.36,2.0676,0.0223,True,True,True
+motor_cpp_custom/indeks_t015,5,dogrulama_kapali,4.32,2.0635,0.0202,True,True,True
+motor_scipy/indeks_adim20 (ilk ölçüm),0,dogrulama_kapali,7.35,2.0512,,True,True,True
+motor_scipy/indeks_adim20 (ilk ölçüm),1,geri_basinc_acik,20.56,2.1002,0.0239,False,True,False
+motor_scipy/indeks_adim20 (ilk ölçüm),2,geri_basinc_kapali,4.34,2.0987,0.0231,True,True,True
+motor_scipy/indeks_adim20 (ilk ölçüm),3,geri_basinc_kapali,3.36,2.097,0.0223,True,True,True
+motor_scipy/indeks_adim20 (ilk ölçüm),4,geri_basinc_acik,2.05,2.099,0.0233,True,True,True
+motor_scipy/indeks_adim20 (ilk ölçüm),5,dogrulama_kapali,3.22,2.0377,-0.0066,True,True,True
+motor_scipy/indeks_adim20,0,dogrulama_kapali,5.27,2.0433,,True,True,True
+motor_scipy/indeks_adim20,1,geri_basinc_acik,4.29,2.1039,0.0297,True,True,True
+motor_scipy/indeks_adim20,2,geri_basinc_kapali,4.67,2.1007,0.0281,True,True,True
+motor_scipy/indeks_adim20,3,geri_basinc_kapali,5.5,2.1098,0.0325,True,True,True
+motor_scipy/indeks_adim20,4,geri_basinc_acik,5.16,2.1309,0.0429,True,True,True
+motor_scipy/indeks_adim20,5,dogrulama_kapali,3.13,2.0565,0.0064,True,True,True
+motor_scipy/indeks_t015 (ilk ölçüm),0,dogrulama_kapali,3.35,2.0292,,True,True,True
+motor_scipy/indeks_t015 (ilk ölçüm),1,geri_basinc_acik,90.56,2.2123,0.0902,False,False,False
+motor_scipy/indeks_t015 (ilk ölçüm),2,geri_basinc_kapali,2.07,2.0909,0.0304,True,True,True
+motor_scipy/indeks_t015 (ilk ölçüm),3,geri_basinc_kapali,60.42,2.0702,0.0202,False,True,False
+motor_scipy/indeks_t015 (ilk ölçüm),4,geri_basinc_acik,2.68,2.0753,0.0227,True,True,True
+motor_scipy/indeks_t015 (ilk ölçüm),5,dogrulama_kapali,3.47,2.0394,0.005,True,True,True
+motor_scipy/indeks_t015,0,dogrulama_kapali,9.02,2.0481,,True,True,True
+motor_scipy/indeks_t015,1,geri_basinc_acik,5.02,2.1056,0.0281,True,True,True
+motor_scipy/indeks_t015,2,geri_basinc_kapali,8.25,2.098,0.0244,True,True,True
+motor_scipy/indeks_t015,3,geri_basinc_kapali,3.67,2.0853,0.0182,True,True,True
+motor_scipy/indeks_t015,4,geri_basinc_acik,4.92,2.0822,0.0166,True,True,True
+motor_scipy/indeks_t015,5,dogrulama_kapali,5.25,2.0425,-0.0027,True,True,True
+profil_tepe_660/motor_cpp_custom/indeks_t015,0,dogrulama_kapali,3.8,2.0294,,True,True,True
+profil_tepe_660/motor_cpp_custom/indeks_t015,1,geri_basinc_acik,6.97,2.0606,0.0154,True,True,True
+profil_tepe_660/motor_cpp_custom/indeks_t015,2,geri_basinc_kapali,5.74,2.0667,0.0184,True,True,True
+profil_tepe_660/motor_cpp_custom/indeks_t015,3,geri_basinc_kapali,4.37,2.0651,0.0176,True,True,True
+profil_tepe_660/motor_cpp_custom/indeks_t015,4,geri_basinc_acik,7.0,2.0339,0.0022,True,True,True
+profil_tepe_660/motor_cpp_custom/indeks_t015,5,dogrulama_kapali,4.42,2.0284,-0.0005,True,True,True
+profil_tepe_660/motor_scipy/indeks_t015 (ilk ölçüm),0,dogrulama_kapali,8.06,2.0289,,True,True,True
+profil_tepe_660/motor_scipy/indeks_t015 (ilk ölçüm),1,geri_basinc_acik,78.36,2.1164,0.0431,False,True,False
+profil_tepe_660/motor_scipy/indeks_t015 (ilk ölçüm),2,geri_basinc_kapali,2.15,2.0736,0.022,True,True,True
+profil_tepe_660/motor_scipy/indeks_t015 (ilk ölçüm),3,geri_basinc_kapali,4.12,2.0762,0.0233,True,True,True
+profil_tepe_660/motor_scipy/indeks_t015 (ilk ölçüm),4,geri_basinc_acik,4.16,2.0434,0.0071,True,True,True
+profil_tepe_660/motor_scipy/indeks_t015 (ilk ölçüm),5,dogrulama_kapali,2.85,2.0348,0.0029,True,True,True
+profil_tepe_660/motor_scipy/indeks_t015,0,dogrulama_kapali,6.18,2.0338,,True,True,True
+profil_tepe_660/motor_scipy/indeks_t015,1,geri_basinc_acik,3.97,2.0302,-0.0018,True,True,True
+profil_tepe_660/motor_scipy/indeks_t015,2,geri_basinc_kapali,3.9,2.0779,0.0217,True,True,True
+profil_tepe_660/motor_scipy/indeks_t015,3,geri_basinc_kapali,4.1,2.0782,0.0218,True,True,True
+profil_tepe_660/motor_scipy/indeks_t015,4,geri_basinc_acik,4.25,2.04,0.0031,True,True,True
+profil_tepe_660/motor_scipy/indeks_t015,5,dogrulama_kapali,3.86,2.0358,0.001,True,True,True
+yerel,0,dogrulama_kapali,0.77,2.0985,,True,True,True
+yerel,1,geri_basinc_acik,0.69,2.0689,-0.0141,True,True,True
+yerel,2,geri_basinc_kapali,0.96,2.1001,0.0008,True,True,True
+yerel,3,geri_basinc_kapali,1.02,2.1087,0.0048,True,True,True
+yerel,4,geri_basinc_acik,0.83,2.069,-0.0141,True,True,True
+yerel,5,dogrulama_kapali,0.65,2.0649,-0.016,True,True,True

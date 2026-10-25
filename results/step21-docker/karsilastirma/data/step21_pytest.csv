@@ -1,0 +1,36 @@
+kosum,toplam,basarisiz,atlanan,sure_sn,test,neden
+C++ açık,235.0,0.0,11.0,36.529,,
+atlanan (C++ açık),,,,,tests.test_reports::test_step16_report_regenerates_from_data,adım 16 verisi yok (benchmark.verification_check çalıştırılmalı)
+atlanan (C++ açık),,,,,tests.test_reports::test_early_step_reports_regenerate[step09-step09_hipotez_testi-12],step09_hipotez_testi verisi yok
+atlanan (C++ açık),,,,,tests.test_reports::test_early_step_reports_regenerate[step13-step13_cevrimdisi_dogruluk-14],step13_cevrimdisi_dogruluk verisi yok
+atlanan (C++ açık),,,,,tests.test_reports::test_early_step_reports_regenerate[step15-step15_asenkron_mimari-14],step15_asenkron_mimari verisi yok
+atlanan (C++ açık),,,,,tests.test_reports::test_step17_report_regenerates_from_data,adım 17 verisi yok (benchmark.dispatch_check çalıştırılmalı)
+atlanan (C++ açık),,,,,tests.test_reports::test_git_info_sees_uncommitted_changes_from_code_dir,git yok
+atlanan (C++ açık),,,,,tests.test_reports::test_step18_report_regenerates_from_data,adım 18 verisi yok (benchmark.cpp_check çalıştırılmalı)
+atlanan (C++ açık),,,,,tests.test_reports::test_step19_report_regenerates_from_data,adım 19 verisi yok (benchmark.engine_compare çalıştırılmalı)
+atlanan (C++ açık),,,,,tests.test_reports::test_config_engine_matches_step19_selection,adım 19 verisi yok
+atlanan (C++ açık),,,,,tests.test_reports::test_step20_report_regenerates_from_data,adım 20 verisi yok (benchmark.threshold_search çalıştırılmalı)
+atlanan (C++ açık),,,,,tests.test_reports::test_config_thresholds_match_step20_selection,adım 20 verisi yok
+FASTXAI_USE_CPP=0,218.0,0.0,22.0,30.541,,
+atlanan (C++ kapalı),,,,,tests.test_kdtree_cpp::test_cpp_python_parity[accept],FASTXAI_USE_CPP=0
+atlanan (C++ kapalı),,,,,tests.test_kdtree_cpp::test_cpp_python_parity[reject],FASTXAI_USE_CPP=0
+atlanan (C++ kapalı),,,,,tests.test_kdtree_cpp::test_router_with_cpp_engine_matches_scipy,FASTXAI_USE_CPP=0
+atlanan (C++ kapalı),,,,,tests.test_kdtree_cpp::test_build_flags_keep_canonical_arithmetic,FASTXAI_USE_CPP=0
+atlanan (C++ kapalı),,,,,tests.test_kdtree_cpp::test_input_conversion_and_no_reference_to_caller_array,FASTXAI_USE_CPP=0
+atlanan (C++ kapalı),,,,,tests.test_kdtree_cpp::test_tree_structure_matches_python_tree,FASTXAI_USE_CPP=0
+atlanan (C++ kapalı),,,,,tests.test_kdtree_cpp::test_make_engine_uses_cpp,FASTXAI_USE_CPP=0
+atlanan (C++ kapalı),,,,,tests.test_reports::test_step16_report_regenerates_from_data,adım 16 verisi yok (benchmark.verification_check çalıştırılmalı)
+atlanan (C++ kapalı),,,,,tests.test_reports::test_early_step_reports_regenerate[step09-step09_hipotez_testi-12],step09_hipotez_testi verisi yok
+atlanan (C++ kapalı),,,,,tests.test_reports::test_early_step_reports_regenerate[step13-step13_cevrimdisi_dogruluk-14],step13_cevrimdisi_dogruluk verisi yok
+atlanan (C++ kapalı),,,,,tests.test_reports::test_early_step_reports_regenerate[step15-step15_asenkron_mimari-14],step15_asenkron_mimari verisi yok
+atlanan (C++ kapalı),,,,,tests.test_reports::test_step17_report_regenerates_from_data,adım 17 verisi yok (benchmark.dispatch_check çalıştırılmalı)
+atlanan (C++ kapalı),,,,,tests.test_reports::test_git_info_sees_uncommitted_changes_from_code_dir,git yok
+atlanan (C++ kapalı),,,,,tests.test_reports::test_step18_report_regenerates_from_data,adım 18 verisi yok (benchmark.cpp_check çalıştırılmalı)
+atlanan (C++ kapalı),,,,,tests.test_reports::test_step19_report_regenerates_from_data,adım 19 verisi yok (benchmark.engine_compare çalıştırılmalı)
+atlanan (C++ kapalı),,,,,tests.test_reports::test_config_engine_matches_step19_selection,adım 19 verisi yok
+atlanan (C++ kapalı),,,,,tests.test_reports::test_step20_report_regenerates_from_data,adım 20 verisi yok (benchmark.threshold_search çalıştırılmalı)
+atlanan (C++ kapalı),,,,,tests.test_reports::test_config_thresholds_match_step20_selection,adım 20 verisi yok
+atlanan (C++ kapalı),,,,,tests.test_threshold_optimizer::test_cpp_python_golden_parity[<lambda>0],FASTXAI_USE_CPP=0
+atlanan (C++ kapalı),,,,,tests.test_threshold_optimizer::test_cpp_python_golden_parity[<lambda>1],FASTXAI_USE_CPP=0
+atlanan (C++ kapalı),,,,,tests.test_threshold_optimizer::test_cpp_python_golden_parity[<lambda>2],FASTXAI_USE_CPP=0
+atlanan (C++ kapalı),,,,,tests.test_threshold_optimizer::test_cpp_python_golden_parity[<lambda>3],FASTXAI_USE_CPP=0

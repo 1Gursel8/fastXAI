@@ -1,0 +1,125 @@
+{
+  "n_requests": 5000,
+  "served_share": 0.4608,
+  "critical_discrepancy_served": 0.2431,
+  "cpu_baseline_s": 11.127,
+  "cpu_request_path_s": 6.528,
+  "note": "tek süreç, nthread=1, yük yok; process_time ile CPU süresi",
+  "rates": [
+    {
+      "verification_rate": 1.0,
+      "n_verified": 2304,
+      "cpu_s": {
+        "request_path": 6.528,
+        "verification_single": 4.333,
+        "verification_batch": 3.184,
+        "total_single": 10.86,
+        "total_batch": 9.711
+      },
+      "total_cpu_vs_baseline": {
+        "single": 0.976,
+        "batch": 0.8728
+      },
+      "cpu_saving_vs_baseline": {
+        "single": 0.024,
+        "batch": 0.1272
+      },
+      "undetected_critical_discrepancies": 0,
+      "undetected_share_of_requests": 0.0,
+      "undetected_share_of_served": 0.0,
+      "users_with_own_true_explanation": 1.0
+    },
+    {
+      "verification_rate": 0.5,
+      "n_verified": 1172,
+      "cpu_s": {
+        "request_path": 6.528,
+        "verification_single": 2.21,
+        "verification_batch": 1.594,
+        "total_single": 8.738,
+        "total_batch": 8.121
+      },
+      "total_cpu_vs_baseline": {
+        "single": 0.7853,
+        "batch": 0.7299
+      },
+      "cpu_saving_vs_baseline": {
+        "single": 0.2147,
+        "batch": 0.2701
+      },
+      "undetected_critical_discrepancies": 264,
+      "undetected_share_of_requests": 0.0528,
+      "undetected_share_of_served": 0.1146,
+      "users_with_own_true_explanation": 0.7736
+    },
+    {
+      "verification_rate": 0.25,
+      "n_verified": 587,
+      "cpu_s": {
+        "request_path": 6.528,
+        "verification_single": 1.104,
+        "verification_batch": 0.818,
+        "total_single": 7.632,
+        "total_batch": 7.346
+      },
+      "total_cpu_vs_baseline": {
+        "single": 0.6859,
+        "batch": 0.6602
+      },
+      "cpu_saving_vs_baseline": {
+        "single": 0.3141,
+        "batch": 0.3398
+      },
+      "undetected_critical_discrepancies": 413,
+      "undetected_share_of_requests": 0.0826,
+      "undetected_share_of_served": 0.1793,
+      "users_with_own_true_explanation": 0.6566
+    },
+    {
+      "verification_rate": 0.1,
+      "n_verified": 221,
+      "cpu_s": {
+        "request_path": 6.528,
+        "verification_single": 0.419,
+        "verification_batch": 0.316,
+        "total_single": 6.947,
+        "total_batch": 6.844
+      },
+      "total_cpu_vs_baseline": {
+        "single": 0.6243,
+        "batch": 0.6151
+      },
+      "cpu_saving_vs_baseline": {
+        "single": 0.3757,
+        "batch": 0.3849
+      },
+      "undetected_critical_discrepancies": 504,
+      "undetected_share_of_requests": 0.1008,
+      "undetected_share_of_served": 0.2188,
+      "users_with_own_true_explanation": 0.5834
+    },
+    {
+      "verification_rate": 0.0,
+      "n_verified": 0,
+      "cpu_s": {
+        "request_path": 6.528,
+        "verification_single": 0.0,
+        "verification_batch": 0.0,
+        "total_single": 6.528,
+        "total_batch": 6.528
+      },
+      "total_cpu_vs_baseline": {
+        "single": 0.5867,
+        "batch": 0.5867
+      },
+      "cpu_saving_vs_baseline": {
+        "single": 0.4133,
+        "batch": 0.4133
+      },
+      "undetected_critical_discrepancies": 560,
+      "undetected_share_of_requests": 0.112,
+      "undetected_share_of_served": 0.2431,
+      "users_with_own_true_explanation": 0.5392
+    }
+  ]
+}

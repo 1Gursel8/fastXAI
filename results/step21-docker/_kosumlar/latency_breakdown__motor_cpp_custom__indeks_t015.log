@@ -1,0 +1,90 @@
+
+$ /usr/local/bin/python -m app.tasks.redis_local start
+broker: başlatıldı redis://localhost:6380/0 · maxmemory 512 MB · noeviction · AOF açık
+cache: başlatıldı redis://localhost:6381/0 · maxmemory 256 MB · allkeys-lru · AOF kapalı
+
+$ /usr/local/bin/python -m benchmark.latency_breakdown
+INFO Ham veri yüklendi: application_train.csv — 307511 satır x 122 sütun
+INFO ExplainService hazır: model 5b67348379f3, 54095 centroid, 0.39 s
+INFO yazıldı: /work/code/artifacts_variants/t015/reports/step15_latency_breakdown.json
+
+== worker kapalı · arka arkaya  (n=300, >3 ms: %0.0)
+  wall_ms                p50   0.673  p99   0.797  max   0.824
+  store_put_ms           p50   0.121  p99   0.143  max   0.184
+  send_task_ms           p50   0.283  p99   0.392  max   0.416
+  send_task_redis_ms     p50   0.096  p99   0.133  max   0.144
+  send_task_python_ms    p50   0.186  p99   0.290  max   0.306
+  redis_ms               p50   0.212  p99   0.249  max   0.269
+  gc_ms                  p50   0.000  p99   0.086  max   0.098
+  yavaşlarda pay: None
+
+== worker kapalı · 5 ms aralıklı  (n=300, >3 ms: %76.7)
+  wall_ms                p50   3.910  p99   4.866  max  17.498
+  store_put_ms           p50   0.586  p99   0.868  max  12.995
+  send_task_ms           p50   1.399  p99   2.098  max   2.368
+  send_task_redis_ms     p50   0.348  p99   0.483  max   0.734
+  send_task_python_ms    p50   1.032  p99   1.746  max   2.012
+  redis_ms               p50   0.886  p99   1.239  max  13.482
+  gc_ms                  p50   0.000  p99   0.578  max   1.102
+  yavaşlarda pay: {'n': 230, 'redis': 0.238, 'celery_python': 0.258, 'gc': 0.006, 'rest': 0.498, 'with_gc': 10}
+
+== worker kapalı · 5 ms aralıklı, meşgul bekleme  (n=300, >3 ms: %0.3)
+  wall_ms                p50   0.713  p99   2.266  max   3.311
+  store_put_ms           p50   0.128  p99   0.388  max   0.840
+  send_task_ms           p50   0.297  p99   0.670  max   1.522
+  send_task_redis_ms     p50   0.103  p99   0.176  max   0.461
+  send_task_python_ms    p50   0.193  p99   0.524  max   1.061
+  redis_ms               p50   0.225  p99   0.525  max   1.275
+  gc_ms                  p50   0.000  p99   0.118  max   0.177
+  yavaşlarda pay: {'n': 1, 'redis': 0.385, 'celery_python': 0.321, 'gc': 0.0, 'rest': 0.294, 'with_gc': 0}
+
+== worker kapalı · ön açıklama yolu (karşılaştırma)  (n=300, >3 ms: %0.0)
+  wall_ms                p50   0.417  p99   0.555  max   2.426
+  store_put_ms           p50   0.139  p99   0.249  max   0.293
+  send_task_ms           p50   0.000  p99   0.000  max   0.000
+  send_task_redis_ms     p50   0.000  p99   0.000  max   0.000
+  send_task_python_ms    p50   0.000  p99   0.000  max   0.000
+  redis_ms               p50   0.130  p99   0.162  max   0.238
+  gc_ms                  p50   0.000  p99   0.100  max   0.155
+  yavaşlarda pay: None
+
+== 4 worker açık · arka arkaya  (n=300, >3 ms: %1.0)
+  wall_ms                p50   1.122  p99   2.978  max  11.049
+  store_put_ms           p50   0.198  p99   0.486  max   1.282
+  send_task_ms           p50   0.459  p99   1.194  max   4.580
+  send_task_redis_ms     p50   0.166  p99   0.424  max   1.909
+  send_task_python_ms    p50   0.285  p99   0.812  max   2.671
+  redis_ms               p50   0.363  p99   0.804  max   2.999
+  gc_ms                  p50   0.000  p99   0.147  max   0.402
+  yavaşlarda pay: {'n': 3, 'redis': 0.261, 'celery_python': 0.244, 'gc': 0.0, 'rest': 0.495, 'with_gc': 0}
+
+== 4 worker açık · 5 ms aralıklı  (n=300, >3 ms: %0.3)
+  wall_ms                p50   1.066  p99   2.227  max   7.111
+  store_put_ms           p50   0.158  p99   0.306  max   1.136
+  send_task_ms           p50   0.424  p99   0.879  max   2.289
+  send_task_redis_ms     p50   0.137  p99   0.284  max   0.640
+  send_task_python_ms    p50   0.289  p99   0.580  max   1.649
+  redis_ms               p50   0.283  p99   0.603  max   1.669
+  gc_ms                  p50   0.000  p99   0.156  max   0.205
+  yavaşlarda pay: {'n': 1, 'redis': 0.235, 'celery_python': 0.232, 'gc': 0.0, 'rest': 0.533, 'with_gc': 0}
+
+== 4 worker açık · ön açıklama yolu (karşılaştırma)  (n=300, >3 ms: %0.3)
+  wall_ms                p50   0.443  p99   1.438  max   4.930
+  store_put_ms           p50   0.147  p99   0.426  max   1.297
+  send_task_ms           p50   0.000  p99   0.000  max   0.000
+  send_task_redis_ms     p50   0.000  p99   0.000  max   0.000
+  send_task_python_ms    p50   0.000  p99   0.000  max   0.000
+  redis_ms               p50   0.137  p99   0.397  max   1.211
+  gc_ms                  p50   0.000  p99   0.119  max   0.335
+  yavaşlarda pay: {'n': 1, 'redis': 0.246, 'celery_python': 0.0, 'gc': 0.0, 'rest': 0.754, 'with_gc': 0}
+
+saf CPU kontrolü (XGBoost kararı, ms): {'arka arkaya': {'p50': 0.118, 'p95': 0.136, 'p99': 0.233, 'max': 0.288}, '5 ms sleep': {'p50': 1.637, 'p95': 2.017, 'p99': 2.823, 'max': 6.96}, '5 ms meşgul bekleme': {'p50': 0.125, 'p95': 0.265, 'p99': 0.533, 'max': 1.894}}
+
+soğuk başlangıç: [4.743, 1.464, 1.496, 0.77, 0.716]
+
+$ /usr/local/bin/python -m app.tasks.workers_local stop
+worker'lar durduruldu
+
+$ /usr/local/bin/python -m app.tasks.redis_local stop
+broker: durduruldu
+cache: durduruldu

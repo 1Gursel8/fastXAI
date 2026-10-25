@@ -15,7 +15,6 @@ STEP20 = "step20_esik_optimizasyonu"
 TREES = ("accept", "reject")
 TREE_LABEL = {"accept": "Onay ağacı", "reject": "Red ağacı"}
 TREE_COLOR = {"accept": SERIES[0], "reject": SERIES[1]}
-SRC = "Kaynak: results/step20_esik_optimizasyonu/data/"
 
 STEP20_DECISIONS = [
     ["Kayıp ne olsun?", "Hedefli kapsam: L(T) = −served_rate;\nher T'de kapı val'de yeniden seçilir",
@@ -63,6 +62,11 @@ def _t(v):
 def step20(dirs: dict | None = None) -> list:
     apply_style()
     d = dirs or step_dirs(STEP20)
+    from benchmark.report_style import REPO_ROOT
+    try:
+        SRC = f"Kaynak: {d['data'].resolve().relative_to(REPO_ROOT.resolve()).as_posix()}/"
+    except ValueError:
+        SRC = f"Kaynak: {d['data'].as_posix()}/"
     rep, R, G, TR, BA = load20(d)
     c = rep["conditions"]
     cond = cond20(rep)

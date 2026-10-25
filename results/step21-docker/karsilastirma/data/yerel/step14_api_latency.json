@@ -1,0 +1,116 @@
+{
+  "n_requests": 1000,
+  "note": "tek istemci, sıralı istekler, yük yok",
+  "service_stages_ms": {
+    "served": {
+      "preprocess": {
+        "n": 471,
+        "p50": 0.065,
+        "p95": 0.09,
+        "p99": 0.119,
+        "mean": 0.068
+      },
+      "predict": {
+        "n": 471,
+        "p50": 0.153,
+        "p95": 0.276,
+        "p99": 0.319,
+        "mean": 0.17
+      },
+      "cache": {
+        "n": 471,
+        "p50": 0.086,
+        "p95": 0.17,
+        "p99": 0.22,
+        "mean": 0.095
+      },
+      "total": {
+        "n": 471,
+        "p50": 0.335,
+        "p95": 0.544,
+        "p99": 0.65,
+        "mean": 0.364
+      }
+    },
+    "computed": {
+      "preprocess": {
+        "n": 529,
+        "p50": 0.066,
+        "p95": 0.091,
+        "p99": 0.118,
+        "mean": 0.069
+      },
+      "predict": {
+        "n": 529,
+        "p50": 0.153,
+        "p95": 0.267,
+        "p99": 0.426,
+        "mean": 0.172
+      },
+      "cache": {
+        "n": 529,
+        "p50": 0.089,
+        "p95": 0.185,
+        "p99": 0.244,
+        "mean": 0.1
+      },
+      "treeshap": {
+        "n": 529,
+        "p50": 1.967,
+        "p95": 2.304,
+        "p99": 2.734,
+        "mean": 2.023
+      },
+      "total": {
+        "n": 529,
+        "p50": 2.303,
+        "p95": 2.843,
+        "p99": 3.308,
+        "mean": 2.392
+      }
+    }
+  },
+  "http_total_ms": {
+    "served": {
+      "n": 471,
+      "p50": 1.271,
+      "p95": 1.455,
+      "p99": 1.613,
+      "mean": 1.303
+    },
+    "computed": {
+      "n": 529,
+      "p50": 3.275,
+      "p95": 3.664,
+      "p99": 3.898,
+      "mean": 3.318
+    }
+  },
+  "health_after": {
+    "status": "ok",
+    "model_version": "5b67348379f3",
+    "cpu_percent": 0.0,
+    "ram_mb": 505.1,
+    "tree_size": {
+      "accept": 37308,
+      "reject": 16787
+    },
+    "margin_gate": {
+      "accept": 0.63,
+      "reject": 0.75
+    },
+    "uptime_seconds": 4.0,
+    "load_seconds": 0.25,
+    "requests_window": 2020,
+    "hit_rate": 0.996,
+    "served_rate": 0.4713,
+    "requests_total": 2020
+  },
+  "summary": {
+    "served_total_p50_ms": 0.335,
+    "computed_total_p50_ms": 2.303,
+    "speedup_service_p50": 6.87,
+    "preprocess_share_of_served_p50": 0.194,
+    "speedup_http_p50": 2.58
+  }
+}

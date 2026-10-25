@@ -1,0 +1,40 @@
+{
+  "id": "dispatch_check__motor_cpp_custom__indeks_t015",
+  "plan": {
+    "job": "dispatch_check",
+    "engine": "cpp_custom",
+    "index": "t015",
+    "arm": "motor_cpp_custom/indeks_t015",
+    "cpus": null,
+    "id": "dispatch_check__motor_cpp_custom__indeks_t015"
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "start": "2026-10-25 17:49:15",
+      "seconds": 1297.2,
+      "returncode": 1,
+      "gate": {
+        "waited_s": 12.3,
+        "idle": true
+      },
+      "host_external_cpu_mean": 4.39,
+      "host_external_cpu_max": 47.33,
+      "host_docker_cpu_mean": 8.1,
+      "max_sample_gap_s": 1.03,
+      "valid": true
+    }
+  ],
+  "final_valid": true,
+  "final_returncode": 1,
+  "protocol": {
+    "cooldown_seconds": 30,
+    "bg_idle_max": 15.0,
+    "bg_idle_seconds": 5,
+    "bg_wait_max": 180,
+    "bg_run_max": 18.0,
+    "max_retries": 1,
+    "host_sample_seconds": 1.0
+  },
+  "measurement_complete_note": "Ölçüm tamam (6 koşumun hepsi geçerli, veri dosyaları eksiksiz); rc=1 betiğin sonundaki step17() rapor çağrısından: yerelde bir kez yapılmış aşırı yük senaryosunun verisi (step17_overload.json) Docker'da yok. Rapor şablonu düzeltildi, görseller host'ta kayıtlı veriden üretildi."
+}
