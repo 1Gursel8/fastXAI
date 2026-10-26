@@ -1,0 +1,19 @@
+{
+ "conditions": {
+  "machine": "arm64 Darwin 24.1.0",
+  "cpu_count": 8,
+  "python": "3.11.15",
+  "git_commit": "0566071",
+  "git_uncommitted_changes": true,
+  "date": "2026-10-26T16:52:32+00:00",
+  "engine": "cpp_custom",
+  "leaf_size": 32,
+  "split": "val",
+  "unit": "0,15\u00b7\u221ad",
+  "pairs_per_group": 5000,
+  "nn_queries": 5000,
+  "stratified_per_bin": 1000,
+  "stratified_pool_pairs": 20000000,
+  "model_version": "5b67348379f3"
+ }
+}

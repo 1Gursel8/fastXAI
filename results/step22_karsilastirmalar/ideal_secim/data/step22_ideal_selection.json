@@ -1,0 +1,298 @@
+{
+ "conditions": {
+  "machine": "arm64 Darwin 24.1.0",
+  "cpu_count": 8,
+  "python": "3.11.15",
+  "git_commit": "0566071",
+  "git_uncommitted_changes": true,
+  "date": "2026-10-26T19:08:54+00:00",
+  "engine": "cpp_custom",
+  "leaf_size": 16,
+  "selection_split": "val"
+ },
+ "ideal": {
+  "spec": {
+   "d": 6,
+   "scale": 0.25,
+   "pool": "both",
+   "boundary": false,
+   "rule": "wilson_upper",
+   "target": 0.25,
+   "name": "combo_d6+pool_both+scale0.25",
+   "group": "kombinasyon",
+   "label": "d = 6 + Havuz: iki ağaç + Kümeleme ölçeği 0,25",
+   "factors": [
+    "d6",
+    "pool_both",
+    "scale0.25"
+   ]
+  },
+  "t_norm": {
+   "accept": 0.0876,
+   "reject": 0.1
+  },
+  "gates": {
+   "accept": 0.87,
+   "reject": 0.94
+  },
+  "features": [
+   "EXT_SOURCE_3",
+   "EXT_SOURCE_2",
+   "EXT_SOURCE_1",
+   "DAYS_EMPLOYED",
+   "DAYS_BIRTH",
+   "AMT_GOODS_PRICE"
+  ],
+  "d": 6,
+  "val": {
+   "overall": {
+    "n": 27676,
+    "hit_rate": 0.9971094088741148,
+    "served_rate": 0.8239630004335887,
+    "n_served": 22804,
+    "n_wrong": 5489,
+    "critical_discrepancy": 0.24070338537098754,
+    "critical_discrepancy_wilson": [
+     0.23519867685478768,
+     0.24629543904602158
+    ],
+    "top1_served": 0.7592966146290124,
+    "top3_served": 0.6595918844647137,
+    "cosine_served": 0.7416563052973687,
+    "rmse_served": 0.03608074100592486,
+    "kendall_served": 0.7331330657202788,
+    "top1_hit": 0.6987244528192492,
+    "served_rate_ci": [
+     0.8193019222430987,
+     0.8283006937418702
+    ],
+    "critical_discrepancy_ci": [
+     0.23532698273298328,
+     0.24623676604798397
+    ]
+   },
+   "accept": {
+    "n": 18577,
+    "hit_rate": 0.9974161597674543,
+    "served_rate": 0.7817731603595844,
+    "n_served": 14523,
+    "n_wrong": 3502,
+    "critical_discrepancy": 0.24113475177304963,
+    "critical_discrepancy_wilson": [
+     0.2342466262279961,
+     0.24815978528863367
+    ],
+    "top1_served": 0.7588652482269503,
+    "top3_served": 0.658289150542817,
+    "cosine_served": 0.7354231197140119,
+    "rmse_served": 0.03721082147355786,
+    "kendall_served": 0.7293792232834456,
+    "top1_hit": 0.6847104538831021,
+    "served_rate_ci": [
+     0.7760671798460462,
+     0.7876958066426226
+    ],
+    "critical_discrepancy_ci": [
+     0.2343839632596798,
+     0.24804239405678288
+    ]
+   },
+   "reject": {
+    "n": 9099,
+    "hit_rate": 0.9964831300142872,
+    "served_rate": 0.9101000109902188,
+    "n_served": 8281,
+    "n_wrong": 1987,
+    "critical_discrepancy": 0.2399468663204927,
+    "critical_discrepancy_wilson": [
+     0.23087094034979552,
+     0.24926395162035456
+    ],
+    "top1_served": 0.7600531336795073,
+    "top3_served": 0.661876584953508,
+    "cosine_served": 0.7525879022333776,
+    "rmse_served": 0.03409883560423013,
+    "kendall_served": 0.7397164558555434,
+    "top1_hit": 0.7273629645968899,
+    "served_rate_ci": [
+     0.9043850972634355,
+     0.916034729091109
+    ],
+    "critical_discrepancy_ci": [
+     0.230886503066315,
+     0.24930649523119644
+    ]
+   },
+   "near": {
+    "n": 2769,
+    "hit_rate": 0.9956663055254604,
+    "served_rate": 0.8280967858432647,
+    "n_served": 2293,
+    "n_wrong": 750,
+    "critical_discrepancy": 0.3270824247710423,
+    "critical_discrepancy_wilson": [
+     0.3081831098969782,
+     0.34656014765151494
+    ],
+    "top1_served": 0.6729175752289577,
+    "top3_served": 0.6170955080680331,
+    "cosine_served": 0.684105770204554,
+    "rmse_served": 0.03528231190152902,
+    "kendall_served": 0.7330949738817087,
+    "top1_hit": 0.6158868335146899,
+    "served_rate_ci": [
+     0.8136421090646443,
+     0.8418201516793066
+    ],
+    "critical_discrepancy_ci": [
+     0.30904813165804046,
+     0.3470144427573688
+    ]
+   },
+   "far": {
+    "n": 24907,
+    "hit_rate": 0.9972698438190067,
+    "served_rate": 0.823503432769904,
+    "n_served": 20511,
+    "n_wrong": 4739,
+    "critical_discrepancy": 0.2310467553995417,
+    "critical_discrepancy_wilson": [
+     0.22532904834531883,
+     0.2368651868796295
+    ],
+    "top1_served": 0.7689532446004583,
+    "top3_served": 0.6643427104155494,
+    "cosine_served": 0.7480900909230244,
+    "rmse_served": 0.03617000032708812,
+    "kendall_served": 0.7331373241467738,
+    "top1_hit": 0.7079189983493699,
+    "served_rate_ci": [
+     0.8191271530091943,
+     0.8281216123981211
+    ],
+    "critical_discrepancy_ci": [
+     0.22522031052977884,
+     0.2364218460165358
+    ]
+   }
+  },
+  "index_memory_mb": 160.98,
+  "latency_single_us": {
+   "accept": {
+    "p50_us": 2.958,
+    "p95_us": 7.25,
+    "p99_us": 9.750420000000009,
+    "n": 6000
+   },
+   "reject": {
+    "p50_us": 3.0,
+    "p95_us": 7.0,
+    "p99_us": 9.542,
+    "n": 6000
+   },
+   "overall": {
+    "p50_us": 2.958,
+    "p95_us": 7.083,
+    "p99_us": 9.667,
+    "n": 12000
+   }
+  },
+  "rule": {
+   "criterion": "en çok val kapsamı; her ağaçta Wilson %95 üst sınırı ≤ %25; p99 ≤ 1 ms; bellek ≤ 500 MB; bootstrap GA içinde eşitlikte en az bellek, sonra en düşük p50",
+   "best_coverage_arm": "combo_d6+pool_both+scale0.25",
+   "equivalent_arms": [
+    "combo_d6+pool_both+scale0.25"
+   ]
+  }
+ },
+ "constraints": {
+  "p99_max_us": 1000.0,
+  "memory_max_mb": 500.0,
+  "target": 0.25,
+  "rule": "wilson_upper",
+  "confidence": 0.95,
+  "verification_rate": 1.0,
+  "engine": "cpp_custom",
+  "epsilon": 0.0
+ },
+ "combos": [
+  {
+   "d": 6,
+   "scale": 0.5,
+   "pool": "both",
+   "boundary": false,
+   "rule": "wilson_upper",
+   "target": 0.25,
+   "name": "combo_d6+pool_both",
+   "group": "kombinasyon",
+   "label": "d = 6 + Havuz: iki ağaç",
+   "factors": [
+    "d6",
+    "pool_both"
+   ]
+  },
+  {
+   "d": 6,
+   "scale": 0.25,
+   "pool": "none",
+   "boundary": false,
+   "rule": "wilson_upper",
+   "target": 0.25,
+   "name": "combo_d6+scale0.25",
+   "group": "kombinasyon",
+   "label": "d = 6 + Kümeleme ölçeği 0,25",
+   "factors": [
+    "d6",
+    "scale0.25"
+   ]
+  },
+  {
+   "d": 10,
+   "scale": 0.25,
+   "pool": "both",
+   "boundary": false,
+   "rule": "wilson_upper",
+   "target": 0.25,
+   "name": "combo_pool_both+scale0.25",
+   "group": "kombinasyon",
+   "label": "Havuz: iki ağaç + Kümeleme ölçeği 0,25",
+   "factors": [
+    "pool_both",
+    "scale0.25"
+   ]
+  },
+  {
+   "d": 6,
+   "scale": 0.25,
+   "pool": "both",
+   "boundary": false,
+   "rule": "wilson_upper",
+   "target": 0.25,
+   "name": "combo_d6+pool_both+scale0.25",
+   "group": "kombinasyon",
+   "label": "d = 6 + Havuz: iki ağaç + Kümeleme ölçeği 0,25",
+   "factors": [
+    "d6",
+    "pool_both",
+    "scale0.25"
+   ]
+  },
+  {
+   "d": 6,
+   "scale": 0.25,
+   "pool": "both",
+   "boundary": true,
+   "rule": "wilson_upper",
+   "target": 0.25,
+   "name": "ideal_boundary",
+   "group": "kombinasyon",
+   "label": "İdeal + sınıra-yakınlık kapısı",
+   "factors": [
+    "d6",
+    "pool_both",
+    "scale0.25",
+    "boundary"
+   ]
+  }
+ ]
+}

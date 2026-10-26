@@ -1,0 +1,28 @@
+{
+ "conditions": {
+  "machine": "arm64 Darwin 24.1.0",
+  "cpu_count": 8,
+  "python": "3.11.15",
+  "git_commit": "0566071",
+  "git_uncommitted_changes": true,
+  "date": "2026-10-26T14:55:02+00:00",
+  "engine": "cpp_custom",
+  "leaf_size": 32,
+  "split": "val",
+  "ideal": "combo_d6+pool_both+scale0.25",
+  "t_norm": {
+   "accept": 0.0876,
+   "reject": 0.1
+  },
+  "gates": {
+   "accept": 0.87,
+   "reject": 0.94
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "model_version": "5b67348379f3"
+ }
+}

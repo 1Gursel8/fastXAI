@@ -1,0 +1,22 @@
+{
+ "conditions": {
+  "machine": "arm64 Darwin 24.1.0",
+  "cpu_count": 8,
+  "python": "3.11.15",
+  "git_commit": "0566071",
+  "git_uncommitted_changes": true,
+  "date": "2026-10-26T14:59:24+00:00",
+  "engine": "cpp_custom",
+  "leaf_size": 32,
+  "split": "val",
+  "ideal": "combo_d6+pool_both+scale0.25",
+  "n_served": 22804,
+  "true_critical_rate": 0.24070338537098754,
+  "cpu_full_seconds": 32.500670000000014,
+  "nthread": 1,
+  "verify_batch": 500,
+  "lag_capacity_per_s": 329.0,
+  "lag_note": "sunulanlar\u0131n hepsi ayn\u0131 anda kuyru\u011fa girdi varsay\u0131m\u0131; g\u00f6sterge",
+  "model_version": "5b67348379f3"
+ }
+}

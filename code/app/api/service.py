@@ -82,7 +82,14 @@ class ExplainService:
         self.threshold = load_threshold(config, self.model_version)
         self.pre = Preprocessor.load(preprocessor_path(config))
         self.scaler = load_scaler(config, self.model_version)
-        self.router = load_router(config, self.model_version)
+        # Adım 22 (K19): cache.enabled = false → KD-Tree / önbellek YOK (S1: sync, S2: async); router yüklenmez
+        self.cache_enabled = bool(getattr(config.cache, "enabled", True))
+        self.router = load_router(config, self.model_version) if self.cache_enabled else None
+        # Adım 22 sınıra-yakınlık kolu (K14, spec güvenlik mekanizması): karar sınırına yakın başvuruya ön açıklama yok
+        self.boundary_gate = bool(getattr(config.cache, "boundary_gate", False)) and self.cache_enabled
+        if self.boundary_gate:
+            from app.models.decision import load_record
+            self.band_delta = float(load_record(config, self.model_version)["band"]["delta"])
         self.engine = ShapEngine.from_config(self.model, config)
         self.feature_names = self.model.feature_names
         # Ham girdi alanları = önişleme girdisi − adım 1'de türetilen bayrak
@@ -104,8 +111,9 @@ class ExplainService:
         self.stats = RollingStats(config.api.health_window_seconds)
         self.started_at = time.time()
         self.load_seconds = round(time.perf_counter() - t0, 2)
-        log.info("ExplainService hazır: model %s, %d centroid, %.2f s", self.model_version,
-                 sum(len(t.centroids) for t in self.router.index.values()), self.load_seconds)
+        log.info("ExplainService hazır: model %s, %s centroid, %.2f s (mod %s, önbellek %s)", self.model_version,
+                 sum(len(t.centroids) for t in self.router.index.values()) if self.router else 0, self.load_seconds,
+                 self.mode, "açık" if self.cache_enabled else "KAPALI")
 
     def warm_up(self) -> dict:
         """Bağlantıları servis açılırken kur (adım 15 eki): ilk istek ~21 ms yerine normal sürede döner.
@@ -197,14 +205,26 @@ class ExplainService:
         t["predict"] = time.perf_counter() - t1
 
         t2 = time.perf_counter()
-        res = self.router.query(decision, x_index)
+        near_boundary = False
+        if self.router is None:                                   # S1 / S2: önbellek yok
+            from app.core.router import CacheResult, DualTreeRouter
+            res = CacheResult(DualTreeRouter.tree_kind_for(decision), False, False, -1, float("inf"), None, None)
+        else:
+            res = self.router.query(decision, x_index)
+            if self.boundary_gate and res.is_served:
+                from app.models.decision import is_near_boundary
+                near_boundary = bool(is_near_boundary(np.array([p]), self.threshold, self.band_delta)[0])
+                if near_boundary:
+                    res.is_served, res.shap = False, None
         t["cache"] = time.perf_counter() - t2
 
         request_id = str(uuid.uuid4())
         explanation = {"tree_kind": res.tree_kind, "centroid_id": res.centroid_id if res.is_hit else None,
                        "centroid_margin": None if res.centroid_margin is None else round(res.centroid_margin, 4)}
         not_served_reason = ("forced_baseline" if force_treeshap else
-                             "miss" if not res.is_hit else "gated_by_margin")
+                             "cache_disabled" if self.router is None else
+                             "miss" if not res.is_hit else
+                             "near_boundary" if near_boundary else "gated_by_margin")
         shap_vec, enqueue, pending, verification_status = None, False, None, "not_applicable"
         if res.is_served and not force_treeshap:
             shap_vec, stage, source, verified = res.shap, "preliminary", "cache", False
@@ -303,6 +323,7 @@ class ExplainService:
             if final.get("status") == "done":
                 out.update({"stage": "final", "is_verified": True, "top_reasons": final["top_reasons"],
                             "completed_in_ms": round((final["completed_at"] - req["created_at"]) * 1e3, 3),
+                            "created_at": req["created_at"], "completed_at": final["completed_at"],
                             "timings_ms": final["timings_ms"]})
             else:
                 out.update({"stage": "failed", "error": final.get("error")})
@@ -311,7 +332,8 @@ class ExplainService:
                 out.update({"stage": "final", "is_verified": True, "verification_status": "verified",
                             "was_updated": ver["was_updated"], "discrepancy": ver["discrepancy"],
                             "preliminary_top_reasons": e["top_reasons"], "top_reasons": ver["top_reasons"],
-                            "verified_in_ms": round((ver["completed_at"] - req["created_at"]) * 1e3, 3)})
+                            "verified_in_ms": round((ver["completed_at"] - req["created_at"]) * 1e3, 3),
+                            "created_at": req["created_at"], "verified_at": ver["completed_at"]})
             else:
                 out.update({"verification_status": "failed", "error": ver.get("error")})
         return out
@@ -323,8 +345,10 @@ class ExplainService:
             "status": "ok", "model_version": self.model_version,
             "cpu_percent": psutil.cpu_percent(interval=None),
             "ram_mb": round(proc.memory_info().rss / 1e6, 1),
-            "tree_size": {k: int(len(t.centroids)) for k, t in self.router.index.items()},
-            "margin_gate": {k: self.router.gate_for(k) for k in self.router.index},
+            "cache_enabled": self.cache_enabled,
+            "boundary_gate": self.boundary_gate,
+            "tree_size": {k: int(len(t.centroids)) for k, t in self.router.index.items()} if self.router else None,
+            "margin_gate": {k: self.router.gate_for(k) for k in self.router.index} if self.router else None,
             "uptime_seconds": round(time.time() - self.started_at, 1),
             "load_seconds": self.load_seconds,
             "explain_mode": self.mode,

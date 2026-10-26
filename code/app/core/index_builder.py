@@ -20,14 +20,14 @@ from app.tasks.shap_engine import ShapEngine, top1_margin_ratio
 log = logging.getLogger(__name__)
 
 
-def pool_rejects(matrices, model, threshold, X_index):
-    """K5 — Merkez havuzu genişletme adayları: centroid_pool'da MODELİN REJECTED dediği kayıtlar.
-
-    Gerçek etiket kullanılmaz; model yeniden eğitilmez (yalnızca tahmin). Döner: (X_index, X_model).
+def pool_rejects(matrices, model, threshold, X_index, kind: str = REJECT):
+    """K5 — Merkez havuzu genişletme adayları: centroid_pool'da MODELİN kararı `kind` olan kayıtlar (varsayılan red;
+    adım 22: onay ağacı için ACCEPTED olanlar). Gerçek etiket kullanılmaz; model yeniden eğitilmez. Döner: (X_index, X_model).
     """
     _, X_pool, _ = matrices["centroid_pool"]
     rejected = model.predict_proba(X_pool) >= threshold
-    return X_index["centroid_pool"][rejected], X_pool.to_numpy(np.float32)[rejected]
+    m = rejected if kind == REJECT else ~rejected
+    return X_index["centroid_pool"][m], X_pool.to_numpy(np.float32)[m]
 
 
 def build_tree(config, kind, XI, XM, engine, model, threshold, scaler, thr_sq: float, n_from_pool: int = 0,
@@ -105,14 +105,15 @@ def tree_points(config, matrices, model, threshold, X_index, expand_reject: bool
     rejected = model.predict_proba(X_fit) >= threshold
     if expand_reject is None:
         expand_reject = config.centroid_pool.expand_reject
+    expand = {REJECT: expand_reject, ACCEPT: bool(getattr(config.centroid_pool, "expand_accept", False))}
     out = {}
     for kind, mask in ((ACCEPT, ~rejected), (REJECT, rejected)):
         XI = X_index["fit"][mask]
         XM = X_fit.to_numpy(np.float32)[mask]
         n_from_pool = 0
-        if kind == REJECT and expand_reject:
+        if expand[kind]:
             # spec §1.4: havuz kayıtları kümelemeye normal kayıt gibi, fit'ten SONRA (sabit sıra) girer
-            PI, PM = pool_rejects(matrices, model, threshold, X_index)
+            PI, PM = pool_rejects(matrices, model, threshold, X_index, kind)
             XI, XM, n_from_pool = np.concatenate([XI, PI]), np.concatenate([XM, PM]), len(PI)
         out[kind] = (XI, XM, n_from_pool)
     return out
@@ -175,7 +176,8 @@ if __name__ == "__main__":
         "margin_gate": ({k: getattr(config.cache, f"margin_gate_{k}") for k in (ACCEPT, REJECT)}
                         if config.cache.dual_gate else config.cache.margin_gate),
         "engine": config.engine.selected, "build_seconds": round(time.perf_counter() - t0, 1),
-        "source": "fit" + (" + centroid_pool (red, model kararıyla)" if config.centroid_pool.expand_reject else ""),
+        "source": "fit" + (" + centroid_pool (red, model kararıyla)" if config.centroid_pool.expand_reject else "")
+                  + (" + centroid_pool (onay, model kararıyla)" if getattr(config.centroid_pool, "expand_accept", False) else ""),
         "trees": {k: stats[k] for k in (ACCEPT, REJECT)},
     }
     if "dynamic_threshold" in stats:              # adım 20: eşik ve kapı kurulumda seçildi → router bunları kullanır

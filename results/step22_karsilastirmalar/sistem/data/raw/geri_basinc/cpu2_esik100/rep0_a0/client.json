@@ -1,0 +1,37 @@
+{
+ "kind": "open",
+ "args": {
+  "procs": 2,
+  "drain_timeout": 180.0,
+  "verify_timeout": 150.0
+ },
+ "profile": [
+  [
+   "isinma",
+   82,
+   5
+  ],
+  [
+   "durgun_1",
+   82,
+   15
+  ],
+  [
+   "tepe",
+   626,
+   15
+  ],
+  [
+   "durgun_2",
+   82,
+   30
+  ]
+ ],
+ "t0": 1793021130.2118595,
+ "t_sent_end": 1793021195.3437688,
+ "t_end": 1793021201.081524,
+ "n_requests": 13490,
+ "procs": 2,
+ "poll_s": 0.01,
+ "api": "api:8000"
+}

@@ -1,0 +1,50 @@
+{
+ "group": "kapali_dongu",
+ "cond": {
+  "cond": "S2api4_c10",
+  "system": "S2api4",
+  "load": {
+   "kind": "closed",
+   "users": 10
+  }
+ },
+ "rep": 1,
+ "attempt": 1,
+ "rc": 0,
+ "stderr_tail": "",
+ "gate": {
+  "waited_s": 23.7,
+  "idle": true
+ },
+ "seconds": 41.8,
+ "host_external_cpu_mean": 10.05,
+ "max_sample_gap_s": 1.03,
+ "ok_background": true,
+ "peak_lateness_ms": null,
+ "ok_lateness": true,
+ "treeshap_ms": 2.593759487223024,
+ "treeshap_ref_ms": 2.4665837122608663,
+ "treeshap_drift": 0.05155948056009363,
+ "ok_treeshap_drift": false,
+ "n_requests": 23558,
+ "n_http_errors": 0,
+ "valid": false,
+ "client": {
+  "kind": "closed",
+  "args": {
+   "users": 10,
+   "duration": 35.0,
+   "procs": 2,
+   "drain_timeout": 180.0,
+   "verify_timeout": 150.0
+  },
+  "profile": null,
+  "t0": 1793012317.3649843,
+  "t_sent_end": 1793012352.5377328,
+  "t_end": 1793012355.0992877,
+  "n_requests": 23558,
+  "procs": 2,
+  "poll_s": 0.01,
+  "api": "api:8000"
+ }
+}

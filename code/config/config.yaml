@@ -64,7 +64,7 @@ feature_selection:
   binary_corr_threshold: 0.95       # ikili sütun, seçilmiş bir ikiliyle |ρ| ≥ bu ise elenir (ör. GENDER_M/F)
   required_information_ratio: 0.90
   min_features: 5
-  max_features: 10                  # d=20'de 2^d > N → KD-Tree verimsiz; adım 22'de [5,10,15,20] taranır
+  max_features: 6                   # adım 22 seçimi (K27; val): d 3–20 + oran taraması, kapsam d = 6'da en çok (d 10: 10 idi)
 
 normalization:
   lower_percentile: 1
@@ -76,15 +76,17 @@ normalization:
 kdtree:
   distance: "squared_euclidean"
   epsilon: 0.0
-  leaf_size: 32                     # adım 19: C++ için en iyi (val; 16–64 neredeyse eşit, eşitlikte küçük p99)
+  leaf_size: 16                     # adım 22 K24 tekrarı (ideal indeks, val): C++ p50 2,90 µs ile en iyi; adım 19–22 ölçümleri 32 ile (D8)
   dtype: "float32"
   # Adım 20 seçimi (K25; val, golden-section, kayıp = hedef tutarsızlıkta en çok kapsam, her T'de indeks + kapı yeniden):
   # onay 0,0793 (kapsam %36,1 → %50,3), red 0,0923 (%65,4 → %73,3); toplam val %45,8 → %57,9, test %45,5 → %57,9.
   # Önceki değer 0,15 (adım 1–19, hiç ayarlanmamıştı). threshold_normalized yalnızca dual_threshold: false iken kullanılır.
   dual_threshold: true
   threshold_normalized: 0.15
-  threshold_normalized_accept: 0.0793
-  threshold_normalized_reject: 0.0923
+  # Adım 22 seçimi (K27; val, ızgara + golden-section, Wilson kuralı, d 6, ölçek 0,25, havuz iki ağaç): onay 0,0876, red 0,1000;
+  # val kapsamı %82,4, test %81,8. Adım 20 değerleri (0,0793 / 0,0923): artifacts/step22/backup_adim20/config.yaml
+  threshold_normalized_accept: 0.0876
+  threshold_normalized_reject: 0.1
   dynamic_threshold: false
 
 threshold_optimizer:
@@ -104,11 +106,12 @@ clustering:
   fixed_order: true
   # K14 — Kümeleme eşiği = sorgu eşiği · threshold_scale (K7'deki "kümeleme eşiği = sorgu eşiği"
   # varsayımı değiştirildi). 0,5 (val, ölçek başına kapı seçimiyle, K15): aynı doğrulukta served
-  # %14,1 (1,0) → %45,8 (0,5) → %58,8 (0,25). Nihai ölçek adım 22'de maliyetle birlikte seçilecek.
-  threshold_scale: 0.5
+  # %14,1 (1,0) → %45,8 (0,5) → %58,8 (0,25). Adım 22: nihai ölçek 0,25 (eşik her ölçekte yeniden aranarak, K27).
+  threshold_scale: 0.25             # adım 22 seçimi (birleşim kolu; önceki 0,5)
 
 centroid_pool:                     # K5 / spec §1.4 — red ağacını centroid_pool ile genişletme
-  expand_reject: false              # adım 12 kararı: genişletme YOK (val'de top-1 +0,3 puan, marjinal)
+  expand_reject: true               # adım 22 seçimi: iki ağaç da havuzla genişletildi (adım 12'de genişletme yoktu)
+  expand_accept: true               # adım 22 seçimi: onay ağacı da havuzun ACCEPTED kayıtlarıyla genişletildi (K5, K27)
 
 routing:
   dual_tree: true
@@ -119,6 +122,11 @@ engine:
   selected: "cpp_custom"            # "python_pure" | "scipy" | "cpp_custom"
 
 cache:
+  # Adım 22 (K19): false → KD-Tree / önbellek YOK: sync modda S1 (senkron saf TreeSHAP), async modda S2 (asenkron
+  # önbelleksiz, her istek acil kuyruğa). true → Fast-XAI (S3).
+  enabled: true
+  # Adım 22 sınıra-yakınlık kolu (K14): true iken karar sınırına yakın başvuruya (log-odds bandı, K4) ön açıklama sunulmaz
+  boundary_gate: false
   # K12 — Açıklama-marjı kapısı: centroid_margin = |2. neden| / |1. neden| (centroid_shap'tan,
   # kurulumda bir kez). Hit olsa da centroid_margin > margin_gate ise ön açıklama SUNULMAZ → miss.
   margin_gate_enabled: true
@@ -127,9 +135,13 @@ cache:
   dual_gate: true
   margin_gate_target: 0.25          # her ağaçta sunulan ön açıklamalarda kritik tutarsızlık üst sınırı
   # Adım 20: eşik değişti → kapılar yeni indeksle val'de yeniden seçildi (K15). Önceki (T = 0,15): 0,63 / 0,75.
-  margin_gate_accept: 0.74          # val seçimi: served %50,3, kritik tutarsızlık %25,0 (gate_selection.json)
-  margin_gate_reject: 0.85          # val seçimi: served %73,3, kritik tutarsızlık %24,9
+  margin_gate_accept: 0.87          # adım 22 (Wilson kuralı, val): served %78,2, kritik tutarsızlık %24,1 (gate_selection.json)
+  margin_gate_reject: 0.94          # adım 22 (Wilson kuralı, val): served %91,0, kritik tutarsızlık %24,0
   margin_gate: 0.7                  # dual_gate: false iken tek ortak kapı (eski K12 başlangıç değeri)
+  # Adım 22 (K27 #2, kullanıcı kararı) — kapı seçiminde güvenlik payı: "point" = nokta tahmini ≤ hedef (adım 13–21);
+  # "wilson_upper" = kritik tutarsızlığın %(confidence) Wilson GA üst sınırı ≤ hedef. Kural app/core/gate_rule.py'de.
+  margin_gate_rule: "wilson_upper"
+  margin_gate_confidence: 0.95
   static_index: true
   store_model_version: true
   buffer_enabled: false             # KAPSAM DIŞI — FAZ 1'de değiştirilmez

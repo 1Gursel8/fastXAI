@@ -73,8 +73,10 @@ def run(config, split: str = "test") -> tuple[dict, pd.DataFrame]:
 
     # Sızıntı denetimi: indeks yalnızca fit'ten; test fit/havuz ile kesişmiyor
     splits = load_splits(config)
-    assert meta["source"].startswith("fit") and "centroid_pool" not in meta["source"]
+    assert meta["source"].startswith("fit")
     assert split in ("test", "centroid_pool")
+    if split == "centroid_pool":                  # havuz hem indekste hem sorguda olamaz (K5)
+        assert "centroid_pool" not in meta["source"], "İndeks centroid_pool ile genişletilmiş; havuz sorgu olamaz"
     assert not set(splits[split]) & set(splits["fit"])
     if split == "centroid_pool" and meta.get("trees", {}).get("reject", {}).get("n_points_from_centroid_pool", 0):
         raise SystemExit("İndeks centroid_pool ile genişletilmiş; havuz sorgu olarak kullanılamaz")
@@ -90,6 +92,8 @@ def run(config, split: str = "test") -> tuple[dict, pd.DataFrame]:
     log.info("Test SHAP (ground truth): %s, %.1f s", shap_true.shape, time.perf_counter() - t0)
 
     res = router.query_batch(decisions, X_index[split])
+    if getattr(config.cache, "boundary_gate", False):     # adım 22: sınıra yakın başvuruya ön açıklama yok (servisle aynı)
+        res["is_served"] = res["is_served"] & ~near
     n = len(X_test)
     shap_approx = np.full_like(shap_true, np.nan)
     for kind in (ACCEPT, REJECT):

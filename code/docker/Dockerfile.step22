@@ -1,0 +1,8 @@
+# Adım 22 — adım 21 imajı üzerine yalnızca kod katmanı (Python ve paket sürümleri aynı; C++ modülü yeniden derlenir).
+# Neden ayrı dosya: tam derleme taban imajın üst verisini kayıt defterinden çekmeye çalışıyor ve kullanıcı yokken
+# (kilitli ekran, kimlik bilgisi yardımcısı) takılıyordu (verilenKararlarAdim22 D2).
+FROM fastxai:step21
+WORKDIR /work/code
+COPY . .
+RUN python -m app.core.build_cpp --clean \
+ && python -c "from app.core import _kdtree_cpp as m; print('C++ modülü:', m.compiler, '|', m.build_flags)"

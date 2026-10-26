@@ -1,0 +1,137 @@
+{
+ "conditions": {
+  "image": "fastxai:step22",
+  "date": "2026-10-26T12:05:58+03:00 (calibrate.log)",
+  "git_commit": "0566071",
+  "git_uncommitted_changes": true,
+  "load": "kapalı döngü, 200 kullanıcı, 25 sn (ilk 5 sn hariç)",
+  "rule": "verilenKararlarAdim22 D4, D9",
+  "note": "koşul alanı adım 22 denetiminde eklendi (ölçüm sırasında yazılmamıştı); tarih ve commit zincir günlüğünden"
+ },
+ "measured": {
+  "S2_6": {
+   "req_per_s": 568.136118702034,
+   "urgent_per_s": 568.136118702034,
+   "served_share": 0.0
+  },
+  "S3_6": {
+   "req_per_s": 943.8885507295851,
+   "urgent_per_s": 171.31599367786018,
+   "served_share": 0.8184997650989194
+  },
+  "S3_4": {
+   "req_per_s": 947.3340459421944,
+   "urgent_per_s": 171.33214297543307,
+   "served_share": 0.8191428422642295
+  },
+  "S3_2": {
+   "req_per_s": 782.1861848608567,
+   "urgent_per_s": 142.62238355005312,
+   "served_share": 0.817661847894406
+  },
+  "S2_2": {
+   "req_per_s": 410.55910648762546,
+   "urgent_per_s": 410.55910648762546,
+   "served_share": 0.0
+  },
+  "S2_4": {
+   "req_per_s": 531.388610793678,
+   "urgent_per_s": 531.388610793678,
+   "served_share": 0.0
+  }
+ },
+ "c_urgent_6": 568.136118702034,
+ "api_cap": 943.8885507295851,
+ "profiles": {
+  "tepe_alti": [
+   [
+    "isinma",
+    114,
+    5
+   ],
+   [
+    "durgun_1",
+    114,
+    15
+   ],
+   [
+    "tepe",
+    398,
+    15
+   ],
+   [
+    "durgun_2",
+    114,
+    30
+   ]
+  ],
+  "tepe_ustu": [
+   [
+    "isinma",
+    114,
+    5
+   ],
+   [
+    "durgun_1",
+    114,
+    15
+   ],
+   [
+    "tepe",
+    739,
+    15
+   ],
+   [
+    "durgun_2",
+    114,
+    30
+   ]
+  ]
+ },
+ "backpressure_profiles": {
+  "2": [
+   [
+    "isinma",
+    82,
+    5
+   ],
+   [
+    "durgun_1",
+    82,
+    15
+   ],
+   [
+    "tepe",
+    626,
+    15
+   ],
+   [
+    "durgun_2",
+    82,
+    30
+   ]
+  ],
+  "4": [
+   [
+    "isinma",
+    106,
+    5
+   ],
+   [
+    "durgun_1",
+    106,
+    15
+   ],
+   [
+    "tepe",
+    758,
+    15
+   ],
+   [
+    "durgun_2",
+    106,
+    30
+   ]
+  ]
+ }
+}

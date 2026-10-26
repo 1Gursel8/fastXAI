@@ -18,9 +18,10 @@ oluşturur?*
 | [mdDosyalari/step9_results.md](mdDosyalari/step9_results.md) | Temel hipotez testinin (adım 9) yöntem, sonuç ve yorumlarının ayrıntılı kaydı |
 | [mdDosyalari/step15_results.md](mdDosyalari/step15_results.md) | Asenkron mimarinin (adım 15) bileşenleri, kararları, worker havuzu, ölçümleri ve gecikme incelemesi |
 | [mdDosyalari/step17_results.md](mdDosyalari/step17_results.md) | Kilitli periyodik doğrulama sevkiyatı (adım 17): geri basınç kavramı, örnek senaryo, ölçüm yöntemi ve sonuçların yorumu |
-| [results/](results/README.md) | **Rapor çıktıları:** adım 9, 13, 15–19'un grafik ve tablo PNG'leri, Markdown tabloları ve verisi; sonraki adımlar da buraya eklenir |
-| [mdDosyalari/verilenKararlar.md](mdDosyalari/verilenKararlar.md) | Kullanıcı yokken önerilen hâliyle uygulanan kararlar: neden gerekti, seçenekler, gerekçe, geri alma |
-| [ILERLEME.md](mdDosyalari/ILERLEME.md) | Spec'i revize eden netleştirilmiş kararlar (K1–K24) ve kod kuralları; yeni oturum için devam rehberi |
+| [results/](results/README.md) | **Rapor çıktıları:** adım 9, 13, 15–22'nin grafik ve tablo PNG'leri, Markdown tabloları ve verisi (adım 21: `step21-docker/`, adım 22: `step22_karsilastirmalar/`) |
+| [mdDosyalari/verilenKararlar.md](mdDosyalari/verilenKararlar.md) | Kullanıcı yokken önerilen hâliyle uygulanan kararlar (adım 17): neden gerekti, seçenekler, gerekçe, geri alma |
+| [mdDosyalari/verilenKararlarAdim22.md](mdDosyalari/verilenKararlarAdim22.md) | Adım 22'de kullanıcı yokken uygulanan kararlar (D1–D12) ve denetimde düzeltilenler |
+| [ILERLEME.md](mdDosyalari/ILERLEME.md) | Spec'i revize eden netleştirilmiş kararlar (K1–K27) ve kod kuralları; yeni oturum için devam rehberi |
 
 ## Kurulum
 
@@ -48,10 +49,12 @@ boyutu (166 MB) ve lisansı nedeniyle depoda yer almaz.
 
 ## Çalıştırma
 
-Adımlar sırayla çalıştırılır; her adım çıktısını `code/artifacts/` altına yazar. Config şimdiki sistemi tanımlar
-(adım 20 eşikleri ve kapıları, `cpp_custom` motoru); adım 11–13 komutları bu yüzden adım 20 indeksini kurar. Adım 13–19'un
-kayıtlı ölçümleri T = 0,15 indeksi ve scipy motoruyla alındı; aynı koşulda yeniden üretim için bkz. ILERLEME.md →
-"Artifact'lar git'te değil".
+Adımlar sırayla çalıştırılır; her adım çıktısını `code/artifacts/` altına yazar. Config şimdiki sistemi, yani **adım 22'nin
+ideal Fast-XAI'sini** tanımlar: d 6, kümeleme ölçeği 0,25, indeks fit + centroid_pool, ağaç başına eşik ve Wilson kapı,
+`cpp_custom` motoru, `leaf_size` 16. Adım 7–13 komutları bu yüzden ideal indeksi kurar; `offline_eval centroid_pool` artık
+çalışmaz (havuz indeksin içinde). Eski adımların kayıtlı ölçümleri başka config'lerle alındı (adım 13–19: T = 0,15, d 10,
+scipy; adım 20–21: adım 20 eşikleri). Aynı koşulda yeniden üretim için ilgili commit'i ayrı bir worktree'de açın, örneğin
+`git worktree add ../fastxai_adim21 0566071`; bkz. ILERLEME.md → "Artifact'lar git'te değil".
 
 ```bash
 cd code
@@ -71,7 +74,7 @@ cd code
 .venv/bin/python -m benchmark.cluster_scale_sweep  # Adım 11: kümeleme ölçeği taraması (val)
 .venv/bin/python -m benchmark.class_balance        # Adım 12: sınıf oranı ve havuz genişletme deneyi
 .venv/bin/python -m benchmark.gate_selection       # Adım 13: ağaç başına marj kapısı seçimi (val)
-.venv/bin/python -m benchmark.offline_eval         # Adım 13: çevrimdışı doğruluk (test)
+.venv/bin/python -m benchmark.offline_eval         # Adım 13: çevrimdışı doğruluk (test; ideal sistemde kapsam %81,8 beklenir)
 # Faz C — servis ve asenkron mimari (yerel; Docker adım 21'de)
 .venv/bin/python -m app.tasks.redis_local start     # Adım 15: iki Redis (broker 6380, cache 6381)
 .venv/bin/python -m app.tasks.workers_local start   # Adım 15–17: 4 acil + 1 doğrulama worker'ı + sevkiyat worker'ı + Beat (Celery, solo)
@@ -97,6 +100,12 @@ docker compose build && docker compose up -d       # bütün sistem: 2 Redis + A
 FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.docker_host run       # adım 14–20 ölçümleri Docker'da (~4–7 sa)
 FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.compose_check host    # Compose uçtan uca doğrulaması
 .venv/bin/python -m benchmark.docker_compare        # yerel ↔ Docker karşılaştırma verisi (ardından generate_reports step21)
+# Adım 22 — bileşen taramaları, ideal seçim, S1/S2/S3 (ayrıntı: ILERLEME.md → adım 22 "Nasıl çalıştırılır")
+FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.ablation phase1        # ~7 sa, kaldığı yerden devam
+FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.ideal_selection phase2
+.venv/bin/python -m benchmark.ideal_selection select && .venv/bin/python -m benchmark.ideal_selection install
+FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.system_compare run    # Docker yük ölçümleri (önce build, payloads, calibrate)
+.venv/bin/python -m benchmark.system_summary
 # Rapor görselleri ve kapatma
 .venv/bin/python -m benchmark.export_results step13 step15  # eski adımların kayıtlı ölçümlerini results/'a aktar
 .venv/bin/python -m benchmark.generate_reports       # results/ altındaki bütün görselleri kayıtlı veriden yeniden üret
@@ -118,7 +127,13 @@ acil kuyruk derinken bekletilip yük düşünce sevk edilir. Faz D'den C++ KD-Tr
 karşılaştırmada (adım 19) seçildi: tekil sorgu p50 6,4 µs (scipy 45,9, saf Python 390 µs); sistem motoru `cpp_custom`. Benzerlik eşiği golden-section (C++) ile ağaç başına seçildi (adım 20): onay 0,0793,
 red 0,0923 (önceki 0,15).
 
-Test kümesinde başvuruların %57,9'una ön açıklama anında sunuluyor (adım 20'den önce %45,5); bunlarda en belirleyici
+**Adım 22:** bütün bileşenler karşılaştırıldı ve ideal Fast-XAI seçildi: d = 6 öznitelik, kümeleme ölçeği 0,25, indeks
+centroid havuzuyla genişletilmiş, kapı güvenlik paylı (Wilson %95 üst sınır ≤ %25). **Test kümesinde başvuruların %81,8'ine
+ön açıklama anında sunuluyor, kritik tutarsızlık %24,5.** Docker'da aynı 6 çekirdekte S3, tepe yükte S2'ye göre tepe CPU'yu
+%21 (API 4 süreçle %46) azaltıyor ve açıklamayı p95'te 9,5 sn yerine 123 ms (4 API: 4,7 ms) içinde veriyor; ayrıntı ve sınırlılıklar
+ILERLEME.md adım 22 raporunda ve `results/step22_karsilastirmalar/`.
+
+Adım 20 sonrasında test kümesinde başvuruların %57,9'una ön açıklama anında sunuluyordu (adım 20'den önce %45,5); bunlarda en belirleyici
 neden %74,3 oranında doğru. KD-Tree araması TreeSHAP'tan scipy ile ~40 kat, C++ ile ~290–360 kat hızlı; uçtan uca önbellek yolu
 ~8,5 kat hızlı (adım 14).
 

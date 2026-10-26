@@ -20,7 +20,7 @@ import time
 import numpy as np
 
 from app.core.explanation_metrics import rmse, top1_match
-from app.core.gate_rule import gate_curve, select_gate
+from app.core.gate_rule import gate_curve, rule_from_config, select_gate
 from app.core.kdtree_python import make_engine
 
 log = logging.getLogger(__name__)
@@ -121,16 +121,21 @@ class ThresholdLoss:
     """
 
     def __init__(self, config, scaler, kinds, queries, target: float, *, points=None, model=None, threshold=None,
-                 shap_engine=None, fixed_trees=None, tag: str = ""):
+                 shap_engine=None, fixed_trees=None, tag: str = "", gate_rule: tuple | None = None,
+                 query_mask: dict | None = None):
         if (points is None) == (fixed_trees is None):
             raise ValueError("points (yeniden kurma) ya da fixed_trees (sabit indeks) verilmeli, ikisi birden değil")
         self.config, self.scaler, self.kinds, self.queries, self.target = config, scaler, list(kinds), queries, target
         self.points, self.model, self.threshold, self.shap_engine = points, model, threshold, shap_engine
         self.fixed_trees, self.tag = fixed_trees, tag
+        # adım 22: kapı kuralı (K27 #2) ve sorgu maskesi (sınıra-yakınlık kolu: maskesi False olan sorgu sunulmaz)
+        self.gate_rule = gate_rule or rule_from_config(config)
+        self.query_mask = query_mask or {}
         self.records: list[dict] = []
         self.curves: list[dict] = []
         self.n_evals = 0
         self.last_trees: dict = {}      # son değerlendirmenin ağaçları (ölçümde test kümesi için)
+        self.last_stats: dict = {}      # son kurulumun istatistikleri (adım 22: sıkıştırma, süreler, bellek)
 
     @property
     def mode(self) -> str:
@@ -157,6 +162,7 @@ class ThresholdLoss:
             tree, st = self._tree(kind, thr_sq)
             t_build = time.perf_counter() - t0
             self.last_trees[kind] = tree
+            self.last_stats[kind] = st
             Xq, shap_q = self.queries[kind]
             t0 = time.perf_counter()
             eng = make_engine(self.config.engine.selected, tree.centroids, self.config.kdtree.leaf_size)
@@ -167,8 +173,9 @@ class ThresholdLoss:
             t1[hit] = top1_match(tree.centroid_shap[idx[hit]], shap_q[hit])
             margin = np.full(len(Xq), np.nan)
             margin[hit] = tree.centroid_margin[idx[hit]]
-            pts = gate_curve(hit, margin, t1)
-            best = select_gate(pts, self.target)
+            eligible = hit & self.query_mask[kind] if kind in self.query_mask else hit
+            pts = gate_curve(eligible, margin, t1)
+            best = select_gate(pts, self.target, *self.gate_rule)
             n_served = best["n_served"] if best else 0
             err = rmse(tree.centroid_shap[idx[hit]], shap_q[hit]) if hit.any() else np.array([np.nan])
             rec = {
@@ -182,7 +189,8 @@ class ThresholdLoss:
                 "gate": best["gate"] if best else None, "n_served": int(n_served),
                 "served_rate": n_served / len(Xq),
                 "critical_discrepancy": best["critical_discrepancy"] if best else None,
-                "feasible": best is not None,
+                "feasible": best is not None, "gate_rule": self.gate_rule[0],
+                "n_wrong": best["n_wrong"] if best else 0,
                 "build_seconds": round(t_build, 3) if self.fixed_trees is None else 0.0,
                 "query_seconds": round(t_query, 4),
                 "memory_mb": st["memory_mb"] if st else None,

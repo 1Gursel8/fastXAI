@@ -43,8 +43,11 @@ class IndexScaler:
     def d(self) -> int:
         return len(self.features)
 
-    def fit(self, X_fit: pd.DataFrame, features: list[str]) -> "IndexScaler":
+    def fit(self, X_fit: pd.DataFrame, features: list[str], degenerate: str = "error") -> "IndexScaler":
+        """degenerate: 1./99. yüzdelik çakışırsa "error" (sistem; varsayılan) ya da "minmax" (adım 22 d = oran kolu:
+        o sütunda yüzdelik yerine X_fit'in en küçük / en büyük değeri; verilenKararlarAdim22 D6)."""
         self.features = list(features)
+        self.degenerate_columns = []
         for f in self.features:
             col = X_fit[f].to_numpy(np.float64)
             self.binary[f] = is_binary(X_fit[f])
@@ -52,6 +55,9 @@ class IndexScaler:
                 self.lower[f], self.upper[f] = 0.0, 1.0
                 continue
             lo, hi = np.nanpercentile(col, [self.lower_percentile, self.upper_percentile])
+            if not hi > lo and degenerate == "minmax":
+                lo, hi = float(np.nanmin(col)), float(np.nanmax(col))
+                self.degenerate_columns.append(f)
             if not hi > lo:
                 raise ValueError(f"{f}: yüzdelik sınırları çakışıyor ({lo}, {hi}); sütun KD-Tree için uygun değil")
             self.lower[f], self.upper[f] = float(lo), float(hi)

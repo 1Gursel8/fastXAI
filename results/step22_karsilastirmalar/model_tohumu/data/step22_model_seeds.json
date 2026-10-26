@@ -1,0 +1,19 @@
+{
+ "conditions": {
+  "machine": "arm64 Darwin 24.1.0",
+  "cpu_count": 8,
+  "python": "3.11.15",
+  "git_commit": "0566071",
+  "git_uncommitted_changes": true,
+  "date": "2026-10-26T16:21:34+00:00",
+  "engine": "cpp_custom",
+  "leaf_size": 32,
+  "seeds": [
+   43,
+   44,
+   45
+  ],
+  "ideal": "combo_d6+pool_both+scale0.25",
+  "note": "se\u00e7im (e\u015fik, kap\u0131) her tohumda kendi val'inde; test yaln\u0131zca rapor. Tohum 42 = sistemin modeli (ideal se\u00e7im sat\u0131r\u0131); Linux modeli ad\u0131m 21 verisinden (platform_belirlenimcilik)"
+ }
+}

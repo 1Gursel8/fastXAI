@@ -1,0 +1,90 @@
+{
+ "group": "tepe_profili",
+ "cond": {
+  "cond": "S1_tepe_alti",
+  "system": "S1",
+  "load": {
+   "kind": "open",
+   "profile": [
+    [
+     "isinma",
+     114,
+     5
+    ],
+    [
+     "durgun_1",
+     114,
+     15
+    ],
+    [
+     "tepe",
+     398,
+     15
+    ],
+    [
+     "durgun_2",
+     114,
+     30
+    ]
+   ]
+  }
+ },
+ "rep": 2,
+ "attempt": 0,
+ "rc": 0,
+ "stderr_tail": "",
+ "gate": {
+  "waited_s": 6.2,
+  "idle": true
+ },
+ "seconds": 69.2,
+ "host_external_cpu_mean": 5.84,
+ "max_sample_gap_s": 1.03,
+ "ok_background": true,
+ "peak_lateness_ms": 1.008923728661721,
+ "ok_lateness": true,
+ "treeshap_ms": 2.0629242881072027,
+ "treeshap_ref_ms": 2.024703151190077,
+ "treeshap_drift": 0.018877402790952402,
+ "ok_treeshap_drift": true,
+ "n_requests": 11670,
+ "n_http_errors": 9,
+ "valid": true,
+ "client": {
+  "kind": "open",
+  "args": {
+   "procs": 2,
+   "drain_timeout": 180.0,
+   "verify_timeout": 0.0
+  },
+  "profile": [
+   [
+    "isinma",
+    114,
+    5
+   ],
+   [
+    "durgun_1",
+    114,
+    15
+   ],
+   [
+    "tepe",
+    398,
+    15
+   ],
+   [
+    "durgun_2",
+    114,
+    30
+   ]
+  ],
+  "t0": 1793019962.7848537,
+  "t_sent_end": 1793020027.8725903,
+  "t_end": 1793020028.7507572,
+  "n_requests": 11670,
+  "procs": 2,
+  "poll_s": 0.01,
+  "api": "api:8000"
+ }
+}

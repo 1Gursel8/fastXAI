@@ -1,0 +1,18 @@
+{
+ "kind": "closed",
+ "args": {
+  "users": 50,
+  "duration": 35.0,
+  "procs": 2,
+  "drain_timeout": 180.0,
+  "verify_timeout": 150.0
+ },
+ "profile": null,
+ "t0": 1793009053.4854784,
+ "t_sent_end": 1793009088.696802,
+ "t_end": 1793009091.3176737,
+ "n_requests": 25994,
+ "procs": 2,
+ "poll_s": 0.01,
+ "api": "api:8000"
+}

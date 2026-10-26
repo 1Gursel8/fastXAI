@@ -42,8 +42,11 @@ def worker_command(config: Config, role: str, i: int) -> list[str]:
                 "--schedule", str(config.path("workers_dir") / config.celery.beat_schedule_file), "--pidfile="]
     queue = {"urgent": config.queues.urgent_name, "verify": config.queues.verify_name,
              "dispatch": config.queues.dispatch_name}[role]
+    conc = []
+    if config.celery.worker_pool != "solo":             # adım 22: Linux'ta prefork denemesi (tek konteyner, N süreç)
+        conc = ["-c", os.environ.get("FASTXAI_WORKER_CONCURRENCY", "1")]
     return [str(celery), "-A", "app.tasks.celery_app", "worker",
-            "-Q", queue, "-P", config.celery.worker_pool,
+            "-Q", queue, "-P", config.celery.worker_pool, *conc,
             "--prefetch-multiplier", str(config.celery.worker_prefetch_multiplier),
             "-n", f"{role}{i}@%h", "--loglevel=INFO", "--without-gossip", "--without-mingle"]
 

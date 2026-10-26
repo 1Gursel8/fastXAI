@@ -128,8 +128,9 @@ def _fixed_setup():
 
 def test_threshold_loss_fixed_index(config):
     tree, Xq, shap_q = _fixed_setup()
+    # kural açıkça "point": küçük örnekte Wilson (adım 22 config'i) hiçbir kapıyı geçirmez; burada sınanan kayıp mekaniği
     L = ThresholdLoss(config, SimpleNamespace(d=2), [ACCEPT], {ACCEPT: (Xq, shap_q)}, 0.25,
-                      fixed_trees={ACCEPT: tree})
+                      fixed_trees={ACCEPT: tree}, gate_rule=("point", 0.95))
     # t = 0,04 → eşik 0,0566: 1. ve 3. sorgu hit (0,05); 3.'nün centroid'i kırılgan (marj 0,9) ve ana nedeni yanlış
     # → hedef (%25) ancak onu dışarıda bırakan kapıyla (g < 0,9) sağlanır
     r = L.evaluate(0.04)["per_tree"][ACCEPT]

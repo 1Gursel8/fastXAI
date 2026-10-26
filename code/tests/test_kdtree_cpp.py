@@ -47,7 +47,9 @@ def test_cpp_python_parity(kind):
     d = meta["d"]
     thr_sq = CONFIG.threshold_squared(kind, d)
     leaf = CONFIG.kdtree.leaf_size
-    Q = _jittered_queries(C, 1500, sd=math.sqrt(thr_sq) / 3, seed=7)
+    # sarsıntı sürekli eksen sayısına göre: beklenen uzaklık ≈ eşik → hem hit hem miss (adım 22: d = 6'da /3 hep hit veriyordu)
+    n_cont = max(1, int(((C != -1.0) & (C != 0.0) & (C != 1.0)).any(axis=0).sum()))
+    Q = _jittered_queries(C, 1500, sd=math.sqrt(thr_sq) / math.sqrt(n_cont), seed=7)
     cpp, scipy_, oracle = CppKDTreeEngine(C, leaf), ScipyKDTree(C, leaf), BruteForceEngine(C)
     ci, cs = cpp.nearest_batch(Q, thr_sq)
     si, ss = scipy_.nearest_batch(Q, thr_sq)

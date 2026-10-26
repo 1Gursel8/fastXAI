@@ -321,10 +321,12 @@ def e4_eps(config, trees, meta, Q, prm, leaf: int) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------ ana akış
-RECHECK_DIR = ("step20_esik_optimizasyonu", "motor_tekrari")   # adım 20 sonrası tekrar (K24)
+RECHECK_DIRS = {"step20": ("step20_esik_optimizasyonu", "motor_tekrari"),   # adım 20 sonrası tekrar (K24)
+                "step22": ("step22_karsilastirmalar", "motor_tekrari")}     # adım 22: ideal indeksle tekrar (K24)
+RECHECK_DIR = RECHECK_DIRS["step20"]
 
 
-def main(quick: bool = False, recheck: bool = False) -> dict:
+def main(quick: bool = False, recheck: bool | str = False) -> dict:
     import platform
     import scipy
     from app.core.kdtree_cpp import build_info
@@ -347,7 +349,7 @@ def main(quick: bool = False, recheck: bool = False) -> dict:
     report = {
         "conditions": {
             "machine": f"{platform.machine()} / {platform.system()} (Apple M1, 8 GB)", "date": time.strftime("%Y-%m-%d %H:%M"),
-            "quick": quick, "recheck_after_step20": recheck, "params": prm, "model_version": version, "d": meta["d"],
+            "quick": quick, "recheck_after_step20": recheck == "step20" or recheck is True, "recheck": recheck or None, "params": prm, "model_version": version, "d": meta["d"],
             "n_centroids": {k: int(len(trees[k].centroids)) for k in ("accept", "reject")},
             "threshold_squared": {k: config.threshold_squared(k, meta["d"]) for k in ("accept", "reject")},
             "epsilon_system": config.kdtree.epsilon, "leaf_grid": LEAF_GRID, "leaf_grid_pure": LEAF_GRID_PURE,
@@ -367,7 +369,7 @@ def main(quick: bool = False, recheck: bool = False) -> dict:
         d.mkdir(parents=True, exist_ok=True)
     elif recheck:
         from benchmark.report_style import RESULTS_DIR
-        base = RESULTS_DIR.joinpath(*RECHECK_DIR)
+        base = RESULTS_DIR.joinpath(*RECHECK_DIRS["step20" if recheck is True else recheck])
         dirs = {"base": base, "figures": base / "figures", "tables": base / "tables", "data": base / "data"}
         for p_ in dirs.values():
             p_.mkdir(parents=True, exist_ok=True)
@@ -407,4 +409,4 @@ if __name__ == "__main__":
     if arg == "resummarize":
         print(resummarize())
     else:
-        main(quick=arg == "quick", recheck=arg == "step20")
+        main(quick=arg == "quick", recheck=arg if arg in RECHECK_DIRS else False)

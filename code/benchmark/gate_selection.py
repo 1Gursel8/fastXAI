@@ -13,7 +13,7 @@ import logging
 import numpy as np
 
 from app.config import load_config
-from app.core.gate_rule import GATE_GRID, gate_curve, select_gate
+from app.core.gate_rule import GATE_GRID, gate_curve, rule_from_config, select_gate
 from benchmark.evaluate_metrics import top1_match
 
 log = logging.getLogger(__name__)
@@ -21,14 +21,17 @@ log = logging.getLogger(__name__)
 GRID = GATE_GRID          # K15 kuralı app/core/gate_rule.py'de (adım 20'de taşındı; sayılar aynı)
 
 
-def tree_gate_curves(router, decisions, X_index_q, shap_true, grid=GRID) -> dict:
-    """Her ağaç için g ızgarasında (served_rate, critical_discrepancy) — g kapalıyken de hesaplanır."""
+def tree_gate_curves(router, decisions, X_index_q, shap_true, grid=GRID, eligible=None) -> dict:
+    """Her ağaç için g ızgarasında (served_rate, critical_discrepancy) — g kapalıyken de hesaplanır.
+    eligible: sunulabilir sorgular (adım 22 sınıra-yakınlık kapısı: sınıra yakınlar False); None → hepsi."""
     from app.core.router import TREE_KINDS
     res = router.query_batch(decisions, X_index_q)
     curves = {}
     for kind in TREE_KINDS:
         rows = np.flatnonzero(res["tree_kind"] == kind)
         hit = res["is_hit"][rows]
+        if eligible is not None:
+            hit = hit & eligible[rows]
         cid = res["centroid_id"][rows]
         t1 = np.zeros(len(rows), bool)
         t1[hit] = top1_match(router.index[kind].centroid_shap[cid[hit]], shap_true[rows[hit]])
@@ -36,11 +39,11 @@ def tree_gate_curves(router, decisions, X_index_q, shap_true, grid=GRID) -> dict
     return curves
 
 
-def select_gates(curves: dict, target: float) -> dict:
-    """Her ağaç için kritik tutarsızlığı hedefi aşmayan en büyük g."""
+def select_gates(curves: dict, target: float, rule: str = "point", confidence: float = 0.95) -> dict:
+    """Her ağaç için kritik tutarsızlığı hedefi aşmayan en büyük g (rule: K27 #2 güvenlik payı)."""
     out = {}
     for kind, c in curves.items():
-        best = select_gate(c["points"], target)
+        best = select_gate(c["points"], target, rule, confidence)
         if best is None:
             raise ValueError(f"{kind}: hedef {target} hiçbir g ile sağlanamıyor")
         out[kind] = {"gate": best["gate"], "served_rate": best["served_rate"],
@@ -66,9 +69,14 @@ def evaluate_split(config, split: str):
     X_index, _ = build_index_matrices(config, matrices, model.version)
     router = load_router(config, model.version)
     X = matrices[split][1]
-    decisions = np.where(model.predict_proba(X) >= threshold, "REJECTED", "ACCEPTED")
+    p = model.predict_proba(X)
+    decisions = np.where(p >= threshold, "REJECTED", "ACCEPTED")
     shap_true = ShapEngine(model, config.shap.backend, nthread=8).explain(X)
-    return tree_gate_curves(router, decisions, X_index[split], shap_true), model.version
+    eligible = None
+    if getattr(config.cache, "boundary_gate", False):
+        from app.models.decision import is_near_boundary, load_record
+        eligible = ~is_near_boundary(p, threshold, load_record(config, model.version)["band"]["delta"])
+    return tree_gate_curves(router, decisions, X_index[split], shap_true, eligible=eligible), model.version
 
 
 def compare_single_vs_dual(config, target: float) -> dict:
@@ -98,7 +106,7 @@ def compare_single_vs_dual(config, target: float) -> dict:
     ok_overall = [g for g in grid if (at("val", g, g)["critical_discrepancy"] or 1) <= target]
     ok_strict = [g for g in grid if all((at("val", g, g)[k]["critical_discrepancy"] or 1) <= target
                                         for k in ("accept", "reject"))]
-    dual = select_gates(curves["val"], target)
+    dual = select_gates(curves["val"], target, *rule_from_config(config))
     variants = {"single_overall": (max(ok_overall),) * 2, "single_strict": (max(ok_strict),) * 2,
                 "dual": (dual["accept"]["gate"], dual["reject"]["gate"])}
     return {"target": target, "selected_on": "val",
@@ -109,14 +117,15 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     config = load_config()
     curves, version = evaluate_split(config, "val")
-    sel = select_gates(curves, config.cache.margin_gate_target)
+    sel = select_gates(curves, config.cache.margin_gate_target, *rule_from_config(config))
     for kind in ("accept", "reject"):
         log.info("[%s] seçilen g=%.2f → served %.4f, kritik tutarsızlık %.4f (val)", kind,
                  sel[kind]["gate"], sel[kind]["served_rate"], sel[kind]["critical_discrepancy"])
     log.info("Toplam (val): %s", sel["overall"])
     out = config.path("artifacts_dir") / "reports" / "gate_selection.json"
     out.write_text(json.dumps({"model_version": version, "selected_on": "val",
-                               "target": config.cache.margin_gate_target, "selected": sel,
+                               "target": config.cache.margin_gate_target, "rule": list(rule_from_config(config)),
+                               "selected": sel,
                                "curves": curves}, indent=2, ensure_ascii=False), encoding="utf-8")
     log.info("Yazıldı: %s — config.cache.margin_gate_accept/reject değerlerini buna göre güncelleyin", out)
     cmp = compare_single_vs_dual(config, config.cache.margin_gate_target)

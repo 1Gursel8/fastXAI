@@ -448,9 +448,10 @@ from benchmark.reports_step18 import step18  # noqa: E402
 from benchmark.reports_step19 import step19  # noqa: E402
 from benchmark.reports_step20 import step20  # noqa: E402
 from benchmark.reports_step21 import step21  # noqa: E402
+from benchmark.reports_step22 import step22  # noqa: E402
 
 REPORTS = {"step09": step09, "step13": step13, "step15": step15, "step16": step16, "step17": step17, "step18": step18,
-           "step19": step19, "step20": step20, "step21": step21}
+           "step19": step19, "step20": step20, "step21": step21, "step22": step22}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(REPORTS)

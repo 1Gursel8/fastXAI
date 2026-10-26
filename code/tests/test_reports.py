@@ -97,6 +97,9 @@ def test_config_engine_matches_step19_selection():
     """config.yaml'daki motor ve leaf_size, adım 19'un val seçimiyle aynı (kapı seçimindeki denetimin karşılığı)."""
     import json
     p = rs.RESULTS_DIR / "step19_motor_karsilastirma" / "data" / "step19_engines.json"
+    p22 = rs.RESULTS_DIR / "step22_karsilastirmalar" / "motor_tekrari" / "data" / "step19_engines.json"
+    if p22.exists():          # adım 22: indeks değişti → K24 tekrarı geçerli seçim (verilenKararlarAdim22 D8)
+        p = p22
     if not p.exists():
         pytest.skip("adım 19 verisi yok")
     from app.config import load_config
@@ -117,18 +120,42 @@ def test_step20_report_regenerates_from_data():
 
 
 def test_config_thresholds_match_step20_selection():
-    """config.yaml'daki eşikler ve kapılar adım 20'nin val seçimiyle aynı (K15/K24 denetiminin karşılığı)."""
+    """Adım 20'nin seçimi: adım 22'de ideal yapılandırma kurulduktan sonra config ADIM 22 seçimini taşır (aşağıdaki
+    test); adım 20'nin değerleri yedekte (artifacts/step22/backup_adim20/config.yaml) ve step20_threshold.json'da."""
     import json
 
     from app.config import load_config
     p = rs.RESULTS_DIR / "step20_esik_optimizasyonu" / "data" / "step20_threshold.json"
     if not p.exists():
         pytest.skip("adım 20 verisi yok")
+    if (rs.RESULTS_DIR / "step22_karsilastirmalar" / "ideal_secim" / "data" / "step22_ideal_selection.json").exists():
+        pytest.skip("adım 22 ideal yapılandırması kurulu (test_config_matches_step22_ideal)")
     want = json.loads(p.read_text())["config_values"]
     cfg = load_config()
     for key, v in want.items():
         sec, name = key.split(".")
         assert getattr(getattr(cfg, sec), name) == v, key
+
+
+def test_config_matches_step22_ideal():
+    """config.yaml, adım 22'nin val'de seçtiği ideal yapılandırmayı taşıyor (K27 #1; K15/K24/K25 denetiminin karşılığı)."""
+    import json
+
+    from app.config import load_config
+    p = rs.RESULTS_DIR / "step22_karsilastirmalar" / "ideal_secim" / "data" / "step22_ideal_selection.json"
+    if not p.exists():
+        pytest.skip("adım 22 seçimi yok")
+    ideal = json.loads(p.read_text())["ideal"]
+    cfg, s = load_config(), ideal["spec"]
+    assert cfg.feature_selection.max_features == ideal["d"]
+    assert cfg.clustering.threshold_scale == s["scale"]
+    for k in ("accept", "reject"):
+        assert getattr(cfg.kdtree, f"threshold_normalized_{k}") == ideal["t_norm"][k]
+        assert getattr(cfg.cache, f"margin_gate_{k}") == ideal["gates"][k]
+    assert cfg.cache.margin_gate_rule == s["rule"] and cfg.cache.boundary_gate == s["boundary"]
+    assert cfg.centroid_pool.expand_reject == (s["pool"] in ("reject", "both"))
+    assert cfg.centroid_pool.expand_accept == (s["pool"] in ("accept", "both"))
+    assert cfg.verification.verification_rate == 1.0 and cfg.engine.selected == "cpp_custom"
 
 
 def test_step_dirs_reads_arm_at_call_time(monkeypatch, tmp_path):
