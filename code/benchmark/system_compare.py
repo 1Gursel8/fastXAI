@@ -135,13 +135,14 @@ def write_sysconf(config, name: str, overrides: dict) -> str:
     return f"/work/load/sysconf/{name}.yaml"
 
 
-def write_override(config, conf_path: str, api_workers: int, cpuset: str, broker_aof: bool, pool: str) -> Path:
+def write_override(config, conf_path: str, api_workers: int, cpuset: str, broker_aof: bool, pool: str,
+                   broker_maxmemory: str = "512mb") -> Path:
     vol = [f"{load_dir(config)}:/work/load:ro"]
     env = {"FASTXAI_CONFIG": conf_path}
     app = {"image": IMAGE, "cpuset": cpuset, "environment": env, "volumes": vol}
     aof = "yes" if broker_aof else "no"
     svc = {
-        "redis-broker": {"cpuset": cpuset, "command": f"redis-server --maxmemory 512mb --maxmemory-policy noeviction "
+        "redis-broker": {"cpuset": cpuset, "command": f"redis-server --maxmemory {broker_maxmemory} --maxmemory-policy noeviction "
                                                       f"--appendonly {aof} --save \"\""},
         "redis-cache": {"cpuset": cpuset},
         "api": {**app, "command": ["uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8000",
@@ -179,11 +180,12 @@ def wait_health(timeout=240) -> dict:
 
 def stack_up(config, system: str, cond: dict) -> dict:
     s = SYSTEMS[system]
-    name = f"{system}__{cond['cond']}"
+    # koşul adı alt klasör içerebilir (K30 tepe-vadi: "s1_alti/S1"); dosya adında "/" olmaz (D16)
+    name = f"{system}__{cond['cond']}".replace("/", "__")
     conf = write_sysconf(config, name, {**s["overrides"], **cond.get("overrides", {}),
                                         **({"celery.worker_pool": "prefork"} if cond.get("pool") == "prefork" else {})})
     write_override(config, conf, s["api_workers"], cond.get("cpuset", SYS_CPUSET), cond.get("broker_aof", True),
-                   cond.get("pool", "solo"))
+                   cond.get("pool", "solo"), cond.get("broker_maxmemory", "512mb"))
     compose("down", "--remove-orphans", check=False, capture=True)
     services = (["redis-broker", "redis-cache", "api"] if s["services"] == "s1" else [])
     compose("up", "-d", "--force-recreate", *services, capture=True)

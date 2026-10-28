@@ -17,6 +17,8 @@ PNG olarak görselleştirilir; görseller yalnızca `data/` altındaki kayıtlı
 | [`step20_esik_optimizasyonu/`](step20_esik_optimizasyonu/README.md) | Adım 20 — Golden-section eşik optimizasyonu (C++): rapor çıktıları | 18 | 19 |
 | [`step21-docker/`](step21-docker/README.md) | Adım 21 — Docker'da tekrarlanan ölçümler (yerel ölçümlerden ayrı) | 174 | 167 |
 | [`step22_karsilastirmalar/`](step22_karsilastirmalar/README.md) | Adım 22 — Bütün bileşen ve sistem karşılaştırmaları, ideal Fast-XAI | 39 | 27 |
+| [`step23_eski_v1/`](step23_eski_v1/README.md) | Adım 23 — Uçtan uca uzun koşum ve doğrulamada sınıra-yakınlık önceliği | 13 | 10 |
+| [`step23_uctan_uca/`](step23_uctan_uca/README.md) | Adım 23 — Uçtan uca yük ölçümleri (K30) ve doğrulamada sınıra-yakınlık önceliği | 13 | 9 |
 
 Her klasörde: `figures/` (grafikler), `tables/` (tablolar: PNG + Markdown), `data/` (veri + koşullar),
 `README.md` (her çıktının ne gösterdiği ve rapordaki önerilen yeri).

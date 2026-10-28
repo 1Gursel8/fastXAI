@@ -1,0 +1,7 @@
+cond,rep,attempt,valid,n_requests,n_http_errors,n_retried,served_share,near_share_served,near_label_agreement,peak_first_p95_ms,peak_ready_p95_ms,pending_max,bad_window_share,host_external_cpu_mean,urgent_treeshap_peak_ms
+oncelik_acik,rep0,1,True,95130,0,430,0.81703,0.10072,1.00000,13.15689,13.15794,37854.00000,0.00000,15.68000,2.58712
+oncelik_acik,rep1,2,True,95130,0,168,0.81703,0.10072,1.00000,4.55413,5.83291,37804.00000,0.00000,2.71000,2.46483
+oncelik_acik,rep2,0,True,95130,0,380,0.81703,0.10072,1.00000,17.57413,17.22862,37792.00000,0.00000,15.42000,2.63113
+oncelik_kapali,rep0,2,True,95130,0,273,0.81703,0.10072,,7.11960,8.03919,37734.00000,0.00000,2.15000,2.52619
+oncelik_kapali,rep1,2,True,95130,0,236,0.81703,0.10072,,4.67257,5.88799,37908.00000,0.05260,5.21000,2.48333
+oncelik_kapali,rep2,1,True,95130,0,476,0.81703,0.10072,,31.40965,29.60970,37982.00000,0.05260,15.91000,2.66824

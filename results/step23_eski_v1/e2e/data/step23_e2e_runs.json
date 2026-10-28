@@ -1,0 +1,154 @@
+{
+ "conditions": {
+  "machine": "arm64 Darwin 24.1.0",
+  "cpu_count": 8,
+  "python": "3.11.15",
+  "git_commit": "47077d4",
+  "git_uncommitted_changes": true,
+  "date": "2026-10-27T13:53:08+00:00",
+  "engine": "cpp_custom",
+  "leaf_size": 16,
+  "image": "fastxai:step23",
+  "systems": "S3 = ideal Fast-XAI, API 4 s\u00fcre\u00e7; S2 = asenkron \u00f6nbelleksiz, API 4 s\u00fcre\u00e7; S1 = senkron saf TreeSHAP, API 5 s\u00fcre\u00e7",
+  "cpuset": "sistem 0\u20135, istemci 6\u20137 (2 s\u00fcre\u00e7)",
+  "result_ttl_s": 1200,
+  "broker_maxmemory": "1536mb",
+  "band": {
+   "threshold": 0.0780843123793602,
+   "delta": 0.1591
+  },
+  "model_version": "5b67348379f3"
+ },
+ "runs": [
+  {
+   "system": "S3api4",
+   "attempt": 0,
+   "valid": true,
+   "rc": 0,
+   "seconds": 7216.9,
+   "n_requests": 557640,
+   "n_scheduled": 557640,
+   "n_http_errors": 0,
+   "n_retried": 973,
+   "bad_window_share": 0.0083,
+   "host_external_cpu_mean": 3.26,
+   "max_sample_gap_s": 1.09,
+   "gate": {
+    "waited_s": 32.0,
+    "idle": true
+   },
+   "disk": {
+    "free_gb": 18.3,
+    "pruned": false
+   },
+   "image": "fastxai:step23",
+   "git": [
+    "47077d4",
+    true
+   ],
+   "overrides": {
+    "redis.result_ttl_seconds": 1200
+   },
+   "broker_maxmemory": "512mb",
+   "t0": 1793071438.931189,
+   "profile": {
+    "cycle": [
+     810,
+     180,
+     810
+    ],
+    "n_cycles": 4,
+    "low": 36,
+    "peak": 865
+   },
+   "run_dir": "rep0_a0"
+  },
+  {
+   "system": "S2api4",
+   "attempt": 0,
+   "valid": true,
+   "rc": 0,
+   "seconds": 7218.4,
+   "n_requests": 557640,
+   "n_scheduled": 557640,
+   "n_http_errors": 0,
+   "n_retried": 3041,
+   "bad_window_share": 0.0,
+   "host_external_cpu_mean": 3.57,
+   "max_sample_gap_s": 1.13,
+   "gate": {
+    "waited_s": 31.9,
+    "idle": true
+   },
+   "disk": {
+    "free_gb": 17.2,
+    "pruned": false
+   },
+   "image": "fastxai:step23",
+   "git": [
+    "47077d4",
+    true
+   ],
+   "overrides": {
+    "redis.result_ttl_seconds": 1200
+   },
+   "broker_maxmemory": "512mb",
+   "t0": 1793101933.577905,
+   "profile": {
+    "cycle": [
+     810,
+     180,
+     810
+    ],
+    "n_cycles": 4,
+    "low": 36,
+    "peak": 865
+   },
+   "run_dir": "rep1_a0"
+  },
+  {
+   "system": "S1",
+   "attempt": 0,
+   "valid": true,
+   "rc": 0,
+   "seconds": 7209.0,
+   "n_requests": 557640,
+   "n_scheduled": 557640,
+   "n_http_errors": 0,
+   "n_retried": 421,
+   "bad_window_share": 0.0,
+   "host_external_cpu_mean": 2.51,
+   "max_sample_gap_s": 1.14,
+   "gate": {
+    "waited_s": 85.6,
+    "idle": true
+   },
+   "disk": {
+    "free_gb": 16.8,
+    "pruned": false
+   },
+   "image": "fastxai:step23",
+   "git": [
+    "47077d4",
+    true
+   ],
+   "overrides": {
+    "redis.result_ttl_seconds": 1200,
+    "api.result_store_max_items": 18600
+   },
+   "broker_maxmemory": "512mb",
+   "t0": 1793086131.5138617,
+   "profile": {
+    "cycle": [
+     810,
+     180,
+     810
+    ],
+    "n_cycles": 4,
+    "low": 36,
+    "peak": 865
+   },
+   "run_dir": "rep0_a0"
+  }
+ ]
+}

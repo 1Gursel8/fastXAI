@@ -46,9 +46,28 @@ def is_sampled(x_model: np.ndarray, config: Config) -> bool:
     return sample_u(x_model, v.verification_seed) < v.verification_rate
 
 
+# ------------------------------------------------------------------ bekleyen doğrulama kümeleri (adım 23: öncelik)
+def prioritized(config: Config) -> bool:
+    return bool(getattr(config.verification, "prioritize_near_boundary", False))
+
+
+def pending_key_for(config: Config, near_boundary: bool) -> str:
+    """Ön açıklamanın bekleyen doğrulama kümesi: sınıra yakınsa (ve öncelik açıksa) öncelikli küme (adım 23, K27 #10)."""
+    v = config.verification
+    return v.pending_priority_key if (near_boundary and prioritized(config)) else v.pending_key
+
+
+def pending_keys(config: Config) -> list[str]:
+    """Sevkiyat sırasıyla kümeler: önce öncelikli (varsa), sonra normal. Öncelik kapalıyken de öncelikli küme okunur:
+    ayar çalışırken kapatılırsa içinde kalan kayıtlar kaybolmasın."""
+    v = config.verification
+    pk = getattr(v, "pending_priority_key", None)
+    return [pk, v.pending_key] if pk else [v.pending_key]
+
+
 # ------------------------------------------------------------------ sevkiyat (adım 16: basit)
 def pending_count(broker, config: Config) -> int:
-    return int(broker.zcard(config.verification.pending_key))
+    return int(sum(broker.zcard(k) for k in pending_keys(config)))
 
 
 def dispatch_once(broker, celery_app, config: Config, max_items: int | None = None) -> int:
@@ -59,15 +78,18 @@ def dispatch_once(broker, celery_app, config: Config, max_items: int | None = No
     Döner: sevk edilen kayıt sayısı.
     """
     from app.tasks.celery_app import VERIFY_TASK
-    key = config.verification.pending_key
     n = max_items or config.queues.verify_batch_size
-    members = broker.zrange(key, 0, n - 1)
-    if not members:
+    picked = []                                      # (küme, üye); önce öncelikli küme (adım 23)
+    for key in pending_keys(config):
+        if len(picked) < n:
+            picked += [(key, m) for m in broker.zrange(key, 0, n - len(picked) - 1)]
+    if not picked:
         return 0
-    batch = [unpackb(m) for m in members]
+    batch = [unpackb(m) for _, m in picked]
     celery_app.send_task(VERIFY_TASK, args=[batch, time.time()], queue=config.queues.verify_name,
                          retry=config.celery.publish_retry)
-    broker.zrem(key, *members)                       # gönderim başarılıysa sil (kayıp yok)
+    for key in {k for k, _ in picked}:               # gönderim başarılıysa sil (kayıp yok)
+        broker.zrem(key, *[m for k, m in picked if k == key])
     return len(batch)
 
 
@@ -84,16 +106,17 @@ def drain(broker, celery_app, config: Config, max_batches: int = 10 ** 6) -> int
 
 # ------------------------------------------------------------------ sevkiyat (adım 17: kilitli, periyodik)
 def _send_in_batches(broker, celery_app, config: Config, members: list) -> int:
-    """members'ı verify_batch_size'lık görevler hâlinde sevk eder; her gönderimden SONRA kümeden siler
-    (gönderim hata verirse kayıt kümede kalır, kaybolmaz). Döner: gönderilen görev sayısı."""
+    """members'ı ((küme, üye) çiftleri) verify_batch_size'lık görevler hâlinde sevk eder; her gönderimden SONRA
+    kümesinden siler (gönderim hata verirse kayıt kümede kalır, kaybolmaz). Döner: gönderilen görev sayısı."""
     from app.tasks.celery_app import VERIFY_TASK
-    key, size = config.verification.pending_key, config.queues.verify_batch_size
+    size = config.queues.verify_batch_size
     n_tasks = 0
     for i in range(0, len(members), size):
         chunk = members[i:i + size]
-        celery_app.send_task(VERIFY_TASK, args=[[unpackb(m) for m in chunk], time.time()],
+        celery_app.send_task(VERIFY_TASK, args=[[unpackb(m) for _, m in chunk], time.time()],
                              queue=config.queues.verify_name, retry=config.celery.publish_retry)
-        broker.zrem(key, *chunk)
+        for key in {k for k, _ in chunk}:
+            broker.zrem(key, *[m for k, m in chunk if k == key])
         n_tasks += 1
     return n_tasks
 
@@ -105,10 +128,11 @@ def dispatch_verifications(broker, celery_app, config: Config, now: float | None
     use_lock=False yalnızca kilit deneyi içindir (aynı mantık, kilitsiz) — çalışan sistem her zaman kilitli.
     now: son tarih hesabındaki "şimdi" (testlerde zamanı ilerletmek için); verilmezse time.time().
     """
-    q, key = config.queues, config.verification.pending_key
+    q, keys = config.queues, pending_keys(config)
     started = time.time()
     tick = {"ts": started, "lock_acquired": 1, "overdue": 0, "overdue_tasks": 0, "fresh": 0, "fresh_tasks": 0,
-            "urgent_depth": -1, "verify_depth": -1, "backpressure": 0, "slots": 0, "pending_after": -1}
+            "urgent_depth": -1, "verify_depth": -1, "backpressure": 0, "slots": 0, "pending_after": -1,
+            "fresh_near": 0, "pending_near_after": -1}
     lock = None
     if use_lock:
         lock = broker.lock(q.dispatch_lock_key, timeout=q.dispatch_lock_timeout_seconds,
@@ -120,7 +144,9 @@ def dispatch_verifications(broker, celery_app, config: Config, now: float | None
     try:
         deadline_ts = (now if now is not None else started) - q.max_verification_delay_seconds
         # 1) son tarihi geçenler: KOŞULSUZ (geri basınç ve kuyruk sınırı uygulanmaz)
-        overdue = broker.zrangebyscore(key, "-inf", deadline_ts)
+        #    iki kümenin son tarihi geçenleri birleştirilir, en eski önce (öncelik son tarihte uygulanmaz)
+        overdue = [(k, m, sc) for k in keys for m, sc in broker.zrangebyscore(k, "-inf", deadline_ts, withscores=True)]
+        overdue = [(k, m) for k, m, _ in sorted(overdue, key=lambda r: r[2])]
         tick["overdue"] = len(overdue)
         tick["overdue_tasks"] = _send_in_batches(broker, celery_app, config, overdue)
         # 2) taze parti: acil kuyruk eşiğin altındaysa (geri basınç yok) ve doğrulama kuyruğunda yer varsa
@@ -131,11 +157,19 @@ def dispatch_verifications(broker, celery_app, config: Config, now: float | None
         else:
             tick["slots"] = max(0, q.verify_queue_max_batches - tick["verify_depth"])
         if tick["slots"]:
-            fresh = broker.zrangebyscore(key, f"({deadline_ts}", "+inf", start=0,
-                                         num=tick["slots"] * q.verify_batch_size)
+            # adım 23: taze parti önce öncelikli kümeden (sınıra yakın), kalan yer normal kümeden; her kümede en eski önce
+            room, fresh = tick["slots"] * q.verify_batch_size, []
+            for k in keys:
+                if room - len(fresh) <= 0:
+                    break
+                got = broker.zrangebyscore(k, f"({deadline_ts}", "+inf", start=0, num=room - len(fresh))
+                if len(keys) > 1 and k == keys[0]:
+                    tick["fresh_near"] = len(got)
+                fresh += [(k, m) for m in got]
             tick["fresh"] = len(fresh)
             tick["fresh_tasks"] = _send_in_batches(broker, celery_app, config, fresh)
-        tick["pending_after"] = int(broker.zcard(key))
+        tick["pending_after"] = int(sum(broker.zcard(k) for k in keys))
+        tick["pending_near_after"] = int(broker.zcard(keys[0])) if len(keys) > 1 else 0
     finally:
         if lock is not None:
             try:
@@ -189,7 +223,7 @@ def read_notifications(broker, config: Config, count: int = 100) -> list[dict]:
 
 def reset_state(broker, config: Config) -> None:
     """Ölçümler öncesi: bekleyen doğrulamalar, sayaçlar ve bildirimler temizlenir."""
-    broker.delete(config.verification.pending_key, config.verification.notification_stream,
+    broker.delete(*pending_keys(config), config.verification.notification_stream,
                   metrics_key(config, "accept"), metrics_key(config, "reject"), config.queues.dispatch_tick_stream)
 
 

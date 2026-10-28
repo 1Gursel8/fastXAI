@@ -1,0 +1,160 @@
+{
+ "capacity": {
+  "S1|0": {
+   "system": "S1",
+   "rep": 0,
+   "req_per_s": 1148.9580409693135,
+   "served_share": 0.0,
+   "valid": true,
+   "attempt": 0
+  },
+  "S2api4|0": {
+   "system": "S2api4",
+   "rep": 0,
+   "req_per_s": 650.8104512657821,
+   "served_share": 0.0,
+   "valid": true,
+   "attempt": 0
+  },
+  "S3api4|0": {
+   "system": "S3api4",
+   "rep": 0,
+   "req_per_s": 1498.114150967723,
+   "served_share": 0.8177542428627812,
+   "valid": true,
+   "attempt": 0
+  },
+  "S3api4|1": {
+   "system": "S3api4",
+   "rep": 1,
+   "req_per_s": 1626.9057024425333,
+   "served_share": 0.8165999757487571,
+   "valid": true,
+   "attempt": 0
+  },
+  "S2api4|1": {
+   "system": "S2api4",
+   "rep": 1,
+   "req_per_s": 712.9153030958364,
+   "served_share": 0.0,
+   "valid": true,
+   "attempt": 0
+  },
+  "S1|1": {
+   "system": "S1",
+   "rep": 1,
+   "req_per_s": 1199.1247895148908,
+   "served_share": 0.0,
+   "valid": true,
+   "attempt": 0
+  },
+  "S2api4|2": {
+   "system": "S2api4",
+   "rep": 2,
+   "req_per_s": 723.1941860297551,
+   "served_share": 0.0,
+   "valid": true,
+   "attempt": 0
+  },
+  "S3api4|2": {
+   "system": "S3api4",
+   "rep": 2,
+   "req_per_s": 1569.1537011614225,
+   "served_share": 0.8157671924488068,
+   "valid": true,
+   "attempt": 0
+  },
+  "S1|2": {
+   "system": "S1",
+   "rep": 2,
+   "req_per_s": 1201.3143516755363,
+   "served_share": 0.0,
+   "valid": true,
+   "attempt": 0
+  }
+ },
+ "client": {
+  "rates": [
+   1200,
+   1600,
+   2000,
+   2400
+  ],
+  "by_procs": {
+   "2": {
+    "rows": [
+     {
+      "rate": 1200,
+      "lateness_mean_ms": 0.936484071943495,
+      "lateness_p95_ms": 1.9040107727050781,
+      "sent_per_s": 1200.0,
+      "valid": true
+     },
+     {
+      "rate": 1600,
+      "lateness_mean_ms": 2.774494228263696,
+      "lateness_p95_ms": 6.114113330841063,
+      "sent_per_s": 1600.0,
+      "valid": true
+     },
+     {
+      "rate": 2000,
+      "lateness_mean_ms": 4.795393119255702,
+      "lateness_p95_ms": 11.314666271209692,
+      "sent_per_s": 2000.0,
+      "valid": true
+     },
+     {
+      "rate": 2400,
+      "lateness_mean_ms": 65.75149775379234,
+      "lateness_p95_ms": 430.99755048751774,
+      "sent_per_s": 2400.0,
+      "valid": false
+     }
+    ],
+    "ceiling": 2000
+   },
+   "4": {
+    "rows": [
+     {
+      "rate": 1200,
+      "lateness_mean_ms": 1.809563504325019,
+      "lateness_p95_ms": 3.2531261444091775,
+      "sent_per_s": 1200.0,
+      "valid": true
+     },
+     {
+      "rate": 1600,
+      "lateness_mean_ms": 4.954984684785207,
+      "lateness_p95_ms": 7.580626010894739,
+      "sent_per_s": 1600.0,
+      "valid": true
+     },
+     {
+      "rate": 2000,
+      "lateness_mean_ms": 4.579847693443298,
+      "lateness_p95_ms": 13.658952713012683,
+      "sent_per_s": 2000.0,
+      "valid": true
+     },
+     {
+      "rate": 2400,
+      "lateness_mean_ms": 103.59598963624902,
+      "lateness_p95_ms": 701.7761707305907,
+      "sent_per_s": 2400.0,
+      "valid": false
+     }
+    ],
+    "ceiling": 2000
+   }
+  },
+  "procs": 2,
+  "ceiling": 2000,
+  "note": ""
+ },
+ "C": {
+  "S1": 1199.1247895148908,
+  "S2api4": 712.9153030958364,
+  "S3api4": 1569.1537011614225
+ }
+}

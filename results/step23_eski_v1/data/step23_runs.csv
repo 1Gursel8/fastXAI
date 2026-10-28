@@ -1,0 +1,22 @@
+group,cond,run,valid,rc,seconds,n_requests,n_http_errors,n_retried,bad_window_share,host_external_cpu_mean,max_sample_gap_s,idle_wait_s,disk_free_gb
+kalibrasyon,"{'cond': 'kalibrasyon_S2api4', 'system': 'S2api4', 'overrides': {'redis.result_ttl_seconds': 1200}, 'broker_maxmemory': '512mb', 'load': {'kind': 'closed', 'users': 200, 'duration': 25}}",rep0_a0,True,0,31.6,18251,0,,,6.74,1.04,6.2,
+kalibrasyon,"{'cond': 'kalibrasyon_S3api4', 'system': 'S3api4', 'overrides': {'redis.result_ttl_seconds': 1200}, 'broker_maxmemory': '512mb', 'load': {'kind': 'closed', 'users': 200, 'duration': 25}}",rep0_a0,True,0,165.3,38471,0,,,7.7,1.04,10.4,
+bellek_olcumu,S3api4_400rps,rep0_a0,True,0,306.0,72000,0,254.0,0.0,16.38,1.05,6.2,18.4
+e2e,S1,rep0_a0,True,0,7209.0,557640,0,421.0,0.0,2.51,1.14,85.6,16.8
+e2e,S2api4,rep0_a0,True,0,7211.4,557640,999,4117.0,0.0167,3.68,1.09,54.6,17.5
+e2e,S2api4,rep1_a0,True,0,7218.4,557640,0,3041.0,0.0,3.57,1.13,31.9,17.2
+e2e,S3api4,rep0_a0,True,0,7216.9,557640,0,973.0,0.0083,3.26,1.09,32.0,18.3
+oncelik,oncelik_acik,rep0_a0,False,0,580.7,95130,0,293.0,0.1579,15.75,1.06,32.1,17.7
+oncelik,oncelik_acik,rep0_a1,True,0,580.2,95130,0,430.0,0.0,15.68,1.05,32.1,16.2
+oncelik,oncelik_acik,rep1_a0,False,0,579.6,95130,0,381.0,0.1053,16.73,1.05,32.0,19.7
+oncelik,oncelik_acik,rep1_a1,False,0,579.9,95130,0,387.0,0.6316,20.46,1.05,32.1,19.2
+oncelik,oncelik_acik,rep1_a2,True,0,580.0,95130,0,168.0,0.0,2.71,1.05,32.0,17.4
+oncelik,oncelik_acik,rep2_a0,True,0,582.6,95130,0,380.0,0.0,15.42,1.12,31.1,19.2
+oncelik,oncelik_kapali,rep0_a0,False,0,579.6,95130,0,314.0,0.4211,21.84,1.05,32.1,15.6
+oncelik,oncelik_kapali,rep0_a1,False,0,582.5,95130,0,467.0,0.7895,20.65,1.06,44.3,15.5
+oncelik,oncelik_kapali,rep0_a2,True,0,582.6,95130,0,273.0,0.0,2.15,1.04,50.3,18.9
+oncelik,oncelik_kapali,rep1_a0,False,0,581.4,95130,0,295.0,0.7368,19.09,1.05,32.0,14.9
+oncelik,oncelik_kapali,rep1_a1,False,0,580.8,95130,0,369.0,0.1053,16.59,1.04,32.0,20.3
+oncelik,oncelik_kapali,rep1_a2,True,0,581.5,95130,0,236.0,0.0526,5.21,1.05,105.7,17.3
+oncelik,oncelik_kapali,rep2_a0,False,0,580.1,95130,0,320.0,0.3158,17.7,1.04,32.1,18.7
+oncelik,oncelik_kapali,rep2_a1,True,0,580.2,95130,0,476.0,0.0526,15.91,1.06,47.5,18.1

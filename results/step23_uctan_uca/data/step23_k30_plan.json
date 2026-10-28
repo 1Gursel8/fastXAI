@@ -1,0 +1,111 @@
+{
+ "written_at": "2026-10-27T17:37:53",
+ "rule": "K30 (ILERLEME); \u0131zgara kar\u015f\u0131la\u015ft\u0131rma \u00f6l\u00e7\u00fcm\u00fcnden \u00f6nce",
+ "C": {
+  "S1": 1199.1247895148908,
+  "S2api4": 712.9153030958364,
+  "S3api4": 1569.1537011614225
+ },
+ "client": {
+  "procs": 2,
+  "ceiling": 2000
+ },
+ "sweep": {
+  "levels": [
+   360,
+   550,
+   750,
+   940,
+   1140,
+   1330,
+   1530,
+   1730
+  ],
+  "level_s": 60,
+  "warmup_s": 15,
+  "records_per_level": {
+   "360": 21600,
+   "550": 33000,
+   "750": 45000,
+   "940": 56400,
+   "1140": 68400,
+   "1330": 79800,
+   "1530": 91800,
+   "1730": 103800
+  },
+  "levels_over_budget": [
+   1730
+  ]
+ },
+ "budget_records": 103743,
+ "plateau_s": 40,
+ "plateau_endurance_s": 25,
+ "peaks": {
+  "s1_alti": 840,
+  "s1_ustu": 1380
+ },
+ "short_profiles": {
+  "s1_alti": {
+   "cycle": [
+    120,
+    70,
+    410
+   ],
+   "n_cycles": 1,
+   "low": 40,
+   "peak": 840,
+   "shape": "plateau",
+   "ramp": 15
+  },
+  "s1_ustu": {
+   "cycle": [
+    120,
+    70,
+    410
+   ],
+   "n_cycles": 1,
+   "low": 40,
+   "peak": 1380,
+   "shape": "plateau",
+   "ramp": 15
+  }
+ },
+ "endurance_profile": {
+  "cycle": [
+   872,
+   55,
+   873
+  ],
+  "n_cycles": 4,
+  "low": 40,
+  "peak": 1380,
+  "shape": "plateau",
+  "ramp": 15
+ },
+ "short_profile_records": {
+  "s1_alti": 68000,
+  "s1_ustu": 97700
+ },
+ "breakpoint": {
+  "processed_share": 0.98,
+  "ready_p95_ms": 100.0
+ },
+ "orders": [
+  [
+   "S1",
+   "S2api4",
+   "S3api4"
+  ],
+  [
+   "S3api4",
+   "S2api4",
+   "S1"
+  ],
+  [
+   "S2api4",
+   "S3api4",
+   "S1"
+  ]
+ ],
+ "request_timeout_s": 60.0
+}

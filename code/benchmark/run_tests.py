@@ -62,13 +62,33 @@ def load_payloads() -> list[bytes]:
 
 # ======================================================================== en küçük HTTP/1.1 istemcisi (keep-alive)
 class Conn:
+    """Adım 23 (D11): sunucunun boşta kapattığı keep-alive bağlantısı yeniden kullanılırsa istek bir kez, TAZE bir
+    bağlantıyla yeniden denenir (`retried` = 1). Taze bağlantıda hata → yeniden deneme yok, hata kaydedilir."""
+
     def __init__(self):
         self.r = self.w = None
+        self.n_used = 0                 # bu bağlantıdan tamamlanan istek sayısı (0 = taze)
+        self.retried = 0                # son istekte yeniden deneme yapıldı mı
 
     async def open(self):
         self.r, self.w = await asyncio.open_connection(API_HOST, API_PORT)
+        self.n_used = 0
 
     async def post(self, path: str, body: bytes) -> tuple[int, bytes]:
+        self.retried = 0
+        reused = self.w is not None and self.n_used > 0
+        try:
+            out = await self._post(path, body)
+        except (ConnectionError, asyncio.IncompleteReadError, OSError):
+            if not reused:
+                raise
+            self.close()
+            self.retried = 1
+            out = await self._post(path, body)
+        self.n_used += 1
+        return out
+
+    async def _post(self, path: str, body: bytes) -> tuple[int, bytes]:
         if self.w is None:
             await self.open()
         head = (f"POST {path} HTTP/1.1\r\nHost: {API_HOST}\r\nContent-Type: application/json\r\n"
@@ -89,6 +109,7 @@ class Conn:
         if self.w is not None:
             self.w.close()
             self.w = None
+        self.n_used = 0
 
 
 def parse_response(status: int, data: bytes) -> dict:
@@ -98,8 +119,9 @@ def parse_response(status: int, data: bytes) -> dict:
     e = j.get("explanation") or {}
     tm = j.get("timings_ms") or {}
     return {"http": status, "request_id": j.get("request_id"), "stage0": e.get("stage"),
-            "decision": j.get("decision"), "tree_kind": e.get("tree_kind"),
-            "served_reason": e.get("served_reason"), "server_total_ms": tm.get("total"),
+            "decision": j.get("decision"), "probability": j.get("probability"), "tree_kind": e.get("tree_kind"),
+            "served_reason": e.get("served_reason"), "verification_status0": e.get("verification_status"),
+            "verification_priority": e.get("verification_priority"), "server_total_ms": tm.get("total"),
             "inline_treeshap_ms": tm.get("treeshap")}
 
 
@@ -162,7 +184,8 @@ async def closed_proc(pid: int, users: int, t_start: float, t_end: float, payloa
                 await asyncio.sleep(0.01)
                 continue
             t_first = time.time()
-            row = {"proc": pid, "user": u, "seq": seq, "t_send": t_send, "t_first": t_first, **parse_response(status, data)}
+            row = {"proc": pid, "user": u, "seq": seq, "t_send": t_send, "t_first": t_first, "retried": conn.retried,
+                   **parse_response(status, data)}
             if row.get("stage0") == "pending":
                 row["t_ready_seen"] = await waiter.wait(row["request_id"])
             out.append(row)
@@ -195,7 +218,7 @@ async def open_proc(pid: int, schedule: list[tuple[float, str]], t0: float, payl
         try:
             status, data = await conn.post("/predict-and-explain", body)
             row = {"proc": pid, "i": i, "phase": phase, "sched_t": t_sched, "sent_t": t_send, "t_send": t_send,
-                   "t_first": time.time(), **parse_response(status, data)}
+                   "t_first": time.time(), "retried": conn.retried, **parse_response(status, data)}
             free.append(conn)
         except (ConnectionError, asyncio.IncompleteReadError, OSError):
             conn.close()

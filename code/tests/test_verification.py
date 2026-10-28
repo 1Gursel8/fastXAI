@@ -15,7 +15,8 @@ import pytest
 
 from app.config import load_config
 from app.tasks.serialization import parse_shap_message, shap_message, unpackb
-from app.tasks.verification import dispatch_once, drain, is_sampled, read_metrics, reset_state, sample_u
+from app.tasks.verification import (dispatch_once, drain, is_sampled, pending_count, pending_keys, read_metrics,
+                                    reset_state, sample_u)
 from tests.test_async import (CONFIG, REDIS, TempRedis, async_config, needs_artifacts, needs_redis,
                               pop_task_messages, x_vector)
 
@@ -73,6 +74,12 @@ def _payloads():
     return out
 
 
+def all_pending(client) -> list:
+    """İki bekleyen doğrulama kümesinin üyeleri (adım 23: öncelikli + normal), zamana göre."""
+    rows = [(sc, m) for k in pending_keys(CONFIG) for m, sc in client.zrange(k, 0, -1, withscores=True)]
+    return [m for _, m in sorted(rows, key=lambda r: r[0])]
+
+
 def served_payloads(rows, n):
     return [f for _, f, s in rows if s][:n]
 
@@ -108,7 +115,7 @@ def test_hit_still_queues_verification(svc, sync_svc, clean):
     body = svc.predict_and_explain(f)
     e = body["explanation"]
     assert e["stage"] == "preliminary" and e["verification_status"] == "queued"
-    members = clean.client.zrange(CONFIG.verification.pending_key, 0, -1)
+    members = all_pending(clean.client)
     assert len(members) == 1
     msg = parse_shap_message(unpackb(members[0]))
     x, xi, _ = sync_svc.transform_row(f)
@@ -129,7 +136,7 @@ def test_cache_hit_returns_no_shap_call_with_verification(svc, clean, monkeypatc
     monkeypatch.setattr(svc.engine, "explain", boom)
     for f in served_payloads(_payloads(), 5):
         assert svc.predict_and_explain(f)["explanation"]["stage"] == "preliminary"
-    assert clean.client.zcard(CONFIG.verification.pending_key) == 5
+    assert pending_count(clean.client, CONFIG) == 5
 
 
 @needs_artifacts
@@ -138,7 +145,7 @@ def test_not_sampled_is_marked_and_not_queued(svc, clean, monkeypatch):
     monkeypatch.setattr(svc.config.verification, "verification_rate", 0.0)
     body = svc.predict_and_explain(served_payloads(_payloads(), 1)[0])
     assert body["explanation"]["verification_status"] == "not_sampled"
-    assert clean.client.zcard(CONFIG.verification.pending_key) == 0
+    assert pending_count(clean.client, CONFIG) == 0
     got = svc.get_explanation(body["request_id"])
     assert got["stage"] == "preliminary" and got["verification_status"] == "not_sampled"
 
@@ -147,15 +154,18 @@ def test_not_sampled_is_marked_and_not_queued(svc, clean, monkeypatch):
 @needs_redis
 def test_dispatch_once_moves_oldest_batch_to_verify_queue(svc, clean):
     from app.tasks.celery_app import VERIFY_TASK
-    rids = [svc.predict_and_explain(f)["request_id"] for f in served_payloads(_payloads(), 5)]
+    bodies = [svc.predict_and_explain(f) for f in served_payloads(_payloads(), 5)]
+    # adım 23: sınıra yakınlar (öncelikli küme) önce, her kümede en eski önce
+    near = [b["request_id"] for b in bodies if b["explanation"].get("verification_priority") == "near_boundary"]
+    rids = near + [b["request_id"] for b in bodies if b["request_id"] not in near]
     assert dispatch_once(clean.client, svc.celery, svc.config, max_items=3) == 3
-    assert clean.client.zcard(CONFIG.verification.pending_key) == 2
+    assert pending_count(clean.client, CONFIG) == 2
     msgs = pop_task_messages(clean.client, CONFIG.queues.verify_name)
     assert len(msgs) == 1 and msgs[0]["task"] == VERIFY_TASK
     batch = msgs[0]["args"][0]
     assert [m["request_id"] for m in batch] == rids[:3]                    # en eski önce
     assert drain(clean.client, svc.celery, svc.config) == 2
-    assert clean.client.zcard(CONFIG.verification.pending_key) == 0
+    assert pending_count(clean.client, CONFIG) == 0
     assert dispatch_once(clean.client, svc.celery, svc.config) == 0
 
 
@@ -167,7 +177,7 @@ def test_verification_completes_with_own_explanation_and_discrepancy(svc, sync_s
     from benchmark.evaluate_metrics import discrepancy
     P = served_payloads(_payloads(), 20)
     bodies = [svc.predict_and_explain(f) for f in P]
-    batch = [unpackb(m) for m in clean.client.zrange(CONFIG.verification.pending_key, 0, -1)]
+    batch = [unpackb(m) for m in all_pending(clean.client)]
     recs = run_verify(batch, worker_state(svc), dispatched_at=time.time())
     assert len(recs) == 20 and all(r["status"] == "done" for r in recs)
     n_changed = 0
@@ -238,9 +248,9 @@ def test_health_reports_live_verification(svc, clean):
     from app.tasks.celery_tasks import run_verify
     for f in served_payloads(_payloads(), 4):
         svc.predict_and_explain(f)
-    run_verify([unpackb(m) for m in clean.client.zrange(CONFIG.verification.pending_key, 0, -1)],
+    run_verify([unpackb(m) for m in all_pending(clean.client)],
                worker_state(svc))
-    clean.client.delete(CONFIG.verification.pending_key)
+    clean.client.delete(*pending_keys(CONFIG))
     h = svc.health()["verification"]
     assert h["pending"] == 0 and h["live"]["accept"]["n_verified"] + h["live"]["reject"]["n_verified"] == 4
 

@@ -1,0 +1,63 @@
+{
+ "conditions": {
+  "machine": "arm64 Darwin 24.1.0",
+  "cpu_count": 8,
+  "python": "3.11.15",
+  "git_commit": "47077d4",
+  "git_uncommitted_changes": true,
+  "date": "2026-10-27T00:29:25+00:00",
+  "engine": "cpp_custom",
+  "leaf_size": 16,
+  "image": "fastxai:step23",
+  "load": "kapal\u0131 d\u00f6ng\u00fc, 200 kullan\u0131c\u0131, 25 sn (ilk 5 sn hari\u00e7)",
+  "rule": "K28 #1: durgun 0,15\u00b7C, tepe 1,2\u00b7C (API tavan\u0131n\u0131n %80'iyle s\u0131n\u0131rl\u0131)"
+ },
+ "measured": {
+  "S2api4": {
+   "req_per_s": 720.8651715467248,
+   "served_share": 0.0,
+   "valid": true,
+   "attempt": 0
+  },
+  "S3api4": {
+   "req_per_s": 1518.5320355190593,
+   "served_share": 0.8163469935634117,
+   "valid": true,
+   "attempt": 0
+  }
+ },
+ "C": 720.8651715467248,
+ "api_cap": 1518.5320355190593,
+ "memory": {
+  "bytes_per_request": 3620.8,
+  "probe_requests": 72000,
+  "probe_broker_used_mb_end": 251.02,
+  "probe_vm_memavailable_mb_min": 525.2,
+  "budget_mb": 409.6,
+  "max_records_in_ttl": 118619,
+  "worst_ttl_window_records": 117810,
+  "mean_rate": 77.5,
+  "k28_profile_worst_window_records": 265860
+ },
+ "e2e_profile": {
+  "cycle": [
+   810,
+   180,
+   810
+  ],
+  "n_cycles": 4,
+  "low": 36,
+  "peak": 865
+ },
+ "priority_profile": {
+  "cycle": [
+   60,
+   180,
+   330
+  ],
+  "n_cycles": 1,
+  "low": 36,
+  "peak": 865
+ },
+ "s1_result_store_max_items": 18600
+}

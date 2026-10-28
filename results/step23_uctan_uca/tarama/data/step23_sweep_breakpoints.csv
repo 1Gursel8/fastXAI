@@ -1,0 +1,13 @@
+system,rep,sustained_rate,first_failing_rate,first_failing_valid,first_failing_reason,n_invalid_levels,max_ready_per_s,sustained_min,sustained_max
+S1,0,940.000,1140.000,True,ölçüt,3.000,964.822,,
+S1,1,750.000,940.000,True,ölçüt,4.000,939.911,,
+S1,2,940.000,1140.000,False,ölçüt,4.000,939.889,,
+S2api4,0,550.000,750.000,True,ölçüt,4.000,656.644,,
+S2api4,1,360.000,550.000,True,ölçüt,4.000,639.733,,
+S2api4,2,550.000,750.000,True,ölçüt,3.000,651.822,,
+S3api4,0,940.000,1140.000,True,ölçüt,2.000,1284.267,,
+S3api4,1,940.000,1140.000,True,ölçüt,3.000,1139.889,,
+S3api4,2,940.000,1140.000,True,ölçüt,3.000,1139.867,,
+S1,ortanca,940.000,,,,,939.911,750.000,940.000
+S2api4,ortanca,550.000,,,,,651.822,360.000,550.000
+S3api4,ortanca,940.000,,,,,1139.889,940.000,940.000

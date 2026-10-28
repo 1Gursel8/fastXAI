@@ -156,6 +156,11 @@ verification:
   strategy: "random"              # adım 22 kolları: random | priority | hybrid (şimdilik yalnızca random)
   notify_on_top1_change: true     # was_updated = ana neden değişti (kullanıcı kararı, adım 16)
   pending_key: "fastxai:pending_verify"          # bekleyen doğrulamalar: Redis sıralı kümesi (skor = zaman)
+  # Adım 23 (K27 #10, kullanıcı onayı): karar sınırına yakın (log-odds bandı, K4) ön açıklamalar AYRI bir sıralı kümeye
+  # yazılır; sevkiyat taze partiyi ÖNCE bu kümeden doldurur (en eski önce). Son tarih iki kümede de koşulsuz; geri
+  # basınç ve kuyruk sınırı değişmez. false → adım 16–22 davranışı (tek küme).
+  prioritize_near_boundary: true
+  pending_priority_key: "fastxai:pending_verify:near"
   notification_stream: "fastxai:notifications"   # "açıklamanız güncellendi" olayları (broker, aynı pipeline)
   notification_maxlen: 100000                    # akış üst sınırı (~100 B/olay → ~10 MB)
   metrics_key_prefix: "fastxai:metrics:verification:"   # ağaç başına tutarsızlık sayaçları
@@ -274,6 +279,36 @@ benchmark:
   protocol:                         # yük ölçümlerinin ek geçerlilik ölçütleri (adım 21, kullanıcı kararı; benchmark/measure_protocol.py)
     lateness_max_ms: 10.0           # tepe döneminde istemcinin zaman çizelgesinden ortalama gecikmesi üst sınırı
     treeshap_max_drift: 0.05        # tepe dönemindeki acil TreeSHAP ortalaması, işin ilk geçerli koşumuna göre en çok %5 yavaş
+  k30:                              # Adım 23 yük ölçümleri yeniden (K30, kullanıcı kararı; benchmark/e2e_load.py)
+    reps: 3                         # kalibrasyon, tarama ve tepe-vadi tekrarı; sistem sırası tekrarlar arasında döner
+    request_timeout_s: 60.0         # K30 #8: bu sürede yanıt yok → "işlenemedi"
+    calib_users: 200                # K30 #2: kapalı döngü kapasite ölçümü
+    calib_duration_s: 25
+    calib_skip_s: 5
+    client_ceiling_rates: [1200, 1600, 2000, 2400]   # istemci tavanı: S3 yığınına sabit hız, gecikme ölçütüyle
+    client_ceiling_seconds: 15
+    client_procs_options: [2, 4]
+    sweep_levels: 8                 # K30 #3: mutlak hız adımları, 0,5·C2 → min(1,1·C3; 0,9·istemci tavanı)
+    sweep_low_factor_c2: 0.5
+    sweep_high_factor_c3: 1.1
+    sweep_client_cap: 0.9
+    sweep_round_to: 10
+    sweep_level_seconds: 60
+    sweep_warmup_seconds: 15
+    sweep_drain_max_s: 900
+    breakpoint_processed_share: 0.98   # K30 #4: kırılma noktası
+    breakpoint_ready_p95_ms: 100.0
+    low_factor_c2: 0.05             # tepe-vadi ve dayanıklılıkta durgun hız (D8 ile aynı)
+    peak_below_factor_c1: 0.7       # K30 #5: "S1 altı" tepe; "S1 üstü" tepe = (C1 + C3) / 2
+    peak_ramp_s: 15                 # tepe = kosinüs yükseliş + düz tepe + kosinüs iniş
+    plateau_step_s: 5
+    plateau_max_s: 120
+    peak_cycle_s: 600               # tepe-vadi: tek döngü
+    peak_pre_s: 120
+    endurance_cycle_s: 1800         # K30 #6: 4 × 30 dk
+    endurance_cycles: 4
+    effective_bytes_per_record: 4140   # eski S3 uzun koşumu: broker en çok 465,1 MB / en yoğun 20 dk'da 117.810 kayıt
+                                       # (bekleyen doğrulamalar dahil; D8'in 3,62 KB'ı bunları saymıyordu, D13)
 
 docker:                             # Adım 21 — Docker'da tekrar ölçüm (K23; kullanıcı kararları adım 21 başı, K26)
   image: "fastxai:step21"

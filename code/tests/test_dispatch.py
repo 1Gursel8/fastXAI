@@ -44,12 +44,12 @@ class FakeCelery:
         self.client.rpush(queue, b"x")
 
 
-def fill_pending(client, cfg, scores: list[float], prefix: str = "r") -> list[str]:
+def fill_pending(client, cfg, scores: list[float], prefix: str = "r", key: str | None = None) -> list[str]:
     ids = []
     for i, s in enumerate(scores):
         rid = f"{prefix}{i:05d}"
         msg = shap_message(rid, np.zeros(4, np.float32), "v", "accept", s, np.zeros(4, np.float32))
-        client.zadd(cfg.verification.pending_key, {packb(msg): s})
+        client.zadd(key or cfg.verification.pending_key, {packb(msg): s})
         ids.append(rid)
     return ids
 
@@ -206,6 +206,77 @@ def test_urgent_unaffected_by_verify(bk):
     fake = FakeCelery(broker.client)
     assert all(dispatch_verifications(broker.client, fake, cfg)["fresh"] == 0 for _ in range(5))
     assert fake.sent == []
+
+
+# ------------------------------------------------------------------ adım 23: sınıra yakınların önceliği (K27 #10)
+@needs_redis
+def test_near_boundary_dispatched_first(bk):
+    broker, cache = bk
+    cfg = small_config(broker, cache)
+    assert cfg.verification.prioritize_near_boundary                       # sistem varsayılanı (adım 23)
+    now = time.time()
+    normal = fill_pending(broker.client, cfg, [now - 50 + i * 1e-3 for i in range(80)], prefix="n")   # daha eski
+    near = fill_pending(broker.client, cfg, [now - 5 + i * 1e-3 for i in range(30)], prefix="b",
+                        key=cfg.verification.pending_priority_key)
+    app = FakeCelery(broker.client)
+    t = dispatch_verifications(broker.client, app, cfg)                      # 2 parti × 50 = 100 yer
+    sent = [r for s_ in app.sent for r in s_["ids"]]
+    assert t["fresh"] == 100 and t["fresh_near"] == 30
+    assert sent == near + normal[:70]                                        # önce sınıra yakınlar, sonra en eski normal
+    assert t["pending_after"] == 10 and t["pending_near_after"] == 0
+
+
+@needs_redis
+def test_priority_keeps_deadline_and_backpressure(bk):
+    broker, cache = bk
+    cfg = small_config(broker, cache)
+    now = 10_000.0
+    old_n = fill_pending(broker.client, cfg, [now - 1000 + 2 * i for i in range(20)], prefix="on")
+    old_b = fill_pending(broker.client, cfg, [now - 999 + 2 * i for i in range(20)], prefix="ob",
+                        key=cfg.verification.pending_priority_key)
+    fill_pending(broker.client, cfg, [now - 1] * 10, prefix="fb", key=cfg.verification.pending_priority_key)
+    for _ in range(25):
+        broker.client.rpush(cfg.queues.urgent_name, b"u")                    # geri basınç
+    app = FakeCelery(broker.client)
+    t = dispatch_verifications(broker.client, app, cfg, now=now)
+    sent = [r for s_ in app.sent for r in s_["ids"]]
+    # son tarihi geçenler iki kümeden koşulsuz, birleştirilmiş zaman sırasıyla (öncelik son tarihte uygulanmaz)
+    assert sent == [x for pair in zip(old_n, old_b) for x in pair]
+    assert t["overdue"] == 40 and t["backpressure"] == 1 and t["fresh"] == 0
+    assert t["pending_near_after"] == 10                                      # taze öncelikliler de geri basınçta bekler
+
+
+@needs_redis
+def test_priority_off_reads_leftovers(bk):
+    # öncelik kapatılsa da öncelikli kümede kalmış kayıtlar sevk edilir (kayıp yok)
+    broker, cache = bk
+    cfg = small_config(broker, cache)
+    cfg.verification.prioritize_near_boundary = False
+    near = fill_pending(broker.client, cfg, [time.time() - 1] * 5, prefix="b", key=cfg.verification.pending_priority_key)
+    app = FakeCelery(broker.client)
+    dispatch_verifications(broker.client, app, cfg)
+    assert [r for s_ in app.sent for r in s_["ids"]] == near
+
+
+@needs_artifacts
+@needs_redis
+def test_service_writes_near_boundary_to_priority_set(svc_d, redis_pair_d):
+    from app.models.decision import is_near_boundary
+    from tests.test_verification import _payloads, served_payloads
+    broker, _ = redis_pair_d
+    broker.client.flushdb()
+    cfg = svc_d.config
+    n_near = 0
+    for f in served_payloads(_payloads(), 120):
+        b = svc_d.predict_and_explain(f)
+        assert b["explanation"]["stage"] == "preliminary"                   # öncelik sunumu DEĞİŞTİRMEZ (kapı yok)
+        near = bool(is_near_boundary(np.array([b["probability"]]), svc_d.threshold, svc_d.band_delta)[0])
+        assert b["explanation"]["verification_priority"] == ("near_boundary" if near else "normal")
+        n_near += near
+    assert 0 < n_near < 120
+    assert broker.client.zcard(cfg.verification.pending_priority_key) == n_near
+    assert broker.client.zcard(cfg.verification.pending_key) == 120 - n_near
+    broker.client.flushdb()
 
 
 # ------------------------------------------------------------------ uçtan uca: gerçek Beat

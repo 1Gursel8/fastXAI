@@ -87,7 +87,10 @@ class ExplainService:
         self.router = load_router(config, self.model_version) if self.cache_enabled else None
         # Adım 22 sınıra-yakınlık kolu (K14, spec güvenlik mekanizması): karar sınırına yakın başvuruya ön açıklama yok
         self.boundary_gate = bool(getattr(config.cache, "boundary_gate", False)) and self.cache_enabled
-        if self.boundary_gate:
+        # Adım 23 (K27 #10): sınıra yakın ön açıklamaların doğrulaması öne alınır → bant genişliği burada da gerekir
+        self.prioritize_near = bool(getattr(config.verification, "prioritize_near_boundary", False)) and self.cache_enabled
+        self.band_delta = None
+        if self.boundary_gate or self.prioritize_near:
             from app.models.decision import load_record
             self.band_delta = float(load_record(config, self.model_version)["band"]["delta"])
         self.engine = ShapEngine.from_config(self.model, config)
@@ -211,10 +214,10 @@ class ExplainService:
             res = CacheResult(DualTreeRouter.tree_kind_for(decision), False, False, -1, float("inf"), None, None)
         else:
             res = self.router.query(decision, x_index)
-            if self.boundary_gate and res.is_served:
+            if (self.boundary_gate or self.prioritize_near) and res.is_served:
                 from app.models.decision import is_near_boundary
                 near_boundary = bool(is_near_boundary(np.array([p]), self.threshold, self.band_delta)[0])
-                if near_boundary:
+                if near_boundary and self.boundary_gate:
                     res.is_served, res.shap = False, None
         t["cache"] = time.perf_counter() - t2
 
@@ -224,7 +227,7 @@ class ExplainService:
         not_served_reason = ("forced_baseline" if force_treeshap else
                              "cache_disabled" if self.router is None else
                              "miss" if not res.is_hit else
-                             "near_boundary" if near_boundary else "gated_by_margin")
+                             "near_boundary" if (near_boundary and self.boundary_gate) else "gated_by_margin")
         shap_vec, enqueue, pending, verification_status = None, False, None, "not_applicable"
         if res.is_served and not force_treeshap:
             shap_vec, stage, source, verified = res.shap, "preliminary", "cache", False
@@ -236,8 +239,11 @@ class ExplainService:
                     now = time.time()
                     msg = shap_message(request_id, x[0], self.model_version, res.tree_kind,
                                        enqueued_at=now, preliminary_shap=res.shap)
-                    pending = (self.config.verification.pending_key, packb(msg), now)
+                    from app.tasks.verification import pending_key_for
+                    pending = (pending_key_for(self.config, near_boundary), packb(msg), now)
                     verification_status = "queued"
+                    if self.prioritize_near:
+                        explanation["verification_priority"] = "near_boundary" if near_boundary else "normal"
                 else:
                     verification_status = "not_sampled"           # verification_rate < 1 (K17)
         elif self.mode == "sync" or force_treeshap:
