@@ -356,7 +356,7 @@ def _readme18(d, rep):
 
 Üretim: `FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.cpp_check` (ölçüm + bu çıktılar) ya da
 yalnızca görseller için `.venv/bin/python -m benchmark.generate_reports step18`. Koşullar: {cond18(rep)}.
-Kısa rapor: [ILERLEME.md → Adım 18](../../mdDosyalari/ILERLEME.md), kararlar: K22. Tam üç yönlü motor
+Kısa rapor: ILERLEME.md → Adım 18, kararlar: K22. Tam üç yönlü motor
 karşılaştırması (p50/p95/p99, `leaf_size` taraması, `engine.selected`) adım 19'da.
 
 ## Grafikler (`figures/`)

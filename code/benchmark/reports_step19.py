@@ -368,7 +368,7 @@ def _readme19(d, rep, recheck: bool = False):
 Üretim: `FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.engine_compare` (ölçüm + bu çıktılar) ya da
 yalnızca görseller için `.venv/bin/python -m benchmark.generate_reports step19`. Koşullar: {cond19(rep)}.
 **Seçim (val):** {ENG_LABEL[sel['winner']]}, `leaf_size` {sel['leaf_size']} → `config.yaml` (engine.selected,
-kdtree.leaf_size). Kısa rapor: [ILERLEME.md → Adım 19](../../mdDosyalari/ILERLEME.md), kararlar: K24.
+kdtree.leaf_size). Kısa rapor: ILERLEME.md → Adım 19, kararlar: K24.
 
 ## Grafikler (`figures/`)
 

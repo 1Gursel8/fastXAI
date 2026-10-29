@@ -2,8 +2,8 @@
 
 Üretim: `.venv/bin/python -m benchmark.dispatch_check` (ölçüm + bu çıktılar, ~30 dk; `FASTXAI_CAFFEINATED=1 caffeinate -dimu` ile) ya da yalnızca görseller
 için `.venv/bin/python -m benchmark.generate_reports step17`. Koşullar: Profil: 20 sn × 100/sn → 15 sn × 600/sn → 25 sn × 100/sn → 15 sn × 600/sn → 35 sn × 100/sn · 1 acil + 1 doğrulama worker'ı + sevkiyat + Beat · ölçüm için kısaltıldı: Beat aralığı 1 sn (sistemde 5), son tarih 60 sn (sistemde 24 sa) · her koşul 2 kez (ABC, CBA), yalnızca geçerli koşumlar · Apple M1, 8 GB.
-Ayrıntılı anlatım (geri basınç kavramı dahil): [step17_results.md](../../mdDosyalari/step17_results.md);
-kısa rapor: [ILERLEME.md → Adım 17](../../mdDosyalari/ILERLEME.md), kararlar: K21.
+Ayrıntılı anlatım (geri basınç kavramı dahil): step17_results.md;
+kısa rapor: ILERLEME.md → Adım 17, kararlar: K21.
 
 Üç koşul aynı istek dizisi ve zaman çizelgesiyle koşuldu: **doğrulama kapalı** (acil hattın referansı),
 **geri basınç açık** (sistemin kendisi), **geri basınç kapalı** (ablation: acil kuyruk ne kadar derin olursa olsun

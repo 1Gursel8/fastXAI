@@ -1,6 +1,6 @@
 # Adım 9 — Temel hipotez testi: rapor çıktıları
 
-Üretim: `python -m benchmark.hypothesis_test` (ölçüm + ham veri) ve `python -m benchmark.generate_reports step09`. Ayrıntılı anlatım: [step9_results.md](../../mdDosyalari/step9_results.md). Yeniden çalıştırmada A/B/C/D sonuçları eski raporla birebir aynı çıktı (sabit tohumlar).
+Üretim: `python -m benchmark.hypothesis_test` (ölçüm + ham veri) ve `python -m benchmark.generate_reports step09`. Ayrıntılı anlatım: step9_results.md. Yeniden çalıştırmada A/B/C/D sonuçları eski raporla birebir aynı çıktı (sabit tohumlar).
 
 ## Grafikler (`figures/`)
 

@@ -1,6 +1,6 @@
 # Adım 15 — Celery, iki Redis ve msgpack: asenkron mimari, rapor çıktıları
 
-Üretim: `benchmark.async_check`, `benchmark.latency_breakdown` (+ `cold`), `benchmark.worker_pool_check` (ölçüm); `benchmark.export_results step15`; `benchmark.generate_reports step15`. Ayrıntılı anlatım: [step15_results.md](../../mdDosyalari/step15_results.md); kararlar K18.
+Üretim: `benchmark.async_check`, `benchmark.latency_breakdown` (+ `cold`), `benchmark.worker_pool_check` (ölçüm); `benchmark.export_results step15`; `benchmark.generate_reports step15`. Ayrıntılı anlatım: step15_results.md; kararlar K18.
 
 ## Grafikler (`figures/`)
 

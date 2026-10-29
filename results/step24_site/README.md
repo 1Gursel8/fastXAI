@@ -1,6 +1,6 @@
 # Adım 24 — Arayüzün (Streamlit) ekran görüntüleri
 
-Kararlar: ILERLEME.md → K29, K31, K32 ve mdDosyalari/verilenKararlarAdim24.md. Görüntüler çalışan siteden `python -m benchmark.site_screenshots` ile alındı (Playwright + Mac'teki Chrome, başsız; görüntüleme alanı 1600×1000, ölçek 1,5). Site: Canlı yığını (S3 yapılandırması + istek başına sistem) + arayüz konteyneri (`python -m benchmark.site_host up`). Commit: `df3ca76` (commit edilmemiş değişiklik vardı).
+Kararlar: ILERLEME.md → K29, K31, K32 ve verilenKararlarAdim24.md. Görüntüler çalışan siteden `python -m benchmark.site_screenshots` ile alındı (Playwright + Mac'teki Chrome, başsız; görüntüleme alanı 1600×1000, ölçek 1,5). Site: Canlı yığını (S3 yapılandırması + istek başına sistem) + arayüz konteyneri (`python -m benchmark.site_host up`). Commit: `df3ca76` (commit edilmemiş değişiklik vardı).
 
 **Canlı sayfa süreleri gösterimdir, ölçüm değil** (tek istek, ısınma istekleriyle). Yük altındaki ölçümler adım 22–23'te (`results/step22_karsilastirmalar/`, `results/step23_uctan_uca/`).
 

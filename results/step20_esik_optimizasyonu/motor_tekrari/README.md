@@ -9,7 +9,7 @@ Adım 19'un ölçümü aynen, adım 20'de seçilen eşiklerle kurulan indeksle (
 Üretim: `FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.engine_compare` (ölçüm + bu çıktılar) ya da
 yalnızca görseller için `.venv/bin/python -m benchmark.generate_reports step19`. Koşullar: d = 10 · centroid: onay 86.169, red 34.664 · ε = 0 · clang 16.0.0 (clang-1600.0.26.6), -O3 -ffp-contract=off -fno-fast-math · scipy 1.17.1 · tekil sorgu 3.000/ağaç, 2 tur · Apple M1, 8 GB.
 **Seçim (val):** C++, `leaf_size` 32 → `config.yaml` (engine.selected,
-kdtree.leaf_size). Kısa rapor: [ILERLEME.md → Adım 19](../../mdDosyalari/ILERLEME.md), kararlar: K24.
+kdtree.leaf_size). Kısa rapor: ILERLEME.md → Adım 19, kararlar: K24.
 
 ## Grafikler (`figures/`)
 

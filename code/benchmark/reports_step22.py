@@ -849,8 +849,8 @@ def _root_readme():
             ("sistem", "S1 / S2 / S3 yük karşılaştırması (Docker), geri basınç, Redis AOF, worker havuzu"),
             ("motor_tekrari", "K24 tekrarı: ideal indeksle motor ve leaf_size seçimi (adım 19 ölçümü; D8)")]
     lines = ["# Adım 22 — Bütün bileşen ve sistem karşılaştırmaları, ideal Fast-XAI", "",
-             "Ayrıntılı anlatım: [ILERLEME.md → Adım 22](../../mdDosyalari/ILERLEME.md); kararlar K27 ve "
-             "[verilenKararlarAdim22.md](../../mdDosyalari/verilenKararlarAdim22.md). Görseller: "
+             "Ayrıntılı anlatım: ILERLEME.md → Adım 22; kararlar K27 ve "
+             "verilenKararlarAdim22.md. Görseller: "
              "`.venv/bin/python -m benchmark.generate_reports step22`.", "",
              "| Alt klasör | Konu | Grafik | Tablo |", "|---|---|---|---|"]
     for s, t in subs:

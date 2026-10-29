@@ -1,6 +1,6 @@
 # Adım 22 — Bütün bileşen ve sistem karşılaştırmaları, ideal Fast-XAI
 
-Ayrıntılı anlatım: [ILERLEME.md → Adım 22](../../mdDosyalari/ILERLEME.md); kararlar K27 ve [verilenKararlarAdim22.md](../../mdDosyalari/verilenKararlarAdim22.md). Görseller: `.venv/bin/python -m benchmark.generate_reports step22`.
+Ayrıntılı anlatım: ILERLEME.md → Adım 22; kararlar K27 ve verilenKararlarAdim22.md. Görseller: `.venv/bin/python -m benchmark.generate_reports step22`.
 
 | Alt klasör | Konu | Grafik | Tablo |
 |---|---|---|---|

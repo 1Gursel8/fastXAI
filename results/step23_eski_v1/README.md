@@ -14,7 +14,7 @@
 >   yeniden üretilmez.
 
 
-Kararlar: ILERLEME.md → K28 (kullanıcı) ve mdDosyalari/verilenKararlarAdim23.md (D1–). Ham veri git dışında (`code/artifacts/step23/raw.noindex/`); buradaki her görsel yalnızca `data/` klasörlerinden `python -m benchmark.generate_reports step23` ile üretilir.
+Kararlar: ILERLEME.md → K28 (kullanıcı) ve verilenKararlarAdim23.md (D1–). Ham veri git dışında (`code/artifacts/step23/raw.noindex/`); buradaki her görsel yalnızca `data/` klasörlerinden `python -m benchmark.generate_reports step23` ile üretilir.
 
 | Klasör | İçerik |
 |---|---|

@@ -1,6 +1,6 @@
 # Adım 21 — Docker'da tekrarlanan ölçümler (yerel ölçümlerden ayrı)
 
-Kullanıcı kararları: K23 (#1, #5, #8) ve K26 ([ILERLEME.md](../../mdDosyalari/ILERLEME.md)). Bu klasör yalnızca Docker ölçümlerini ve yerel ↔ Docker karşılaştırmalarını içerir; yerel `results/stepNN_…` klasörlerine dokunulmaz.
+Kullanıcı kararları: K23 (#1, #5, #8) ve K26 (ILERLEME.md). Bu klasör yalnızca Docker ölçümlerini ve yerel ↔ Docker karşılaştırmalarını içerir; yerel `results/stepNN_…` klasörlerine dokunulmaz.
 
 Üretim: `FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.docker_host run` (ölçüm, ~7 sa), `.venv/bin/python -m benchmark.compose_check host` (Compose doğrulaması), `.venv/bin/python -m benchmark.docker_compare` ve `.venv/bin/python -m benchmark.generate_reports step21` (görseller).
 

@@ -283,7 +283,7 @@ def step09() -> list:
                  "Adım 9 karar noktası: seçenekler ve karar", col_widths=[0.4, 3.0, 2.9, 2.0], align=["left"] * 4)
     _readme(d, "Adım 9 — Temel hipotez testi: rapor çıktıları",
             "Üretim: `python -m benchmark.hypothesis_test` (ölçüm + ham veri) ve `python -m benchmark.generate_reports step09`. "
-            "Ayrıntılı anlatım: [step9_results.md](../../mdDosyalari/step9_results.md). Yeniden çalıştırmada A/B/C/D sonuçları "
+            "Ayrıntılı anlatım: step9_results.md. Yeniden çalıştırmada A/B/C/D sonuçları "
             "eski raporla birebir aynı çıktı (sabit tohumlar).",
             [("F1_rastgele_ciftler.png", "Spec §7.2: rastgele çiftlerde mesafe ↔ kosinüs yoğunluğu, üç grup", "Yöntem / hipotez (zayıf global ilişki)"),
              ("F2_mesafe_benzerlik_katmanli.png", "D ve B: mesafe aralığına göre kosinüs ve top-1", "Ana bulgu: yakınlık benzerliği öngörüyor"),
@@ -891,7 +891,7 @@ def step15() -> list:
     _readme(d, "Adım 15 — Celery, iki Redis ve msgpack: asenkron mimari, rapor çıktıları",
             "Üretim: `benchmark.async_check`, `benchmark.latency_breakdown` (+ `cold`), `benchmark.worker_pool_check` (ölçüm); "
             "`benchmark.export_results step15`; `benchmark.generate_reports step15`. Ayrıntılı anlatım: "
-            "[step15_results.md](../../mdDosyalari/step15_results.md); kararlar K18.",
+            "step15_results.md; kararlar K18.",
             [("F1_akis_semasi.png", "Senkron ve asenkron akış", "Mimari"),
              ("F2_ilk_yanit_sync_async.png", "Aynı koşullarda ilk yanıt: sync ↔ async", "Ana sonuç"),
              ("F3_kuyruk_birikimi.png", "Yüksüz/patlama, 4/1 worker: ilk yanıt sabit, sonuç gecikiyor", "Asenkron mimarinin özü"),

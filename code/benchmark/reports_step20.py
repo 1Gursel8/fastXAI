@@ -518,7 +518,7 @@ def _readme20(d, rep):
 **Seçim (val):** onay T = {_t(sel['accept']['t_norm'])} (kapı {tr(sel['accept']['gate'], 2)}), red
 T = {_t(sel['reject']['t_norm'])} (kapı {tr(sel['reject']['gate'], 2)}) → `config.yaml` (kdtree.dual_threshold,
 threshold_normalized_accept/reject; cache.margin_gate_accept/reject). Kısa rapor:
-[ILERLEME.md → Adım 20](../../mdDosyalari/ILERLEME.md), kararlar: K25.
+ILERLEME.md → Adım 20, kararlar: K25.
 
 ## Grafikler (`figures/`)
 

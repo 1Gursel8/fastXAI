@@ -2,7 +2,7 @@
 
 Üretim: `FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.cpp_check` (ölçüm + bu çıktılar) ya da
 yalnızca görseller için `.venv/bin/python -m benchmark.generate_reports step18`. Koşullar: d = 10 · centroid: onay 86.169, red 34.664 · leaf_size 32 · ε = 0 · gcc 12.2.0, -O3 -ffp-contract=off -fno-fast-math · scipy 1.17.1 · Apple M1, 8 GB.
-Kısa rapor: [ILERLEME.md → Adım 18](../../mdDosyalari/ILERLEME.md), kararlar: K22. Tam üç yönlü motor
+Kısa rapor: ILERLEME.md → Adım 18, kararlar: K22. Tam üç yönlü motor
 karşılaştırması (p50/p95/p99, `leaf_size` taraması, `engine.selected`) adım 19'da.
 
 ## Grafikler (`figures/`)

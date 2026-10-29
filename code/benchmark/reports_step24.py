@@ -17,7 +17,7 @@ def step24() -> list:
         return []
     S = json.loads(f.read_text(encoding="utf-8"))
     lines = ["# Adım 24 — Arayüzün (Streamlit) ekran görüntüleri", "",
-             "Kararlar: ILERLEME.md → K29, K31, K32 ve mdDosyalari/verilenKararlarAdim24.md. Görüntüler çalışan siteden "
+             "Kararlar: ILERLEME.md → K29, K31, K32 ve verilenKararlarAdim24.md. Görüntüler çalışan siteden "
              "`python -m benchmark.site_screenshots` ile alındı (Playwright + Mac'teki Chrome, başsız; görüntüleme alanı "
              f"{S['viewport']['width']}×{S['viewport']['height']}, ölçek 1,5). Site: Canlı yığını (S3 yapılandırması + "
              "istek başına sistem) + arayüz konteyneri (`python -m benchmark.site_host up`). Commit: "

@@ -381,7 +381,7 @@ def _readme16(d, rep):
 
 Üretim: `.venv/bin/python -m benchmark.verification_check` (ölçüm + bu çıktılar) ya da yalnızca görseller için
 `.venv/bin/python -m benchmark.generate_reports step16`. Koşullar: {_cond16(rep)}.
-Ayrıntılı anlatım: [ILERLEME.md → Adım 16](../../mdDosyalari/ILERLEME.md), kararlar: K20.
+Ayrıntılı anlatım: ILERLEME.md → Adım 16, kararlar: K20.
 
 ## Grafikler (`figures/`)
 

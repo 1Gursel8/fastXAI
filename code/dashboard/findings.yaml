@@ -7,7 +7,7 @@
 subtitle: >-
   Projenin ölçtüğü her şey: Fast-XAI'nin açıklamaları ne kadar doğru, ne kadar hızlı ve yük altında nasıl davranıyor.
   Her görselin yanında soru, yöntem, sayılarla bulgu, beklentiyle karşılaştırma, yorum ve sınırlılıklar var. Tüm görseller
-  kayıtlı veriden üretildi (results/); ayrıntılı raporlar mdDosyalari/ILERLEME.md'de.
+  kayıtlı veriden üretildi (results/).
 
 summary: |
   **Soru.** Kredi kararı ucuz (XGBoost ~0,13 ms), açıklaması pahalı (TreeSHAP ~1,9 ms, ~15 kat; adım 6). Benzer bir geçmiş
@@ -103,7 +103,7 @@ sections:
       Ham `fit` kayıtları kullanıldı (gerçek sistem centroid kullanır). Uzay sonradan 6 boyuta indi (adım 22); bu grafikler
       10 boyutlu uzay için. Adım 22'de aynı yöntemler d 6'yı da doğruladı (ρ −0,64).
     karar: "K9 (sentinel), K11 (öznitelik seçimi), K12 (marj kapısı ve yöntem D)"
-    kaynak: "ILERLEME adım 9; results/step09_hipotez_testi/; mdDosyalari/step9_results.md"
+    kaynak: "ILERLEME adım 9; results/step09_hipotez_testi/"
   - id: hipotez_teshis
     title: "Neden 3'te 1 yanlış? Açıklamadaki yakın-eşitlik ve KD-Tree'de olmayan sütunlar"
     figures: [step09_hipotez_testi/figures/F4_top1_teshis.png, step09_hipotez_testi/figures/F5_top1_neden_dagilimi.png]
@@ -508,7 +508,7 @@ sections:
     sinirlilik: >-
       macOS'ta Celery prefork çalışmadı (N ayrı solo süreç seçildi); Linux'ta prefork ≈ solo (adım 22).
     karar: "K18 (asenkron akış, solo worker'lar)"
-    kaynak: "ILERLEME adım 15; results/step15_asenkron_mimari/; mdDosyalari/step15_results.md"
+    kaynak: "ILERLEME adım 15; results/step15_asenkron_mimari/"
   - id: mimari_uyuma
     title: "Yöntem bulgusu: M1 işlemcisi boşta uyuyor — seyrek isteklerde ~3 kat yavaş"
     figures: [step15_asenkron_mimari/figures/F5_islemci_bosta_uyuma.png, step15_asenkron_mimari/figures/F4_bilesen_dokumu.png]
@@ -529,7 +529,7 @@ sections:
     sinirlilik: >-
       Mutlak gecikmeler bu makineye ve istek desenine özgü.
     karar: "ILERLEME.md gecikme ölçüm kuralı, K19"
-    kaynak: "ILERLEME adım 15; mdDosyalari/step15_results.md §8"
+    kaynak: "ILERLEME adım 15"
   - id: mimari_iki_asama
     title: "İki aşamalı model: canlı doğrulama, çevrimdışı ölçümü birebir üretiyor"
     figures: [step16_iki_asamali_model/figures/F2_canli_cevrimdisi_tutarsizlik.png, step16_iki_asamali_model/figures/F3_parite_matrisi.png]
@@ -594,7 +594,7 @@ sections:
       İlk ölçüm aşırı yük ve dış arka plan yükü (~3,5 çekirdek) nedeniyle karşılaştırılamaz çıktı ve protokolle yeniden yapıldı;
       bu ölçüm protokolü sonraki adımların temeli oldu. Sevkiyatın taze doğrulama tavanı 200/sn (tasarım bulgusu).
     karar: "K21 (kilitli periyodik sevkiyat, geri basınç, son tarih)"
-    kaynak: "ILERLEME adım 17, 22; results/step17_beat_sevkiyat/; mdDosyalari/step17_results.md"
+    kaynak: "ILERLEME adım 17, 22; results/step17_beat_sevkiyat/"
   - id: mimari_son_tarih
     title: "Aşırı yükte son tarih güvencesi ve ölçüm protokolünün doğuşu"
     figures: [step17_beat_sevkiyat/figures/F8_asiri_yuk_son_tarih.png, step17_beat_sevkiyat/figures/F9_arka_plan_yuku.png]

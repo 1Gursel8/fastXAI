@@ -2,7 +2,7 @@
 
 Üretim: `.venv/bin/python -m benchmark.verification_check` (ölçüm + bu çıktılar) ya da yalnızca görseller için
 `.venv/bin/python -m benchmark.generate_reports step16`. Koşullar: 3.000 test başvurusu · 4 acil + 1 doğrulama worker'ı · toplu boyut 500 · Apple M1, 8 GB · model 5b67348379f3.
-Ayrıntılı anlatım: [ILERLEME.md → Adım 16](../../mdDosyalari/ILERLEME.md), kararlar: K20.
+Ayrıntılı anlatım: ILERLEME.md → Adım 16, kararlar: K20.
 
 ## Grafikler (`figures/`)
 

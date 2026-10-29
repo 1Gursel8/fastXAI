@@ -570,8 +570,8 @@ def _readme17(d, rep):
 
 Üretim: `.venv/bin/python -m benchmark.dispatch_check` (ölçüm + bu çıktılar, ~30 dk; `FASTXAI_CAFFEINATED=1 caffeinate -dimu` ile) ya da yalnızca görseller
 için `.venv/bin/python -m benchmark.generate_reports step17`. Koşullar: {cond17(rep)}.
-Ayrıntılı anlatım (geri basınç kavramı dahil): [step17_results.md](../../mdDosyalari/step17_results.md);
-kısa rapor: [ILERLEME.md → Adım 17](../../mdDosyalari/ILERLEME.md), kararlar: K21.
+Ayrıntılı anlatım (geri basınç kavramı dahil): step17_results.md;
+kısa rapor: ILERLEME.md → Adım 17, kararlar: K21.
 
 Üç koşul aynı istek dizisi ve zaman çizelgesiyle koşuldu: **doğrulama kapalı** (acil hattın referansı),
 **geri basınç açık** (sistemin kendisi), **geri basınç kapalı** (ablation: acil kuyruk ne kadar derin olursa olsun

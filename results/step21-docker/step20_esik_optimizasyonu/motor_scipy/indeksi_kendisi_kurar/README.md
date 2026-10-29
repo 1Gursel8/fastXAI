@@ -5,7 +5,7 @@
 **Seçim (val):** onay T = 0,0793 (kapı 0,74), red
 T = 0,0923 (kapı 0,85) → `config.yaml` (kdtree.dual_threshold,
 threshold_normalized_accept/reject; cache.margin_gate_accept/reject). Kısa rapor:
-[ILERLEME.md → Adım 20](../../mdDosyalari/ILERLEME.md), kararlar: K25.
+ILERLEME.md → Adım 20, kararlar: K25.
 
 ## Grafikler (`figures/`)
 

@@ -537,7 +537,7 @@ def step23() -> list:
     out = oncelik() + k30()
     d = step_dirs(STEP)
     txt = ["# Adım 23 — Uçtan uca yük ölçümleri (K30) ve doğrulamada sınıra-yakınlık önceliği", "",
-           "Kararlar: ILERLEME.md → K28, K30 (kullanıcı) ve mdDosyalari/verilenKararlarAdim23.md (D1–). Ham veri git "
+           "Kararlar: ILERLEME.md → K28, K30 (kullanıcı) ve verilenKararlarAdim23.md (D1–). Ham veri git "
            "dışında (`~/fastxai_raw.noindex/step23/`); buradaki her görsel yalnızca `data/` klasörlerinden "
            "`python -m benchmark.generate_reports step23` ile üretilir (veri: `benchmark.k30_summary`, öncelik: "
            "`benchmark.e2e_summary priority`).", "",

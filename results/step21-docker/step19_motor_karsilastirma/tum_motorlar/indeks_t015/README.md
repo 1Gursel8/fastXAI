@@ -3,7 +3,7 @@
 Üretim: `FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.engine_compare` (ölçüm + bu çıktılar) ya da
 yalnızca görseller için `.venv/bin/python -m benchmark.generate_reports step19`. Koşullar: d = 10 · centroid: onay 37.308, red 16.787 · ε = 0 · gcc 12.2.0, -O3 -ffp-contract=off -fno-fast-math · scipy 1.17.1 · tekil sorgu 3.000/ağaç, 2 tur · Apple M1, 8 GB.
 **Seçim (val):** C++, `leaf_size` 16 → `config.yaml` (engine.selected,
-kdtree.leaf_size). Kısa rapor: [ILERLEME.md → Adım 19](../../mdDosyalari/ILERLEME.md), kararlar: K24.
+kdtree.leaf_size). Kısa rapor: ILERLEME.md → Adım 19, kararlar: K24.
 
 ## Grafikler (`figures/`)
 
