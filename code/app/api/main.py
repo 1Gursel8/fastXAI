@@ -20,6 +20,8 @@ class PredictRequest(BaseModel):
     features: dict[str, Any] = Field(..., description="Ham başvuru alanları (application_train sütunları; "
                                                       "SK_ID_CURR ve TARGET hariç). Bilinmeyen değer: null.")
     application_id: str | None = Field(None, description="İzleme için isteğe bağlı başvuru kimliği")
+    system: str | None = Field(None, description="Adım 24 (yalnızca api.allow_system_override açıkken): S1 senkron saf "
+                                                 "TreeSHAP, S2 asenkron önbelleksiz, S3 Fast-XAI. Boş: servisin kendi modu.")
 
 
 def create_app(service_factory=build_service) -> FastAPI:
@@ -36,7 +38,7 @@ def create_app(service_factory=build_service) -> FastAPI:
     def predict_and_explain(req: PredictRequest) -> dict:
         # "def" (async değil): FastAPI bunu iş parçacığı havuzunda çalıştırır; CPU işi olay döngüsünü bloklamaz
         try:
-            return app.state.service.predict_and_explain(req.features, req.application_id)
+            return app.state.service.predict_and_explain(req.features, req.application_id, system=req.system)
         except InputError as e:
             raise HTTPException(status_code=422, detail=str(e))
         except BackendUnavailable as e:
@@ -55,6 +57,11 @@ def create_app(service_factory=build_service) -> FastAPI:
     @app.get("/health")
     def health() -> dict:
         return app.state.service.health()
+
+    @app.get("/about")
+    def about() -> dict:
+        """Adım 24 "Hakkında" (K23 #6): etkin ayarlar ve sürümler, çalışan servisten canlı."""
+        return app.state.service.about()
 
     return app
 

@@ -231,6 +231,9 @@ api:                                # Adım 14 — FastAPI servisi
   warm_up_connections: true        # async modda Redis/Celery bağlantılarını açılışta kur (ilk istek ~21 → ~1 ms)
   result_store_max_items: 100000    # yalnızca "memory" deposu için üst sınır
   health_window_seconds: 3600       # /health hit_rate_1h penceresi
+  # Adım 24 (K29 E): "Canlı" sayfanın tek yığını istek başına S1 / S2 / S3 seçebilir (istekte `system`). Ölçüm yolları
+  # bunu KULLANMAZ: varsayılan kapalı, yalnızca arayüz yığınında açılır (benchmark.site_host).
+  allow_system_override: false
 
 serialization:
   format: "msgpack"

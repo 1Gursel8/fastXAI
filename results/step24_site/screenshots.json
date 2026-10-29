@@ -1,0 +1,193 @@
+{
+ "git": "df3ca76",
+ "dirty": true,
+ "url": "http://localhost:8501",
+ "viewport": {
+  "width": 1600,
+  "height": 1000
+ },
+ "items": [
+  {
+   "file": "01_canli_bos.png",
+   "what": "Canlı sayfa açılışta: başvuru seçimi (test kümesinden kimlik ya da rastgele)",
+   "taken_at": "2026-10-29 05:07:57",
+   "url": "http://localhost:8501/",
+   "errors": []
+  },
+  {
+   "file": "02_canli_basvuru.png",
+   "what": "Başvuru 100006 yüklendi: düzenlenebilir alanlar (6 benzerlik özniteliği mavi işaretli) ve sistem seçimi",
+   "taken_at": "2026-10-29 05:08:00",
+   "url": "http://localhost:8501/",
+   "errors": []
+  },
+  {
+   "file": "03_canli_sureler_100006.png",
+   "what": "Başvuru 100006 (onaylanan başvuru; S3'te ön açıklama sunuluyor ve doğrulamada ana neden aynı çıkıyor): üç sistemin süreleri yan yana (ilk yanıt, açıklama hazır, kendi doğrulanmış açıklaması)",
+   "taken_at": "2026-10-29 05:08:10",
+   "url": "http://localhost:8501/",
+   "errors": []
+  },
+  {
+   "file": "03_canli_tam_100006.png",
+   "what": "Başvuru 100006: sayfanın tamamı (sistem kartları, açıklamalar, sunucu tarafı süreler)",
+   "taken_at": "2026-10-29 05:08:12",
+   "url": "http://localhost:8501/",
+   "errors": []
+  },
+  {
+   "file": "04_canli_sureler_100019.png",
+   "what": "Başvuru 100019 (reddedilen başvuru; S3'te ön açıklama sunuluyor, doğrulamada ana neden değişiyor (güncelleme)): üç sistemin süreleri yan yana (ilk yanıt, açıklama hazır, kendi doğrulanmış açıklaması)",
+   "taken_at": "2026-10-29 05:08:19",
+   "url": "http://localhost:8501/",
+   "errors": []
+  },
+  {
+   "file": "04_canli_tam_100019.png",
+   "what": "Başvuru 100019: sayfanın tamamı (sistem kartları, açıklamalar, sunucu tarafı süreler)",
+   "taken_at": "2026-10-29 05:08:21",
+   "url": "http://localhost:8501/",
+   "errors": []
+  },
+  {
+   "file": "05_canli_sureler_100009.png",
+   "what": "Başvuru 100009 (onaylanan başvuru; S3'te ön açıklama sunulamıyor, açıklama acil kuyrukta hesaplanıyor): üç sistemin süreleri yan yana (ilk yanıt, açıklama hazır, kendi doğrulanmış açıklaması)",
+   "taken_at": "2026-10-29 05:08:28",
+   "url": "http://localhost:8501/",
+   "errors": []
+  },
+  {
+   "file": "05_canli_tam_100009.png",
+   "what": "Başvuru 100009: sayfanın tamamı (sistem kartları, açıklamalar, sunucu tarafı süreler)",
+   "taken_at": "2026-10-29 05:08:30",
+   "url": "http://localhost:8501/",
+   "errors": []
+  },
+  {
+   "file": "10_senaryo_ust.png",
+   "what": "Yük senaryosu: iki profil (S1 altı / S1 üstü), çalıştırıcı durumu",
+   "taken_at": "2026-10-29 05:10:13",
+   "url": "http://localhost:8501/senaryo",
+   "errors": []
+  },
+  {
+   "file": "11_senaryo_sonuc_tam.png",
+   "what": "Son tamamlanan senaryonun sonucu: tepe dönemindeki süreler (p50/p95/p99), özet tablo, zaman serileri",
+   "taken_at": "2026-10-29 05:10:15",
+   "url": "http://localhost:8501/senaryo",
+   "errors": []
+  },
+  {
+   "file": "12_senaryo_kayitli_s1_alti.png",
+   "what": "Kayıtlı ölçüm (adım 23 tepe-vadi, 3 tekrarın ortancası), S1 altı profil",
+   "taken_at": "2026-10-29 05:10:22",
+   "url": "http://localhost:8501/senaryo",
+   "errors": []
+  },
+  {
+   "file": "13_senaryo_kayitli_s1_ustu.png",
+   "what": "Kayıtlı ölçüm (adım 23 tepe-vadi), S1 üstü profil",
+   "taken_at": "2026-10-29 05:10:28",
+   "url": "http://localhost:8501/senaryo",
+   "errors": []
+  },
+  {
+   "file": "14_senaryo_suruyor.png",
+   "what": "Senaryo (s1_alti) sürerken canlı ilerleme: aşama, acil kuyruk ve bekleyen doğrulamalar (S3, tepe dönemi)",
+   "taken_at": "2026-10-29 04:39:29",
+   "url": "http://localhost:8501/senaryo",
+   "errors": []
+  },
+  {
+   "file": "20_bulgular_ozet.png",
+   "what": "Bulgular: özet",
+   "taken_at": "2026-10-29 05:09:00",
+   "url": "http://localhost:8501/bulgular",
+   "errors": []
+  },
+  {
+   "file": "210_bulgular_bolum01.png",
+   "what": "Bulgular, bölüm başlığı ve ilk bulgu: 1. Temel hipotez: benzer başvuruların açıklamaları da benzer mi? (adım 9)",
+   "taken_at": "2026-10-29 05:09:01",
+   "url": "http://localhost:8501/bulgular",
+   "errors": []
+  },
+  {
+   "file": "211_bulgular_bolum02.png",
+   "what": "Bulgular, bölüm başlığı ve ilk bulgu: 2. Çevrimdışı doğruluk: ön açıklama ne sıklıkta ve ne kadar doğru verilebiliyor? (adım 11–13)",
+   "taken_at": "2026-10-29 05:09:02",
+   "url": "http://localhost:8501/bulgular",
+   "errors": []
+  },
+  {
+   "file": "212_bulgular_bolum03.png",
+   "what": "Bulgular, bölüm başlığı ve ilk bulgu: 3. KD-Tree arama motoru: C++ mı, scipy mi, saf Python mı? (adım 18–19)",
+   "taken_at": "2026-10-29 05:09:04",
+   "url": "http://localhost:8501/bulgular",
+   "errors": []
+  },
+  {
+   "file": "213_bulgular_bolum04.png",
+   "what": "Bulgular, bölüm başlığı ve ilk bulgu: 4. Eşik seçimi ve ideal Fast-XAI: kapsam %45,5 → %81,8 (adım 20, 22)",
+   "taken_at": "2026-10-29 05:09:05",
+   "url": "http://localhost:8501/bulgular",
+   "errors": []
+  },
+  {
+   "file": "214_bulgular_bolum05.png",
+   "what": "Bulgular, bölüm başlığı ve ilk bulgu: 5. Asenkron mimari ve iki aşamalı model (adım 14–17)",
+   "taken_at": "2026-10-29 05:09:07",
+   "url": "http://localhost:8501/bulgular",
+   "errors": []
+  },
+  {
+   "file": "215_bulgular_bolum06.png",
+   "what": "Bulgular, bölüm başlığı ve ilk bulgu: 6. Docker'da tekrar: aynı sonuçlar, Linux'a özgü bulgular (adım 21)",
+   "taken_at": "2026-10-29 05:09:08",
+   "url": "http://localhost:8501/bulgular",
+   "errors": []
+  },
+  {
+   "file": "216_bulgular_bolum07.png",
+   "what": "Bulgular, bölüm başlığı ve ilk bulgu: 7. Üç sistem yük altında: S1 senkron TreeSHAP, S2 asenkron önbelleksiz, S3 Fast-XAI (adım 22–23)",
+   "taken_at": "2026-10-29 05:09:09",
+   "url": "http://localhost:8501/bulgular",
+   "errors": []
+  },
+  {
+   "file": "217_bulgular_bolum08.png",
+   "what": "Bulgular, bölüm başlığı ve ilk bulgu: 8. Ek önemli bulgular",
+   "taken_at": "2026-10-29 05:09:10",
+   "url": "http://localhost:8501/bulgular",
+   "errors": []
+  },
+  {
+   "file": "218_bulgular_bolum09.png",
+   "what": "Bulgular, bölüm başlığı ve ilk bulgu: Sınırlılıklar (genel)",
+   "taken_at": "2026-10-29 05:09:11",
+   "url": "http://localhost:8501/bulgular",
+   "errors": []
+  },
+  {
+   "file": "219_bulgular_bolum10.png",
+   "what": "Bulgular, bölüm başlığı ve ilk bulgu: Gelecek çalışmalar",
+   "taken_at": "2026-10-29 05:09:12",
+   "url": "http://localhost:8501/bulgular",
+   "errors": []
+  },
+  {
+   "file": "30_rapor.png",
+   "what": "Rapor: results/ altındaki bütün tablo ve grafikler (adım ve bölüm seçimi)",
+   "taken_at": "2026-10-29 05:09:17",
+   "url": "http://localhost:8501/rapor",
+   "errors": []
+  },
+  {
+   "file": "40_hakkinda.png",
+   "what": "Hakkında: üç sistem ve çalışan servisten canlı okunan ayarlar (motor, eşikler, kapılar, doğrulama, sürümler)",
+   "taken_at": "2026-10-29 05:09:23",
+   "url": "http://localhost:8501/hakkinda",
+   "errors": []
+  }
+ ]
+}

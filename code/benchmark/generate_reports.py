@@ -434,11 +434,14 @@ def _results_index():
              "| Klasör | Konu | Grafik | Tablo |", "|---|---|---|---|"]
     for p in steps:
         nf = len(list(p.rglob("figures/*.png")))      # alt klasörler dahil (adım 20 motor_tekrari, adım 21 kolları)
+        if p.name == "step24_site":                    # adım 24: ekran görüntüleri klasör kökünde
+            nf = len(list(p.glob("*.png")))
         nt = len(list(p.rglob("tables/*.png")))
         title = (p / "README.md").read_text(encoding="utf-8").splitlines()[0].lstrip("# ") if (p / "README.md").exists() else p.name
         lines.append(f"| [`{p.name}/`]({p.name}/README.md) | {title} | {nf} | {nt} |")
     lines += ["", "Her klasörde: `figures/` (grafikler), `tables/` (tablolar: PNG + Markdown), `data/` (veri + koşullar),",
-              "`README.md` (her çıktının ne gösterdiği ve rapordaki önerilen yeri)."]
+              "`README.md` (her çıktının ne gösterdiği ve rapordaki önerilen yeri). İstisna: `step24_site/` arayüzün ekran",
+              "görüntüleri (klasör kökünde; çalışan siteden alınır, kayıtlı veriden değil)."]
     (RESULTS_DIR / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -450,9 +453,11 @@ from benchmark.reports_step20 import step20  # noqa: E402
 from benchmark.reports_step21 import step21  # noqa: E402
 from benchmark.reports_step22 import step22  # noqa: E402
 from benchmark.reports_step23 import step23  # noqa: E402
+from benchmark.reports_step24 import step24  # noqa: E402
 
 REPORTS = {"step09": step09, "step13": step13, "step15": step15, "step16": step16, "step17": step17, "step18": step18,
-           "step19": step19, "step20": step20, "step21": step21, "step22": step22, "step23": step23}
+           "step19": step19, "step20": step20, "step21": step21, "step22": step22, "step23": step23,
+           "step24": step24}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(REPORTS)

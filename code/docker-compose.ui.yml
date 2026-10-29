@@ -1,0 +1,36 @@
+# Adım 24 — Streamlit arayüzü (spec §11: arayüz ayrı konteyner; K29 #3, K32). Sistem yığınından AYRI Compose projesi
+# (fastxai24ui): yük senaryosu sistem yığınını kapatıp açarken arayüz açık kalır.
+#
+#   .venv/bin/python -m benchmark.site_host up      # Canlı yığını + bu servis (önerilen yol; FASTXAI_RAW24'ü ayarlar)
+#   docker compose -p fastxai24ui -f docker-compose.ui.yml up -d
+#   open http://localhost:8501
+#
+# API'ye (localhost:8000) ve host çalıştırıcısına (127.0.0.1:8610) host.docker.internal üzerinden ulaşır. Sonuçlar ve
+# senaryo ham verisi SALT OKUNUR; yalnızca oturum kaydı (artifacts/step24/) yazılır. cpuset 6–7: sistemin 0–5'inden ayrı
+# (yük senaryosunda istemciyle aynı çekirdekler; arayüz yalnızca birkaç saniyede bir okur).
+services:
+  dashboard:
+    image: fastxai:step24
+    entrypoint: []
+    working_dir: /work/code
+    command: ["streamlit", "run", "dashboard/app.py", "--server.port", "8501", "--server.address", "0.0.0.0",
+              "--server.headless", "true", "--browser.gatherUsageStats", "false", "--server.fileWatcherType", "none",
+              "--client.toolbarMode", "viewer",
+              "--theme.primaryColor", "#2a78d6"]
+    ports: ["8501:8501"]
+    cpuset: "6-7"
+    environment:
+      FASTXAI_API_URL: http://host.docker.internal:8000
+      FASTXAI_HOST_URL: http://host.docker.internal:8610
+      FASTXAI_UI_RESULTS: /work/results
+      FASTXAI_UI_RAW: /work/raw24
+      FASTXAI_UI_PAYLOADS: /work/load/payloads_test_20000.jsonl
+      FASTXAI_UI_SESSION: /work/session/step24_ui_session.csv
+    volumes:
+      - ../results:/work/results:ro
+      - ./artifacts/step23/load:/work/load:ro
+      - ${FASTXAI_RAW24:-~/fastxai_raw.noindex/step24}:/work/raw24:ro
+      - ./artifacts/step24:/work/session
+      - ./dashboard:/work/code/dashboard:ro      # arayüz kodu host'takiyle aynı (imaj yeniden kurulmadan güncellenir)
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    restart: unless-stopped

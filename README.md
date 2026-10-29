@@ -18,11 +18,12 @@ oluşturur?*
 | [mdDosyalari/step9_results.md](mdDosyalari/step9_results.md) | Temel hipotez testinin (adım 9) yöntem, sonuç ve yorumlarının ayrıntılı kaydı |
 | [mdDosyalari/step15_results.md](mdDosyalari/step15_results.md) | Asenkron mimarinin (adım 15) bileşenleri, kararları, worker havuzu, ölçümleri ve gecikme incelemesi |
 | [mdDosyalari/step17_results.md](mdDosyalari/step17_results.md) | Kilitli periyodik doğrulama sevkiyatı (adım 17): geri basınç kavramı, örnek senaryo, ölçüm yöntemi ve sonuçların yorumu |
-| [results/](results/README.md) | **Rapor çıktıları:** adım 9, 13, 15–23'ün grafik ve tablo PNG'leri, Markdown tabloları ve verisi (adım 21: `step21-docker/`, adım 22: `step22_karsilastirmalar/`, adım 23: `step23_uctan_uca/`, ilk ölçüm arşivi `step23_eski_v1/`) |
+| [results/](results/README.md) | **Rapor çıktıları:** adım 9, 13, 15–23'ün grafik ve tablo PNG'leri, Markdown tabloları ve verisi (adım 21: `step21-docker/`, adım 22: `step22_karsilastirmalar/`, adım 23: `step23_uctan_uca/`, ilk ölçüm arşivi `step23_eski_v1/`); adım 24: arayüzün ekran görüntüleri `step24_site/` |
 | [mdDosyalari/verilenKararlar.md](mdDosyalari/verilenKararlar.md) | Kullanıcı yokken önerilen hâliyle uygulanan kararlar (adım 17): neden gerekti, seçenekler, gerekçe, geri alma |
 | [mdDosyalari/verilenKararlarAdim22.md](mdDosyalari/verilenKararlarAdim22.md) | Adım 22'de kullanıcı yokken uygulanan kararlar (D1–D12) ve denetimde düzeltilenler |
 | [mdDosyalari/verilenKararlarAdim23.md](mdDosyalari/verilenKararlarAdim23.md) | Adım 23'te kullanıcı yokken uygulanan kararlar ve sapmalar (D1–D17) |
-| [mdDosyalari/adim24Plan.md](mdDosyalari/adim24Plan.md) | Adım 24'ün (rapor + Streamlit arayüzü) planı ve kullanıcı kararları (K29) |
+| [mdDosyalari/adim24Plan.md](mdDosyalari/adim24Plan.md) | Adım 24'ün (rapor + Streamlit arayüzü) planı ve kullanıcı kararları (K29, K31) |
+| [mdDosyalari/verilenKararlarAdim24.md](mdDosyalari/verilenKararlarAdim24.md) | Adım 24'ün kararları (K32) ve kullanıcı yokken verilenler (D1–) |
 | [ILERLEME.md](mdDosyalari/ILERLEME.md) | Spec'i revize eden netleştirilmiş kararlar (K1–K27; K28–K30 ILERLEME'de) ve kod kuralları; yeni oturum için devam rehberi |
 
 ## Kurulum
@@ -115,6 +116,11 @@ FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.e2e_compare
 FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.e2e_compare priority   # sınıra yakınlara öncelik: açık ↔ kapalı
 FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.e2e_load all   # kalibrasyon → plan → tarama → tepe-vadi → dayanıklılık
 .venv/bin/python -m benchmark.e2e_summary priority && .venv/bin/python -m benchmark.k30_summary   # results/step23_uctan_uca verisi
+# Adım 24 — Streamlit arayüzü (beş sayfa; ayrıntı: ILERLEME.md → adım 24)
+.venv/bin/python -m benchmark.site_host build && .venv/bin/python -m benchmark.site_host up   # → http://localhost:8501
+nohup .venv/bin/python -m benchmark.site_host serve &        # yük senaryosu çalıştırıcısı (127.0.0.1:8610)
+.venv/bin/python -m benchmark.site_screenshots             # ekran görüntüleri → results/step24_site/
+.venv/bin/python -m benchmark.site_host down
 # Rapor görselleri ve kapatma
 .venv/bin/python -m benchmark.export_results step13 step15  # eski adımların kayıtlı ölçümlerini results/'a aktar
 .venv/bin/python -m benchmark.generate_reports       # results/ altındaki bütün görselleri kayıtlı veriden yeniden üret
@@ -156,5 +162,9 @@ Bedeli: kullanıcının kendi doğrulanmış açıklaması yük arttıkça dakik
 alınarak onların doğrulaması p95 ~5,6 sn'ye indirildi. 2 saatlik koşumlarda sızıntı ya da birikme yok. Ayrıntı ve sınırlılıklar
 ILERLEME.md adım 23 raporunda ve `results/step23_uctan_uca/`.
 
-**Sıradaki:** adım 24 — rapor görselleri ve Streamlit arayüzü (üç sistem yan yana, "Hakkında" ve bulgular sayfası; plan:
-[adim24Plan.md](mdDosyalari/adim24Plan.md)). Güncel durum ve bulgular için [ILERLEME.md](mdDosyalari/ILERLEME.md).
+**Adım 24:** Streamlit arayüzü (`code/dashboard/`, Docker'da ayrı konteyner): **Canlı** (aynı başvuruya üç sistemin yanıtı ve
+süreleri yan yana), **Yük senaryosu** (kısa tepe-vadi, her sistem kendi yığınıyla; ayrıca adım 23'ün kayıtlı ölçümü),
+**Bulgular** (38 bulgu: görsel + soru, yöntem, sayılarla bulgu, yorum, sınırlılık), **Rapor** (bütün `results/` çıktıları),
+**Hakkında** (çalışan servisin ayarları canlı). Ekran görüntüleri `results/step24_site/`.
+
+**Durum:** plandaki 24 adımın hepsi tamamlandı. Güncel durum, bulgular ve kararlar için [ILERLEME.md](mdDosyalari/ILERLEME.md).

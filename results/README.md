@@ -19,6 +19,8 @@ PNG olarak görselleştirilir; görseller yalnızca `data/` altındaki kayıtlı
 | [`step22_karsilastirmalar/`](step22_karsilastirmalar/README.md) | Adım 22 — Bütün bileşen ve sistem karşılaştırmaları, ideal Fast-XAI | 39 | 27 |
 | [`step23_eski_v1/`](step23_eski_v1/README.md) | Adım 23 — Uçtan uca uzun koşum ve doğrulamada sınıra-yakınlık önceliği | 13 | 10 |
 | [`step23_uctan_uca/`](step23_uctan_uca/README.md) | Adım 23 — Uçtan uca yük ölçümleri (K30) ve doğrulamada sınıra-yakınlık önceliği | 13 | 9 |
+| [`step24_site/`](step24_site/README.md) | Adım 24 — Arayüzün (Streamlit) ekran görüntüleri | 26 | 0 |
 
 Her klasörde: `figures/` (grafikler), `tables/` (tablolar: PNG + Markdown), `data/` (veri + koşullar),
-`README.md` (her çıktının ne gösterdiği ve rapordaki önerilen yeri).
+`README.md` (her çıktının ne gösterdiği ve rapordaki önerilen yeri). İstisna: `step24_site/` arayüzün ekran
+görüntüleri (klasör kökünde; çalışan siteden alınır, kayıtlı veriden değil).

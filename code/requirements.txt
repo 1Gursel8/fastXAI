@@ -24,6 +24,7 @@ pybind11>=2.12
 matplotlib>=3.8
 plotly>=5.20
 streamlit>=1.33
+playwright>=1.44    # adım 24: sitenin ekran görüntüleri (Mac'teki Chrome sürülür; tarayıcı indirilmez)
 
 # --- Test ---
 pytest>=8.0

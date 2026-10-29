@@ -1,0 +1,954 @@
+# Adım 24 — Bulgular sayfasının TEK kaynağı (K31; kullanıcı isteği: "olabildiğince detaylı").
+# Görseller results/'a göre yollar; sayılar ILERLEME.md adım raporlarının "Öne çıkan bulgular"ı ve results/**/data ile
+# birebir aynı (değişirse burası da güncellenir; tests/test_step24.py görsellerin varlığını ve alanların doluluğunu denetler).
+# Seçim (K32 #7): adım 24 planı §5'teki 7 ana soru + önemli görülen ek bulgular (8. bölüm). Olumsuz sonuçlar da
+# yazılır (K10).
+
+subtitle: >-
+  Projenin ölçtüğü her şey: Fast-XAI'nin açıklamaları ne kadar doğru, ne kadar hızlı ve yük altında nasıl davranıyor.
+  Her görselin yanında soru, yöntem, sayılarla bulgu, beklentiyle karşılaştırma, yorum ve sınırlılıklar var. Tüm görseller
+  kayıtlı veriden üretildi (results/); ayrıntılı raporlar mdDosyalari/ILERLEME.md'de.
+
+summary: |
+  **Soru.** Kredi kararı ucuz (XGBoost ~0,13 ms), açıklaması pahalı (TreeSHAP ~1,9 ms, ~15 kat; adım 6). Benzer bir geçmiş
+  başvurunun açıklaması yeni başvuruya ön açıklama olarak verilebilir mi; bu, açıklamayı hem hızlandırır hem de yük altında
+  sistemi rahatlatır mı?
+
+  **Doğruluk (çevrimdışı, test kümesi, seçimde hiç kullanılmadı).** İdeal Fast-XAI (adım 22: 6 boyutlu benzerlik uzayı,
+  küçük kümeler, havuzla genişletilmiş indeks, güvenlik paylı marj kapısı) başvuruların **%81,8**'ine ön açıklamayı anında
+  sunuyor; bunların **%75,5**'inde en belirleyici neden kişinin kendi TreeSHAP açıklamasıyla aynı (kritik tutarsızlık
+  **%24,5**; hedef ≤ %25, iki ağaçta da sağlanıyor). Adım 13'teki ilk sistem %45,5 kapsamdaydı. Yanlış ön açıklamalar arka
+  plandaki doğrulamayla düzeltiliyor (iki aşamalı model; canlı ölçüm çevrimdışıyla birebir aynı).
+
+  **Hız.** KD-Tree araması (C++) tekil sorguda p50 ~3 µs; TreeSHAP'tan ~600 kat hızlı. Ön açıklama alan kullanıcının
+  açıklaması ilk yanıtla birlikte (~1–2 ms) hazır.
+
+  **Yük altında (Docker, aynı 6 çekirdek, aynı istek akışı; adım 22–23).** Fast-XAI (S3), asenkron önbelleksiz sisteme (S2,
+  spec'in ana baseline'ı) göre açıkça üstün: gecikme ölçütünü (açıklama hazır p95 ≤ 100 ms) sağlayan en yüksek hız 940 ↔ 550
+  istek/sn, aynı yükte yarı CPU, tepede 10–100 kat düşük gecikme. Senkron TreeSHAP'a (S1) göre üstünlüğü **sınırlı**: ikisi
+  de aynı yük adımında (940/sn) kırılıyor; S3 aşırı yükte çok daha az hata ve gecikmeyle bozuluyor. Nedenleri ölçüldü:
+  TreeSHAP zaten hızlı, kalan süre HTTP + JSON katmanında; doğrulama oranı 1,0 olduğu için toplam TreeSHAP işi azalmıyor,
+  zamanda kayıyor.
+
+  **Bedel.** S3'te kullanıcının **kendi doğrulanmış açıklaması** yük arttıkça dakikalarca gecikiyor (p95 360/sn'de 31 sn,
+  1.330/sn'de 257 sn): doğrulama sevkiyatının tavanı 200/sn. Karar sınırına yakın (en riskli) ön açıklamalar öne alınarak
+  onların doğrulaması p95 186 sn'den **5,6 sn**'ye indirildi. Sınıra yakın grupta tutarsızlık ~%33 (genel güvence orada
+  tutmuyor). 2 saatlik koşumlarda bellek sızıntısı ya da birikme yok; 4 GB VM S3 için sınırda.
+
+limitations: |
+  - **Tek veri kümesi ve tek model** (Home Credit, XGBoost 300 ağaç). Sonuçlar bu verinin açıklama yapısına bağlı: ana
+    nedenlerin ~%65'i iki sütun (`EXT_SOURCE_3`, `EXT_SOURCE_2`) arasında paylaşılıyor ve sık sık neredeyse eşit; top-1
+    metriği bu modelde doğası gereği kırılgan (adım 9).
+  - **Doğruluk, modelin açıklamasına benzerliktir, gerçeğe değil (K10).** Gerçek etiket yalnızca eğitim, AUC ve karar
+    eşiğinde kullanıldı.
+  - **Güvence ortalamada ve ağaç başına; alt gruplarda değil.** Karar sınırına yakın %10'luk bantta kritik tutarsızlık ~%33.
+    Sınır kapısı bunu çözüyor ama kapsamı 6 puan düşürdüğü için seçilmedi (kullanıcı kararı K27 #10).
+  - **Kapsam, eşikte küçük değişimlere duyarlı** (10⁻⁴ ölçeğinde ±1 puan); kollar arasındaki ~1 puanlık farklar
+    yorumlanmamalı (adım 22). Model yeniden eğitimi kapsamı ideal yapılandırmada ~1,7 puan oynatıyor.
+  - **Donanım:** bütün yük ölçümleri tek bir 8 GB M1 dizüstünde, Docker Desktop VM'inde (8 CPU, 4 GB). Mutlak hızlar bu
+    makineye özgü; karşılaştırmalar aynı koşullarda. 4 GB VM S3 için sınırda (boş bellek ~100 MB'a iniyor); 16 GB'lık
+    cihazda ek ölçüm planlandı.
+  - **Sistem düzeyindeki darboğaz Fast-XAI değil HTTP + JSON katmanı** (uvicorn süreçleri). Bu, S3'ün S1'e üstünlüğünü
+    sınırlıyor; farklı bir sunucu katmanı sonucu değiştirebilir (ölçülmedi).
+  - **Aşırı yük adımları istemci gecikmesiyle geçersiz çıkıyor** (adım 23, D15); kırılma noktası yalnızca geçerli adımlardan
+    ve ~200/sn aralıklı kaba bir ızgarayla belirlendi.
+  - **Sonuç deposu belleği:** kayıt başına ~3,6–4,1 KB; spec'in 48 saatlik TTL'i bu VM'e sığmaz (ölçümlerde 20 dk).
+  - **Gözlem aracı ölçümü etkileyebilir:** bu arayüzün ilk yük senaryosunda, ekran görüntüsü için tarayıcının açılması ve
+    sayfanın istek dosyalarını sık okuması S3'ün tepe süresini 29 ms'den 9,6 sn'ye çıkardı ve koşum protokole göre geçersiz
+    çıktı (adım 24, D8). Arayüzdeki senaryo bu yüzden bir gösterimdir; asıl ölçümler adım 22–23'ün protokollü koşumları.
+
+future_work: |
+  - **Doğrulama işini azaltmak:** doğrulama oranı < 1 ile öncelikli/karma strateji (adım 22: aynı %50 bütçede düzeltilmeden
+    kalan yanlış ana neden %11,8 → %5,2) — yasal güvence ile maliyet arasındaki ödünleşimin kurumca seçilmesi gerekir.
+  - **Geri basınç sinyali:** acil kuyruk derinliği CPU kıtken eşiğe ulaşmıyor; API gecikmesi ya da CPU tabanlı sinyal.
+  - **HTTP katmanı:** daha hafif serileştirme / sunucu (ör. ikili protokol, daha fazla süreç) — S3'ün asıl üstünlüğünü açabilir.
+  - **Sınıra yakın grup:** yalnızca o grup için daha sıkı kapı ya da TreeSHAP'ı anında hesaplama.
+  - **Daha ince yük ızgarası** (S3 ↔ S1 kırılma noktası 940–1.140/sn arasında) ve **16 GB cihazda** özgün uzun koşum profili.
+  - **Daha uzun dayanıklılık** (S1'in API belleği her tepede küçülen adımlarla artıyor; 2 saatte sınırsız sızıntı görülmedi).
+  - **Sonuç deposu:** doğrulanmış kayıtları kısa TTL'li bir yapıya taşıyıp 48 saatlik güvenceyi bellekle uyumlu kılmak.
+
+sections:
+# =====================================================================================================================
+- id: hipotez
+  title: "1. Temel hipotez: benzer başvuruların açıklamaları da benzer mi? (adım 9)"
+  intro: >-
+    Fast-XAI'nin dayandığı varsayım: benzerlik uzayında birbirine yakın iki başvurunun TreeSHAP açıklamaları da benzerdir.
+    Varsayım tutmazsa önbellekten verilen açıklama yanıltıcı olur. Spec §7.2'nin rastgele çift yöntemine ek olarak yerel en
+    yakın komşu (B), teşhis (C) ve mesafeye göre katmanlı çiftler (D) yöntemleri kullanıldı.
+  items:
+  - id: hipotez_mesafe
+    title: "Yakınlık açıklama benzerliğini öngörüyor — ama en yakın komşuda bile ana neden 3'te 1 farklı"
+    figures: [step09_hipotez_testi/figures/F2_mesafe_benzerlik_katmanli.png, step09_hipotez_testi/figures/F3_yerel_en_yakin_komsu.png]
+    soru: >-
+      Önbellekten açıklama vermenin ön koşulu, mesafe küçüldükçe açıklamaların benzeşmesidir. Bu ilişki zayıfsa hiçbir eşik ve
+      kapı doğru ön açıklama garantileyemez.
+    yontem: >-
+      Adım 7'de seçilen 10 öznitelikli normalize uzay (K9: eksik değer −1 sentinel). D: test ↔ test çiftleri mesafe
+      aralıklarına göre katmanlanıp her aralıkta açıklama kosinüsü ve top-1 (en belirleyici neden aynı mı) ölçüldü. B:
+      her test başvurusunun `fit` kümesindeki en yakın ham komşusu. Grafikler: mesafe aralığına göre kosinüs / top-1 (sol),
+      komşu mesafesi dağılımı ve eşik içi doğruluk (sağ).
+    bulgu: >-
+      Katmanlı çiftlerde ρ(mesafe, kosinüs) **−0,58**; rastgele çiftlerde (spec yöntemi A) yalnızca −0,09. Komşu
+      yakınlaştıkça top-1 isabet tutarlı biçimde artıyor: eşiğin kenarında %43, çok yakın komşularda %67. Eşik içindeki en
+      yakın ham komşuda top-1 **%62,8** (kritik tutarsızlık ~%37). Top-1'in şans düzeyi ~%24.
+    beklenti: >-
+      Spec rastgele çiftlerde güçlü bir ilişki bekliyordu; A yöntemi zayıf çıktı. D, bunun bir örnekleme yanılsaması olduğunu
+      gösterdi: rastgele çiftlerin yalnızca %0,3'ü eşik içinde, çoğu açıklamaların zaten ilişkisiz olduğu uzak bölgede. Uzay
+      aslında açıklamaya sadık. Ancak doğruluk düzeyi beklenenden düşük: en yakın komşuda bile 3 başvurudan 1'inde ana neden farklı.
+    yorum: >-
+      Hipotez yön olarak doğrulanıyor; düzeyi ise bir kapı olmadan kabul edilebilir değil. Bu, marj kapısı (aşağıda) ve
+      sonraki adımlardaki güvence kurallarının çıkış noktası. Ham komşu sonucu bir üst sınır sayıldı; centroid'lerle (ortalama
+      açıklama) daha kötü olması beklendi — adım 11–13'te kümeler küçültülünce bu beklenti büyük ölçüde aşıldı.
+    sinirlilik: >-
+      Ham `fit` kayıtları kullanıldı (gerçek sistem centroid kullanır). Uzay sonradan 6 boyuta indi (adım 22); bu grafikler
+      10 boyutlu uzay için. Adım 22'de aynı yöntemler d 6'yı da doğruladı (ρ −0,64).
+    karar: "K9 (sentinel), K11 (öznitelik seçimi), K12 (marj kapısı ve yöntem D)"
+    kaynak: "ILERLEME adım 9; results/step09_hipotez_testi/; mdDosyalari/step9_results.md"
+  - id: hipotez_teshis
+    title: "Neden 3'te 1 yanlış? Açıklamadaki yakın-eşitlik ve KD-Tree'de olmayan sütunlar"
+    figures: [step09_hipotez_testi/figures/F4_top1_teshis.png, step09_hipotez_testi/figures/F5_top1_neden_dagilimi.png]
+    soru: >-
+      Hatanın kaynağını bilmek, hangi düzeltmenin işe yarayacağını belirler: uzay mı yetersiz, karar sınırı mı, yoksa
+      açıklamanın kendisi mi kırılgan?
+    yontem: >-
+      Teşhis C: gerçek açıklamada ikinci nedenin birinciye oranı (marj) ve gerçek ana nedenin KD-Tree'nin kullandığı bir sütun
+      olup olmadığı. Sol grafik sütun kapsamı ve yakın-eşitlik; sağ grafik gerçek ana nedenlerin dağılımı.
+    bulgu: >-
+      İkinci neden birincinin %90'ından büyükse top-1 isabet **%37**; ilk neden netse (oran < 0,5) **%88**. Ana nedenlerin
+      %65'i `EXT_SOURCE_3` ile `EXT_SOURCE_2` arasında paylaşılıyor ve ikisi sık sık neredeyse eşit. Gerçek ana nedenin
+      %11,9'u KD-Tree'de olmayan bir sütun; o durumda isabet %19,5. En sık örnek `AMT_CREDIT` (ana nedenlerin %7,1'i; VIF ile elendi).
+    beklenti: >-
+      Spec karar sınırına yakınlığı ana risk sayıyordu; ham komşularda sınıra yakın ve uzak grup neredeyse aynı (%61,9 / %62,9).
+      Asıl etken açıklamadaki yakın-eşitlik çıktı. (❌ Adım 13'te centroid'lerle sınır etkisi belirginleşti; bkz. bölüm 2.)
+    yorum: >-
+      Top-1 metriği bu modelin açıklamalarında doğası gereği kırılgan: iki neden neredeyse eşitse küçük bir fark sıralamayı
+      çeviriyor. Bu, hem bir sınırlılık hem de bir fırsat: marj çalışma anında bilinebiliyor.
+    sinirlilik: >-
+      `AMT_CREDIT`'i uzaya zorla eklemek (adım 22 kolu) kazanç vermedi (%54,7 ↔ %54,7); kredi/mal oranı sütunu kapsamı düşürdü
+      (%48,4). Yani bu kaynak uzayı değiştirerek kapanmadı.
+    karar: "K11, K12 (B deney kolu), adım 22 öznitelik kolları"
+    kaynak: "ILERLEME adım 9 ve 22; results/step09_hipotez_testi/"
+  - id: hipotez_marj
+    title: "Çözüm: açıklama-marjı kapısı — kapsam ile doğruluk arasında ayarlanabilir bir eğri"
+    figures: [step09_hipotez_testi/figures/F6_marj_kapisi_egrisi.png]
+    soru: >-
+      Çalışma anında bilinen bir sinyal, ön açıklamanın doğru olup olmayacağını öngörebilir mi? Öngörebilirse yalnızca güvenilir
+      ön açıklamalar sunulur, diğerleri gerçek TreeSHAP'a gider.
+    yontem: >-
+      Önbellekteki açıklamanın kendi marjı = |2. neden| / |1. neden| (kurulumda bir kez hesaplanır). Ön açıklama yalnızca marj ≤
+      g iken sunulur. Grafik: g'ye göre sunulan pay ↔ sunulanlarda top-1.
+    bulgu: >-
+      Kapı yokken %100 kapsam / %62,8 top-1; g 0,7: %51,7 / %77,9; g 0,5: %24,4 / **%89,1**. Eğri düzgün ve tekdüze.
+    beklenti: >-
+      Spec'te böyle bir kapı yoktu (spec'in mekanizması karar sınırına yakınlıktı). Kapı adım 9'un teşhisinden doğdu ve sonraki
+      bütün adımlarda sistemin temel parçası oldu.
+    yorum: >-
+      Marj kapısı Fast-XAI'nin doğruluk güvencesinin temeli: hedef tutarsızlık (≤ %25) seçilir, kapı bu hedefi sağlayan en
+      geniş kapsamı verir. Sonraki adımlarda kapı her ağaç için val'de seçildi (K15) ve güvenlik payı eklendi (K27).
+    sinirlilik: >-
+      Bu eğri test kümesinde ham komşularla çizildi. İlk kapı değeri (0,7) bu test analizinden seçilmişti; kullanıcı bunu fark
+      etti ve kapı val'de yeniden seçildi (K15). Test sonucunun iyimser olmaması için bu düzeltme raporda açıkça yazılıyor.
+    karar: "K12 (kapı), K15 (ağaç başına, val'de seçim), K27 #2 (Wilson güvenlik payı)"
+    kaynak: "ILERLEME adım 9 ve 13; results/step09_hipotez_testi/"
+# =====================================================================================================================
+- id: dogruluk
+  title: "2. Çevrimdışı doğruluk: ön açıklama ne sıklıkta ve ne kadar doğru verilebiliyor? (adım 11–13)"
+  intro: >-
+    Benzerlik uzayındaki kayıtlar sıralı kümelemeyle centroid'lere indirgenir; her centroid'in açıklaması (TreeSHAP) kurulumda
+    bir kez hesaplanır. Onay ve red kararları için iki ayrı KD-Tree vardır. Ölçütler test kümesinde: kapsam (ön açıklama
+    sunulan pay) ve kritik tutarsızlık (sunulanlarda ana nedenin farklı olma oranı).
+  items:
+  - id: dogruluk_ilk
+    title: "İlk sistem (adım 13): %45,5 kapsam, %24,7 kritik tutarsızlık — basit alternatiflerden çok daha iyi"
+    figures: [step13_cevrimdisi_dogruluk/figures/F1_istek_dagilimi.png, step13_cevrimdisi_dogruluk/figures/F2_referanslar.png]
+    soru: >-
+      KD-Tree önbelleği gerçekten değer katıyor mu, yoksa "her ağaç için tek bir ortalama açıklama" gibi basit bir yaklaşım da
+      aynı doğruluğu verir mi?
+    yontem: >-
+      Test kümesi (61.503 başvuru), centroid'li indeks (kümeleme ölçeği 0,5), ağaç başına val'de seçilen kapı (onay 0,63, red
+      0,75). Sol: ağaç başına sunulan / kapıdan geçmeyen / miss. Sağ: şans düzeyi, basit önbellek, kapısız ve kapılı Fast-XAI,
+      ham komşu üst sınırı.
+    bulgu: >-
+      Kapsam **%45,5**, sunulanlarda top-1 **%75,3** (kritik tutarsızlık %24,7); val'de %45,8 / %24,8 → seçimler genelleşiyor.
+      Şans düzeyi %24,5, ağaç başına tek ortalama açıklama %36,8, kapısız Fast-XAI %60,0. Yönlendiricinin tek sorgusu p50
+      0,049 ms (TreeSHAP 1,9 ms; ~38×). Red ağacında kapsam %65,0, onayda daha düşük.
+    beklenti: >-
+      Spec red ağacının küçük kalacağından endişe ediyordu; tersine red ağacı daha iyi çıktı (adım 12). Hit neredeyse her
+      sorguda oluştu (%99,7); asıl filtre marj kapısı oldu.
+    yorum: >-
+      Önbellek, basit referansların iki katı doğruluk veriyor. Ancak kapsam henüz yarının altında; sonraki adımlar (eşik, uzay,
+      kümeleme) kapsamı aynı güvencede %81,8'e çıkardı.
+    sinirlilik: >-
+      Onay ağacında testte tutarsızlık %25,4 (hedefi 0,4 puan aşıyor; seçim tam sınırda yapıldı). Bu, adım 22'deki güvenlik
+      payı kararının verisi oldu.
+    karar: "K7, K14 (kümeleme eşiği), K15 (ağaç başına kapı)"
+    kaynak: "ILERLEME adım 11–13; results/step13_cevrimdisi_dogruluk/"
+  - id: dogruluk_kapi
+    title: "Kapı neden çalışıyor: centroid marjı ile doğruluk arasındaki ilişki"
+    figures: [step13_cevrimdisi_dogruluk/figures/F7_marj_dogruluk.png, step13_cevrimdisi_dogruluk/figures/F3_kapinin_etkisi.png]
+    soru: >-
+      Adım 9'da ham komşularla görülen marj ↔ doğruluk ilişkisi, açıklaması ortalama olan centroid'lerle de geçerli mi?
+    yontem: >-
+      Test kümesi, satır düzeyinde: centroid marjına göre top-1 (sol); bütün hit'ler / sunulanlar / kapının geri çevirdikleri
+      için dört doğruluk metriği (sağ: top-1, kosinüs, RMSE, Kendall τ).
+    bulgu: >-
+      Marj küçüldükçe top-1 düzenli olarak artıyor; kapı uygulanınca top-1 %60,0'dan %75,3'e çıkıyor. Geri çevrilen hit'lerin
+      doğruluğu belirgin biçimde düşük. Spec'in "ilk 3 nedenin sırası hiç değişmesin" metriği kullanışsız çıktı: sunulanların
+      %93,9'unda sıralama, %88,0'inde küme değişiyor (249 sütunlu açıklamada çok katı).
+    beklenti: >-
+      Adım 9'daki "centroid marjları farklı olabilir" riski ölçüldü: ham komşuyla %77,9, centroid'lerle %74,1 (aynı g 0,7) —
+      küçük bir kayıp.
+    yorum: >-
+      Kapının değeri centroid'lerle de korunuyor. Birincil metrik spec'in de öngördüğü gibi kritik tutarsızlık (top-1); ilk-3
+      sıralaması raporlanıyor ama karar ölçütü değil.
+    sinirlilik: >-
+      Kosinüs ve RMSE de raporlanıyor; ana neden aynı olsa da açıklamanın geri kalanı farklı olabilir.
+    karar: "K12, K15"
+    kaynak: "ILERLEME adım 13; results/step13_cevrimdisi_dogruluk/"
+  - id: dogruluk_kapi_turu
+    title: "Tek ortak kapı mı, ağaç başına kapı mı? Grup başına güvence"
+    figures: [step13_cevrimdisi_dogruluk/figures/F5_tek_ve_agac_basina_kapi.png, step13_cevrimdisi_dogruluk/figures/F4_kapi_egrileri.png]
+    soru: >-
+      Doğruluk hedefi toplamda mı yoksa her karar grubunda (onay / red) ayrı ayrı mı sağlanmalı? Yasal açıdan red kararlarının
+      açıklaması öncelikli.
+    yontem: >-
+      Üç kapı varyantının test sonuçları (sol): toplamı hedefleyen tek g, her grubu hedefleyen tek g, ağaç başına g. Sağ: ağaç
+      başına kapı eğrileri (val ve test), seçilen noktalar.
+    bulgu: >-
+      Toplamı hedefleyen tek g (0,68) daha fazla toplam kapsam veriyor (%48,0) ama onay ağacında hedefi aşıyor (%27,8). Her
+      grupta hedefi tutan tek g (0,63) kapsamı %40,3'e düşürüyor. Ağaç başına g her grupta hedefi tutuyor ve red grubunun
+      kapsamını %65,0'e çıkarıyor (toplam %45,5).
+    beklenti: >-
+      Kullanıcı kararı: tek g 0,65 ortalamada hedefin altında kalıyordu ama onay ağacında %25,8'di; grup başına güvence istendi.
+    yorum: >-
+      Ağaç başına kapının değeri toplam kapsam değil, her karar grubunda aynı doğruluk güvencesi ve kapsamın red grubuna kayması.
+    sinirlilik: >-
+      Güvence ağaç başına; daha küçük alt gruplarda (ör. karar sınırına yakın) tutmayabilir (bölüm 2, son bulgu).
+    karar: "K15 (kullanıcı kararı)"
+    kaynak: "ILERLEME adım 13 ve K15; results/step13_cevrimdisi_dogruluk/"
+  - id: dogruluk_sinir
+    title: "Karar sınırına yakın başvurular: genel güvence orada tutmuyor"
+    figures: [step13_cevrimdisi_dogruluk/figures/F6_sinir_ve_mesafe.png, step22_karsilastirmalar/bilesenler/figures/F9_sinir_bandi.png]
+    soru: >-
+      Kararı çevirmek için açıklamanın çok az değişmesi gereken başvurular (karar sınırına yakın), ön açıklamanın en riskli
+      olduğu yer. Güvence bu grupta da tutuyor mu?
+    yontem: >-
+      Sınıra yakınlık log-odds ölçeğinde |logit(p) − logit(eşik)| < δ; δ val'in %10'unu kapsayacak şekilde (K4). Sol: adım 13
+      sistemi, sınıra yakın / uzak ve centroid mesafesine göre top-1. Sağ: adım 22 ideal sistemi, bant içi / dışı.
+    bulgu: >-
+      Adım 13: sunulanlarda top-1 sınıra yakın grupta %65,8, uzak grupta %76,3 (kapısız da 8 puan fark). İdeal sistemde sınıra
+      yakın bantta sunulanların kritik tutarsızlığı val'de **%32,7**, testte top-1 %67,5; uzak grupta %23,1. Sınır kapısı
+      açılsaydı val kapsamı %82,4 → **%76,2** (−6,2 puan), toplam tutarsızlık %24,0.
+    beklenti: >-
+      ❌ Adım 9'un "sınıra yakınlık önemli değil" sonucu ham komşular içindi; centroid'lerle sınır etkisi belirgin (kümeler
+      sınıra yakın bölgede iki tarafın açıklamasını ortalıyor).
+    yorum: >-
+      Toplam ve ağaç başına güvence alt grupta tutmuyor. Kullanıcı kararı (K27 #10): sınır kapısı açılmıyor; bunun yerine
+      sınıra yakın ön açıklamaların doğrulaması öne alındı (adım 23; bölüm 7). Böylece yanlış olma olasılığı en yüksek ön
+      açıklamalar saniyeler içinde düzeltiliyor.
+    sinirlilik: >-
+      Sınıra yakın grup testin ~%10'u; bu grupta yanlış ana neden ~3'te 1. Öncelik düzeltmeyi hızlandırıyor ama ilk anda
+      gösterilen açıklamanın yanlışlığını önlemiyor.
+    karar: "K4 (bant), K14 (sınır kapısı kolu), K27 #10 (kullanıcı kararı), verilenKararlarAdim23 D1"
+    kaynak: "ILERLEME adım 13, 22, 23; results/step22_karsilastirmalar/bilesenler/"
+# =====================================================================================================================
+- id: motor
+  title: "3. KD-Tree arama motoru: C++ mı, scipy mi, saf Python mı? (adım 18–19)"
+  intro: >-
+    Önbelleğin hızı, her istekte yapılan en yakın centroid aramasına bağlı. Üç motor aynı sözleşmeyi (K13: aynı mesafe toplama
+    sırası, eşik dahil, eşitlikte en küçük indeks) bit düzeyinde sağlamak zorunda.
+  items:
+  - id: motor_parite
+    title: "Parite bit düzeyinde — ve derleme bayrağı neden zorunlu"
+    figures: [step18_cpp_kdtree/figures/F2_parite.png, step18_cpp_kdtree/figures/F3_derleme_bayragi.png]
+    soru: >-
+      Hızlı bir motor, yavaş olanla birebir aynı sonucu vermiyorsa sistemin doğruluk ölçümleri geçersiz olur. C++ motoru gerçekten
+      aynı centroid'i ve aynı mesafeyi veriyor mu?
+    yontem: >-
+      val + test'in bütün sorguları (89.179) üç motorla ve kaba kuvvet aramasıyla (oracle). Sağ grafik: C++ modülü üç derleme
+      bayrağıyla (`-ffp-contract=off`, derleyici varsayılanı, `fast`) derlenince mesafesi oracle'dan farklı çıkan sorgular.
+    bulgu: >-
+      Üç motor oracle ile **bit düzeyinde aynı** (indeks ve kareli mesafe). Çevrimdışı değerlendirme C++ ile yeniden koşulunca
+      61.503 satırın bütün sütunları adım 13'le birebir aynı. Bayraksız derlemede derleyici `s += diff*diff`'i FMA'ya
+      birleştiriyor: onay ağacında 33, red ağacında 15 sorguda mesafe son hanede farklı (en büyük 2,8·10⁻¹⁷). Linux'ta (GCC)
+      aynı etki: 41.313 sorgunun 33'ü (adım 21).
+    beklenti: >-
+      Beklenen: parite sağlanır. Beklenmeyen: derleyicinin varsayılan optimizasyonu pariteyi bozuyor.
+    yorum: >-
+      Bayrak olmadan bulunan centroid değişmedi, ama eşik sınırındaki bir sorguda hit/miss kararı değişebilirdi. Bayrak ve
+      bunu yakalayan test eklendi.
+    sinirlilik: >-
+      Parite, aynı derleme ayarlarıyla bu iki platformda (macOS clang, Linux GCC) gösterildi.
+    karar: "K13 (sözleşme), K22 (C++ motoru, -ffp-contract=off)"
+    kaynak: "ILERLEME adım 18 ve 21; results/step18_cpp_kdtree/"
+  - id: motor_hiz
+    title: "C++ motoru seçildi: tekil sorguda scipy'den ~7 kat, TreeSHAP'tan ~300 kat hızlı"
+    figures: [step19_motor_karsilastirma/figures/F2_motorlar_test.png, step19_motor_karsilastirma/figures/F3_toplu_sorgu.png]
+    soru: >-
+      API her istekte tek bir sorgu yapar. Hangi motor en düşük tekil sorgu süresini verir; fark nereden geliyor?
+    yontem: >-
+      val'de seçim (iki ağaç birlikte, tekil sorgu p50; eşitlikte küçük p99), test'te rapor. Dört tur, motorlar dönüşümlü, her
+      turdan önce soğuma ve boşta CPU kapısı. Sol: test sorgularında birikimli dağılım (TreeSHAP çizgisiyle). Sağ: toplu sorguda
+      leaf_size ↔ sorgu başına süre.
+    bulgu: >-
+      C++ (leaf_size 32) tekil p50 **6,4 µs**, p99 31,5 µs; scipy (en iyi 64) 45,9 / 82,7 µs; saf Python 390 / 1.867 µs. Test:
+      onay 7,3 ↔ 49,1 µs (6,7×), red 5,8 ↔ 43,5 µs (7,5×); TreeSHAP'a göre 285× / 361×. Toplu sorguda C++ ile yalın cKDTree
+      neredeyse aynı (7,36 ↔ 7,07 µs). İdeal indekste (adım 22) C++ tekil p50 **2,90 µs** (leaf_size 16).
+    beklenti: >-
+      Spec §7.4 "C++ scipy'yi geçemeyebilir" uyarısı yapıyordu; tekil sorguda geçti. Toplu sorguda üstünlük yok: C++'ın avantajı
+      aramanın kendisinden değil, Python'dan tek sorgu çağırmanın maliyetinden (pybind11 ince, scipy'nin yolu kalın).
+    yorum: >-
+      scipy'nin yavaşlığının ~%68'i bizim sözleşme sarmalayıcımızdan (eşitlik kuralı için 8 aday + kanonik mesafe). Adil
+      karşılaştırma "aynı sözleşmeyi sağlayan iki motor"; yalın cKDTree sözleşmeyi garanti etmediği için seçime girmedi.
+    sinirlilik: >-
+      Mutlak fark mikrosaniyeler düzeyinde; kullanıcının ilk yanıtında önbellek aşaması 81 → 14 µs (−%21 ilk yanıt). Sistem
+      düzeyinde darboğaz başka yerde (HTTP).
+    karar: "K24 (motor seçimi kuralı), adım 22 K24 tekrarı (leaf_size 16, D8)"
+    kaynak: "ILERLEME adım 18, 19, 22; results/step19_motor_karsilastirma/, results/step22_karsilastirmalar/motor_tekrari/"
+  - id: motor_api
+    title: "Kullanıcıya etkisi ve ε-yaklaşık arama (sistemde kullanılmadı)"
+    figures: [step19_motor_karsilastirma/figures/F6_api_etkisi.png, step19_motor_karsilastirma/figures/F7_epsilon.png]
+    soru: >-
+      Mikrosaniyelik kazanç kullanıcının yanıt süresine yansıyor mu? Kesinlikten vazgeçmek (ε-yaklaşık arama) değer mi?
+    yontem: >-
+      Servis içi uçtan uca ilk yanıt, scipy ↔ C++ (4.000 istek; ön açıklama ve senkron yol). ε = 0,25 / 0,5 / 1'de arama hızı ve
+      kesin aramadan sapma.
+    bulgu: >-
+      Ön açıklamanın ilk yanıtı p50 0,319 → **0,253 ms (−%21)**, p99 0,587 → 0,456 ms. Senkron TreeSHAP yolunda fark önemsiz
+      (2,27 ↔ 2,20 ms). İki motor 4.000 istekte aynı centroid'i verdi. ε 0,25 aramayı %32 hızlandırıyor, 10.000 sorguda yalnızca
+      5'inde centroid değişiyor; ε 1'de %4,7 sorguda centroid, %2,1–2,2'sinde sunulma kararı değişiyor.
+    beklenti: >-
+      ε'un hız kazancı gerçek ama mutlak olarak ~2 µs (ilk yanıtın ~%1'i).
+    yorum: >-
+      Kesinlik (aynı başvuruya her zaman aynı açıklama; yasal tutarlılık) ~2 µs'den değerli; sistem ε = 0.
+    sinirlilik: >-
+      Yüksüz, servis içi ölçüm (HTTP hariç).
+    karar: "K24 (ε = 0 kalır)"
+    kaynak: "ILERLEME adım 19, 22; results/step19_motor_karsilastirma/, results/step22_karsilastirmalar/epsilon/"
+# =====================================================================================================================
+- id: secim
+  title: "4. Eşik seçimi ve ideal Fast-XAI: kapsam %45,5 → %81,8 (adım 20, 22)"
+  intro: >-
+    Doğruluk hedefi sabit tutulup (kritik tutarsızlık ≤ %25) kapsamı en çoğa çıkaran yapılandırma arandı: benzerlik eşiği
+    (golden-section, C++), uzayın boyutu d, kümeleme ölçeği, havuz genişletme, güvenlik payı. Bütün seçimler val'de; test
+    yalnızca rapor.
+  items:
+  - id: secim_esik
+    title: "Benzerlik eşiği: golden-section ile ağaç başına seçim, kapsam %45,8 → %57,9"
+    figures: [step20_esik_optimizasyonu/figures/F1_kayip_egrisi.png, step20_esik_optimizasyonu/figures/F4_sabit_indeks.png]
+    soru: >-
+      Eşik T küçülünce eşleşme azalır ama eşleşmeler daha doğru olur. Aynı doğruluk hedefinde kapsamı en çoğa çıkaran T nedir?
+    yontem: >-
+      Kayıp L(T) = −kapsam(T); her T'de indeks yeniden kurulur (kümeleme eşiği 0,5·T) ve kapı val'de K15 kuralıyla yeniden
+      seçilir. Golden-section (C++; Python yedeğiyle parite) + 0,01 aralıklı ızgara sağlaması. Sol: T ↔ kapsam, ızgara ve
+      golden'ın denediği noktalar. Sağ: indeks sabit tutulup yalnızca sorgu eşiği değişince.
+    bulgu: >-
+      Onay T 0,0793 (kapı 0,74), red T 0,0923 (kapı 0,85). val kapsamı %45,8 → **%57,9**, test %45,5 → **%57,9** (+12,4 puan).
+      Golden-section ızgaranın en iyisinden iyi bir nokta buldu (onay %50,3 ↔ ızgara %49,4). İndeks sabitken en iyi kapsam
+      yalnızca ~1 puan artıyor: kazanç küçülen kümelerden geliyor, sorgu eşiğinden değil.
+    beklenti: >-
+      Spec'in eşit ağırlıklı kaybı (RMSE − hit) iki ağaçta T 0,10 seçiyordu (kapsam 4,5 / 1,7 puan az) ve doğruluk hedefini
+      garanti etmiyordu; kayıp tanımı bu yüzden değiştirildi (kullanıcı kararı K25).
+    yorum: >-
+      Eşik ve kümeleme ölçeği aynı şeyi (küme yarıçapını) değiştiriyor; adım 22'de birlikte ele alındı.
+    sinirlilik: >-
+      **Testte hedef iki ağaçta da az farkla aşıldı** (%25,7; %95 GA [%25,2; %26,1] hedefi dışarıda bırakıyor). Olası neden
+      seçim yanlılığı: val'de çok aday arasından hedefin hemen altındaki en geniş nokta seçildi. Bu, adım 22'de Wilson güvenlik
+      payının gerekçesi oldu. Bedeli: indeks neredeyse ham kayıtlar (sıkıştırma 1,2× / 1,5×; bellek 57 → 127 MB).
+    karar: "K25 (kayıp tanımı, ağaç başına eşik), K9 (arama aralığı)"
+    kaynak: "ILERLEME adım 20; results/step20_esik_optimizasyonu/"
+  - id: secim_d
+    title: "En büyük etken uzayın boyutu: d = 6'da tepe (spec'in %90 kuralı d = 52 → %4,2 kapsam)"
+    figures: [step22_karsilastirmalar/bilesenler/figures/F4_d_taramasi.png, step22_karsilastirmalar/uzay_yontemleri/figures/F1_uzay_yontemleri.png]
+    soru: >-
+      Benzerlik uzayına kaç öznitelik girmeli? Spec, bilginin %90'ını taşıyacak kadar öznitelik istiyordu.
+    yontem: >-
+      d 3–20 ve "oran" noktası (spec kuralı, bu veride 52 sütun); her d'de indeks yeniden kuruldu, eşik ağaç başına yeniden
+      arandı, kapı Wilson kuralıyla val'de seçildi. Sağ: eşik ve kapıdan bağımsız uzay karşılaştırması (A, B, D yöntemleri).
+    bulgu: >-
+      Aynı güvencede kapsam: d 3 %51,8 · d 4 %59,8 · d 5 %62,9 · **d 6 %77,0** · d 7 %74,8 · d 8 %68,5 · d 10 (temel) %54,7 ·
+      d 15 %45,2 · d 20 %29,3 · d 52 **%4,2**. D yöntemi de d 6'yı gösteriyor: ρ −0,64 (d 10: −0,57), eşik içi top-1 %53,6
+      (d 10: %47,1). val ↔ test farkı −0,6 puan.
+    beklenti: >-
+      Plan ızgarası (5, 10, 15, 20, oran) en iyi noktayı kenarda (5) buldu; ızgara 3–8'e genişletildi (D7). Spec'in %90 kuralı bu
+      veride uygulanamaz: bilgi 52 sütuna yayılmış ve yüksek boyutta KD-Tree eşleşme bulamıyor.
+    yorum: >-
+      İlk 6 öznitelik (`EXT_SOURCE_3/2/1`, `DAYS_EMPLOYED`, `DAYS_BIRTH`, `AMT_GOODS_PRICE`) sürekli; 7. sırada ikili, 8. sırada
+      %50 eksikli sütun geliyor. Her ikili ya da eksikli sütun uzayı katı bölmelere ayırıyor (K9, K11) ve eşleşmeyi bozuyor.
+      d 6'nın üstünlüğü seçim yanlılığı değil (eşikten bağımsız yöntemler de aynı sırayı veriyor).
+    sinirlilik: >-
+      Sonuç bu verinin eksiklik yapısına bağlı; başka bir veri kümesinde en iyi d farklı olabilir.
+    karar: "K11 (öznitelik seçimi; d 6), verilenKararlarAdim22 D7"
+    kaynak: "ILERLEME adım 22; results/step22_karsilastirmalar/bilesenler/, uzay_yontemleri/"
+  - id: secim_bilesen
+    title: "Diğer bileşenler ve birleşimleri: ölçek 0,25, iki ağaç havuzla"
+    figures: [step22_karsilastirmalar/bilesenler/figures/F1_kollar_kapsam.png, step22_karsilastirmalar/bilesenler/figures/F10_birlesimler.png]
+    soru: >-
+      Hangi bileşen ne kadar kapsam kazandırıyor ve kazançlar birleşince toplanıyor mu?
+    yontem: >-
+      Önce her seçenek tek tek (diğerleri temel yapılandırmada), sonra etkili olanlar birlikte; her kolda eşik ve kapı yeniden.
+      Sol: kollar ve kapsam (val). Sağ: birleşimler.
+    bulgu: >-
+      Temel %54,7. Kümeleme ölçeği 0,25 → %58,1 (1,0 → %39,8). Havuz: iki ağaç %57,7 · onay %56,4 · red %56,0. Kazanç
+      vermeyenler: `AMT_CREDIT` zorla %54,7; kredi/mal oranı %48,4; sınıra-yakınlık kapısı %52,2. Birleşimler: d6 + ölçek 0,25
+      %80,5 · d6 + havuz %79,5 · **üçü birlikte %82,4** (tek tek artışların toplamı %83,4).
+    beklenti: >-
+      Adım 12'de havuz genişletme "marjinal" bulunmuştu (+1,3 puan); Wilson kuralıyla etkisi daha belirgin. K14'ün "kümeler
+      küçüldükçe kapsam artıyor" bulgusu, eşik ölçekle birlikte aranınca da geçerli.
+    yorum: >-
+      Kazançlar kabaca toplanıyor; tam çarpım yerine "tek tek → etkili etkenlerin küçük çarpımı" yaklaşımı yeterli oldu.
+    sinirlilik: >-
+      Kapsam eşikte 10⁻⁴ ölçeğinde ±1 puan titriyor; ~1 puanlık farklar yorumlanmamalı. Kümelemenin değeri artık yalnızca bellek
+      (ölçek 0,25'te indeks neredeyse ham kayıtlar: 155 bin centroid, 161 MB).
+    karar: "K14 (ölçek 0,25), K5 (havuz, iki ağaç), K27 (seçim ölçütü)"
+    kaynak: "ILERLEME adım 22; results/step22_karsilastirmalar/bilesenler/"
+  - id: secim_guvenlik
+    title: "Güvenlik payı (Wilson %95 üst sınır): bedeli ~1,7 puan, testte işe yaradı"
+    figures: [step22_karsilastirmalar/bilesenler/figures/F7_guvenlik_payi.png]
+    soru: >-
+      Adım 20'de val'de seçilen kapı testte hedefi aştı. Kapıyı nokta tahmini yerine güven sınırıyla seçmek bunu önler mi, bedeli ne?
+    yontem: >-
+      Üç kapı kuralı: nokta tahmini (adım 13–21), sabit pay (%24), Wilson %95 üst sınırı ≤ %25 (her ağaçta).
+    bulgu: >-
+      Temel kolda: pay yok %56,4 (tutarsızlık %24,5); sabit pay %54,6; Wilson %54,7 (%23,8). İdeal sistemde testte onay %24,2,
+      red **%25,0** (tam sınırda, aşım 0,02 puan); adım 20 sisteminde ikisi de %25,7 idi.
+    beklenti: >-
+      Beklendiği gibi küçük bir kapsam bedeliyle güvence testte korundu.
+    yorum: >-
+      Güvenlik payı, val'deki seçim yanlılığına karşı basit ve şeffaf bir düzeltme.
+    sinirlilik: >-
+      Red ağacı testte tam sınırda; güvence %95 düzeyinde, kesin değil.
+    karar: "K27 #2 (margin_gate_rule: wilson_upper)"
+    kaynak: "ILERLEME adım 22; results/step22_karsilastirmalar/bilesenler/"
+  - id: secim_ideal
+    title: "İdeal Fast-XAI: test kapsamı %57,9 → %81,8, tutarsızlık %25,7 → %24,5; model yeniden eğitimine dayanıklı"
+    figures: [step22_karsilastirmalar/ideal_secim/figures/F2_once_sonra.png, step22_karsilastirmalar/model_tohumu/figures/F1_tohum_oynakligi.png]
+    soru: >-
+      Seçilen yapılandırma görülmemiş veride (test) ne veriyor ve sonuç modelin eğitimindeki rastlantıya ne kadar bağlı?
+    yontem: >-
+      Seçim ölçütü kullanıcıyla adımın başında tanımlandı (K27): Wilson kuralıyla her ağaçta güvence, tekil sorgu p99 ≤ 1 ms,
+      indeks ≤ 500 MB, en çok val kapsamı; bootstrap GA içindekiler eşit sayılır → en az bellek. Sol: önce ↔ sonra (val, test).
+      Sağ: model 43/44/45 tohumlarıyla yeniden eğitilip bütün hat yeniden koşulunca.
+    bulgu: >-
+      İdeal: d 6 + havuz (iki ağaç) + ölçek 0,25; onay T 0,0876 / g 0,87, red T 0,1000 / g 0,94. val kapsamı **%82,4** [GA
+      81,9–82,8], tutarsızlık %24,1. **Test (seçimde hiç kullanılmadı): kapsam %81,8, tutarsızlık %24,5** (onay %24,2, red %25,0).
+      Tekil sorgu p50 3,0 µs, p99 9,7 µs. Üç yeni tohumda test kapsamı %82,1–83,5, tutarsızlık %23,9–24,4.
+    beklenti: >-
+      Adım 21'de model yeniden eğitimi kapsamı ~5 puan oynatıyordu; bu yapılandırmada oynaklık ~1,7 puana indi.
+    yorum: >-
+      Kapsam +24 puan arttı, tutarsızlık 1,2 puan azaldı: aynı doğrulukta sunulamayıp TreeSHAP kuyruğuna giden iş %42'den %18'e
+      indi. Bu, yük altındaki karşılaştırmaların (bölüm 7) temeli.
+    sinirlilik: >-
+      Tohum 44'te red ağacı %25,0 (sınırda). Sınıra yakın grupta güvence tutmuyor (bölüm 2).
+    karar: "K27 (seçim ölçütü ve kuralları), K23 #3–#4"
+    kaynak: "ILERLEME adım 22; results/step22_karsilastirmalar/ideal_secim/, model_tohumu/"
+  - id: secim_doygunluk
+    title: "Doygunluk: indekse veri eklemenin getirisi azalıyor ama sıfır değil"
+    figures: [step22_karsilastirmalar/doygunluk/figures/F1_doygunluk.png]
+    soru: >-
+      Spec §7.1: indeks büyüdükçe hit ve kapsam doyar mı? Statik indeks (çalışırken büyümeyen) yeterli mi?
+    yontem: >-
+      İdeal yapılandırmayla indeks 25 binden 218 bin kayda kadar alt kümelerle kuruldu; kapı her boyutta yeniden seçildi.
+    bulgu: >-
+      Hit 25 bin kayıtta %97,6, 100 binde %99,4. Kapsam 100 binde %77, 218 binde %82,4: eğri doymaya yakın ama düz değil.
+    beklenti: >-
+      Adım 12'deki doygunluk işareti (yeni kayıtların ~%81'i mevcut kümelere katılıyor) doğrulandı.
+    yorum: >-
+      Statik indeks kararı makul; havuzla genişletme hâlâ ~1–2 puan getiriyor. Çalışırken indeks güncelleme gelecek çalışma.
+    sinirlilik: >-
+      Alt kümeler aynı dağılımdan; zamanla değişen başvuru profili (veri kayması) ölçülmedi.
+    karar: "K5 (havuz), spec §7.1"
+    kaynak: "ILERLEME adım 12, 22; results/step22_karsilastirmalar/doygunluk/"
+# =====================================================================================================================
+- id: mimari
+  title: "5. Asenkron mimari ve iki aşamalı model (adım 14–17)"
+  intro: >-
+    Karar ile açıklama birbirinden ayrıldı: karar anında döner; açıklama önbellekten sunulamıyorsa acil kuyrukta (Celery + Redis)
+    hesaplanır. Önbellekten sunulan ön açıklama arka planda kişinin kendi TreeSHAP'ıyla doğrulanır; ana neden değiştiyse
+    kullanıcı bilgilendirilir. Doğrulamalar Beat ile kilitli turlarda, acil kuyruk derinken bekletilerek (geri basınç) sevk edilir.
+  items:
+  - id: mimari_hizli_yol
+    title: "Ölçüm tuzağı: pandas önişlemesi önbelleğin kazancını gizliyordu (adım 14)"
+    figures: [step21-docker/compose/figures/F1_ilk_yanit.png]
+    soru: >-
+      Önbellek TreeSHAP'ı (~2 ms) atlıyor; uçtan uca istekte bu kazanç görünüyor mu?
+    yontem: >-
+      Servis içi (HTTP hariç) ve HTTP dahil gecikme; pandas yolu ↔ numpy hızlı yol (bit düzeyinde aynı çıktı, testli). Görsel:
+      Docker'da Compose ağı üzerinden ilk yanıt (adım 21), bugünkü hızlı yolla.
+    bulgu: >-
+      İlk sürümde tek isteğin pandas önişlemesi **12,3 ms** (ön açıklamalı isteğin %95'i); önbelleğin uçtan uca kazancı yalnızca
+      1,17×. numpy hızlı yolla önişleme **0,065 ms** (~190×); kazanç **6,9×** (0,34 ↔ 2,30 ms). HTTP katmanı ~1 ms ekliyor (HTTP
+      dahil kazanç 2,6×). Docker'da ağ üzerinden ilk yanıt p50: ön açıklama 1,5–1,9 ms, bekleyen 2,1–2,6 ms.
+    beklenti: >-
+      Adım 6'daki "baseline'ı şişirme" uyarısının tersi: bu kez ek yük kazancı gizliyordu.
+    yorum: >-
+      Hızlandırılan bir bileşenin kazancı, etrafındaki sabit maliyetler küçültülmeden görünmez. Hızlı yoldan sonra önbellekli
+      isteğin süresinin çoğu HTTP'de — bu, adım 22–23'te sistem düzeyindeki darboğazın da habercisi.
+    sinirlilik: >-
+      Yüksüz, tek istemcili ölçüm.
+    karar: "K16 (API, hızlı yol)"
+    kaynak: "ILERLEME adım 14, 21; results/step21-docker/compose/"
+  - id: mimari_async
+    title: "Asenkron mimari: ilk yanıt kuyruktan bağımsız, sonuç yük altında gecikiyor"
+    figures: [step15_asenkron_mimari/figures/F2_ilk_yanit_sync_async.png, step15_asenkron_mimari/figures/F3_kuyruk_birikimi.png]
+    soru: >-
+      Proje önerisinin iddiası: kullanıcı kararını açıklama hesaplanana kadar beklememeli. Asenkron akış bunu sağlıyor mu?
+    yontem: >-
+      Aynı koşullarda (rekabet yok, arka arkaya istek) sync ↔ async ilk yanıt (sol); yüksüz ve patlama yükünde, 1 ve 4 worker'la
+      ilk yanıt ve sonucun gelmesi (sağ). Yerel, iki Redis süreci, solo worker'lar.
+    bulgu: >-
+      Sunulamayan istekte ilk yanıt p50 2,29 ms (sync, TreeSHAP beklenir) → **0,98 ms** (async, `pending`); ön açıklama 0,32 →
+      0,52 ms (Redis'e kayıt). Tek worker kapasitesinin üstünde (~496/sn) kuyruk ~490 göreve birikti: sonuç p50 0,91 sn, p99
+      1,63 sn; ilk yanıt p50 1,24 ms kaldı. Worker sonuçları süreç içi TreeSHAP ile bit düzeyinde aynı (1.057 / 1.057).
+    beklenti: >-
+      Yüksüzken async'in kullanıcıya kazancı küçük (sonuç 3,7 ms'de gelir; sync'te 2,3 ms). Değer yalnızca kuyruk biriktiğinde
+      ortaya çıkıyor — adım 6'nın "dakikalar mertebesindeki gecikme kuyruktan doğar" bulgusu ölçümle doğrulandı.
+    yorum: >-
+      Asenkron mimari karar hattını açıklama hattından ayırıyor; önbelleğin değeri ilk yanıttan "açıklamanın hazır olması"na kayıyor.
+    sinirlilik: >-
+      macOS'ta Celery prefork çalışmadı (N ayrı solo süreç seçildi); Linux'ta prefork ≈ solo (adım 22).
+    karar: "K18 (asenkron akış, solo worker'lar)"
+    kaynak: "ILERLEME adım 15; results/step15_asenkron_mimari/; mdDosyalari/step15_results.md"
+  - id: mimari_uyuma
+    title: "Yöntem bulgusu: M1 işlemcisi boşta uyuyor — seyrek isteklerde ~3 kat yavaş"
+    figures: [step15_asenkron_mimari/figures/F5_islemci_bosta_uyuma.png, step15_asenkron_mimari/figures/F4_bilesen_dokumu.png]
+    soru: >-
+      İlk denemede ilk yanıt 1,5–5,7 ms arasında dağınıktı. Sistem mi yavaş, ölçüm mü yanıltıcı?
+    yontem: >-
+      Her istek alt adımlarına ayrıldı (Redis komutları, Celery kodu, gc, sunucu süresi). Ayırt edici deney: istekler arasında 5
+      ms `sleep` ↔ aynı süre meşgul bekleme.
+    bulgu: >-
+      Üç etken: soğuk başlangıç (ilk istek ~21 ms; bağlantı ısıtmasıyla 3–4 ms), aynı makinedeki worker'ların rekabeti (~2 kat
+      yavaşlama) ve **işlemcinin boşta uyuması**: 5 ms `sleep` aralığıyla rekabetsiz p50 0,98 → 3,25 ms; meşgul beklemeyle 1,03
+      ms. Saf XGBoost kararı bile `sleep` sonrası 0,122 → 0,944 ms.
+    beklenti: >-
+      Beklenmeyen bir donanım etkisi; ilk yorum (hata) yanlıştı.
+    yorum: >-
+      Karşılaştırılan sistemler aynı istek geliş deseni ve aynı arka plan yüküyle ölçülmeli — bu kural adım 17–23'teki bütün yük
+      ölçümlerinin protokolüne girdi.
+    sinirlilik: >-
+      Mutlak gecikmeler bu makineye ve istek desenine özgü.
+    karar: "ILERLEME.md gecikme ölçüm kuralı, K19"
+    kaynak: "ILERLEME adım 15; mdDosyalari/step15_results.md §8"
+  - id: mimari_iki_asama
+    title: "İki aşamalı model: canlı doğrulama, çevrimdışı ölçümü birebir üretiyor"
+    figures: [step16_iki_asamali_model/figures/F2_canli_cevrimdisi_tutarsizlik.png, step16_iki_asamali_model/figures/F3_parite_matrisi.png]
+    soru: >-
+      Önbellekten verilen ön açıklama yanlışsa kullanıcı bunu öğrenmeli (yasal güvence). Çalışan sistemdeki doğrulama, çevrimdışı
+      ölçülen tutarsızlığı doğru ölçüyor mu?
+    yontem: >-
+      3.000 test başvurusu canlı servise; sunulan ön açıklamaların hepsi arka planda toplu TreeSHAP ile doğrulandı. Sol: gruplara
+      göre canlı kritik tutarsızlık ↔ aynı başvurularda adım 13 sonucu. Sağ: her başvuruda "ana neden değişti mi?" canlı ↔ çevrimdışı.
+    bulgu: >-
+      Sunulan 1.389 ön açıklamanın hepsi doğrulandı; "ana neden değişti mi?" sonucu **1.389 / 1.389** aynı (kosinüs farkı 0).
+      Canlı kritik tutarsızlık %24,8 (onay %25,8, red %23,6). 344 bildirim = ana nedeni değişen 344 başvuru. Toplu doğrulama
+      başvuru başına 1,49 ms (tekil 2,25 ms; 1,51×); doğrulama kaydı ön açıklama yanıtını ≤ 0,02 ms yavaşlatıyor.
+    beklenti: >-
+      Beklendiği gibi; ön açıklamaların ~4'te 1'i sonradan güncelleniyor (adım 13'ün öngörüsü).
+    yorum: >-
+      İki aşamalı model hem kullanıcıyı düzeltiyor hem de sistemin doğruluğunu üretimde sürekli ölçüyor (denetim).
+    sinirlilik: >-
+      Kullanıcı ilk anda yanlış bir ana neden görebilir (~%25); proje önerisi bu güven maliyetini kabul ediyor ve ön açıklamanın
+      geçici olduğunun belirtilmesini istiyor.
+    karar: "K20 (iki aşamalı model), K17 (doğrulama oranı)"
+    kaynak: "ILERLEME adım 16; results/step16_iki_asamali_model/"
+  - id: mimari_oran
+    title: "Doğrulama oranı: daha az doğrulama = daha az CPU, ama düzeltilmeyen yanlışlar"
+    figures: [step16_iki_asamali_model/figures/F6_dogrulama_orani_odunlesimi.png, step16_iki_asamali_model/figures/F7_orneklem_yansizlik.png]
+    soru: >-
+      Her ön açıklamayı doğrulamak, TreeSHAP işini azaltmıyor. Oranı düşürmek işi azaltır mı ve neye mal olur?
+    yontem: >-
+      Deterministik iç içe örneklem (oran 1,0 / 0,5 / 0,25 / 0,1); düzeltilmeden kalan yanlış ana neden ve örneklemden tahmin
+      edilen tutarsızlığın %95 GA'sı.
+    bulgu: >-
+      Oran 0,5 / 0,25 / 0,1'de tahmin %25,0 / %23,7 / %22,9; gerçek %24,8 her GA'nın içinde (yansız). Bedeli: doğrulanmayan yanlış
+      ana neden sunulanların %12,9 / %19,3 / %22,8'i. Oran 0,0'da (doğrulama yok) toplu CPU baseline'ın %59,9'u.
+    beklenti: >-
+      Rastgele örneklem düşük oranda da denetim değerini koruyor; oran 0,1'de GA geniş (±%7,6).
+    yorum: >-
+      Sistem oranı 1,0'da tutuyor (K17: yasal güvence); oran ve strateji bir kurum kararı olarak açık bırakıldı (bölüm 8).
+    sinirlilik: >-
+      Oran < 1'de bazı kullanıcılar yanlış ana nedeni kalıcı olarak görür.
+    karar: "K17 (oran 1,0 sabit), K27 (oran × strateji yalnızca bulgu)"
+    kaynak: "ILERLEME adım 16, 22; results/step16_iki_asamali_model/"
+  - id: mimari_geri_basinc
+    title: "Geri basınç: doğrulama işi tepeden durgun döneme kayıyor, acil hat korunuyor (CPU bolken)"
+    figures: [step17_beat_sevkiyat/figures/F10_yuk_kaydirma_cpu.png, step17_beat_sevkiyat/figures/F3_acil_hat.png]
+    soru: >-
+      Doğrulama, tepe yükte acil hattın (sunulamayan kullanıcıların açıklaması) CPU'sunu çalarsa Fast-XAI kendi kullanıcılarını
+      yavaşlatır. Acil kuyruk derinken doğrulamayı bekletmek bunu önler mi?
+    yontem: >-
+      Üç koşul (doğrulama kapalı / geri basınç açık / kapalı) × 2 sıra, tepe 600/sn × 15 sn; her koşumdan önce soğuma ve boşta
+      CPU kapısı, dış CPU sınırı. Sol: tepe ↔ durgun dönemde rol başına CPU. Sağ: sunulamayan isteklerde açıklamanın hazır olması.
+    bulgu: >-
+      Tepede doğrulama worker'ının CPU'su geri basınç açıkken **%0,6**, kapalıyken %45; sistemin tepe CPU'su doğrulama hiç yokken
+      ölçülenle aynı (180 ↔ 180; kapalıyken 225). Acil hat p95: doğrulama kapalı 2,17 / 1,78 sn, geri basınç açık 1,82 / 1,99 sn,
+      kapalı 2,25 / 2,39 sn. Bedeli: doğrulama gecikmesi p50 12,5 sn (kapalıyken 0,8 sn). Kilit çift sevkiyatı tamamen önlüyor.
+    beklenti: >-
+      Spec'in "fark ihmal edilebilir" beklentisi geri basınçla sağlanıyor. ❌ Adım 22'de CPU kıtken (2 çekirdek) geri basınç acil
+      hattı korumadı: darboğaz API süreciydi ve acil kuyruk eşiğe hiç ulaşmadı (bölüm 7).
+    yorum: >-
+      Yük kaydırma çalışıyor: doğrulama işi kaybolmuyor, durgun döneme kayıyor. Sinyalin (acil kuyruk derinliği) her durumda doğru
+      gösterge olmadığı adım 22'de görüldü.
+    sinirlilik: >-
+      İlk ölçüm aşırı yük ve dış arka plan yükü (~3,5 çekirdek) nedeniyle karşılaştırılamaz çıktı ve protokolle yeniden yapıldı;
+      bu ölçüm protokolü sonraki adımların temeli oldu. Sevkiyatın taze doğrulama tavanı 200/sn (tasarım bulgusu).
+    karar: "K21 (kilitli periyodik sevkiyat, geri basınç, son tarih)"
+    kaynak: "ILERLEME adım 17, 22; results/step17_beat_sevkiyat/; mdDosyalari/step17_results.md"
+  - id: mimari_son_tarih
+    title: "Aşırı yükte son tarih güvencesi ve ölçüm protokolünün doğuşu"
+    figures: [step17_beat_sevkiyat/figures/F8_asiri_yuk_son_tarih.png, step17_beat_sevkiyat/figures/F9_arka_plan_yuku.png]
+    soru: >-
+      Acil hat sürekli doluysa geri basınç doğrulamayı sonsuza dek bekletebilir. Son tarih kuralı her doğrulamanın yapılmasını
+      sağlıyor mu? Ve ölçümler makinedeki başka işlerden nasıl korunur?
+    yontem: >-
+      İlk ölçüm (aşırı yük: acil iş ~382/sn, tek worker ~300/sn), ölçüm son tarihi 15 sn. Sağ: koşum başına "bizim dışımızdaki CPU",
+      ilk ölçüm ↔ yeniden ölçüm.
+    bulgu: >-
+      Geri basınç turların %73'ünde açık kaldı; doğrulamaların %80,6'sı son tarih dolunca koşulsuz sevk edildi, 30.042'nin hepsi
+      tamamlandı (en uzunu 16,9 sn). İlk ölçümde dış CPU ~%10'dan ~%43'e (≈3,5 çekirdek) çıkmıştı; "ısınma" yorumu yanlıştı.
+    beklenti: >-
+      Son tarih güvencesi tasarlandığı gibi çalıştı. Dış yük beklenmedikti.
+    yorum: >-
+      Bu deneyim ölçüm protokolünü doğurdu: koşumdan önce soğuma ve boşta CPU kapısı, koşum sırasında dış CPU sınırı (%18),
+      uyku denetimi; adım 21'de istemci gecikmesi ve TreeSHAP kayması ölçütleri eklendi; adım 23'te geçersiz adımlar (D15).
+    sinirlilik: >-
+      Dış CPU kapısı ortamın kendi geçici yavaşlamalarını göremiyor (adım 21 bulgusu); bu yüzden ek ölçütler gerekti.
+    karar: "K21, ILERLEME.md ölçüm protokolü, K26 (ek geçerlilik ölçütleri)"
+    kaynak: "ILERLEME adım 17, 21; results/step17_beat_sevkiyat/"
+# =====================================================================================================================
+- id: docker
+  title: "6. Docker'da tekrar: aynı sonuçlar, Linux'a özgü bulgular (adım 21)"
+  intro: >-
+    Bütün sistem Docker Compose ile tek komutla ayağa kalkıyor; adım 14–20'nin bütün ölçümleri Linux konteynerlerinde iki motor ve
+    iki indeksle yeniden koşuldu. Artifact'lar (model, indeks) host'tan salt okunur bağlandı.
+  items:
+  - id: docker_ortam
+    title: "Doğruluk bit düzeyinde aynı; Docker çoğu yolda yerelden biraz hızlı"
+    figures: [step21-docker/karsilastirma/figures/F1_ortam_orani.png, step21-docker/karsilastirma/figures/F2_gecikmeler_yan_yana.png]
+    soru: >-
+      Sonuçlar geliştirme makinesine mi özgü? Konteynerde, başka bir işletim sisteminde aynı doğruluk ve hız elde ediliyor mu?
+    yontem: >-
+      Aynı ölçüm betikleri, aynı motor ve indeks, Docker (Linux arm64 VM) ↔ yerel (macOS). Sol: 54 süre göstergesinde Docker /
+      yerel oranı. Sağ: gecikmeler yan yana.
+    bulgu: >-
+      Compose 9 sn'de sağlıklı; 2.300 istekte HTTP hatası 0, karar ve sunulma çevrimdışıyla 2.300 / 2.300 aynı. Üç motor oracle ile
+      bit düzeyinde aynı; eşik araması aynı golden-section noktalarını buluyor; canlı doğrulama aynı tutarsızlığı (%24,77) %100 uyumla.
+      Tek fark: 61.503 başvurunun 299'unda olasılığın son hanesi (en büyük 6×10⁻⁸; hiçbir kararı değiştirmiyor). Docker 54
+      göstergenin 48'inde hızlı (medyan oran 0,94); yavaş olduğu yerler HTTP katmanı (×1,47) ve seyrek istekler (×1,18).
+    beklenti: >-
+      Beklendiği gibi taşınabilir. Docker'ın yerelden hızlı olması beklenmiyordu (Redis gidiş-dönüşü olan yollarda belirgin).
+    yorum: >-
+      Sistem başka bir ortamda aynı doğrulukla çalışıyor; adım 22–23'ün yük ölçümleri bu yüzden Docker'da yapıldı.
+    sinirlilik: >-
+      Docker Desktop aynı makinede bir VM; gerçek bir sunucu donanımı değil.
+    karar: "K23 (Docker'da tekrar), K26"
+    kaynak: "ILERLEME adım 21; results/step21-docker/karsilastirma/"
+  - id: docker_platform
+    title: "Model eğitimi platformlar arası tekrarlanamıyor: yeniden eğitim sistemi ~5 puan oynatıyordu"
+    figures: [step21-docker/karsilastirma/tables/T10_platform_belirlenimcilik.png, step21-docker/karsilastirma/tables/T4_parite.png]
+    soru: >-
+      Bütün hat Linux'ta sıfırdan koşulursa aynı model ve aynı sistem elde edilir mi?
+    yontem: >-
+      Bölmeler, önişleme ve XGBoost eğitimi Linux'ta yeniden; sürüm karmaları ve sistem metrikleri karşılaştırıldı (sol). Sağ:
+      host artifact'larıyla parite tablosu.
+    bulgu: >-
+      Bölmeler ve önişleme bayt düzeyinde aynı; XGBoost modeli farklı (`d386ed3c3219` ↔ `5b67348379f3`; 214 ↔ 213 öznitelik, test
+      AUC 0,7562 ↔ 0,7569). Bu eşdeğer modelle sistem kapsamı **%63,0** (host modeli %57,9), tutarsızlık %24,6.
+    beklenti: >-
+      Beklenmiyordu; olası neden matematik fonksiyonlarındaki (exp) platform farkının eğitimde birikmesi (kanıtlanmadı).
+    yorum: >-
+      Model yeniden eğitimi sistem metriklerini tek bölmenin örneklem belirsizliğinden (±0,5) büyük oynatıyor → artifact'ları
+      host'tan bağlama kararı doğruydu; adım 22'de tohum oynaklığı ölçüldü (ideal yapılandırmada ~1,7 puana indi).
+    sinirlilik: >-
+      Tek bir Linux eğitimi; oynaklığın dağılımı adım 22'de 3 tohumla ölçüldü.
+    karar: "K26 (artifact'lar host'tan salt okunur)"
+    kaynak: "ILERLEME adım 21, 22; results/step21-docker/karsilastirma/"
+# =====================================================================================================================
+- id: sistem
+  title: "7. Üç sistem yük altında: S1 senkron TreeSHAP, S2 asenkron önbelleksiz, S3 Fast-XAI (adım 22–23)"
+  intro: >-
+    Üç sistem aynı model, aynı başvurular ve aynı zamanlamayla Docker Compose'da, aynı 6 çekirdekte (istemci ayrı 2 çekirdekte)
+    karşılaştırıldı. S1→S2 asenkron mimarinin, S2→S3 önbelleğin katkısı. Adım 23'te (K30) yük bütün sistemleri zorlayacak
+    biçimde baştan kuruldu: kapasite kalibrasyonu, 8 adımlı yük taraması (×3), iki tepe-vadi profili (×3) ve her sistem için
+    2 saatlik dayanıklılık. Geçerlilik protokolü: dış CPU ≤ %18, istemci gecikmesi ≤ 10 ms, 30 sn pencerelerin en çok %10'u
+    geçersiz; geçersiz koşum bir kez tekrarlanır. Süreler: **ilk yanıt** (karar), **açıklama hazır** (kullanıcı bir açıklama
+    görebiliyor), **kendi açıklaması** (S3'te kişinin kendi doğrulanmış TreeSHAP'ı).
+  items:
+  - id: sistem_22
+    title: "Adım 22: önbelleğin katkısı (S2 → S3) ve darboğazın keşfi"
+    figures: [step22_karsilastirmalar/sistem/figures/F1_hazir_olma.png, step22_karsilastirmalar/sistem/figures/F6_tepe_karsilastirma.png]
+    soru: >-
+      Önbellek, spec'in ana baseline'ına (asenkron önbelleksiz) göre yük altında ne kazandırıyor? S1'e göre durum ne?
+    yontem: >-
+      Kapalı döngü (1–500 kullanıcı) ve açık döngü tepe profili (tepe S2 kapasitesinin altında / üstünde), 3 tekrar + ısınma.
+      S1 API 5 süreç; S2/S3 önce 1, sonra 4 API süreci. Sol: açıklamanın hazır olması. Sağ: tepe dönemi karşılaştırması.
+    bulgu: >-
+      Tepe S2 kapasitesinin üstündeyken (739/sn) S2 çöküyor: açıklama hazır p95 **9,5 sn**; S3 **123 ms**. API süreçleri eşitlenince
+      (4 API) S2 45 ms, **S3 4,7 ms**. S3 tepe CPU'yu S2'ye göre %21 (4 API'de %46), toplam CPU'yu %37 azaltıyor. 5 süreçli S1
+      tepede p95 4 ms; tek API süreçli S3'e denk ya da ondan iyi. Tek kullanıcıda S3 açıklamayı 1,1 ms'de (S1 2,7 ms) veriyor.
+    beklenti: >-
+      Önbelleğin S2'ye üstünlüğü beklendiği gibi. S3'ün S1'e üstünlüğü beklenenden küçük: **darboğaz Fast-XAI değil, tek uvicorn
+      süreci (HTTP + JSON)**. Bu yüzden adım 23'te S2/S3 4 API sürecine geçti (K27 #9).
+    yorum: >-
+      S3 toplam CPU'da S1'den ~%14 fazla harcıyor: her ön açıklama sonradan doğrulanıyor (oran 1,0; spec toplam oranın ~1
+      olmasını bekliyordu).
+    sinirlilik: >-
+      Adım 22'nin tepesi S1'in kapasitesinin altındaydı; S1 hiç zorlanmadı. Bu, adım 23'ün yeniden kurulmasının nedeni oldu.
+    karar: "K19 (üç sistem), K27 #5–#9"
+    kaynak: "ILERLEME adım 22; results/step22_karsilastirmalar/sistem/"
+  - id: sistem_23_yeniden
+    title: "Adım 23'ün ilk ölçümü yanlış yük bölgesindeydi — kullanıcı kararıyla baştan yapıldı"
+    figures: [step23_eski_v1/e2e/figures/F5_iki_sure.png, step23_uctan_uca/figures/F1_yuk_profilleri.png]
+    soru: >-
+      İlk uzun koşumda S3, S1'den belirgin biçimde iyi görünmedi. Sistemde bir sorun mu var, yoksa yük mü yanlış?
+    yontem: >-
+      İlk ölçüm (K28): tepe S2 kapasitesine göre (865/sn), 2'şer saat. Sol: o ölçümde iki süre. Sağ: yeni ölçümün (K30) profilleri
+      ve ölçülen kapasiteler: kapalı döngü C1 = 1.199, C2 = 713, C3 = 1.569 istek/sn; profiller ölçümden önce kayda geçti.
+    bulgu: >-
+      İlk ölçümde tepede hazır p99 S3 22 ms, S1 29 ms, S2 12 sn; istek başına CPU S3 5,48, S1 5,40 ms. Tepe (865/sn) S1'in
+      kapasitesinin altındaydı. S2'nin bir koşumunda nedeni bulunamayan bir takılma oldu (en uzun istek 68,6 sn); tekrarında görülmedi.
+    beklenti: >-
+      Hata yoktu, yük yanlış bölgedeydi. Kullanıcı kararı (K30): aynı mutlak hız akışıyla tarama + S1 altı / S1 üstü tepe-vadi +
+      2 sa dayanıklılık; eski sonuçlar `step23_eski_v1`. C'ler yalnızca ızgarayı seçmek için; yük üç sisteme aynı mutlak hızlarla.
+    yorum: >-
+      Sistemleri ancak kapasitelerinin çevresinde yük ayırt edebilir; tek bir yük düzeyi yanıltıcı olabilir.
+    sinirlilik: >-
+      İlk ölçümde bellek bütçesi tahminim yanlıştı (kayıt başına ~3,6 KB; profil 4 GB VM'e sığmadı, D8) ve ham verinin iCloud'a
+      eşitlenmesi dış CPU'yu yükseltip koşumları geçersiz kılıyordu (D11). İkisi de düzeltildi.
+    karar: "K28, K30 (kullanıcı kararları), verilenKararlarAdim23 D8, D11, D13"
+    kaynak: "ILERLEME adım 23; results/step23_eski_v1/, results/step23_uctan_uca/"
+  - id: sistem_tarama
+    title: "Yük taraması: kırılma noktası S3 940 / S1 940 / S2 550 istek/sn"
+    figures: [step23_uctan_uca/tarama/figures/F1_gecikme_yuk.png, step23_uctan_uca/tarama/tables/T1_kirilma.png]
+    soru: >-
+      Her sistem hangi hıza kadar dayanıyor? (Dayanmak: gönderilenin ≥ %98'i işleniyor ve açıklamanın hazır olması p95 ≤ 100 ms.)
+    yontem: >-
+      8 sabit hız adımı (360–1.730/sn), adım başına 60 sn (ilk 15 sn ısınma), adımlar arasında kuyruklar boşaltılır; 3 tekrar, sıra
+      dönüşümlü. Sol: ilk yanıt ve hazır olma p95'i (log ölçek; çizgi ortanca, gölge en az–en çok; içi boş işaret = geçersiz adım).
+    bulgu: >-
+      Dayanılan hız (3 tekrarın ortancası): **S3 940** (940 / 940 / 940), **S1 940** (940 / 750 / 940), **S2 550** (550 / 360 /
+      550). ≤ 750/sn'de üç sistem de hızlı (hazır p95 S3 5–9 ms, S1 4–7 ms); S2 750'de 5,7 sn. 940'ta ilk yanıt p95 S3 37, S1 65 ms.
+      1.140/sn'de S3 bütün istekleri işliyor (hazır p95 0,5 sn, 0 hata, 3/3 geçerli); S1 %90'ını (11 bin hata).
+    beklenti: >-
+      ❌ Beklenen (K30 tespiti): S3'ün üstünlüğü ~1.200–1.600/sn'de görünür. Açık döngüde (sabit hızlı yük) bütün sistemler kapalı
+      döngü kapasitesinin ~%80'inde kaldı (S3 ~1.140–1.280, S1 ~940, S2 ~650/sn).
+    yorum: >-
+      Önbellek S3'ü kabaca bir ızgara adımı (~%20) yukarı taşıyor ve aşırı yükte çok daha yavaş bozuyor; kırılma noktasını belirgin
+      biçimde kaydırmıyor. 1.140/sn'de S3'ün gecikmesinin tamamı ilk yanıtta (CPU 6 çekirdeğin 3,8'inde): darboğaz HTTP katmanı.
+    sinirlilik: >-
+      Izgara kaba (~200/sn): S3 ile S1'in gerçek kırılma noktası 940–1.140 arasında. Aşırı yük adımları çoğunlukla geçersiz
+      (sistem kırılınca binlerce bağlantı reddediliyor, istemcinin zamanlaması bozuluyor; dış CPU %4–7); kural gevşetilmedi,
+      bu adımların sayıları betimleyici (D15).
+    karar: "K30 #3–#4, verilenKararlarAdim23 D15"
+    kaynak: "ILERLEME adım 23; results/step23_uctan_uca/tarama/"
+  - id: sistem_is_hizi
+    title: "İş hızı ve CPU: önbellek işi azaltmıyor, zamanda kaydırıyor"
+    figures: [step23_uctan_uca/tarama/figures/F2_islem_hizi.png, step23_uctan_uca/tarama/figures/F3_cpu.png]
+    soru: >-
+      Sistemler gönderilen yükün ne kadarını işleyebiliyor ve işlenen istek başına ne kadar CPU harcıyor?
+    yontem: >-
+      Tarama adımlarında ölçüm penceresinde açıklaması hazır olan istek/sn ve işlenen pay (sol); işlenen istek başına CPU ve
+      ortalama çekirdek (sağ; bütün konteynerler, Docker Engine istatistikleri).
+    bulgu: >-
+      Saniyede en çok hazır açıklama: S3 ~1.140–1.280, S1 ~940–965, S2 ~650. İstek başına CPU (ölçüm penceresi): S3 2,7–3,4 ms,
+      S1 3,0–3,6, S2 5,5–6,7. Bütün iş sayılınca (2 saatlik koşum): **S3 6,62 ↔ S1 6,54 ms**, S2 7,97 ms.
+    beklenti: >-
+      Spec önbelleğin TreeSHAP işini azaltmasını bekliyordu. Doğrulama oranı 1,0'da her ön açıklama sonradan TreeSHAP'la
+      doğrulandığı için toplam iş azalmıyor; tepe anından durgun döneme kayıyor (K17'nin öngördüğü gibi).
+    yorum: >-
+      S3'ün asıl kazancı tepe anındaki CPU ve gecikme; toplam CPU tasarrufu değil. Toplam işi azaltmanın yolu doğrulama oranı (bölüm 8).
+    sinirlilik: >-
+      Tarama penceresindeki CPU S3'ün doğrulama işinin bir kısmını (boşalmada yapılanı) içermiyor; bu yüzden toplam karşılaştırma
+      dayanıklılık koşumundan.
+    karar: "K17, K21"
+    kaynak: "ILERLEME adım 23; results/step23_uctan_uca/tarama/"
+  - id: sistem_bedel
+    title: "S3'ün bedeli: kullanıcının kendi doğrulanmış açıklaması dakikalarca gecikiyor"
+    figures: [step23_uctan_uca/tarama/figures/F4_s3_dogrulama.png]
+    soru: >-
+      Ön açıklama alan kullanıcı kendi gerçek açıklamasını ne zaman alıyor? (Ön açıklama yanlışsa düzeltme o zaman gelir.)
+    yontem: >-
+      Tarama adımlarında (yalnızca geçerli adımlar) kendi açıklamasının hazır olması p50 / p95 ve en çok bekleyen doğrulama sayısı.
+    bulgu: >-
+      Kendi açıklamanın p95'i 360/sn'de **31 sn**, 940/sn'de 165 sn, 1.330/sn'de **257 sn**; bekleyen doğrulamalar 6 bin → 53 bin.
+      Bütün doğrulamalar sonunda yapıldı (çözülmeyen 0); kritik tutarsızlık %23,9–24,3.
+    beklenti: >-
+      Sevkiyatın taze doğrulama tavanı 200/sn (K21) ve sunulan pay %81,7 → 360/sn'de bile doğrulama talebi (~294/sn) tavanın
+      üstünde. ✅ K21'in "tavan adım 22–23'te izlenir" notu: tavan kendi açıklamayı yükle doğrusal geciktiriyor.
+    yorum: >-
+      Tasarım bunu amaçlıyor (doğrulama tepe dışına kayar), ama süre kullanıcıya görünür. Yanlış ön açıklamanın düzeltilmesi
+      dakikalar alabiliyor — bu yüzden en riskli olanlar öne alındı (aşağıda).
+    sinirlilik: >-
+      Tavan config ile yükseltilebilir (parti boyu × kuyruk partisi / aralık); bu, tepedeki CPU'yu artırır (ödünleşim ölçülmedi).
+    karar: "K21 (sevkiyat tavanı), K27 #10"
+    kaynak: "ILERLEME adım 23; results/step23_uctan_uca/tarama/"
+  - id: sistem_oncelik
+    title: "Sınıra yakın ön açıklamalara öncelik: doğrulama p95 186 sn → 5,6 sn"
+    figures: [step23_uctan_uca/oncelik/figures/F2_gruplar.png, step23_uctan_uca/oncelik/figures/F1_gecikme_dagilimi.png]
+    soru: >-
+      Yanlış olma olasılığı en yüksek ön açıklamalar (karar sınırına yakın, ~%33 yanlış) daha hızlı düzeltilebilir mi?
+    yontem: >-
+      Sınıra yakın ön açıklamalar ikinci bir bekleyen küme; taze parti önce ondan doldurulur (son tarih ve geri basınç aynen).
+      S3, kısa tepe-vadi profili, öncelik açık ↔ kapalı × 3 tekrar. Sol: gruplara göre p50 / p95. Sağ: gecikme yüzdelikleri.
+    bulgu: >-
+      Sınıra yakın grupta doğrulama gecikmesi p95 **186,0 → 5,6 sn** (p50 85,8 → 3,3 sn); ana nedeni değişenlerde de aynı. Uzak
+      grupta 186,1 → 190,4 sn (bedel ~%2). Çözülmeyen doğrulama 0. Sunum değişmedi (sınır kapısı açılmadı).
+    beklenti: >-
+      Beklendiği gibi; bedel uzak gruba dağılıyor ve küçük.
+    yorum: >-
+      Genel güvencenin tutmadığı grupta (bölüm 2) yanlış ön açıklamalar artık saniyeler içinde düzeltiliyor; kapsamdan vazgeçilmeden.
+    sinirlilik: >-
+      İlk anda gösterilen açıklama yine yanlış olabilir; öncelik yalnızca düzeltme süresini kısaltıyor.
+    karar: "K27 #10 (kullanıcı onayı), verilenKararlarAdim23 D1, D6"
+    kaynak: "ILERLEME adım 23; results/step23_uctan_uca/oncelik/"
+  - id: sistem_tepe
+    title: "Tepe-vadi: S1 altında hepsi dayanıyor, S1 üstünde S1 ve S2 çöküyor, S3 sınırda"
+    figures: [step23_uctan_uca/tepe_vadi/figures/F2_s1_ustu.png, step23_uctan_uca/tepe_vadi/figures/F3_kuyruklar.png]
+    soru: >-
+      Gerçekçi bir yük (durgun dönem → tepe → vadi) altında sistemler nasıl davranıyor, tepe bitince ne kadar sürede toparlanıyor?
+    yontem: >-
+      İki profil: 2 dk durgun (40/sn) → 70 sn tepe (S1 altı 840/sn, S1 üstü 1.380/sn; 15 sn yükseliş + 40 sn düz + 15 sn iniş) →
+      6,8 dk vadi; 3 tekrar, bütün koşumlar geçerli. Sol: S1 üstünde gönderilen, ilk yanıt ve hazır olma p95 (tekrarların saniyelik
+      ortancası). Sağ: acil kuyruk ve bekleyen doğrulamalar.
+    bulgu: >-
+      S1 altı: hiçbir sistemde hata yok; tepede hazır p99 S3 29 ms, S1 40 ms, **S2 8,2 sn**. S1 üstü: S1 ve S2'de isteklerin %6–17'si
+      bağlantı hatası (toplam 29 bin / 32 bin), tepede hazır p99 37 / 67 sn. S3'te hata 0 / 84 / 637 (en çok %0,65), tepede hazır
+      p99 0,9 / 14 / 17 sn. Toparlanma: S2'nin acil kuyruğu (27 bin) ~40 sn'de, S3'ün bekleyen doğrulamaları (~50 bin) ~290 sn'de eriyor.
+    beklenti: >-
+      1.380/sn, S3'ün açık döngü kapasitesinin (~1.140–1.280) biraz üstünde kaldı: profil kapalı döngü C'lerinden kurulduğu için
+      S3 de bu tepede sınırda; sonuç tekrardan tekrara değişiyor.
+    yorum: >-
+      Aşırı yükte bile S3 çok daha az hata ve gecikmeyle bozuluyor; yükü zamanda kaydırmak (doğrulamayı vadiye bırakmak) işe yarıyor.
+    sinirlilik: >-
+      Profiller ölçüm görülmeden kayda geçtiği için değiştirilmedi; daha düşük bir "S1 üstü" tepe S3'ü sınırın altında tutardı.
+    karar: "K30 #5"
+    kaynak: "ILERLEME adım 23; results/step23_uctan_uca/tepe_vadi/"
+  - id: sistem_dayaniklilik
+    title: "2 saatlik dayanıklılık: sızıntı ya da birikme yok; 4 GB VM S3 için sınırda"
+    figures: [step23_uctan_uca/dayaniklilik/figures/F1_dongu_tepeleri.png, step23_uctan_uca/dayaniklilik/figures/F2_bellek.png]
+    soru: >-
+      Saatlerce süren yükte bellek sızıntısı ya da döngüden döngüye kötüleşme var mı?
+    yontem: >-
+      Her sistem 2 saat: 4 döngü × 30 dk (durgun 40/sn, tepe 1.380/sn düz 25 sn); bütün servislerin günlükleri kaydedildi. Sol:
+      döngü başına tepede ilk yanıt ve hazır p99. Sağ: bütün konteynerlerin ve API'nin belleği.
+    bulgu: >-
+      Üçü de geçerli. Kuyruklar her vadide sıfırlanıyor; birikme yok. Hata: S3 %2,4, S2 %6,7, S1 %2,0; tepede hazır p99 S3 26 sn,
+      S1 36 sn, S2 57 sn. API belleğinin eğimi (1. döngüden sonra) S3 −58, S2 +10, **S1 +54 MB/sa** (her tepede artıp inmiyor ama
+      artış küçülüyor: ≈ +50, +25, +15 MB). S3'ün tepe hataları döngüye göre çok değişken: 0 / 1.887 / 36 / 10.203. S3'te VM'de boş
+      bellek en düşük **101–155 MB** (S2 ~400 MB); broker 512 MB sınırının 380–400 MB'ı.
+    beklenti: >-
+      Sızıntı beklenmiyordu; S1'in bellek artışı ve S3'ün bellek darlığı beklenmeyen bulgular.
+    yorum: >-
+      2 saatte sınırsız büyüyen bir sızıntı yok; S1'in artışı süreç içi sonuç deposunun (18.600 kayıtla sınırlı) değil, büyük
+      olasılıkla tepedeki en yüksek bellek düzeyinin korunmasından (Python bellek ayırıcısı; kesin neden ölçülmedi). S3'ün tepe
+      hataları sınırdaki yükte API'nin bağlantı kuyruğunun taşmasından.
+    sinirlilik: >-
+      Sistem başına tek koşum. Bellek darlığı ile hatalar arasında doğrudan ilişki kurulamadı (belleğin en düşük olduğu ilk döngüde
+      hata 0). 16 GB cihazda ek ölçüm planlandı.
+    karar: "K30 #6, K28 #7, verilenKararlarAdim23 D9, D16, D17"
+    kaynak: "ILERLEME adım 23; results/step23_uctan_uca/dayaniklilik/"
+  - id: sistem_protokol
+    title: "Ölçümün güvenilirliği: protokol, geçersiz koşumlar ve takılma taraması"
+    figures: [step23_uctan_uca/tables/T2_protokol.png, step23_uctan_uca/dayaniklilik/tables/T2_takilma_taramasi.png]
+    soru: >-
+      Yük ölçümleri makinedeki başka işlerden, istemcinin kendi gecikmesinden ve rastlantısal takılmalardan ne kadar etkilendi?
+    yontem: >-
+      Her deneme için dış CPU, istemci gecikmesi ve 30 sn pencerelerin geçerliliği (sol). Sağ: tepe-vadi ve dayanıklılık
+      koşumlarında 10 sn pencerelerde ilk yanıt p95'i (protokolün görmediği takılmaları aramak için).
+    bulgu: >-
+      Tarama 103 deneme / 42 geçerli (geçersizlerin neredeyse hepsi sistemlerin kırıldığı aşırı yük adımları), tepe-vadi 19 / 18,
+      dayanıklılık 3 / 3. Ortalama dış CPU %3–7. Takılma taraması (10 sn pencerede ilk yanıt p95): S1 altında S2'nin her
+      tekrarında 1–3, S3'ün bir tekrarında 1 pencere 100 ms'yi aşıyor, hiçbiri 1 sn'yi aşmıyor; S1 üstünde S1 ve S2'de 7–8
+      pencere 1 sn'yi aşıyor, S3'te 0 / 4 / 4.
+    beklenti: >-
+      Aşırı yük adımlarının geçersiz çıkması beklenmiyordu (D15): kural gevşetilmedi.
+    yorum: >-
+      Sonuçlar dış etkenlerden arındırılmış koşulların ürünü; geçersiz denemeler silinmedi, raporlanıyor.
+    sinirlilik: >-
+      Protokol pencereleri sistemin yanıt süresine bakmıyor (takılma taraması bunun için ayrı). Bir kod hatası tepe-vadi aşamasını
+      15 saat durdurdu (D16) ve üç koşum disk kuralının altında başladı (D17); sonuçlar etkilenmedi.
+    karar: "K21, K26, K30 #7, verilenKararlarAdim23 D13–D17"
+    kaynak: "ILERLEME adım 23; results/step23_uctan_uca/"
+# =====================================================================================================================
+- id: ek
+  title: "8. Ek önemli bulgular"
+  intro: >-
+    Plandaki yedi sorunun dışında kalan ama sonuçları yorumlamak ya da sistemi geliştirmek için önemli bulgular.
+  items:
+  - id: ek_strateji
+    title: "Doğrulama bütçesi kısıtlıysa: rastgele yerine en riskliler önce"
+    figures: [step22_karsilastirmalar/dogrulama/figures/F1_oran_strateji.png, step22_karsilastirmalar/dogrulama/figures/F3_duzeltme_suresi.png]
+    soru: >-
+      Doğrulama oranı 1'in altına indirilirse (toplam işi azaltmak için) bütçe hangi ön açıklamalara harcanmalı?
+    yontem: >-
+      Bütçe = oran × sunulan; stratejiler: rastgele, öncelikli (kapıya yakın / sınıra yakın / birleşik puan), karma (bütçenin
+      yarısı rastgele denetim). Sol: oran × strateji ↔ düzeltilmeden kalan yanlış ana neden. Sağ: oran 1,0'da yanlışların ortalama
+      düzeltilme süresi.
+    bulgu: >-
+      Aynı %50 bütçede "kapıya yakın önce" düzeltilmeden kalan yanlış ana nedeni **%11,8'den %5,2'ye** indiriyor. Karma strateji
+      rastgele kısımla yansız tahmini koruyor (GA gerçeği her oranda kapsıyor). Oran 1,0'da öncelikli sıralama yanlışların ortalama
+      düzeltme süresini 34,9'dan 21,7 sn'ye indiriyor (gösterge).
+    beklenti: >-
+      Öncelikli strateji yansız tahmini kaybediyor; karma ikisini birleştiriyor.
+    yorum: >-
+      Toplam CPU'yu azaltmak istenirse en iyi yol karma strateji. Sistem oranı 1,0'da tuttu (yasal güvence); bu bir kurum kararı.
+    sinirlilik: >-
+      Çevrimdışı simülasyon (yalnızca bulgu, K27).
+    karar: "K17, K27 #4"
+    kaynak: "ILERLEME adım 22; results/step22_karsilastirmalar/dogrulama/"
+  - id: ek_geri_basinc
+    title: "CPU kıtken geri basınç acil hattı korumuyor: sinyal yanlış göstergeye bakıyor"
+    figures: [step22_karsilastirmalar/sistem/figures/F7_geri_basinc_cpu_sinirli.png]
+    soru: >-
+      Adım 17'de geri basınç acil hattı koruyordu (CPU bol). CPU kıt olduğunda da koruyor mu?
+    yontem: >-
+      2 ve 4 çekirdek (cpuset), doğrulama kapalı / geri basınç açık / kapalı, eşik taraması (5, 20, 100).
+    bulgu: >-
+      2 çekirdekte doğrulama kapalı: tepede hazır p95 16 ms; doğrulama açık: 122–145 ms, geri basınç açık da olsa kapalı da olsa;
+      eşik 5: 78 ms. Acil kuyruk derinliği (sinyal) eşiğe hiç ulaşmıyor (en çok 0). 4 çekirdekte fark yok (84–95 ms).
+    beklenti: >-
+      ❌ Adım 17'nin bulgusu CPU kıtken geçerli değil.
+    yorum: >-
+      CPU kıtken darboğaz API süreci; doğrulama CPU'yu onunla paylaşıyor ve acil kuyruk boş kaldığı için geri basınç tetiklenmiyor.
+      Öneri: sinyale API gecikmesini ya da CPU'yu eklemek (kullanıcı kararı: şimdilik değiştirilmedi, bulgu olarak raporlanır).
+    sinirlilik: >-
+      Tepe API tavanıyla sınırlandığı için acil hatta beklenen 1,10 × kapasite stresi oluşmadı (D9).
+    karar: "K27 #11 (kullanıcı onayı)"
+    kaynak: "ILERLEME adım 22; results/step22_karsilastirmalar/sistem/"
+  - id: ek_toplu
+    title: "Toplu TreeSHAP spec'in beklediği kadar hızlandırmıyor (1,37×)"
+    figures: [step22_karsilastirmalar/toplu_islem/figures/F1_toplu_kazanc.png]
+    soru: >-
+      Spec, toplu hesaplamanın "kat kat" hızlı olmasını bekliyordu; doğrulamalar bu yüzden toplu yapılıyor. Kazanç ne kadar?
+    yontem: >-
+      Parti boyuna göre örnek başına TreeSHAP süresi (ideal sistemin modeli; tek iş parçacığı).
+    bulgu: >-
+      Tekil 1.950 µs; 50 ve üstü partide ~1.420 µs/örnek (**1,37×**), ~100 örnekte doyuyor. Adım 6'da da aynı (1,37×); paralel iş
+      parçacıkları süreyi kısaltıp toplam CPU'yu %56 artırıyordu.
+    beklenti: >-
+      Spec beklentisinin altında: TreeSHAP'ın maliyeti ağaç gezintisi, çağrı başına kurulum küçük.
+    yorum: >-
+      Doğrulamanın CPU tasarrufu küçük; tam doğrulamada bile CPU'nun baseline'ın altına inmesi bu toplu işlemeden (önbellekten değil).
+    sinirlilik: >-
+      Tek model yapısı (300 ağaç, derinlik 6).
+    karar: "K17 (ayrım), adım 6 (nthread 1)"
+    kaynak: "ILERLEME adım 6, 22; results/step22_karsilastirmalar/toplu_islem/"
+  - id: ek_havuz
+    title: "Worker havuzu: macOS'ta prefork çalışmıyor; Linux'ta prefork ≈ solo"
+    figures: [step15_asenkron_mimari/figures/F6_worker_havuzlari.png, step22_karsilastirmalar/sistem/figures/F9_worker_havuzu.png]
+    soru: >-
+      Celery'nin hangi havuz türü kullanılmalı? Spec `--scale` ile worker sayısının değiştirilmesini öngörüyordu.
+    yontem: >-
+      prefork / threads / solo; macOS (sol, adım 15) ve Linux Docker (sağ, adım 22: 100 eşzamanlı kullanıcı, S2).
+    bulgu: >-
+      macOS'ta prefork görevleri hata veriyor (billiard spawn, celery#9894); threads prefetch 1 ile ~10 görev/sn; 4 ayrı solo süreç
+      884 görev/sn. Linux'ta prefork %2 daha hızlı (582 ↔ 571 istek/sn), p95 %5 düşük.
+    beklenti: >-
+      macOS'taki sorun beklenmiyordu; K18'in gerekçesi macOS'a özgüymüş.
+    yorum: >-
+      N ayrı solo süreç her iki platformda çalışıyor ve Compose `--scale` ile ölçekleniyor; prefork Linux'ta güvenle kullanılabilir.
+    sinirlilik: >-
+      Linux karşılaştırması tek yük düzeyinde.
+    karar: "K18"
+    kaynak: "ILERLEME adım 15, 21, 22; results/step15_asenkron_mimari/, step22_karsilastirmalar/sistem/"

@@ -112,6 +112,8 @@ class ExplainService:
             self.celery = make_celery(config)
         self.warm_up_report = self.warm_up() if (self.mode == "async" and config.api.warm_up_connections) else None
         self.stats = RollingStats(config.api.health_window_seconds)
+        # Adım 24 (K29 E): istek başına sistem seçimi — yalnızca arayüz yığınında (varsayılan kapalı)
+        self.allow_system_override = bool(getattr(config.api, "allow_system_override", False))
         self.started_at = time.time()
         self.load_seconds = round(time.perf_counter() - t0, 2)
         log.info("ExplainService hazır: model %s, %s centroid, %.2f s (mod %s, önbellek %s)", self.model_version,
@@ -190,12 +192,35 @@ class ExplainService:
         return X_model.to_numpy(np.float32), self.scaler.transform(X_model)[0], self.pre.unseen_category_counts(cleaned)
 
     # ------------------------------------------------------------------ ana akış
+    def _system_plan(self, system: str | None) -> tuple[bool, str]:
+        """Döner: (önbellek kullanılır mı, açıklama modu). system=None → servisin kendi ayarı (ölçümler).
+
+        Adım 24 (K29 E, yalnızca api.allow_system_override): S1 = önbellek yok + TreeSHAP istekte (sync);
+        S2 = önbellek yok + acil kuyruk (async); S3 = Fast-XAI (önbellek + iki aşamalı model)."""
+        if system is None:
+            return self.router is not None, self.mode
+        if not self.allow_system_override:
+            raise InputError("system seçimi bu serviste kapalı (api.allow_system_override: false)")
+        if system == "S1":
+            return False, "sync"
+        if system == "S2":
+            if self.mode != "async":
+                raise InputError("S2 asenkron mod gerektirir (api.explain_mode: async)")
+            return False, "async"
+        if system == "S3":
+            if self.router is None or self.mode != "async":
+                raise InputError("S3 önbellek ve asenkron mod gerektirir")
+            return True, "async"
+        raise InputError(f"Bilinmeyen system: {system!r} (S1 | S2 | S3)")
+
     def predict_and_explain(self, features: dict, application_id: str | None = None,
-                            force_treeshap: bool = False) -> dict:
+                            force_treeshap: bool = False, system: str | None = None) -> dict:
         """force_treeshap=True: önbelleği atlayıp her zaman TreeSHAP hesaplar — YALNIZCA ölçüm içindir
-        (önbelleksiz baseline ile karşılaştırma, benchmark/api_examples.py). API bu seçeneği açmaz."""
+        (önbelleksiz baseline ile karşılaştırma, benchmark/api_examples.py). API bu seçeneği açmaz.
+        system: adım 24 arayüzü (bkz. _system_plan); None iken davranış adım 23 ile aynı."""
         from app.models.decision import ACCEPTED, REJECTED
 
+        use_cache, mode = self._system_plan(system)
         t = {}
         t0 = time.perf_counter()
         self._validate(features)
@@ -209,7 +234,7 @@ class ExplainService:
 
         t2 = time.perf_counter()
         near_boundary = False
-        if self.router is None:                                   # S1 / S2: önbellek yok
+        if not use_cache:                                         # S1 / S2: önbellek yok
             from app.core.router import CacheResult, DualTreeRouter
             res = CacheResult(DualTreeRouter.tree_kind_for(decision), False, False, -1, float("inf"), None, None)
         else:
@@ -225,14 +250,14 @@ class ExplainService:
         explanation = {"tree_kind": res.tree_kind, "centroid_id": res.centroid_id if res.is_hit else None,
                        "centroid_margin": None if res.centroid_margin is None else round(res.centroid_margin, 4)}
         not_served_reason = ("forced_baseline" if force_treeshap else
-                             "cache_disabled" if self.router is None else
+                             "cache_disabled" if not use_cache else
                              "miss" if not res.is_hit else
                              "near_boundary" if (near_boundary and self.boundary_gate) else "gated_by_margin")
         shap_vec, enqueue, pending, verification_status = None, False, None, "not_applicable"
         if res.is_served and not force_treeshap:
             shap_vec, stage, source, verified = res.shap, "preliminary", "cache", False
             explanation["served_reason"] = "hit_and_margin_gate"
-            if self.mode == "async":                              # ADIM 16: iki aşamalı model
+            if mode == "async":                                   # ADIM 16: iki aşamalı model
                 from app.tasks.serialization import packb, shap_message
                 from app.tasks.verification import is_sampled
                 if is_sampled(x[0], self.config):
@@ -246,7 +271,7 @@ class ExplainService:
                         explanation["verification_priority"] = "near_boundary" if near_boundary else "normal"
                 else:
                     verification_status = "not_sampled"           # verification_rate < 1 (K17)
-        elif self.mode == "sync" or force_treeshap:
+        elif mode == "sync" or force_treeshap:
             t3 = time.perf_counter()
             shap_vec = self.engine.explain(x)[0]                  # adım 14 yolu (referans)
             t["treeshap"] = time.perf_counter() - t3
@@ -265,6 +290,8 @@ class ExplainService:
             else:
                 stage, source, verified, enqueue = "pending", "computed", False, True
 
+        if system is not None:
+            explanation["system"] = system
         explanation.update({"stage": stage, "source": source, "is_verified": verified,
                             "verification_status": verification_status,
                             "top_reasons": None if shap_vec is None else self.top_reasons(shap_vec, x[0])})
@@ -339,7 +366,9 @@ class ExplainService:
                             "was_updated": ver["was_updated"], "discrepancy": ver["discrepancy"],
                             "preliminary_top_reasons": e["top_reasons"], "top_reasons": ver["top_reasons"],
                             "verified_in_ms": round((ver["completed_at"] - req["created_at"]) * 1e3, 3),
-                            "created_at": req["created_at"], "verified_at": ver["completed_at"]})
+                            "created_at": req["created_at"], "verified_at": ver["completed_at"],
+                            # adım 24: doğrulamanın süre ayrıntısı (arayüz); alan eklemesi, eski okuyucular etkilenmez
+                            "verification_timings_ms": ver.get("timings_ms"), "verify_batch_size": ver.get("batch_size")})
             else:
                 out.update({"verification_status": "failed", "error": ver.get("error")})
         return out
@@ -362,6 +391,55 @@ class ExplainService:
             **self.stats.snapshot(),
             **self._queue_health(),
         }
+
+    def _selected_features(self) -> list[str]:
+        try:
+            from app.pipeline.feature_selection import load_selected_features
+            return load_selected_features(self.config)
+        except Exception:
+            return []
+
+    def about(self) -> dict:
+        """Adım 24 "Hakkında" (K23 #6): etkin ayarlar config'ten ve çalışan servisten (elle yazılmaz)."""
+        import platform
+        import sys
+        from importlib import metadata
+
+        c = self.config
+        engine = {"selected": c.engine.selected, "leaf_size": int(c.kdtree.leaf_size),
+                  "epsilon": float(getattr(c.kdtree, "epsilon", 0.0) or 0.0)}
+        if self.router is not None:
+            impl = {k: type(t).__name__ for k, t in self.router.trees.items()}
+            engine["implementation"] = impl
+            engine["fallback_to_scipy"] = c.engine.selected == "cpp_custom" and any(
+                "Cpp" not in v for v in impl.values())
+        try:
+            from app.core import _kdtree_cpp as m
+            engine["cpp_compiler"], engine["cpp_build_flags"] = m.compiler, m.build_flags
+        except ImportError:
+            engine["cpp_compiler"] = None
+        index = None
+        if self.router is not None:
+            index = {"d": int(self.router.d),
+                     "features": self._selected_features(),
+                     "threshold_squared": {k: float(v) for k, v in self.router.threshold_squared.items()},
+                     "tree_size": {k: int(len(t.centroids)) for k, t in self.router.index.items()},
+                     "margin_gate": {k: self.router.gate_for(k) for k in self.router.index}}
+        def sect(name):
+            obj = getattr(c, name, None)
+            return obj.to_dict() if hasattr(obj, "to_dict") else obj
+        versions = {"python": sys.version.split()[0], "platform": platform.platform()}
+        for pkg in ("numpy", "pandas", "xgboost", "shap", "scipy", "fastapi", "uvicorn", "celery", "redis", "msgpack"):
+            try:
+                versions[pkg] = metadata.version(pkg)
+            except metadata.PackageNotFoundError:
+                versions[pkg] = None
+        return {"model_version": self.model_version, "decision_threshold": float(self.threshold),
+                "band_delta": self.band_delta, "explain_mode": self.mode, "cache_enabled": self.cache_enabled,
+                "allow_system_override": self.allow_system_override, "engine": engine, "index": index,
+                "config": {k: sect(k) for k in ("kdtree", "cache", "clustering", "verification", "queues", "redis",
+                                                  "decision", "api", "feature_selection", "centroid_pool")},
+                "versions": versions, "load_seconds": self.load_seconds}
 
     def _queue_health(self) -> dict:
         """Acil kuyruk derinliği ve broker belleği (spec §4.1: %80 üstünde uyarı)."""
