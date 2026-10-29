@@ -18,10 +18,12 @@ oluşturur?*
 | [mdDosyalari/step9_results.md](mdDosyalari/step9_results.md) | Temel hipotez testinin (adım 9) yöntem, sonuç ve yorumlarının ayrıntılı kaydı |
 | [mdDosyalari/step15_results.md](mdDosyalari/step15_results.md) | Asenkron mimarinin (adım 15) bileşenleri, kararları, worker havuzu, ölçümleri ve gecikme incelemesi |
 | [mdDosyalari/step17_results.md](mdDosyalari/step17_results.md) | Kilitli periyodik doğrulama sevkiyatı (adım 17): geri basınç kavramı, örnek senaryo, ölçüm yöntemi ve sonuçların yorumu |
-| [results/](results/README.md) | **Rapor çıktıları:** adım 9, 13, 15–22'nin grafik ve tablo PNG'leri, Markdown tabloları ve verisi (adım 21: `step21-docker/`, adım 22: `step22_karsilastirmalar/`) |
+| [results/](results/README.md) | **Rapor çıktıları:** adım 9, 13, 15–23'ün grafik ve tablo PNG'leri, Markdown tabloları ve verisi (adım 21: `step21-docker/`, adım 22: `step22_karsilastirmalar/`, adım 23: `step23_uctan_uca/`, ilk ölçüm arşivi `step23_eski_v1/`) |
 | [mdDosyalari/verilenKararlar.md](mdDosyalari/verilenKararlar.md) | Kullanıcı yokken önerilen hâliyle uygulanan kararlar (adım 17): neden gerekti, seçenekler, gerekçe, geri alma |
 | [mdDosyalari/verilenKararlarAdim22.md](mdDosyalari/verilenKararlarAdim22.md) | Adım 22'de kullanıcı yokken uygulanan kararlar (D1–D12) ve denetimde düzeltilenler |
-| [ILERLEME.md](mdDosyalari/ILERLEME.md) | Spec'i revize eden netleştirilmiş kararlar (K1–K27) ve kod kuralları; yeni oturum için devam rehberi |
+| [mdDosyalari/verilenKararlarAdim23.md](mdDosyalari/verilenKararlarAdim23.md) | Adım 23'te kullanıcı yokken uygulanan kararlar ve sapmalar (D1–D17) |
+| [mdDosyalari/adim24Plan.md](mdDosyalari/adim24Plan.md) | Adım 24'ün (rapor + Streamlit arayüzü) planı ve kullanıcı kararları (K29) |
+| [ILERLEME.md](mdDosyalari/ILERLEME.md) | Spec'i revize eden netleştirilmiş kararlar (K1–K27; K28–K30 ILERLEME'de) ve kod kuralları; yeni oturum için devam rehberi |
 
 ## Kurulum
 
@@ -106,6 +108,13 @@ FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.ideal_selec
 .venv/bin/python -m benchmark.ideal_selection select && .venv/bin/python -m benchmark.ideal_selection install
 FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.system_compare run    # Docker yük ölçümleri (önce build, payloads, calibrate)
 .venv/bin/python -m benchmark.system_summary
+# Adım 23 — uçtan uca yük ölçümleri (Docker; ayrıntı: ILERLEME.md → adım 23 "Nasıl çalıştırılır"; ~20 sa)
+.venv/bin/python -m benchmark.system_compare payloads && .venv/bin/python -m benchmark.e2e_compare payloads   # yük gövdeleri
+.venv/bin/python -m benchmark.e2e_compare build      # fastxai:step22 imajı (app/ kodu değiştiyse yeniden)
+FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.e2e_compare calibrate  # ilk ölçümün kalibrasyonu + bellek ölçümü (öncelik profili)
+FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.e2e_compare priority   # sınıra yakınlara öncelik: açık ↔ kapalı
+FASTXAI_CAFFEINATED=1 caffeinate -dimu .venv/bin/python -m benchmark.e2e_load all   # kalibrasyon → plan → tarama → tepe-vadi → dayanıklılık
+.venv/bin/python -m benchmark.e2e_summary priority && .venv/bin/python -m benchmark.k30_summary   # results/step23_uctan_uca verisi
 # Rapor görselleri ve kapatma
 .venv/bin/python -m benchmark.export_results step13 step15  # eski adımların kayıtlı ölçümlerini results/'a aktar
 .venv/bin/python -m benchmark.generate_reports       # results/ altındaki bütün görselleri kayıtlı veriden yeniden üret
@@ -140,6 +149,12 @@ neden %74,3 oranında doğru. KD-Tree araması TreeSHAP'tan scipy ile ~40 kat, C
 Docker Compose ile bütün sistem tek komutla ayağa kalkıyor (adım 21); adım 14–20'nin ölçümleri Docker'da (Linux)
 tekrarlandı: doğruluk bit düzeyinde aynı, süreler çoğunlukla biraz daha iyi (`results/step21-docker/`).
 
-**Sıradaki:** adım 22 (bütün karşılaştırmalar ve ideal Fast-XAI seçimi). Sonraki adımların planı: adım 21'de bütün ölçümler Docker'da
-tekrarlanır; adım 22'de bütün karşılaştırmalar yapılıp ideal Fast-XAI yapılandırması seçilir; adım 23–24 bu
-sistemle (K23). Güncel durum ve bulgular için [ILERLEME.md](mdDosyalari/ILERLEME.md).
+**Adım 23:** üç sistem Docker'da aynı istek akışıyla yük altında karşılaştırıldı (yük taraması, tepe-vadi, 2'şer saatlik
+dayanıklılık). Gecikme ölçütünü sağlayan en yüksek hız S3 (Fast-XAI) 940, S1 (senkron TreeSHAP) 940, S2 (asenkron
+önbelleksiz) 550 istek/sn; aşırı yükte S3 çok daha az hata ve gecikmeyle bozuluyor, aynı yükte S2'nin yarısı kadar CPU kullanıyor.
+Bedeli: kullanıcının kendi doğrulanmış açıklaması yük arttıkça dakikalarca gecikiyor; karar sınırına yakın ön açıklamalar öne
+alınarak onların doğrulaması p95 ~5,6 sn'ye indirildi. 2 saatlik koşumlarda sızıntı ya da birikme yok. Ayrıntı ve sınırlılıklar
+ILERLEME.md adım 23 raporunda ve `results/step23_uctan_uca/`.
+
+**Sıradaki:** adım 24 — rapor görselleri ve Streamlit arayüzü (üç sistem yan yana, "Hakkında" ve bulgular sayfası; plan:
+[adim24Plan.md](mdDosyalari/adim24Plan.md)). Güncel durum ve bulgular için [ILERLEME.md](mdDosyalari/ILERLEME.md).

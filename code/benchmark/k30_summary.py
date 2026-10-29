@@ -62,10 +62,14 @@ def runs_table(config) -> list:
     for rj in sorted(k30_root().rglob("run.json")):
         r = json.loads(rj.read_text())
         rel = rj.parent.relative_to(k30_root())
+        n_to = r.get("n_timeouts")
+        if n_to is None and list(rj.parent.glob("requests_p*.csv.gz")):
+            # tepe-vadi / dayanıklılık koşum kaydında yok: istek verisinden (http = −2, 60 sn zaman aşımı)
+            n_to = int((read_requests(rj.parent)["http"] == -2).sum())
         rows.append({"group": rel.parts[0], "path": str(rel), "system": r.get("system"), "rate": r.get("rate"),
                      "rep": r.get("rep"), "attempt": r.get("attempt"), "valid": r.get("valid"), "rc": r.get("rc"),
                      "seconds": r.get("seconds"), "n_requests": r.get("n_requests"), "n_scheduled": r.get("n_scheduled"),
-                     "n_http_errors": r.get("n_http_errors"), "n_timeouts": r.get("n_timeouts"),
+                     "n_http_errors": r.get("n_http_errors"), "n_timeouts": n_to,
                      "n_retried": r.get("n_retried"), "bad_window_share": r.get("bad_window_share"),
                      "host_external_cpu_mean": r.get("host_external_cpu_mean"),
                      "max_sample_gap_s": r.get("max_sample_gap_s"),

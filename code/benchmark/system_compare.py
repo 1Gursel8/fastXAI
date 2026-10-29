@@ -178,10 +178,15 @@ def wait_health(timeout=240) -> dict:
     raise RuntimeError("API sağlıklı açılmadı")
 
 
+def sysconf_name(system: str, cond_name: str) -> str:
+    """Koşulun yapılandırma dosyası adı. Koşul adı alt klasör içerebilir (K30 tepe-vadi: "s1_alti/S1"); dosya adında
+    "/" olmaz (D16)."""
+    return f"{system}__{cond_name}".replace("/", "__")
+
+
 def stack_up(config, system: str, cond: dict) -> dict:
     s = SYSTEMS[system]
-    # koşul adı alt klasör içerebilir (K30 tepe-vadi: "s1_alti/S1"); dosya adında "/" olmaz (D16)
-    name = f"{system}__{cond['cond']}".replace("/", "__")
+    name = sysconf_name(system, cond["cond"])
     conf = write_sysconf(config, name, {**s["overrides"], **cond.get("overrides", {}),
                                         **({"celery.worker_pool": "prefork"} if cond.get("pool") == "prefork" else {})})
     write_override(config, conf, s["api_workers"], cond.get("cpuset", SYS_CPUSET), cond.get("broker_aof", True),

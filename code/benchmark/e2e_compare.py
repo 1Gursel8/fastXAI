@@ -110,7 +110,12 @@ def ensure_disk(log):
     log(f"boş disk {f:.1f} GB < {MIN_FREE_GB} → docker volume prune (adsız) + builder prune")
     subprocess.run(["docker", "volume", "prune", "-f"], capture_output=True)
     subprocess.run(["docker", "builder", "prune", "-f"], capture_output=True)
-    return {"free_gb_before": round(f, 1), "free_gb": round(free_gb(), 1), "pruned": True}
+    after = free_gb()
+    if after < MIN_FREE_GB:
+        # D14 #3 / D17: izin verilen temizlik yetmediyse ölçüm durur (imajlar ve variants volume'u korunur, K28 #5)
+        log(f"DUR: temizlikten sonra boş disk {after:.1f} GB < {MIN_FREE_GB}")
+        raise RuntimeError(f"boş disk {after:.1f} GB < {MIN_FREE_GB} GB (temizlikten sonra)")
+    return {"free_gb_before": round(f, 1), "free_gb": round(after, 1), "pruned": True}
 
 
 def log(msg: str):

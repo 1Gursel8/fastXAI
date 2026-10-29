@@ -110,7 +110,7 @@ def root() -> list:
     f = d["data"] / "step23_k30_runs.csv"
     if f.exists():
         R = pd.read_csv(f)
-        R = R[R["group"] != "duman"]
+        R = R[~R["group"].isin(["duman", "duman_tepe"])]                 # kod sınamaları, ölçüm değil (D16)
         g = R.groupby(["group", "system"], dropna=False).agg(
             n=("valid", "size"), valid=("valid", lambda s: int((s == True).sum())),  # noqa: E712
             errors=("n_http_errors", "sum"), timeouts=("n_timeouts", "sum"),
